@@ -1,0 +1,173 @@
+{
+  "stage": "complete",
+  "scope": "Isolated engine, identical one-tile belt extensions for each declared port, output counted per cell",
+  "warmupGameMinutes": 5,
+  "measuredGameMinutes": 6,
+  "placedEntities": 994,
+  "blueprintEntities": 994,
+  "blueprintWorldOffset": {
+    "x": -48,
+    "y": -14
+  },
+  "inserterCapacityTechnologies": {},
+  "inserterCapacityBonus": 0,
+  "poweredNetworks": 1,
+  "enabledRecipes": [
+    "copper-cable",
+    "electronic-circuit"
+  ],
+  "cells": [
+    {
+      "id": "A",
+      "item": "electronic-circuit",
+      "targetPerGameMinute": 1200,
+      "measuredItems": 7200,
+      "perGameMinute": 1200,
+      "perLane": [
+        3600,
+        3600
+      ],
+      "perLanePerGameMinute": [
+        600,
+        600
+      ],
+      "minuteCounts": [
+        1200,
+        1200,
+        1200,
+        1200,
+        1200,
+        1200
+      ],
+      "belt": "fast-transport-belt",
+      "inputs": [
+        {
+          "item": "copper-plate",
+          "ratedPerGameMinute": 1800,
+          "offeredPerGameMinute": 1800,
+          "accepted": 10800,
+          "acceptedPerGameMinute": 1800,
+          "acceptedPerLane": [
+            5400,
+            5400
+          ],
+          "acceptedPerLanePerGameMinute": [
+            900,
+            900
+          ],
+          "belt": "fast-transport-belt"
+        },
+        {
+          "item": "iron-plate",
+          "ratedPerGameMinute": 1200,
+          "offeredPerGameMinute": 1200,
+          "accepted": 7200,
+          "acceptedPerGameMinute": 1200,
+          "acceptedPerLane": [
+            3600,
+            3600
+          ],
+          "acceptedPerLanePerGameMinute": [
+            600,
+            600
+          ],
+          "belt": "fast-transport-belt"
+        }
+      ]
+    },
+    {
+      "id": "B",
+      "item": "electronic-circuit",
+      "targetPerGameMinute": 1200,
+      "measuredItems": 7200,
+      "perGameMinute": 1200,
+      "perLane": [
+        3600,
+        3600
+      ],
+      "perLanePerGameMinute": [
+        600,
+        600
+      ],
+      "minuteCounts": [
+        1200,
+        1200,
+        1200,
+        1200,
+        1200,
+        1200
+      ],
+      "belt": "fast-transport-belt",
+      "inputs": [
+        {
+          "item": "copper-plate",
+          "ratedPerGameMinute": 1800,
+          "offeredPerGameMinute": 1800,
+          "accepted": 10800,
+          "acceptedPerGameMinute": 1800,
+          "acceptedPerLane": [
+            5400,
+            5400
+          ],
+          "acceptedPerLanePerGameMinute": [
+            900,
+            900
+          ],
+          "belt": "fast-transport-belt"
+        },
+        {
+          "item": "iron-plate",
+          "ratedPerGameMinute": 1200,
+          "offeredPerGameMinute": 1200,
+          "accepted": 7200,
+          "acceptedPerGameMinute": 1200,
+          "acceptedPerLane": [
+            3600,
+            3600
+          ],
+          "acceptedPerLanePerGameMinute": [
+            600,
+            600
+          ],
+          "belt": "fast-transport-belt"
+        }
+      ]
+    }
+  ],
+  "totalsByItem": {
+    "electronic-circuit": {
+      "measuredItems": 14400,
+      "perGameMinute": 2400
+    }
+  },
+  "nativeItemStatistics": {
+    "copper-plate": {
+      "produced": 0,
+      "consumed": 21600,
+      "producedPerGameMinute": 0,
+      "consumedPerGameMinute": 3600
+    },
+    "iron-plate": {
+      "produced": 0,
+      "consumed": 14400,
+      "producedPerGameMinute": 0,
+      "consumedPerGameMinute": 2400
+    },
+    "electronic-circuit": {
+      "produced": 14400,
+      "consumed": 0,
+      "producedPerGameMinute": 2400,
+      "consumedPerGameMinute": 0
+    }
+  },
+  "pass": true,
+  "engineVersion": "2.1.25",
+  "activeMods": {
+    "base": "2.1.25",
+    "elevated-rails": "2.1.25",
+    "recycler": "2.1.25",
+    "quality": "2.1.25",
+    "space-age": "2.1.25"
+  },
+  "blueprintSha256": "d114457c40d9b3fc139116fa7304b65f9fd71b048fda9e0b3a93273b4b0a4fdd"
+}

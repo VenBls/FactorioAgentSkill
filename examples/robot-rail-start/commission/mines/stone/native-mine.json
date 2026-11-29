@@ -1,0 +1,63 @@
+{
+  "pass": true,
+  "inputSha256": "45acdde2df4fb0603d2f2e2deb683c89a4d0c02c2a4cde24d02170e3c17cd977",
+  "outputSha256": "12dc50c862eeb153e3501422e39db00d97fa7936a65d6934c6ccf719caf11c9b",
+  "blueprintSha256": "4b44bfc367258d8f6bb2b7a4e5f36abafd12a9c483951e7ae9d3e697569f2229",
+  "plan": "stone-1235_-55",
+  "nativeFreeplay": true,
+  "build": {
+    "pass": true,
+    "tick": 17506,
+    "engineVersion": "2.1.25",
+    "positioned": 432,
+    "cleared": {
+      "tree-01": 2,
+      "huge-rock": 2,
+      "tree-07": 2,
+      "tree-02": 11,
+      "big-rock": 1,
+      "dead-grey-trunk": 3,
+      "tree-02-red": 1
+    },
+    "clearedDrillObstacles": 4,
+    "foundation": 0,
+    "station": {
+      "y": -39,
+      "x": 1215
+    }
+  },
+  "audit": {
+    "pass": true,
+    "tick": 17509,
+    "stop": "石矿|输出",
+    "position": {
+      "y": -39,
+      "x": 1215
+    },
+    "stationLimit": 2,
+    "automaticExisting": 45,
+    "candidateTrains": [
+      181,
+      190
+    ],
+    "candidateTrainsWithPath": 2,
+    "outgoingReachable": 122,
+    "outgoingGoals": 122,
+    "receiver": "石矿|输入",
+    "receiverPositions": [
+      {
+        "y": -741,
+        "x": -253
+      }
+    ],
+    "sampledTicks": 25200,
+    "poweredDrills": 48,
+    "naturalCargo": 7203,
+    "wagonLoads": [
+      1584,
+      2000,
+      1619,
+      2000
+    ]
+  }
+}

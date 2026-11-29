@@ -1,0 +1,59 @@
+{
+  "pass": true,
+  "stage": "render",
+  "importStatus": 0,
+  "expectedEntities": 497,
+  "importedEntities": 497,
+  "builtEntities": 497,
+  "expectedTiles": 0,
+  "importedTiles": 0,
+  "builtTiles": 0,
+  "geometryAligned": true,
+  "directionsAligned": true,
+  "geometryMatchedEntities": 497,
+  "geometryDifferences": {},
+  "directionDifferences": {},
+  "engineWorldOffset": {
+    "x": 0,
+    "y": 0
+  },
+  "entitiesNotBuilt": {},
+  "tilesNotBuilt": {},
+  "prototypes": {
+    "fast-transport-belt": 303,
+    "fast-splitter": 2,
+    "fast-underground-belt": 6,
+    "assembling-machine-2": 36,
+    "fast-inserter": 116,
+    "medium-electric-pole": 34
+  },
+  "stations": {},
+  "activeMods": {
+    "base": "2.1.25",
+    "elevated-rails": "2.1.25",
+    "recycler": "2.1.25",
+    "quality": "2.1.25",
+    "space-age": "2.1.25"
+  },
+  "scope": "Exact engine import and placement on a clean lab tile surface",
+  "image": "native-blueprint.png",
+  "pixelWidth": 1728,
+  "pixelHeight": 1152,
+  "zoom": 1,
+  "pixelsPerTile": 32,
+  "bounds": {
+    "minX": -4,
+    "maxX": 50,
+    "minY": -4,
+    "maxY": 32
+  },
+  "engineCenter": {
+    "x": 23,
+    "y": 14
+  },
+  "altMode": true,
+  "engineVersion": "2.1.25",
+  "engineBuild": "build 88022, win64, steam",
+  "game": "space-age",
+  "blueprintSha256": "9c0ca1d79121f712c39f73db974bc4799ee15f292cb94a52a1c06632663a4a8d"
+}

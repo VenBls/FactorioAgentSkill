@@ -1,0 +1,73 @@
+{
+  "pass": true,
+  "stage": "placement",
+  "importStatus": 0,
+  "expectedEntities": 1828,
+  "importedEntities": 1828,
+  "builtEntities": 1828,
+  "expectedTiles": 0,
+  "importedTiles": 0,
+  "builtTiles": 0,
+  "geometryAligned": true,
+  "directionsAligned": true,
+  "geometryMatchedEntities": 1828,
+  "geometryDifferences": {},
+  "directionDifferences": {},
+  "engineWorldOffset": {
+    "x": -12,
+    "y": -32
+  },
+  "entitiesNotBuilt": {},
+  "tilesNotBuilt": {},
+  "prototypes": {
+    "straight-rail": 338,
+    "rail-chain-signal": 4,
+    "rail-signal": 7,
+    "curved-rail-a": 8,
+    "curved-rail-b": 16,
+    "half-diagonal-rail": 18,
+    "train-stop": 3,
+    "medium-electric-pole": 80,
+    "fast-inserter": 235,
+    "iron-chest": 72,
+    "fast-transport-belt": 969,
+    "fast-underground-belt": 36,
+    "fast-splitter": 7,
+    "assembling-machine-2": 35
+  },
+  "stations": [
+    {
+      "name": "铁板入料",
+      "x": 31,
+      "y": -29,
+      "trainLimit": 2,
+      "connectedRail": true
+    },
+    {
+      "name": "铜板入料",
+      "x": 31,
+      "y": -13,
+      "trainLimit": 2,
+      "connectedRail": true
+    },
+    {
+      "name": "绿板出料",
+      "x": 31,
+      "y": 3,
+      "trainLimit": 2,
+      "connectedRail": true
+    }
+  ],
+  "activeMods": {
+    "base": "2.1.25",
+    "elevated-rails": "2.1.25",
+    "recycler": "2.1.25",
+    "quality": "2.1.25",
+    "space-age": "2.1.25"
+  },
+  "scope": "Exact engine import and placement on a clean lab tile surface",
+  "engineVersion": "2.1.25",
+  "engineBuild": "build 88022, win64, steam",
+  "game": "space-age",
+  "blueprintSha256": "ef0cae5823deae7f873b2ccde44cd1f2abd75e4c5fef9f9ebba0e72fa94d23ca"
+}

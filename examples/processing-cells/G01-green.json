@@ -1,0 +1,58 @@
+{
+  "label": "G01 绿板生产单元",
+  "blueprintSha256": "1b4243193912fd3ad70b4260b14682c6a9ce5c19e4159cff8f662cfdd11fc85c",
+  "entityCount": 72,
+  "width": 22,
+  "height": 9,
+  "pitch": {
+    "x": 26,
+    "y": 10
+  },
+  "cells": [
+    {
+      "id": "A",
+      "ports": [
+        {
+          "name": "copper",
+          "role": "input",
+          "item": "copper-plate",
+          "position": {
+            "x": 0.5,
+            "y": 0.5
+          },
+          "direction": 4,
+          "itemsPerMinute": 270
+        },
+        {
+          "name": "iron",
+          "role": "input",
+          "item": "iron-plate",
+          "position": {
+            "x": 0.5,
+            "y": 4.5
+          },
+          "direction": 4,
+          "itemsPerMinute": 180
+        },
+        {
+          "name": "output",
+          "role": "output",
+          "item": "electronic-circuit",
+          "position": {
+            "x": 0.5,
+            "y": 8.5
+          },
+          "direction": 12,
+          "itemsPerMinute": 180
+        },
+        {
+          "role": "power",
+          "position": {
+            "x": 1.5,
+            "y": 6.5
+          }
+        }
+      ]
+    }
+  ]
+}

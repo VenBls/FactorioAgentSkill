@@ -1,0 +1,289 @@
+{
+  "targetPerGameMinute": 1200,
+  "trainTests": {
+    "iron": {
+      "station": "铁板入料",
+      "trackY": 0,
+      "arrivalTick": 630,
+      "cargoWagons": [
+        {
+          "unit": 3780,
+          "x": 33,
+          "linkedInserters": 6
+        },
+        {
+          "unit": 3781,
+          "x": 26,
+          "linkedInserters": 6
+        },
+        {
+          "unit": 3782,
+          "x": 19,
+          "linkedInserters": 6
+        },
+        {
+          "unit": 3783,
+          "x": 12,
+          "linkedInserters": 6
+        }
+      ],
+      "locomotives": 1,
+      "reachedExternalExitTick": 49110
+    },
+    "copper": {
+      "station": "铜板入料",
+      "trackY": 16,
+      "arrivalTick": 960,
+      "cargoWagons": [
+        {
+          "unit": 3785,
+          "x": 33,
+          "linkedInserters": 6
+        },
+        {
+          "unit": 3786,
+          "x": 26,
+          "linkedInserters": 6
+        },
+        {
+          "unit": 3787,
+          "x": 19,
+          "linkedInserters": 6
+        },
+        {
+          "unit": 3788,
+          "x": 12,
+          "linkedInserters": 6
+        }
+      ],
+      "locomotives": 1,
+      "reachedExternalExitTick": 49800
+    },
+    "green": {
+      "station": "绿板出料",
+      "trackY": 32,
+      "arrivalTick": 1650,
+      "cargoWagons": [
+        {
+          "unit": 3800,
+          "x": 33,
+          "linkedInserters": 6
+        },
+        {
+          "unit": 3801,
+          "x": 26,
+          "linkedInserters": 6
+        },
+        {
+          "unit": 3802,
+          "x": 19,
+          "linkedInserters": 6
+        },
+        {
+          "unit": 3803,
+          "x": 12,
+          "linkedInserters": 6
+        }
+      ],
+      "locomotives": 1,
+      "reachedExternalExitTick": 50490
+    }
+  },
+  "fixture": "External eastbound approaches, three 1+4 trains, periodic inbound wagon refill and outbound wagon counting, isolated power",
+  "enabledRecipes": [
+    "copper-cable",
+    "electronic-circuit"
+  ],
+  "placedEntities": 1828,
+  "blueprintEntities": 1828,
+  "blueprintRelativeOriginInWorld": {
+    "x": -12,
+    "y": -31
+  },
+  "poweredNetworks": 1,
+  "equipment": {
+    "assembling-machine": 35,
+    "inserter": 235,
+    "logistic-robot": 0,
+    "logistic-container": 0,
+    "roboport": 0
+  },
+  "inserterCapacityBonus": 0,
+  "interfacesVerified": true,
+  "mainlineFixtureAttachment": {
+    "entry": -125,
+    "exit": 147,
+    "trackY": -20
+  },
+  "concurrentInboundMovement": true,
+  "simultaneousDockedTrains": 3,
+  "warmupGameMinutes": 8,
+  "chestsAtMeasurementStart": {
+    "iron": {
+      "count": 18963,
+      "occupiedChests": 17,
+      "chests": 24,
+      "slotsPerChest": 32
+    },
+    "copper": {
+      "count": 14680,
+      "occupiedChests": 12,
+      "chests": 24,
+      "slotsPerChest": 32
+    },
+    "green": {
+      "count": 0,
+      "occupiedChests": 0,
+      "chests": 24,
+      "slotsPerChest": 32
+    }
+  },
+  "measurement": {
+    "ironUnloaded": 18000,
+    "copperUnloaded": 18000,
+    "greenLoaded": 6000,
+    "minuteCounts": [
+      1200,
+      1200,
+      1200,
+      1200,
+      1200
+    ],
+    "gameMinutes": 5,
+    "greenPerGameMinute": 1200,
+    "ironPerGameMinute": 3600,
+    "copperPerGameMinute": 3600,
+    "assemblers": {
+      "copper-cable": {
+        "assemblers": 21,
+        "craftsFinished": 22430,
+        "statuses": {
+          "working": 20,
+          "item_ingredient_shortage": 1
+        }
+      },
+      "electronic-circuit": {
+        "assemblers": 14,
+        "craftsFinished": 14932,
+        "statuses": {
+          "working": 13,
+          "item_ingredient_shortage": 1
+        }
+      }
+    },
+    "stationBeltInserters": {
+      "iron": {
+        "working/iron-chest/fast-transport-belt": 7,
+        "waiting_for_space_in_destination/iron-chest/fast-transport-belt": 17
+      },
+      "copper": {
+        "working/iron-chest/fast-transport-belt": 12,
+        "waiting_for_space_in_destination/iron-chest/fast-transport-belt": 12
+      },
+      "green": {
+        "waiting_for_source_items/fast-transport-belt/iron-chest": 16,
+        "working/fast-transport-belt/iron-chest": 8
+      }
+    },
+    "chests": {
+      "iron": {
+        "count": 30963,
+        "occupiedChests": 17,
+        "chests": 24,
+        "slotsPerChest": 32
+      },
+      "copper": {
+        "count": 23680,
+        "occupiedChests": 12,
+        "chests": 24,
+        "slotsPerChest": 32
+      },
+      "green": {
+        "count": 0,
+        "occupiedChests": 0,
+        "chests": 24,
+        "slotsPerChest": 32
+      }
+    }
+  },
+  "reserve": {
+    "start": {
+      "iron": {
+        "count": 30325,
+        "occupiedChests": 17,
+        "chests": 24,
+        "slotsPerChest": 32
+      },
+      "copper": {
+        "count": 23400,
+        "occupiedChests": 12,
+        "chests": 24,
+        "slotsPerChest": 32
+      },
+      "green": {
+        "count": 232,
+        "occupiedChests": 10,
+        "chests": 24,
+        "slotsPerChest": 32
+      }
+    },
+    "gameMinutes": 2,
+    "stationTrains": 0,
+    "finish": {
+      "iron": {
+        "count": 27925,
+        "occupiedChests": 17,
+        "chests": 24,
+        "slotsPerChest": 32
+      },
+      "copper": {
+        "count": 19800,
+        "occupiedChests": 12,
+        "chests": 24,
+        "slotsPerChest": 32
+      },
+      "green": {
+        "count": 2632,
+        "occupiedChests": 10,
+        "chests": 24,
+        "slotsPerChest": 32
+      }
+    },
+    "greenChestIncrease": 2400,
+    "ironChestDecrease": 2400,
+    "copperChestDecrease": 3600,
+    "greenPerGameMinute": 1200,
+    "assemblers": {
+      "copper-cable": {
+        "assemblers": 21,
+        "craftsFinished": 27050,
+        "statuses": {
+          "working": 20,
+          "item_ingredient_shortage": 1
+        }
+      },
+      "electronic-circuit": {
+        "assemblers": 14,
+        "craftsFinished": 18012,
+        "statuses": {
+          "working": 12,
+          "item_ingredient_shortage": 2
+        }
+      }
+    }
+  },
+  "allWagonsConnectedBySixInserters": true,
+  "throughputTargetMet": true,
+  "reserveContinuedProduction": true,
+  "pass": true,
+  "engineVersion": "2.1.25",
+  "activeMods": {
+    "base": "2.1.25",
+    "elevated-rails": "2.1.25",
+    "recycler": "2.1.25",
+    "quality": "2.1.25",
+    "space-age": "2.1.25"
+  },
+  "stage": "complete",
+  "blueprintSha256": "ef0cae5823deae7f873b2ccde44cd1f2abd75e4c5fef9f9ebba0e72fa94d23ca"
+}

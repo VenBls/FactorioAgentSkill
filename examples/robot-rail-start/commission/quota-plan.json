@@ -1,0 +1,2839 @@
+{
+  "mall": {
+    "blueprintSha256": "5a8ca565068fcdf5f6ad456c04a9d9e0297506689df2e5fdca4d543645a4c46f",
+    "bufferSlotsPerRawItem": 20,
+    "outputSlotsPerItem": 48,
+    "pickupCount": 94,
+    "products": [
+      {
+        "item": "iron-gear-wheel",
+        "warehouseStacks": 1,
+        "warehouseCount": 100,
+        "stackSize": 100,
+        "position": {
+          "x": 9.5,
+          "y": 2.5
+        },
+        "controlPosition": {
+          "x": 32.5,
+          "y": 110.5
+        },
+        "pickup": false
+      },
+      {
+        "item": "pipe",
+        "warehouseStacks": 12,
+        "warehouseCount": 1200,
+        "stackSize": 100,
+        "position": {
+          "x": 13.5,
+          "y": 6.5
+        },
+        "controlPosition": {
+          "x": 32.5,
+          "y": 110.5
+        },
+        "pickup": true,
+        "category": "常驻｜电网与管路"
+      },
+      {
+        "item": "concrete",
+        "warehouseStacks": 10,
+        "warehouseCount": 1000,
+        "stackSize": 100,
+        "position": {
+          "x": 17.5,
+          "y": 10.5
+        },
+        "controlPosition": {
+          "x": 32.5,
+          "y": 110.5
+        },
+        "pickup": true,
+        "category": "常驻｜铺地与修理"
+      },
+      {
+        "item": "refined-concrete",
+        "warehouseStacks": 12,
+        "warehouseCount": 1200,
+        "stackSize": 100,
+        "position": {
+          "x": 32.5,
+          "y": 10.5
+        },
+        "controlPosition": {
+          "x": 32.5,
+          "y": 110.5
+        },
+        "pickup": true,
+        "category": "常驻｜铺地与修理"
+      },
+      {
+        "item": "water-barrel",
+        "warehouseStacks": 2,
+        "warehouseCount": 20,
+        "stackSize": 10,
+        "position": {
+          "x": 47.5,
+          "y": 10.5
+        },
+        "controlPosition": {
+          "x": 20.5,
+          "y": 110.5
+        },
+        "pickup": true,
+        "category": "按需｜液桶与配件"
+      },
+      {
+        "item": "explosives",
+        "warehouseStacks": 1,
+        "warehouseCount": 50,
+        "stackSize": 50,
+        "position": {
+          "x": 62.5,
+          "y": 10.5
+        },
+        "controlPosition": {
+          "x": 28.5,
+          "y": 110.5
+        },
+        "pickup": false
+      },
+      {
+        "item": "sulfur",
+        "warehouseStacks": 4,
+        "warehouseCount": 200,
+        "stackSize": 50,
+        "position": {
+          "x": 77.5,
+          "y": 10.5
+        },
+        "controlPosition": {
+          "x": 28.5,
+          "y": 110.5
+        },
+        "pickup": true,
+        "category": "按需｜液桶与配件"
+      },
+      {
+        "item": "battery",
+        "warehouseStacks": 4,
+        "warehouseCount": 800,
+        "stackSize": 200,
+        "position": {
+          "x": 32.5,
+          "y": 25.5
+        },
+        "controlPosition": {
+          "x": 36.5,
+          "y": 110.5
+        },
+        "pickup": true,
+        "category": "按需｜液桶与配件"
+      },
+      {
+        "item": "sulfuric-acid-barrel",
+        "warehouseStacks": 2,
+        "warehouseCount": 20,
+        "stackSize": 10,
+        "position": {
+          "x": 47.5,
+          "y": 25.5
+        },
+        "controlPosition": {
+          "x": 20.5,
+          "y": 110.5
+        },
+        "pickup": true,
+        "category": "按需｜液桶与配件"
+      },
+      {
+        "item": "petroleum-gas-barrel",
+        "warehouseStacks": 2,
+        "warehouseCount": 20,
+        "stackSize": 10,
+        "position": {
+          "x": 62.5,
+          "y": 25.5
+        },
+        "controlPosition": {
+          "x": 20.5,
+          "y": 110.5
+        },
+        "pickup": true,
+        "category": "按需｜液桶与配件"
+      },
+      {
+        "item": "heavy-oil-barrel",
+        "warehouseStacks": 2,
+        "warehouseCount": 20,
+        "stackSize": 10,
+        "position": {
+          "x": 77.5,
+          "y": 25.5
+        },
+        "controlPosition": {
+          "x": 20.5,
+          "y": 110.5
+        },
+        "pickup": true,
+        "category": "按需｜液桶与配件"
+      },
+      {
+        "item": "electric-engine-unit",
+        "warehouseStacks": 4,
+        "warehouseCount": 200,
+        "stackSize": 50,
+        "position": {
+          "x": 32.5,
+          "y": 39.5
+        },
+        "controlPosition": {
+          "x": 28.5,
+          "y": 110.5
+        },
+        "pickup": true,
+        "category": "按需｜液桶与配件"
+      },
+      {
+        "item": "lubricant-barrel",
+        "warehouseStacks": 2,
+        "warehouseCount": 20,
+        "stackSize": 10,
+        "position": {
+          "x": 47.5,
+          "y": 39.5
+        },
+        "controlPosition": {
+          "x": 20.5,
+          "y": 110.5
+        },
+        "pickup": true,
+        "category": "按需｜液桶与配件"
+      },
+      {
+        "item": "light-oil-barrel",
+        "warehouseStacks": 2,
+        "warehouseCount": 20,
+        "stackSize": 10,
+        "position": {
+          "x": 62.5,
+          "y": 39.5
+        },
+        "controlPosition": {
+          "x": 20.5,
+          "y": 110.5
+        },
+        "pickup": true,
+        "category": "按需｜液桶与配件"
+      },
+      {
+        "item": "solid-fuel",
+        "warehouseStacks": 8,
+        "warehouseCount": 400,
+        "stackSize": 50,
+        "position": {
+          "x": 77.5,
+          "y": 39.5
+        },
+        "controlPosition": {
+          "x": 28.5,
+          "y": 110.5
+        },
+        "pickup": true,
+        "category": "按需｜动力与化工"
+      },
+      {
+        "item": "copper-cable",
+        "warehouseStacks": 1,
+        "warehouseCount": 200,
+        "stackSize": 200,
+        "position": {
+          "x": 10.5,
+          "y": 53.5
+        },
+        "controlPosition": {
+          "x": 36.5,
+          "y": 110.5
+        },
+        "pickup": false
+      },
+      {
+        "item": "iron-stick",
+        "warehouseStacks": 1,
+        "warehouseCount": 100,
+        "stackSize": 100,
+        "position": {
+          "x": 15.5,
+          "y": 53.5
+        },
+        "controlPosition": {
+          "x": 32.5,
+          "y": 110.5
+        },
+        "pickup": false
+      },
+      {
+        "item": "steel-chest",
+        "warehouseStacks": 10,
+        "warehouseCount": 500,
+        "stackSize": 50,
+        "position": {
+          "x": 20.5,
+          "y": 53.5
+        },
+        "controlPosition": {
+          "x": 28.5,
+          "y": 110.5
+        },
+        "pickup": true,
+        "category": "常驻｜仓储与机器人"
+      },
+      {
+        "item": "engine-unit",
+        "warehouseStacks": 1,
+        "warehouseCount": 50,
+        "stackSize": 50,
+        "position": {
+          "x": 25.5,
+          "y": 53.5
+        },
+        "controlPosition": {
+          "x": 28.5,
+          "y": 110.5
+        },
+        "pickup": false
+      },
+      {
+        "item": "transport-belt",
+        "warehouseStacks": 20,
+        "warehouseCount": 2000,
+        "stackSize": 100,
+        "position": {
+          "x": 30.5,
+          "y": 53.5
+        },
+        "controlPosition": {
+          "x": 32.5,
+          "y": 110.5
+        },
+        "pickup": true,
+        "category": "常驻｜运输与铁路"
+      },
+      {
+        "item": "inserter",
+        "warehouseStacks": 6,
+        "warehouseCount": 300,
+        "stackSize": 50,
+        "position": {
+          "x": 35.5,
+          "y": 53.5
+        },
+        "controlPosition": {
+          "x": 28.5,
+          "y": 110.5
+        },
+        "pickup": true,
+        "category": "常驻｜组装与机械臂"
+      },
+      {
+        "item": "underground-belt",
+        "warehouseStacks": 20,
+        "warehouseCount": 1000,
+        "stackSize": 50,
+        "position": {
+          "x": 40.5,
+          "y": 53.5
+        },
+        "controlPosition": {
+          "x": 28.5,
+          "y": 110.5
+        },
+        "pickup": true,
+        "category": "常驻｜运输与铁路"
+      },
+      {
+        "item": "flying-robot-frame",
+        "warehouseStacks": 4,
+        "warehouseCount": 200,
+        "stackSize": 50,
+        "position": {
+          "x": 45.5,
+          "y": 53.5
+        },
+        "controlPosition": {
+          "x": 28.5,
+          "y": 110.5
+        },
+        "pickup": true,
+        "category": "按需｜液桶与配件"
+      },
+      {
+        "item": "construction-robot",
+        "warehouseStacks": 4,
+        "warehouseCount": 200,
+        "stackSize": 50,
+        "position": {
+          "x": 50.5,
+          "y": 53.5
+        },
+        "controlPosition": {
+          "x": 28.5,
+          "y": 110.5
+        },
+        "pickup": true,
+        "category": "常驻｜仓储与机器人"
+      },
+      {
+        "item": "logistic-robot",
+        "warehouseStacks": 4,
+        "warehouseCount": 200,
+        "stackSize": 50,
+        "position": {
+          "x": 55.5,
+          "y": 53.5
+        },
+        "controlPosition": {
+          "x": 28.5,
+          "y": 110.5
+        },
+        "pickup": true,
+        "category": "常驻｜仓储与机器人"
+      },
+      {
+        "item": "accumulator",
+        "warehouseStacks": 8,
+        "warehouseCount": 400,
+        "stackSize": 50,
+        "position": {
+          "x": 60.5,
+          "y": 53.5
+        },
+        "controlPosition": {
+          "x": 28.5,
+          "y": 110.5
+        },
+        "pickup": true,
+        "category": "按需｜动力与化工"
+      },
+      {
+        "item": "active-provider-chest",
+        "warehouseStacks": 4,
+        "warehouseCount": 200,
+        "stackSize": 50,
+        "position": {
+          "x": 65.5,
+          "y": 53.5
+        },
+        "controlPosition": {
+          "x": 28.5,
+          "y": 110.5
+        },
+        "pickup": true,
+        "category": "常驻｜仓储与机器人"
+      },
+      {
+        "item": "arithmetic-combinator",
+        "warehouseStacks": 4,
+        "warehouseCount": 200,
+        "stackSize": 50,
+        "position": {
+          "x": 70.5,
+          "y": 53.5
+        },
+        "controlPosition": {
+          "x": 28.5,
+          "y": 110.5
+        },
+        "pickup": true,
+        "category": "按需｜电路与显示"
+      },
+      {
+        "item": "assembling-machine-1",
+        "warehouseStacks": 4,
+        "warehouseCount": 200,
+        "stackSize": 50,
+        "position": {
+          "x": 75.5,
+          "y": 53.5
+        },
+        "controlPosition": {
+          "x": 28.5,
+          "y": 110.5
+        },
+        "pickup": true,
+        "category": "常驻｜组装与机械臂"
+      },
+      {
+        "item": "assembling-machine-2",
+        "warehouseStacks": 10,
+        "warehouseCount": 500,
+        "stackSize": 50,
+        "position": {
+          "x": 80.5,
+          "y": 53.5
+        },
+        "controlPosition": {
+          "x": 28.5,
+          "y": 110.5
+        },
+        "pickup": true,
+        "category": "常驻｜组装与机械臂"
+      },
+      {
+        "item": "big-electric-pole",
+        "warehouseStacks": 10,
+        "warehouseCount": 500,
+        "stackSize": 50,
+        "position": {
+          "x": 85.5,
+          "y": 53.5
+        },
+        "controlPosition": {
+          "x": 28.5,
+          "y": 110.5
+        },
+        "pickup": true,
+        "category": "常驻｜电网与管路"
+      },
+      {
+        "item": "boiler",
+        "warehouseStacks": 6,
+        "warehouseCount": 300,
+        "stackSize": 50,
+        "position": {
+          "x": 10.5,
+          "y": 61.5
+        },
+        "controlPosition": {
+          "x": 28.5,
+          "y": 110.5
+        },
+        "pickup": true,
+        "category": "按需｜动力与化工"
+      },
+      {
+        "item": "buffer-chest",
+        "warehouseStacks": 4,
+        "warehouseCount": 200,
+        "stackSize": 50,
+        "position": {
+          "x": 15.5,
+          "y": 61.5
+        },
+        "controlPosition": {
+          "x": 28.5,
+          "y": 110.5
+        },
+        "pickup": true,
+        "category": "常驻｜仓储与机器人"
+      },
+      {
+        "item": "bulk-inserter",
+        "warehouseStacks": 10,
+        "warehouseCount": 500,
+        "stackSize": 50,
+        "position": {
+          "x": 25.5,
+          "y": 61.5
+        },
+        "controlPosition": {
+          "x": 28.5,
+          "y": 110.5
+        },
+        "pickup": true,
+        "category": "常驻｜组装与机械臂"
+      },
+      {
+        "item": "burner-inserter",
+        "warehouseStacks": 4,
+        "warehouseCount": 200,
+        "stackSize": 50,
+        "position": {
+          "x": 30.5,
+          "y": 61.5
+        },
+        "controlPosition": {
+          "x": 28.5,
+          "y": 110.5
+        },
+        "pickup": true,
+        "category": "常驻｜组装与机械臂"
+      },
+      {
+        "item": "burner-mining-drill",
+        "warehouseStacks": 10,
+        "warehouseCount": 500,
+        "stackSize": 50,
+        "position": {
+          "x": 35.5,
+          "y": 61.5
+        },
+        "controlPosition": {
+          "x": 28.5,
+          "y": 110.5
+        },
+        "pickup": true,
+        "category": "常驻｜采掘与冶炼"
+      },
+      {
+        "item": "car",
+        "warehouseStacks": 1,
+        "warehouseCount": 1,
+        "stackSize": 1,
+        "position": {
+          "x": 40.5,
+          "y": 61.5
+        },
+        "controlPosition": {
+          "x": 12.5,
+          "y": 110.5
+        },
+        "pickup": true,
+        "category": "按需｜机车与车辆"
+      },
+      {
+        "item": "cargo-wagon",
+        "warehouseStacks": 3,
+        "warehouseCount": 15,
+        "stackSize": 5,
+        "position": {
+          "x": 45.5,
+          "y": 61.5
+        },
+        "controlPosition": {
+          "x": 16.5,
+          "y": 110.5
+        },
+        "pickup": true,
+        "category": "按需｜机车与车辆"
+      },
+      {
+        "item": "centrifuge",
+        "warehouseStacks": 2,
+        "warehouseCount": 20,
+        "stackSize": 10,
+        "position": {
+          "x": 50.5,
+          "y": 61.5
+        },
+        "controlPosition": {
+          "x": 20.5,
+          "y": 110.5
+        },
+        "pickup": true,
+        "category": "按需｜动力与化工"
+      },
+      {
+        "item": "chemical-plant",
+        "warehouseStacks": 5,
+        "warehouseCount": 50,
+        "stackSize": 10,
+        "position": {
+          "x": 55.5,
+          "y": 61.5
+        },
+        "controlPosition": {
+          "x": 20.5,
+          "y": 110.5
+        },
+        "pickup": true,
+        "category": "按需｜动力与化工"
+      },
+      {
+        "item": "constant-combinator",
+        "warehouseStacks": 4,
+        "warehouseCount": 200,
+        "stackSize": 50,
+        "position": {
+          "x": 60.5,
+          "y": 61.5
+        },
+        "controlPosition": {
+          "x": 28.5,
+          "y": 110.5
+        },
+        "pickup": true,
+        "category": "按需｜电路与显示"
+      },
+      {
+        "item": "decider-combinator",
+        "warehouseStacks": 4,
+        "warehouseCount": 200,
+        "stackSize": 50,
+        "position": {
+          "x": 70.5,
+          "y": 61.5
+        },
+        "controlPosition": {
+          "x": 28.5,
+          "y": 110.5
+        },
+        "pickup": true,
+        "category": "按需｜电路与显示"
+      },
+      {
+        "item": "display-panel",
+        "warehouseStacks": 2,
+        "warehouseCount": 20,
+        "stackSize": 10,
+        "position": {
+          "x": 75.5,
+          "y": 61.5
+        },
+        "controlPosition": {
+          "x": 20.5,
+          "y": 110.5
+        },
+        "pickup": true,
+        "category": "按需｜电路与显示"
+      },
+      {
+        "item": "electric-furnace",
+        "warehouseStacks": 10,
+        "warehouseCount": 500,
+        "stackSize": 50,
+        "position": {
+          "x": 80.5,
+          "y": 61.5
+        },
+        "controlPosition": {
+          "x": 28.5,
+          "y": 110.5
+        },
+        "pickup": true,
+        "category": "常驻｜采掘与冶炼"
+      },
+      {
+        "item": "electric-mining-drill",
+        "warehouseStacks": 10,
+        "warehouseCount": 500,
+        "stackSize": 50,
+        "position": {
+          "x": 85.5,
+          "y": 61.5
+        },
+        "controlPosition": {
+          "x": 28.5,
+          "y": 110.5
+        },
+        "pickup": true,
+        "category": "常驻｜采掘与冶炼"
+      },
+      {
+        "item": "fast-inserter",
+        "warehouseStacks": 10,
+        "warehouseCount": 500,
+        "stackSize": 50,
+        "position": {
+          "x": 10.5,
+          "y": 69.5
+        },
+        "controlPosition": {
+          "x": 28.5,
+          "y": 110.5
+        },
+        "pickup": true,
+        "category": "常驻｜组装与机械臂"
+      },
+      {
+        "item": "fast-splitter",
+        "warehouseStacks": 20,
+        "warehouseCount": 1000,
+        "stackSize": 50,
+        "position": {
+          "x": 15.5,
+          "y": 69.5
+        },
+        "controlPosition": {
+          "x": 28.5,
+          "y": 110.5
+        },
+        "pickup": true,
+        "category": "常驻｜运输与铁路"
+      },
+      {
+        "item": "fast-transport-belt",
+        "warehouseStacks": 20,
+        "warehouseCount": 2000,
+        "stackSize": 100,
+        "position": {
+          "x": 20.5,
+          "y": 69.5
+        },
+        "controlPosition": {
+          "x": 32.5,
+          "y": 110.5
+        },
+        "pickup": true,
+        "category": "常驻｜运输与铁路"
+      },
+      {
+        "item": "fast-underground-belt",
+        "warehouseStacks": 20,
+        "warehouseCount": 1000,
+        "stackSize": 50,
+        "position": {
+          "x": 25.5,
+          "y": 69.5
+        },
+        "controlPosition": {
+          "x": 28.5,
+          "y": 110.5
+        },
+        "pickup": true,
+        "category": "常驻｜运输与铁路"
+      },
+      {
+        "item": "firearm-magazine",
+        "warehouseStacks": 3,
+        "warehouseCount": 300,
+        "stackSize": 100,
+        "position": {
+          "x": 30.5,
+          "y": 69.5
+        },
+        "controlPosition": {
+          "x": 32.5,
+          "y": 110.5
+        },
+        "pickup": true,
+        "category": "按需｜防御与弹药"
+      },
+      {
+        "item": "flamethrower-turret",
+        "warehouseStacks": 3,
+        "warehouseCount": 150,
+        "stackSize": 50,
+        "position": {
+          "x": 35.5,
+          "y": 69.5
+        },
+        "controlPosition": {
+          "x": 28.5,
+          "y": 110.5
+        },
+        "pickup": true,
+        "category": "按需｜防御与弹药"
+      },
+      {
+        "item": "fluid-wagon",
+        "warehouseStacks": 2,
+        "warehouseCount": 10,
+        "stackSize": 5,
+        "position": {
+          "x": 40.5,
+          "y": 69.5
+        },
+        "controlPosition": {
+          "x": 16.5,
+          "y": 110.5
+        },
+        "pickup": true,
+        "category": "按需｜机车与车辆"
+      },
+      {
+        "item": "gate",
+        "warehouseStacks": 4,
+        "warehouseCount": 200,
+        "stackSize": 50,
+        "position": {
+          "x": 45.5,
+          "y": 69.5
+        },
+        "controlPosition": {
+          "x": 28.5,
+          "y": 110.5
+        },
+        "pickup": true,
+        "category": "常驻｜铺地与修理"
+      },
+      {
+        "item": "gun-turret",
+        "warehouseStacks": 4,
+        "warehouseCount": 200,
+        "stackSize": 50,
+        "position": {
+          "x": 50.5,
+          "y": 69.5
+        },
+        "controlPosition": {
+          "x": 28.5,
+          "y": 110.5
+        },
+        "pickup": true,
+        "category": "按需｜防御与弹药"
+      },
+      {
+        "item": "hazard-concrete",
+        "warehouseStacks": 3,
+        "warehouseCount": 300,
+        "stackSize": 100,
+        "position": {
+          "x": 55.5,
+          "y": 69.5
+        },
+        "controlPosition": {
+          "x": 32.5,
+          "y": 110.5
+        },
+        "pickup": true,
+        "category": "常驻｜铺地与修理"
+      },
+      {
+        "item": "heat-exchanger",
+        "warehouseStacks": 4,
+        "warehouseCount": 200,
+        "stackSize": 50,
+        "position": {
+          "x": 60.5,
+          "y": 69.5
+        },
+        "controlPosition": {
+          "x": 28.5,
+          "y": 110.5
+        },
+        "pickup": true,
+        "category": "按需｜动力与化工"
+      },
+      {
+        "item": "heat-pipe",
+        "warehouseStacks": 6,
+        "warehouseCount": 300,
+        "stackSize": 50,
+        "position": {
+          "x": 65.5,
+          "y": 69.5
+        },
+        "controlPosition": {
+          "x": 28.5,
+          "y": 110.5
+        },
+        "pickup": true,
+        "category": "按需｜动力与化工"
+      },
+      {
+        "item": "iron-chest",
+        "warehouseStacks": 4,
+        "warehouseCount": 200,
+        "stackSize": 50,
+        "position": {
+          "x": 70.5,
+          "y": 69.5
+        },
+        "controlPosition": {
+          "x": 28.5,
+          "y": 110.5
+        },
+        "pickup": true,
+        "category": "常驻｜仓储与机器人"
+      },
+      {
+        "item": "lab",
+        "warehouseStacks": 3,
+        "warehouseCount": 30,
+        "stackSize": 10,
+        "position": {
+          "x": 75.5,
+          "y": 69.5
+        },
+        "controlPosition": {
+          "x": 20.5,
+          "y": 110.5
+        },
+        "pickup": true,
+        "category": "按需｜动力与化工"
+      },
+      {
+        "item": "land-mine",
+        "warehouseStacks": 3,
+        "warehouseCount": 300,
+        "stackSize": 100,
+        "position": {
+          "x": 80.5,
+          "y": 69.5
+        },
+        "controlPosition": {
+          "x": 32.5,
+          "y": 110.5
+        },
+        "pickup": true,
+        "category": "按需｜防御与弹药"
+      },
+      {
+        "item": "landfill",
+        "warehouseStacks": 12,
+        "warehouseCount": 1200,
+        "stackSize": 100,
+        "position": {
+          "x": 85.5,
+          "y": 69.5
+        },
+        "controlPosition": {
+          "x": 32.5,
+          "y": 110.5
+        },
+        "pickup": true,
+        "category": "常驻｜铺地与修理"
+      },
+      {
+        "item": "laser-turret",
+        "warehouseStacks": 4,
+        "warehouseCount": 200,
+        "stackSize": 50,
+        "position": {
+          "x": 10.5,
+          "y": 77.5
+        },
+        "controlPosition": {
+          "x": 28.5,
+          "y": 110.5
+        },
+        "pickup": true,
+        "category": "按需｜防御与弹药"
+      },
+      {
+        "item": "locomotive",
+        "warehouseStacks": 2,
+        "warehouseCount": 10,
+        "stackSize": 5,
+        "position": {
+          "x": 15.5,
+          "y": 77.5
+        },
+        "controlPosition": {
+          "x": 16.5,
+          "y": 110.5
+        },
+        "pickup": true,
+        "category": "按需｜机车与车辆"
+      },
+      {
+        "item": "long-handed-inserter",
+        "warehouseStacks": 8,
+        "warehouseCount": 400,
+        "stackSize": 50,
+        "position": {
+          "x": 20.5,
+          "y": 77.5
+        },
+        "controlPosition": {
+          "x": 28.5,
+          "y": 110.5
+        },
+        "pickup": true,
+        "category": "常驻｜组装与机械臂"
+      },
+      {
+        "item": "medium-electric-pole",
+        "warehouseStacks": 12,
+        "warehouseCount": 600,
+        "stackSize": 50,
+        "position": {
+          "x": 25.5,
+          "y": 77.5
+        },
+        "controlPosition": {
+          "x": 28.5,
+          "y": 110.5
+        },
+        "pickup": true,
+        "category": "常驻｜电网与管路"
+      },
+      {
+        "item": "nuclear-reactor",
+        "warehouseStacks": 1,
+        "warehouseCount": 10,
+        "stackSize": 10,
+        "position": {
+          "x": 30.5,
+          "y": 77.5
+        },
+        "controlPosition": {
+          "x": 20.5,
+          "y": 110.5
+        },
+        "pickup": true,
+        "category": "按需｜动力与化工"
+      },
+      {
+        "item": "offshore-pump",
+        "warehouseStacks": 10,
+        "warehouseCount": 200,
+        "stackSize": 20,
+        "position": {
+          "x": 35.5,
+          "y": 77.5
+        },
+        "controlPosition": {
+          "x": 24.5,
+          "y": 110.5
+        },
+        "pickup": true,
+        "category": "常驻｜电网与管路"
+      },
+      {
+        "item": "oil-refinery",
+        "warehouseStacks": 3,
+        "warehouseCount": 30,
+        "stackSize": 10,
+        "position": {
+          "x": 40.5,
+          "y": 77.5
+        },
+        "controlPosition": {
+          "x": 20.5,
+          "y": 110.5
+        },
+        "pickup": true,
+        "category": "按需｜动力与化工"
+      },
+      {
+        "item": "passive-provider-chest",
+        "warehouseStacks": 8,
+        "warehouseCount": 400,
+        "stackSize": 50,
+        "position": {
+          "x": 45.5,
+          "y": 77.5
+        },
+        "controlPosition": {
+          "x": 28.5,
+          "y": 110.5
+        },
+        "pickup": true,
+        "category": "常驻｜仓储与机器人"
+      },
+      {
+        "item": "piercing-rounds-magazine",
+        "warehouseStacks": 4,
+        "warehouseCount": 400,
+        "stackSize": 100,
+        "position": {
+          "x": 50.5,
+          "y": 77.5
+        },
+        "controlPosition": {
+          "x": 32.5,
+          "y": 110.5
+        },
+        "pickup": true,
+        "category": "按需｜防御与弹药"
+      },
+      {
+        "item": "pipe-to-ground",
+        "warehouseStacks": 10,
+        "warehouseCount": 500,
+        "stackSize": 50,
+        "position": {
+          "x": 55.5,
+          "y": 77.5
+        },
+        "controlPosition": {
+          "x": 28.5,
+          "y": 110.5
+        },
+        "pickup": true,
+        "category": "常驻｜电网与管路"
+      },
+      {
+        "item": "power-switch",
+        "warehouseStacks": 2,
+        "warehouseCount": 20,
+        "stackSize": 10,
+        "position": {
+          "x": 60.5,
+          "y": 77.5
+        },
+        "controlPosition": {
+          "x": 20.5,
+          "y": 110.5
+        },
+        "pickup": true,
+        "category": "按需｜电路与显示"
+      },
+      {
+        "item": "programmable-speaker",
+        "warehouseStacks": 2,
+        "warehouseCount": 20,
+        "stackSize": 10,
+        "position": {
+          "x": 65.5,
+          "y": 77.5
+        },
+        "controlPosition": {
+          "x": 20.5,
+          "y": 110.5
+        },
+        "pickup": true,
+        "category": "按需｜电路与显示"
+      },
+      {
+        "item": "pump",
+        "warehouseStacks": 8,
+        "warehouseCount": 400,
+        "stackSize": 50,
+        "position": {
+          "x": 70.5,
+          "y": 77.5
+        },
+        "controlPosition": {
+          "x": 28.5,
+          "y": 110.5
+        },
+        "pickup": true,
+        "category": "常驻｜电网与管路"
+      },
+      {
+        "item": "pumpjack",
+        "warehouseStacks": 10,
+        "warehouseCount": 200,
+        "stackSize": 20,
+        "position": {
+          "x": 75.5,
+          "y": 77.5
+        },
+        "controlPosition": {
+          "x": 24.5,
+          "y": 110.5
+        },
+        "pickup": true,
+        "category": "常驻｜采掘与冶炼"
+      },
+      {
+        "item": "radar",
+        "warehouseStacks": 4,
+        "warehouseCount": 200,
+        "stackSize": 50,
+        "position": {
+          "x": 80.5,
+          "y": 77.5
+        },
+        "controlPosition": {
+          "x": 28.5,
+          "y": 110.5
+        },
+        "pickup": true,
+        "category": "常驻｜电网与管路"
+      },
+      {
+        "item": "rail",
+        "warehouseStacks": 20,
+        "warehouseCount": 2000,
+        "stackSize": 100,
+        "position": {
+          "x": 85.5,
+          "y": 77.5
+        },
+        "controlPosition": {
+          "x": 32.5,
+          "y": 110.5
+        },
+        "pickup": true,
+        "category": "常驻｜运输与铁路"
+      },
+      {
+        "item": "rail-chain-signal",
+        "warehouseStacks": 20,
+        "warehouseCount": 1000,
+        "stackSize": 50,
+        "position": {
+          "x": 10.5,
+          "y": 85.5
+        },
+        "controlPosition": {
+          "x": 28.5,
+          "y": 110.5
+        },
+        "pickup": true,
+        "category": "常驻｜运输与铁路"
+      },
+      {
+        "item": "rail-signal",
+        "warehouseStacks": 20,
+        "warehouseCount": 1000,
+        "stackSize": 50,
+        "position": {
+          "x": 15.5,
+          "y": 85.5
+        },
+        "controlPosition": {
+          "x": 28.5,
+          "y": 110.5
+        },
+        "pickup": true,
+        "category": "常驻｜运输与铁路"
+      },
+      {
+        "item": "refined-hazard-concrete",
+        "warehouseStacks": 2,
+        "warehouseCount": 200,
+        "stackSize": 100,
+        "position": {
+          "x": 20.5,
+          "y": 85.5
+        },
+        "controlPosition": {
+          "x": 32.5,
+          "y": 110.5
+        },
+        "pickup": true,
+        "category": "常驻｜铺地与修理"
+      },
+      {
+        "item": "repair-pack",
+        "warehouseStacks": 8,
+        "warehouseCount": 800,
+        "stackSize": 100,
+        "position": {
+          "x": 25.5,
+          "y": 85.5
+        },
+        "controlPosition": {
+          "x": 32.5,
+          "y": 110.5
+        },
+        "pickup": true,
+        "category": "常驻｜铺地与修理"
+      },
+      {
+        "item": "requester-chest",
+        "warehouseStacks": 8,
+        "warehouseCount": 400,
+        "stackSize": 50,
+        "position": {
+          "x": 30.5,
+          "y": 85.5
+        },
+        "controlPosition": {
+          "x": 28.5,
+          "y": 110.5
+        },
+        "pickup": true,
+        "category": "常驻｜仓储与机器人"
+      },
+      {
+        "item": "roboport",
+        "warehouseStacks": 4,
+        "warehouseCount": 40,
+        "stackSize": 10,
+        "position": {
+          "x": 35.5,
+          "y": 85.5
+        },
+        "controlPosition": {
+          "x": 20.5,
+          "y": 110.5
+        },
+        "pickup": true,
+        "category": "常驻｜仓储与机器人"
+      },
+      {
+        "item": "selector-combinator",
+        "warehouseStacks": 2,
+        "warehouseCount": 100,
+        "stackSize": 50,
+        "position": {
+          "x": 40.5,
+          "y": 85.5
+        },
+        "controlPosition": {
+          "x": 28.5,
+          "y": 110.5
+        },
+        "pickup": true,
+        "category": "按需｜电路与显示"
+      },
+      {
+        "item": "small-electric-pole",
+        "warehouseStacks": 4,
+        "warehouseCount": 200,
+        "stackSize": 50,
+        "position": {
+          "x": 45.5,
+          "y": 85.5
+        },
+        "controlPosition": {
+          "x": 28.5,
+          "y": 110.5
+        },
+        "pickup": true,
+        "category": "常驻｜电网与管路"
+      },
+      {
+        "item": "small-lamp",
+        "warehouseStacks": 6,
+        "warehouseCount": 300,
+        "stackSize": 50,
+        "position": {
+          "x": 50.5,
+          "y": 85.5
+        },
+        "controlPosition": {
+          "x": 28.5,
+          "y": 110.5
+        },
+        "pickup": true,
+        "category": "常驻｜电网与管路"
+      },
+      {
+        "item": "solar-panel",
+        "warehouseStacks": 8,
+        "warehouseCount": 400,
+        "stackSize": 50,
+        "position": {
+          "x": 55.5,
+          "y": 85.5
+        },
+        "controlPosition": {
+          "x": 28.5,
+          "y": 110.5
+        },
+        "pickup": true,
+        "category": "按需｜动力与化工"
+      },
+      {
+        "item": "splitter",
+        "warehouseStacks": 20,
+        "warehouseCount": 1000,
+        "stackSize": 50,
+        "position": {
+          "x": 60.5,
+          "y": 85.5
+        },
+        "controlPosition": {
+          "x": 28.5,
+          "y": 110.5
+        },
+        "pickup": true,
+        "category": "常驻｜运输与铁路"
+      },
+      {
+        "item": "steam-engine",
+        "warehouseStacks": 5,
+        "warehouseCount": 50,
+        "stackSize": 10,
+        "position": {
+          "x": 65.5,
+          "y": 85.5
+        },
+        "controlPosition": {
+          "x": 20.5,
+          "y": 110.5
+        },
+        "pickup": true,
+        "category": "按需｜动力与化工"
+      },
+      {
+        "item": "steam-turbine",
+        "warehouseStacks": 4,
+        "warehouseCount": 40,
+        "stackSize": 10,
+        "position": {
+          "x": 70.5,
+          "y": 85.5
+        },
+        "controlPosition": {
+          "x": 20.5,
+          "y": 110.5
+        },
+        "pickup": true,
+        "category": "按需｜动力与化工"
+      },
+      {
+        "item": "steel-furnace",
+        "warehouseStacks": 10,
+        "warehouseCount": 500,
+        "stackSize": 50,
+        "position": {
+          "x": 75.5,
+          "y": 85.5
+        },
+        "controlPosition": {
+          "x": 28.5,
+          "y": 110.5
+        },
+        "pickup": true,
+        "category": "常驻｜采掘与冶炼"
+      },
+      {
+        "item": "stone-furnace",
+        "warehouseStacks": 10,
+        "warehouseCount": 500,
+        "stackSize": 50,
+        "position": {
+          "x": 80.5,
+          "y": 85.5
+        },
+        "controlPosition": {
+          "x": 28.5,
+          "y": 110.5
+        },
+        "pickup": true,
+        "category": "常驻｜采掘与冶炼"
+      },
+      {
+        "item": "stone-wall",
+        "warehouseStacks": 10,
+        "warehouseCount": 1000,
+        "stackSize": 100,
+        "position": {
+          "x": 85.5,
+          "y": 85.5
+        },
+        "controlPosition": {
+          "x": 32.5,
+          "y": 110.5
+        },
+        "pickup": true,
+        "category": "常驻｜铺地与修理"
+      },
+      {
+        "item": "storage-chest",
+        "warehouseStacks": 8,
+        "warehouseCount": 400,
+        "stackSize": 50,
+        "position": {
+          "x": 10.5,
+          "y": 93.5
+        },
+        "controlPosition": {
+          "x": 28.5,
+          "y": 110.5
+        },
+        "pickup": true,
+        "category": "常驻｜仓储与机器人"
+      },
+      {
+        "item": "storage-tank",
+        "warehouseStacks": 6,
+        "warehouseCount": 300,
+        "stackSize": 50,
+        "position": {
+          "x": 15.5,
+          "y": 93.5
+        },
+        "controlPosition": {
+          "x": 28.5,
+          "y": 110.5
+        },
+        "pickup": true,
+        "category": "常驻｜电网与管路"
+      },
+      {
+        "item": "substation",
+        "warehouseStacks": 8,
+        "warehouseCount": 400,
+        "stackSize": 50,
+        "position": {
+          "x": 20.5,
+          "y": 93.5
+        },
+        "controlPosition": {
+          "x": 28.5,
+          "y": 110.5
+        },
+        "pickup": true,
+        "category": "常驻｜电网与管路"
+      },
+      {
+        "item": "tank",
+        "warehouseStacks": 1,
+        "warehouseCount": 1,
+        "stackSize": 1,
+        "position": {
+          "x": 25.5,
+          "y": 93.5
+        },
+        "controlPosition": {
+          "x": 12.5,
+          "y": 110.5
+        },
+        "pickup": true,
+        "category": "按需｜机车与车辆"
+      },
+      {
+        "item": "train-stop",
+        "warehouseStacks": 5,
+        "warehouseCount": 50,
+        "stackSize": 10,
+        "position": {
+          "x": 30.5,
+          "y": 93.5
+        },
+        "controlPosition": {
+          "x": 20.5,
+          "y": 110.5
+        },
+        "pickup": true,
+        "category": "常驻｜运输与铁路"
+      },
+      {
+        "item": "wooden-chest",
+        "warehouseStacks": 2,
+        "warehouseCount": 100,
+        "stackSize": 50,
+        "position": {
+          "x": 35.5,
+          "y": 93.5
+        },
+        "controlPosition": {
+          "x": 28.5,
+          "y": 110.5
+        },
+        "pickup": true,
+        "category": "常驻｜仓储与机器人"
+      },
+      {
+        "item": "barrel",
+        "warehouseStacks": 1,
+        "warehouseCount": 10,
+        "stackSize": 10,
+        "position": {
+          "x": 40.5,
+          "y": 93.5
+        },
+        "controlPosition": {
+          "x": 20.5,
+          "y": 110.5
+        },
+        "pickup": false
+      }
+    ],
+    "controls": [
+      {
+        "position": {
+          "x": 12.5,
+          "y": 110.5
+        },
+        "stackSize": 1,
+        "filters": [
+          {
+            "item": "car",
+            "stacks": 1
+          },
+          {
+            "item": "tank",
+            "stacks": 1
+          }
+        ]
+      },
+      {
+        "position": {
+          "x": 16.5,
+          "y": 110.5
+        },
+        "stackSize": 5,
+        "filters": [
+          {
+            "item": "cargo-wagon",
+            "stacks": 3
+          },
+          {
+            "item": "fluid-wagon",
+            "stacks": 2
+          },
+          {
+            "item": "locomotive",
+            "stacks": 2
+          }
+        ]
+      },
+      {
+        "position": {
+          "x": 20.5,
+          "y": 110.5
+        },
+        "stackSize": 10,
+        "filters": [
+          {
+            "item": "water-barrel",
+            "stacks": 2
+          },
+          {
+            "item": "sulfuric-acid-barrel",
+            "stacks": 2
+          },
+          {
+            "item": "petroleum-gas-barrel",
+            "stacks": 2
+          },
+          {
+            "item": "heavy-oil-barrel",
+            "stacks": 2
+          },
+          {
+            "item": "lubricant-barrel",
+            "stacks": 2
+          },
+          {
+            "item": "light-oil-barrel",
+            "stacks": 2
+          },
+          {
+            "item": "centrifuge",
+            "stacks": 2
+          },
+          {
+            "item": "chemical-plant",
+            "stacks": 5
+          },
+          {
+            "item": "display-panel",
+            "stacks": 2
+          },
+          {
+            "item": "lab",
+            "stacks": 3
+          },
+          {
+            "item": "nuclear-reactor",
+            "stacks": 1
+          },
+          {
+            "item": "oil-refinery",
+            "stacks": 3
+          },
+          {
+            "item": "power-switch",
+            "stacks": 2
+          },
+          {
+            "item": "programmable-speaker",
+            "stacks": 2
+          },
+          {
+            "item": "roboport",
+            "stacks": 4
+          },
+          {
+            "item": "steam-engine",
+            "stacks": 5
+          },
+          {
+            "item": "steam-turbine",
+            "stacks": 4
+          },
+          {
+            "item": "train-stop",
+            "stacks": 5
+          },
+          {
+            "item": "barrel",
+            "stacks": 1
+          }
+        ]
+      },
+      {
+        "position": {
+          "x": 24.5,
+          "y": 110.5
+        },
+        "stackSize": 20,
+        "filters": [
+          {
+            "item": "offshore-pump",
+            "stacks": 10
+          },
+          {
+            "item": "pumpjack",
+            "stacks": 10
+          }
+        ]
+      },
+      {
+        "position": {
+          "x": 28.5,
+          "y": 110.5
+        },
+        "stackSize": 50,
+        "filters": [
+          {
+            "item": "explosives",
+            "stacks": 1
+          },
+          {
+            "item": "sulfur",
+            "stacks": 4
+          },
+          {
+            "item": "electric-engine-unit",
+            "stacks": 4
+          },
+          {
+            "item": "solid-fuel",
+            "stacks": 8
+          },
+          {
+            "item": "steel-chest",
+            "stacks": 10
+          },
+          {
+            "item": "engine-unit",
+            "stacks": 1
+          },
+          {
+            "item": "inserter",
+            "stacks": 6
+          },
+          {
+            "item": "underground-belt",
+            "stacks": 20
+          },
+          {
+            "item": "flying-robot-frame",
+            "stacks": 4
+          },
+          {
+            "item": "construction-robot",
+            "stacks": 4
+          },
+          {
+            "item": "logistic-robot",
+            "stacks": 4
+          },
+          {
+            "item": "accumulator",
+            "stacks": 8
+          },
+          {
+            "item": "active-provider-chest",
+            "stacks": 4
+          },
+          {
+            "item": "arithmetic-combinator",
+            "stacks": 4
+          },
+          {
+            "item": "assembling-machine-1",
+            "stacks": 4
+          },
+          {
+            "item": "assembling-machine-2",
+            "stacks": 10
+          },
+          {
+            "item": "big-electric-pole",
+            "stacks": 10
+          },
+          {
+            "item": "boiler",
+            "stacks": 6
+          },
+          {
+            "item": "buffer-chest",
+            "stacks": 4
+          },
+          {
+            "item": "bulk-inserter",
+            "stacks": 10
+          },
+          {
+            "item": "burner-inserter",
+            "stacks": 4
+          },
+          {
+            "item": "burner-mining-drill",
+            "stacks": 10
+          },
+          {
+            "item": "constant-combinator",
+            "stacks": 4
+          },
+          {
+            "item": "decider-combinator",
+            "stacks": 4
+          },
+          {
+            "item": "electric-furnace",
+            "stacks": 10
+          },
+          {
+            "item": "electric-mining-drill",
+            "stacks": 10
+          },
+          {
+            "item": "fast-inserter",
+            "stacks": 10
+          },
+          {
+            "item": "fast-splitter",
+            "stacks": 20
+          },
+          {
+            "item": "fast-underground-belt",
+            "stacks": 20
+          },
+          {
+            "item": "flamethrower-turret",
+            "stacks": 3
+          },
+          {
+            "item": "gate",
+            "stacks": 4
+          },
+          {
+            "item": "gun-turret",
+            "stacks": 4
+          },
+          {
+            "item": "heat-exchanger",
+            "stacks": 4
+          },
+          {
+            "item": "heat-pipe",
+            "stacks": 6
+          },
+          {
+            "item": "iron-chest",
+            "stacks": 4
+          },
+          {
+            "item": "laser-turret",
+            "stacks": 4
+          },
+          {
+            "item": "long-handed-inserter",
+            "stacks": 8
+          },
+          {
+            "item": "medium-electric-pole",
+            "stacks": 12
+          },
+          {
+            "item": "passive-provider-chest",
+            "stacks": 8
+          },
+          {
+            "item": "pipe-to-ground",
+            "stacks": 10
+          },
+          {
+            "item": "pump",
+            "stacks": 8
+          },
+          {
+            "item": "radar",
+            "stacks": 4
+          },
+          {
+            "item": "rail-chain-signal",
+            "stacks": 20
+          },
+          {
+            "item": "rail-signal",
+            "stacks": 20
+          },
+          {
+            "item": "requester-chest",
+            "stacks": 8
+          },
+          {
+            "item": "selector-combinator",
+            "stacks": 2
+          },
+          {
+            "item": "small-electric-pole",
+            "stacks": 4
+          },
+          {
+            "item": "small-lamp",
+            "stacks": 6
+          },
+          {
+            "item": "solar-panel",
+            "stacks": 8
+          },
+          {
+            "item": "splitter",
+            "stacks": 20
+          },
+          {
+            "item": "steel-furnace",
+            "stacks": 10
+          },
+          {
+            "item": "stone-furnace",
+            "stacks": 10
+          },
+          {
+            "item": "storage-chest",
+            "stacks": 8
+          },
+          {
+            "item": "storage-tank",
+            "stacks": 6
+          },
+          {
+            "item": "substation",
+            "stacks": 8
+          },
+          {
+            "item": "wooden-chest",
+            "stacks": 2
+          }
+        ]
+      },
+      {
+        "position": {
+          "x": 32.5,
+          "y": 110.5
+        },
+        "stackSize": 100,
+        "filters": [
+          {
+            "item": "iron-gear-wheel",
+            "stacks": 1
+          },
+          {
+            "item": "pipe",
+            "stacks": 12
+          },
+          {
+            "item": "concrete",
+            "stacks": 10
+          },
+          {
+            "item": "refined-concrete",
+            "stacks": 12
+          },
+          {
+            "item": "iron-stick",
+            "stacks": 1
+          },
+          {
+            "item": "transport-belt",
+            "stacks": 20
+          },
+          {
+            "item": "fast-transport-belt",
+            "stacks": 20
+          },
+          {
+            "item": "firearm-magazine",
+            "stacks": 3
+          },
+          {
+            "item": "hazard-concrete",
+            "stacks": 3
+          },
+          {
+            "item": "land-mine",
+            "stacks": 3
+          },
+          {
+            "item": "landfill",
+            "stacks": 12
+          },
+          {
+            "item": "piercing-rounds-magazine",
+            "stacks": 4
+          },
+          {
+            "item": "rail",
+            "stacks": 20
+          },
+          {
+            "item": "refined-hazard-concrete",
+            "stacks": 2
+          },
+          {
+            "item": "repair-pack",
+            "stacks": 8
+          },
+          {
+            "item": "stone-wall",
+            "stacks": 10
+          }
+        ]
+      },
+      {
+        "position": {
+          "x": 36.5,
+          "y": 110.5
+        },
+        "stackSize": 200,
+        "filters": [
+          {
+            "item": "battery",
+            "stacks": 4
+          },
+          {
+            "item": "copper-cable",
+            "stacks": 1
+          }
+        ]
+      }
+    ],
+    "rawBuffers": [
+      {
+        "item": "iron-plate",
+        "position": {
+          "x": 3.5,
+          "y": 2.5
+        },
+        "slots": 20,
+        "stackSize": 100,
+        "capacity": 2000
+      },
+      {
+        "item": "copper-plate",
+        "position": {
+          "x": 3.5,
+          "y": 4.5
+        },
+        "slots": 20,
+        "stackSize": 100,
+        "capacity": 2000
+      },
+      {
+        "item": "steel-plate",
+        "position": {
+          "x": 3.5,
+          "y": 6.5
+        },
+        "slots": 20,
+        "stackSize": 100,
+        "capacity": 2000
+      },
+      {
+        "item": "stone-brick",
+        "position": {
+          "x": 3.5,
+          "y": 8.5
+        },
+        "slots": 20,
+        "stackSize": 100,
+        "capacity": 2000
+      },
+      {
+        "item": "plastic-bar",
+        "position": {
+          "x": 3.5,
+          "y": 10.5
+        },
+        "slots": 20,
+        "stackSize": 100,
+        "capacity": 2000
+      },
+      {
+        "item": "stone",
+        "position": {
+          "x": 3.5,
+          "y": 12.5
+        },
+        "slots": 20,
+        "stackSize": 50,
+        "capacity": 1000
+      },
+      {
+        "item": "coal",
+        "position": {
+          "x": 3.5,
+          "y": 14.5
+        },
+        "slots": 20,
+        "stackSize": 50,
+        "capacity": 1000
+      },
+      {
+        "item": "electronic-circuit",
+        "position": {
+          "x": 3.5,
+          "y": 16.5
+        },
+        "slots": 20,
+        "stackSize": 200,
+        "capacity": 4000
+      },
+      {
+        "item": "advanced-circuit",
+        "position": {
+          "x": 3.5,
+          "y": 18.5
+        },
+        "slots": 20,
+        "stackSize": 200,
+        "capacity": 4000
+      },
+      {
+        "item": "processing-unit",
+        "position": {
+          "x": 3.5,
+          "y": 20.5
+        },
+        "slots": 20,
+        "stackSize": 100,
+        "capacity": 2000
+      },
+      {
+        "item": "wood",
+        "position": {
+          "x": 3.5,
+          "y": 22.5
+        },
+        "slots": 20,
+        "stackSize": 100,
+        "capacity": 2000
+      },
+      {
+        "item": "iron-ore",
+        "position": {
+          "x": 3.5,
+          "y": 24.5
+        },
+        "slots": 20,
+        "stackSize": 50,
+        "capacity": 1000
+      }
+    ],
+    "warehouseTotalUnits": 37497,
+    "warehouseTotalStacks": 655
+  },
+  "sections": [
+    {
+      "name": "常驻｜运输与铁路",
+      "enabled": true,
+      "filters": [
+        {
+          "item": "fast-transport-belt",
+          "quality": "normal",
+          "min": 400,
+          "max": 600
+        },
+        {
+          "item": "fast-underground-belt",
+          "quality": "normal",
+          "min": 40,
+          "max": 80
+        },
+        {
+          "item": "fast-splitter",
+          "quality": "normal",
+          "min": 30,
+          "max": 50
+        },
+        {
+          "item": "transport-belt",
+          "quality": "normal",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "item": "underground-belt",
+          "quality": "normal",
+          "min": 0,
+          "max": 25
+        },
+        {
+          "item": "splitter",
+          "quality": "normal",
+          "min": 0,
+          "max": 20
+        },
+        {
+          "item": "rail",
+          "quality": "normal",
+          "min": 400,
+          "max": 600
+        },
+        {
+          "item": "rail-signal",
+          "quality": "normal",
+          "min": 50,
+          "max": 100
+        },
+        {
+          "item": "rail-chain-signal",
+          "quality": "normal",
+          "min": 50,
+          "max": 100
+        },
+        {
+          "item": "train-stop",
+          "quality": "normal",
+          "min": 6,
+          "max": 10
+        }
+      ]
+    },
+    {
+      "name": "常驻｜采掘与冶炼",
+      "enabled": true,
+      "filters": [
+        {
+          "item": "electric-mining-drill",
+          "quality": "normal",
+          "min": 40,
+          "max": 80
+        },
+        {
+          "item": "burner-mining-drill",
+          "quality": "normal",
+          "min": 0,
+          "max": 20
+        },
+        {
+          "item": "electric-furnace",
+          "quality": "normal",
+          "min": 40,
+          "max": 80
+        },
+        {
+          "item": "steel-furnace",
+          "quality": "normal",
+          "min": 30,
+          "max": 50
+        },
+        {
+          "item": "stone-furnace",
+          "quality": "normal",
+          "min": 0,
+          "max": 25
+        },
+        {
+          "item": "pumpjack",
+          "quality": "normal",
+          "min": 10,
+          "max": 20
+        }
+      ]
+    },
+    {
+      "name": "常驻｜组装与机械臂",
+      "enabled": true,
+      "filters": [
+        {
+          "item": "assembling-machine-2",
+          "quality": "normal",
+          "min": 40,
+          "max": 60
+        },
+        {
+          "item": "assembling-machine-1",
+          "quality": "normal",
+          "min": 0,
+          "max": 20
+        },
+        {
+          "item": "inserter",
+          "quality": "normal",
+          "min": 30,
+          "max": 50
+        },
+        {
+          "item": "burner-inserter",
+          "quality": "normal",
+          "min": 0,
+          "max": 25
+        },
+        {
+          "item": "long-handed-inserter",
+          "quality": "normal",
+          "min": 30,
+          "max": 50
+        },
+        {
+          "item": "fast-inserter",
+          "quality": "normal",
+          "min": 100,
+          "max": 150
+        },
+        {
+          "item": "bulk-inserter",
+          "quality": "normal",
+          "min": 80,
+          "max": 120
+        }
+      ]
+    },
+    {
+      "name": "常驻｜仓储与机器人",
+      "enabled": true,
+      "filters": [
+        {
+          "item": "wooden-chest",
+          "quality": "normal",
+          "min": 0,
+          "max": 20
+        },
+        {
+          "item": "iron-chest",
+          "quality": "normal",
+          "min": 0,
+          "max": 25
+        },
+        {
+          "item": "steel-chest",
+          "quality": "normal",
+          "min": 40,
+          "max": 60
+        },
+        {
+          "item": "passive-provider-chest",
+          "quality": "normal",
+          "min": 30,
+          "max": 50
+        },
+        {
+          "item": "active-provider-chest",
+          "quality": "normal",
+          "min": 0,
+          "max": 20
+        },
+        {
+          "item": "requester-chest",
+          "quality": "normal",
+          "min": 30,
+          "max": 50
+        },
+        {
+          "item": "buffer-chest",
+          "quality": "normal",
+          "min": 10,
+          "max": 25
+        },
+        {
+          "item": "storage-chest",
+          "quality": "normal",
+          "min": 20,
+          "max": 40
+        },
+        {
+          "item": "roboport",
+          "quality": "normal",
+          "min": 8,
+          "max": 16
+        },
+        {
+          "item": "logistic-robot",
+          "quality": "normal",
+          "min": 25,
+          "max": 50
+        },
+        {
+          "item": "construction-robot",
+          "quality": "normal",
+          "min": 0,
+          "max": 50
+        }
+      ]
+    },
+    {
+      "name": "常驻｜电网与管路",
+      "enabled": true,
+      "filters": [
+        {
+          "item": "small-electric-pole",
+          "quality": "normal",
+          "min": 0,
+          "max": 25
+        },
+        {
+          "item": "medium-electric-pole",
+          "quality": "normal",
+          "min": 80,
+          "max": 120
+        },
+        {
+          "item": "big-electric-pole",
+          "quality": "normal",
+          "min": 30,
+          "max": 50
+        },
+        {
+          "item": "substation",
+          "quality": "normal",
+          "min": 30,
+          "max": 50
+        },
+        {
+          "item": "small-lamp",
+          "quality": "normal",
+          "min": 20,
+          "max": 40
+        },
+        {
+          "item": "radar",
+          "quality": "normal",
+          "min": 8,
+          "max": 16
+        },
+        {
+          "item": "pipe",
+          "quality": "normal",
+          "min": 180,
+          "max": 300
+        },
+        {
+          "item": "pipe-to-ground",
+          "quality": "normal",
+          "min": 50,
+          "max": 100
+        },
+        {
+          "item": "pump",
+          "quality": "normal",
+          "min": 25,
+          "max": 50
+        },
+        {
+          "item": "offshore-pump",
+          "quality": "normal",
+          "min": 10,
+          "max": 20
+        },
+        {
+          "item": "storage-tank",
+          "quality": "normal",
+          "min": 16,
+          "max": 30
+        }
+      ]
+    },
+    {
+      "name": "常驻｜铺地与修理",
+      "enabled": true,
+      "filters": [
+        {
+          "item": "concrete",
+          "quality": "normal",
+          "min": 100,
+          "max": 200
+        },
+        {
+          "item": "refined-concrete",
+          "quality": "normal",
+          "min": 200,
+          "max": 400
+        },
+        {
+          "item": "hazard-concrete",
+          "quality": "normal",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "item": "refined-hazard-concrete",
+          "quality": "normal",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "item": "landfill",
+          "quality": "normal",
+          "min": 300,
+          "max": 500
+        },
+        {
+          "item": "stone-wall",
+          "quality": "normal",
+          "min": 100,
+          "max": 200
+        },
+        {
+          "item": "gate",
+          "quality": "normal",
+          "min": 10,
+          "max": 20
+        },
+        {
+          "item": "repair-pack",
+          "quality": "normal",
+          "min": 50,
+          "max": 100
+        }
+      ]
+    },
+    {
+      "name": "按需｜机车与车辆",
+      "enabled": false,
+      "filters": [
+        {
+          "item": "locomotive",
+          "quality": "normal",
+          "min": 1,
+          "max": 2
+        },
+        {
+          "item": "cargo-wagon",
+          "quality": "normal",
+          "min": 4,
+          "max": 8
+        },
+        {
+          "item": "fluid-wagon",
+          "quality": "normal",
+          "min": 4,
+          "max": 8
+        },
+        {
+          "item": "car",
+          "quality": "normal",
+          "min": 1,
+          "max": 1
+        },
+        {
+          "item": "tank",
+          "quality": "normal",
+          "min": 1,
+          "max": 1
+        }
+      ]
+    },
+    {
+      "name": "按需｜动力与化工",
+      "enabled": false,
+      "filters": [
+        {
+          "item": "accumulator",
+          "quality": "normal",
+          "min": 50,
+          "max": 100
+        },
+        {
+          "item": "solar-panel",
+          "quality": "normal",
+          "min": 50,
+          "max": 100
+        },
+        {
+          "item": "steam-engine",
+          "quality": "normal",
+          "min": 20,
+          "max": 40
+        },
+        {
+          "item": "steam-turbine",
+          "quality": "normal",
+          "min": 12,
+          "max": 20
+        },
+        {
+          "item": "boiler",
+          "quality": "normal",
+          "min": 20,
+          "max": 40
+        },
+        {
+          "item": "heat-pipe",
+          "quality": "normal",
+          "min": 30,
+          "max": 50
+        },
+        {
+          "item": "heat-exchanger",
+          "quality": "normal",
+          "min": 8,
+          "max": 16
+        },
+        {
+          "item": "nuclear-reactor",
+          "quality": "normal",
+          "min": 1,
+          "max": 2
+        },
+        {
+          "item": "oil-refinery",
+          "quality": "normal",
+          "min": 4,
+          "max": 8
+        },
+        {
+          "item": "chemical-plant",
+          "quality": "normal",
+          "min": 10,
+          "max": 20
+        },
+        {
+          "item": "centrifuge",
+          "quality": "normal",
+          "min": 1,
+          "max": 3
+        },
+        {
+          "item": "lab",
+          "quality": "normal",
+          "min": 6,
+          "max": 10
+        },
+        {
+          "item": "solid-fuel",
+          "quality": "normal",
+          "min": 50,
+          "max": 100
+        }
+      ]
+    },
+    {
+      "name": "按需｜电路与显示",
+      "enabled": false,
+      "filters": [
+        {
+          "item": "arithmetic-combinator",
+          "quality": "normal",
+          "min": 10,
+          "max": 20
+        },
+        {
+          "item": "decider-combinator",
+          "quality": "normal",
+          "min": 10,
+          "max": 20
+        },
+        {
+          "item": "constant-combinator",
+          "quality": "normal",
+          "min": 10,
+          "max": 20
+        },
+        {
+          "item": "selector-combinator",
+          "quality": "normal",
+          "min": 4,
+          "max": 8
+        },
+        {
+          "item": "display-panel",
+          "quality": "normal",
+          "min": 4,
+          "max": 8
+        },
+        {
+          "item": "power-switch",
+          "quality": "normal",
+          "min": 2,
+          "max": 4
+        },
+        {
+          "item": "programmable-speaker",
+          "quality": "normal",
+          "min": 2,
+          "max": 4
+        }
+      ]
+    },
+    {
+      "name": "按需｜防御与弹药",
+      "enabled": false,
+      "filters": [
+        {
+          "item": "gun-turret",
+          "quality": "normal",
+          "min": 20,
+          "max": 40
+        },
+        {
+          "item": "laser-turret",
+          "quality": "normal",
+          "min": 20,
+          "max": 40
+        },
+        {
+          "item": "flamethrower-turret",
+          "quality": "normal",
+          "min": 8,
+          "max": 16
+        },
+        {
+          "item": "firearm-magazine",
+          "quality": "normal",
+          "min": 100,
+          "max": 200
+        },
+        {
+          "item": "piercing-rounds-magazine",
+          "quality": "normal",
+          "min": 200,
+          "max": 400
+        },
+        {
+          "item": "land-mine",
+          "quality": "normal",
+          "min": 50,
+          "max": 100
+        }
+      ]
+    },
+    {
+      "name": "按需｜液桶与配件",
+      "enabled": false,
+      "filters": [
+        {
+          "item": "water-barrel",
+          "quality": "normal",
+          "min": 4,
+          "max": 8
+        },
+        {
+          "item": "petroleum-gas-barrel",
+          "quality": "normal",
+          "min": 4,
+          "max": 8
+        },
+        {
+          "item": "heavy-oil-barrel",
+          "quality": "normal",
+          "min": 4,
+          "max": 8
+        },
+        {
+          "item": "light-oil-barrel",
+          "quality": "normal",
+          "min": 4,
+          "max": 8
+        },
+        {
+          "item": "sulfuric-acid-barrel",
+          "quality": "normal",
+          "min": 4,
+          "max": 8
+        },
+        {
+          "item": "lubricant-barrel",
+          "quality": "normal",
+          "min": 4,
+          "max": 8
+        },
+        {
+          "item": "battery",
+          "quality": "normal",
+          "min": 50,
+          "max": 100
+        },
+        {
+          "item": "sulfur",
+          "quality": "normal",
+          "min": 25,
+          "max": 50
+        },
+        {
+          "item": "electric-engine-unit",
+          "quality": "normal",
+          "min": 15,
+          "max": 30
+        },
+        {
+          "item": "flying-robot-frame",
+          "quality": "normal",
+          "min": 15,
+          "max": 30
+        }
+      ]
+    }
+  ],
+  "carryBudget": {
+    "characterInventorySlots": 80,
+    "researchInventoryBonus": 10,
+    "legendaryArmorBonus": 125,
+    "legendaryToolbeltBonus": 100,
+    "equippedInventorySlots": 315,
+    "armorOnlySlots": 215,
+    "legendaryRobotSlots": 5,
+    "activeMinimumSlots": 52,
+    "activeMaximumSlots": 89,
+    "allGroupsMaximumSlots": 144,
+    "armorOnlyReserveAtAllMaximums": 66,
+    "equippedReserveAtAllMaximums": 166
+  }
+}

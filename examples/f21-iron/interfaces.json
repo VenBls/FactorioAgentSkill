@@ -1,0 +1,281 @@
+[
+  {
+    "file": "F21-starter-12.txt",
+    "count": 12,
+    "ports": [
+      {
+        "line": "A",
+        "role": "ore",
+        "item": "iron-ore",
+        "position": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "direction": 4
+      },
+      {
+        "line": "A",
+        "role": "fuel",
+        "item": "coal",
+        "position": {
+          "x": 0.5,
+          "y": 17.5
+        },
+        "direction": 4
+      },
+      {
+        "line": "A",
+        "role": "plate",
+        "item": "iron-plate",
+        "position": {
+          "x": 0.5,
+          "y": 8.5
+        },
+        "direction": 12
+      },
+      {
+        "line": "A",
+        "role": "power",
+        "position": {
+          "x": 1.5,
+          "y": 6.5
+        },
+        "entityNumber": 210
+      }
+    ],
+    "bounds": {
+      "minX": 0,
+      "minY": 0,
+      "maxX": 37,
+      "maxY": 18
+    },
+    "ratings": {
+      "furnaces": 12,
+      "platesPerMinute": 450,
+      "ironOrePerMinute": 450,
+      "coalPerMinute": 16.2
+    },
+    "entityCount": 212,
+    "materialList": {
+      "fast-transport-belt": 163,
+      "fast-splitter": 2,
+      "fast-underground-belt": 4,
+      "steel-furnace": 12,
+      "fast-inserter": 24,
+      "medium-electric-pole": 7
+    }
+  },
+  {
+    "file": "F21-iron-48.txt",
+    "count": 48,
+    "ports": [
+      {
+        "line": "A",
+        "role": "ore",
+        "item": "iron-ore",
+        "position": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "direction": 4
+      },
+      {
+        "line": "A",
+        "role": "fuel",
+        "item": "coal",
+        "position": {
+          "x": 0.5,
+          "y": 17.5
+        },
+        "direction": 4
+      },
+      {
+        "line": "A",
+        "role": "plate",
+        "item": "iron-plate",
+        "position": {
+          "x": 0.5,
+          "y": 8.5
+        },
+        "direction": 12
+      },
+      {
+        "line": "A",
+        "role": "power",
+        "position": {
+          "x": 1.5,
+          "y": 6.5
+        },
+        "entityNumber": 436
+      }
+    ],
+    "bounds": {
+      "minX": 0,
+      "minY": 0,
+      "maxX": 73,
+      "maxY": 18
+    },
+    "ratings": {
+      "furnaces": 48,
+      "platesPerMinute": 1800,
+      "ironOrePerMinute": 1800,
+      "coalPerMinute": 64.8
+    },
+    "entityCount": 438,
+    "materialList": {
+      "fast-transport-belt": 271,
+      "fast-splitter": 2,
+      "fast-underground-belt": 4,
+      "steel-furnace": 48,
+      "fast-inserter": 96,
+      "medium-electric-pole": 17
+    }
+  },
+  {
+    "file": "F21-iron-96.txt",
+    "count": 96,
+    "ports": [
+      {
+        "line": "A",
+        "role": "ore",
+        "item": "iron-ore",
+        "position": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "direction": 4
+      },
+      {
+        "line": "A",
+        "role": "fuel",
+        "item": "coal",
+        "position": {
+          "x": 0.5,
+          "y": 17.5
+        },
+        "direction": 4
+      },
+      {
+        "line": "A",
+        "role": "plate",
+        "item": "iron-plate",
+        "position": {
+          "x": 0.5,
+          "y": 8.5
+        },
+        "direction": 12
+      },
+      {
+        "line": "A",
+        "role": "power",
+        "position": {
+          "x": 1.5,
+          "y": 6.5
+        },
+        "entityNumber": 436
+      },
+      {
+        "line": "B",
+        "role": "ore",
+        "item": "iron-ore",
+        "position": {
+          "x": 0.5,
+          "y": 24.5
+        },
+        "direction": 4
+      },
+      {
+        "line": "B",
+        "role": "fuel",
+        "item": "coal",
+        "position": {
+          "x": 0.5,
+          "y": 41.5
+        },
+        "direction": 4
+      },
+      {
+        "line": "B",
+        "role": "plate",
+        "item": "iron-plate",
+        "position": {
+          "x": 0.5,
+          "y": 32.5
+        },
+        "direction": 12
+      },
+      {
+        "line": "B",
+        "role": "power",
+        "position": {
+          "x": 1.5,
+          "y": 30.5
+        },
+        "entityNumber": 874
+      }
+    ],
+    "bounds": {
+      "minX": 0,
+      "minY": 0,
+      "maxX": 73,
+      "maxY": 42
+    },
+    "ratings": {
+      "furnaces": 96,
+      "platesPerMinute": 3600,
+      "ironOrePerMinute": 3600,
+      "coalPerMinute": 129.6
+    },
+    "entityCount": 877,
+    "materialList": {
+      "fast-transport-belt": 542,
+      "fast-splitter": 4,
+      "fast-underground-belt": 8,
+      "steel-furnace": 96,
+      "fast-inserter": 192,
+      "medium-electric-pole": 35
+    }
+  },
+  {
+    "file": "F21-buffer.txt",
+    "ports": [
+      {
+        "role": "input",
+        "position": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "direction": 4
+      },
+      {
+        "role": "output",
+        "position": {
+          "x": 18.5,
+          "y": 0.5
+        },
+        "direction": 4
+      },
+      {
+        "role": "power",
+        "position": {
+          "x": 7.5,
+          "y": 2.5
+        }
+      }
+    ],
+    "bounds": {
+      "minX": 0,
+      "minY": -4,
+      "maxX": 19,
+      "maxY": 5
+    },
+    "entityCount": 104,
+    "materialList": {
+      "fast-transport-belt": 49,
+      "fast-splitter": 1,
+      "fast-inserter": 32,
+      "iron-chest": 16,
+      "medium-electric-pole": 6
+    }
+  }
+]

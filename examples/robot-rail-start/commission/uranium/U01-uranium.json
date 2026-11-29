@@ -1,0 +1,209 @@
+{
+  "label": "U01 铀燃料棒与铀增殖",
+  "blueprintSha256": "7c78ff1ee8e222b82c842a7a4a3c53ebf3dba8263ba64acef6c02bfa0d24adee",
+  "cells": [
+    {
+      "position": {
+        "x": 0,
+        "y": 0
+      },
+      "anchors": {
+        "seed": {
+          "x": 14.5,
+          "y": 19.5
+        },
+        "cycle": {
+          "x": 14.5,
+          "y": 22.5
+        },
+        "reserve": {
+          "x": 27.5,
+          "y": 22.5
+        },
+        "assembler": {
+          "x": 6.5,
+          "y": 22.5
+        },
+        "recovery": {
+          "x": 13.5,
+          "y": 30.5
+        },
+        "sorter": {
+          "x": 27,
+          "y": 16.5
+        },
+        "processors": [
+          {
+            "x": 4.5,
+            "y": 5.5
+          },
+          {
+            "x": 4.5,
+            "y": 11.5
+          },
+          {
+            "x": 8.5,
+            "y": 5.5
+          },
+          {
+            "x": 8.5,
+            "y": 11.5
+          },
+          {
+            "x": 12.5,
+            "y": 5.5
+          },
+          {
+            "x": 12.5,
+            "y": 11.5
+          },
+          {
+            "x": 16.5,
+            "y": 5.5
+          },
+          {
+            "x": 16.5,
+            "y": 11.5
+          },
+          {
+            "x": 20.5,
+            "y": 5.5
+          },
+          {
+            "x": 20.5,
+            "y": 11.5
+          },
+          {
+            "x": 24.5,
+            "y": 5.5
+          },
+          {
+            "x": 24.5,
+            "y": 11.5
+          }
+        ]
+      },
+      "ports": [
+        {
+          "role": "input",
+          "key": "uranium-ore",
+          "medium": "belt",
+          "item": "uranium-ore",
+          "position": {
+            "x": 0.5,
+            "y": 8.5
+          },
+          "direction": 4,
+          "rate": 600
+        },
+        {
+          "role": "input",
+          "key": "iron-plate",
+          "medium": "belt",
+          "item": "iron-plate",
+          "position": {
+            "x": 0.5,
+            "y": 22.5
+          },
+          "direction": 4,
+          "rate": 10
+        },
+        {
+          "role": "output",
+          "key": "uranium-fuel-cell",
+          "medium": "belt",
+          "item": "uranium-fuel-cell",
+          "position": {
+            "x": 0.5,
+            "y": 23.5
+          },
+          "direction": 12,
+          "rate": 10
+        },
+        {
+          "role": "output",
+          "key": "uranium-238",
+          "medium": "belt",
+          "item": "uranium-238",
+          "position": {
+            "x": 19.5,
+            "y": 27.5
+          },
+          "direction": 8,
+          "rate": 60
+        },
+        {
+          "role": "input",
+          "key": "depleted-uranium-fuel-cell",
+          "medium": "belt",
+          "item": "depleted-uranium-fuel-cell",
+          "position": {
+            "x": 27.5,
+            "y": 30.5
+          },
+          "direction": 12,
+          "rate": 5
+        },
+        {
+          "role": "power",
+          "key": "power",
+          "position": {
+            "x": 6.5,
+            "y": 7.5
+          },
+          "entityNumber": 233
+        }
+      ],
+      "connectors": {
+        "north": {
+          "position": {
+            "x": 2.5,
+            "y": 2.5
+          },
+          "entityNumber": 250
+        },
+        "south": {
+          "position": {
+            "x": 2.5,
+            "y": 31.5
+          },
+          "entityNumber": 251
+        },
+        "west": {
+          "position": {
+            "x": 0.5,
+            "y": 26.5
+          },
+          "entityNumber": 246
+        },
+        "east": {
+          "position": {
+            "x": 27.5,
+            "y": 26.5
+          },
+          "entityNumber": 248
+        }
+      }
+    }
+  ],
+  "bounds": {
+    "minX": 0,
+    "minY": 2,
+    "maxX": 28,
+    "maxY": 32
+  },
+  "entities": 251,
+  "wires": 25,
+  "pitch": {
+    "x": 32,
+    "y": 34
+  },
+  "ratings": {
+    "orePerMinute": 600,
+    "centrifuges": 12,
+    "minimumU235Catalyst": 40,
+    "nominalU238Reserve": 1000,
+    "averageColdStartOre": 57142.857142857145,
+    "averageColdStartMinutes": 95.23809523809524
+  }
+}

@@ -1,0 +1,259 @@
+{
+  "blueprintSha256": "7d2da2370816c2db0804bc315f1402c717717ca9536f619e3c7b3ae00202d188",
+  "entityCount": 1558,
+  "entityCenterBounds": {
+    "minX": -125,
+    "minY": -19,
+    "maxX": 148.5,
+    "maxY": 66.5
+  },
+  "layoutToBlueprintOffset": {
+    "x": 0,
+    "y": 1
+  },
+  "prototypes": {
+    "straight-rail": 338,
+    "rail-chain-signal": 4,
+    "rail-signal": 7,
+    "curved-rail-a": 8,
+    "curved-rail-b": 16,
+    "half-diagonal-rail": 18,
+    "train-stop": 3,
+    "medium-electric-pole": 45,
+    "fast-inserter": 240,
+    "iron-chest": 72,
+    "fast-transport-belt": 742,
+    "fast-underground-belt": 12,
+    "fast-splitter": 5,
+    "steel-furnace": 48
+  },
+  "railPorts": {
+    "entry": {
+      "x": -125,
+      "y": -20,
+      "direction": 4,
+      "side": "west"
+    },
+    "exit": {
+      "x": 147,
+      "y": -20,
+      "direction": 4,
+      "side": "east"
+    }
+  },
+  "stationDeck": [
+    {
+      "id": "raw-in",
+      "label": "原料入料",
+      "trackY": 0,
+      "use": "unload",
+      "material": "copper-ore",
+      "direction": 4,
+      "station": {
+        "x": 43,
+        "y": 2
+      },
+      "locomotiveCenterX": 40,
+      "wagonCenterX": [
+        33,
+        26,
+        19,
+        12
+      ],
+      "inserterY": 1.5,
+      "inventoryY": 2.5,
+      "trainsLimit": 2,
+      "waiting": {
+        "entrySignal": {
+          "x": -45.5,
+          "y": 1.5
+        },
+        "exitSignal": {
+          "x": -5.5,
+          "y": 1.5
+        },
+        "clearLength": 40
+      },
+      "berthLength": 74,
+      "entityIndex": 232
+    },
+    {
+      "id": "fuel-in",
+      "label": "燃料入料",
+      "trackY": 16,
+      "use": "unload",
+      "material": "coal",
+      "direction": 4,
+      "station": {
+        "x": 43,
+        "y": 18
+      },
+      "locomotiveCenterX": 40,
+      "wagonCenterX": [
+        33,
+        26,
+        19,
+        12
+      ],
+      "inserterY": 17.5,
+      "inventoryY": 18.5,
+      "trainsLimit": 2,
+      "waiting": {
+        "entrySignal": {
+          "x": -45.5,
+          "y": 17.5
+        },
+        "exitSignal": {
+          "x": -5.5,
+          "y": 17.5
+        },
+        "clearLength": 40
+      },
+      "berthLength": 74,
+      "entityIndex": 317
+    },
+    {
+      "id": "product-out",
+      "label": "精练出料",
+      "trackY": 32,
+      "use": "load",
+      "material": "copper-plate",
+      "direction": 4,
+      "station": {
+        "x": 43,
+        "y": 34
+      },
+      "locomotiveCenterX": 40,
+      "wagonCenterX": [
+        33,
+        26,
+        19,
+        12
+      ],
+      "inserterY": 33.5,
+      "inventoryY": 34.5,
+      "trainsLimit": 2,
+      "waiting": {
+        "entrySignal": {
+          "x": -45.5,
+          "y": 33.5
+        },
+        "exitSignal": {
+          "x": -5.5,
+          "y": 33.5
+        },
+        "clearLength": 40
+      },
+      "berthLength": 74,
+      "entityIndex": 394
+    }
+  ],
+  "queueLengths": [
+    40,
+    40,
+    40
+  ],
+  "cargoInterfaces": [
+    {
+      "name": "原料入料",
+      "role": "input",
+      "trackY": 0,
+      "item": "copper-ore",
+      "wagonCenters": [
+        12,
+        19,
+        26,
+        33
+      ],
+      "chestRowY": 2.5,
+      "container": "iron-chest",
+      "slotsPerChest": 32,
+      "chestsPerWagon": 6
+    },
+    {
+      "name": "燃料入料",
+      "role": "input",
+      "trackY": 16,
+      "item": "coal",
+      "wagonCenters": [
+        12,
+        19,
+        26,
+        33
+      ],
+      "chestRowY": 18.5,
+      "container": "iron-chest",
+      "slotsPerChest": 32,
+      "chestsPerWagon": 6
+    },
+    {
+      "name": "精练出料",
+      "role": "output",
+      "trackY": 32,
+      "item": "copper-plate",
+      "wagonCenters": [
+        12,
+        19,
+        26,
+        33
+      ],
+      "chestRowY": 34.5,
+      "container": "iron-chest",
+      "slotsPerChest": 32,
+      "chestsPerWagon": 6
+    }
+  ],
+  "powerPort": {
+    "x": 45.5,
+    "y": 2.5
+  },
+  "production": {
+    "offset": {
+      "x": 60,
+      "y": 48
+    },
+    "ports": [
+      {
+        "role": "raw",
+        "item": "copper-ore",
+        "position": {
+          "x": 60.5,
+          "y": 48.5
+        },
+        "direction": 4
+      },
+      {
+        "role": "fuel",
+        "item": "coal",
+        "position": {
+          "x": 60.5,
+          "y": 56.5
+        },
+        "direction": 4
+      },
+      {
+        "role": "product",
+        "item": "copper-plate",
+        "position": {
+          "x": 60.5,
+          "y": 64.5
+        },
+        "direction": 12
+      },
+      {
+        "role": "power",
+        "position": {
+          "x": 61.5,
+          "y": 60.5
+        }
+      }
+    ],
+    "ratings": {
+      "stages": 1,
+      "furnaces": 48,
+      "rawPerMinute": 1800,
+      "fuelPerMinute": 64.8,
+      "productPerMinute": 1800
+    }
+  }
+}

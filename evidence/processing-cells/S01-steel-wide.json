@@ -1,0 +1,111 @@
+{
+  "stage": "complete",
+  "scope": "Isolated engine, identical one-tile belt extensions for each declared port, output counted per cell",
+  "warmupGameMinutes": 5,
+  "measuredGameMinutes": 6,
+  "placedEntities": 206,
+  "blueprintEntities": 206,
+  "blueprintWorldOffset": {
+    "x": -22,
+    "y": -5
+  },
+  "inserterCapacityBonus": 0,
+  "poweredNetworks": 1,
+  "enabledRecipes": [
+    "steel-plate"
+  ],
+  "cells": [
+    {
+      "id": "A",
+      "item": "steel-plate",
+      "targetPerGameMinute": 90,
+      "measuredItems": 540,
+      "perGameMinute": 90,
+      "perLane": [
+        270,
+        270
+      ],
+      "minuteCounts": [
+        90,
+        90,
+        90,
+        90,
+        90,
+        90
+      ],
+      "belt": "fast-transport-belt",
+      "inputs": [
+        {
+          "item": "iron-plate",
+          "ratedPerGameMinute": 450,
+          "offeredPerGameMinute": 450,
+          "accepted": 2700,
+          "acceptedPerGameMinute": 450,
+          "belt": "fast-transport-belt"
+        },
+        {
+          "item": "coal",
+          "ratedPerGameMinute": 16.2,
+          "offeredPerGameMinute": 60,
+          "accepted": 97,
+          "acceptedPerGameMinute": 16.166666666666668,
+          "belt": "fast-transport-belt"
+        }
+      ]
+    },
+    {
+      "id": "B",
+      "item": "steel-plate",
+      "targetPerGameMinute": 90,
+      "measuredItems": 540,
+      "perGameMinute": 90,
+      "perLane": [
+        270,
+        270
+      ],
+      "minuteCounts": [
+        90,
+        90,
+        90,
+        90,
+        90,
+        90
+      ],
+      "belt": "fast-transport-belt",
+      "inputs": [
+        {
+          "item": "iron-plate",
+          "ratedPerGameMinute": 450,
+          "offeredPerGameMinute": 450,
+          "accepted": 2700,
+          "acceptedPerGameMinute": 450,
+          "belt": "fast-transport-belt"
+        },
+        {
+          "item": "coal",
+          "ratedPerGameMinute": 16.2,
+          "offeredPerGameMinute": 60,
+          "accepted": 97,
+          "acceptedPerGameMinute": 16.166666666666668,
+          "belt": "fast-transport-belt"
+        }
+      ]
+    }
+  ],
+  "totalsByItem": {
+    "steel-plate": {
+      "measuredItems": 1080,
+      "perGameMinute": 180
+    }
+  },
+  "pass": true,
+  "engineVersion": "2.1.25",
+  "activeMods": {
+    "base": "2.1.25",
+    "elevated-rails": "2.1.25",
+    "recycler": "2.1.25",
+    "quality": "2.1.25",
+    "space-age": "2.1.25"
+  },
+  "blueprintSha256": "44c56e7ab2c357725f848a98bd8043150cda7cf4d442520917aa87c3ab186526"
+}

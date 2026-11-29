@@ -1,0 +1,59 @@
+{
+  "label": "S01 钢炉精炼 · 铁板",
+  "blueprintSha256": "fbba4c055e1ac426b3c56b17e5bdc33319b82126dcb27bfd1c8567c204912353",
+  "entityCount": 103,
+  "width": 20,
+  "height": 11,
+  "pitch": {
+    "x": 24,
+    "y": 12
+  },
+  "cells": [
+    {
+      "id": "A",
+      "ports": [
+        {
+          "name": "raw",
+          "role": "input",
+          "item": "iron-ore",
+          "position": {
+            "x": 0.5,
+            "y": 4.5
+          },
+          "direction": 4,
+          "itemsPerMinute": 450
+        },
+        {
+          "name": "fuel",
+          "role": "input",
+          "item": "coal",
+          "position": {
+            "x": 0.5,
+            "y": 6.5
+          },
+          "direction": 4,
+          "itemsPerMinute": 16.2,
+          "supplyPerMinute": 60
+        },
+        {
+          "name": "output",
+          "role": "output",
+          "item": "iron-plate",
+          "position": {
+            "x": 19.5,
+            "y": 5.5
+          },
+          "direction": 4,
+          "itemsPerMinute": 450
+        },
+        {
+          "role": "power",
+          "position": {
+            "x": 0.5,
+            "y": 2.5
+          }
+        }
+      ]
+    }
+  ]
+}

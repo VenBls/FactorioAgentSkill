@@ -1,0 +1,34 @@
+{
+  "pass": true,
+  "engineVersion": "2.1.25",
+  "mods": {
+    "base": "2.1.25",
+    "elevated-rails": "2.1.25",
+    "recycler": "2.1.25",
+    "quality": "2.1.25",
+    "space-age": "2.1.25"
+  },
+  "entries": [
+    {
+      "name": "uranium-wet-drill-28",
+      "blueprintSha256": "be0716e20b66e0e5324d76c6d08978605d14f063e3786fc6f37f4648c328fe58",
+      "pass": true,
+      "placedEntities": 127,
+      "outputs": [
+        {
+          "name": "uranium-ore",
+          "plannedPerMinute": 420,
+          "actualPerMinute": 420,
+          "delivered": 840,
+          "lanes": [
+            420,
+            420
+          ]
+        }
+      ]
+    }
+  ],
+  "warmupGameMinutes": 1,
+  "measuredGameMinutes": 2,
+  "context": "Normal quality, no researched inserter or mining bonuses. For isolated throughput, input belts were continuously fed and pipe supplies available, products removed and counted at external outlet ports. Isolated steam used only seeded starter fuel, water, belt coal and a measured consuming electric load. The offshore pump and pumpjack entities came from importing the exchange string and were placed at its declared relative offsets against matching fixture terrain; other assets used native blueprint ghost placement."
+}

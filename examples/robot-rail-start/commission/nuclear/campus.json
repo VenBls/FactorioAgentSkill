@@ -1,0 +1,521 @@
+{
+  "id": "核电园区",
+  "blueprintOrigin": {
+    "x": 1286,
+    "y": 18
+  },
+  "entityCount": 991,
+  "blueprintSha256": "561de82fa327086d28c9379c715797847c93db4a279d47fa421baae40e306bba",
+  "powerConnections": [
+    {
+      "from": {
+        "name": "big-electric-pole",
+        "position": {
+          "x": 1172,
+          "y": 120
+        }
+      },
+      "to": {
+        "name": "big-electric-pole",
+        "position": {
+          "x": 1204,
+          "y": 120
+        }
+      }
+    }
+  ],
+  "reactor": {
+    "x": 1370.5,
+    "y": 109.5
+  },
+  "recovery": {
+    "x": 1337.5,
+    "y": 95.5
+  },
+  "isotopeReserve": {
+    "x": 1351.5,
+    "y": 87.5
+  },
+  "assembler": {
+    "x": 1330.5,
+    "y": 87.5
+  },
+  "turbinePositions": [
+    {
+      "x": 1363.5,
+      "y": 95.5
+    },
+    {
+      "x": 1366.5,
+      "y": 95.5
+    },
+    {
+      "x": 1369.5,
+      "y": 95.5
+    },
+    {
+      "x": 1372.5,
+      "y": 95.5
+    },
+    {
+      "x": 1375.5,
+      "y": 95.5
+    },
+    {
+      "x": 1378.5,
+      "y": 95.5
+    },
+    {
+      "x": 1381.5,
+      "y": 95.5
+    }
+  ],
+  "pump": {
+    "x": 1373.5,
+    "y": 117.5
+  },
+  "seed": {
+    "x": 1338.5,
+    "y": 84.5
+  },
+  "grossPowerMW": 40,
+  "stations": [
+    {
+      "label": "铀矿|输入",
+      "mode": "unload",
+      "item": "uranium-ore",
+      "district": "nuclear-campus",
+      "station": {
+        "position": {
+          "x": 1399,
+          "y": 41
+        },
+        "direction": 4
+      },
+      "railCenter": {
+        "position": {
+          "x": 1396,
+          "y": 39
+        },
+        "direction": 4
+      },
+      "port": {
+        "medium": "belt",
+        "item": "uranium-ore",
+        "position": {
+          "x": 1359.5,
+          "y": 44.5
+        },
+        "direction": 12
+      },
+      "buffers": [
+        {
+          "x": 1386.5,
+          "y": 41.5
+        },
+        {
+          "x": 1387.5,
+          "y": 41.5
+        },
+        {
+          "x": 1388.5,
+          "y": 41.5
+        },
+        {
+          "x": 1389.5,
+          "y": 41.5
+        },
+        {
+          "x": 1390.5,
+          "y": 41.5
+        },
+        {
+          "x": 1391.5,
+          "y": 41.5
+        },
+        {
+          "x": 1379.5,
+          "y": 41.5
+        },
+        {
+          "x": 1380.5,
+          "y": 41.5
+        },
+        {
+          "x": 1381.5,
+          "y": 41.5
+        },
+        {
+          "x": 1382.5,
+          "y": 41.5
+        },
+        {
+          "x": 1383.5,
+          "y": 41.5
+        },
+        {
+          "x": 1384.5,
+          "y": 41.5
+        },
+        {
+          "x": 1372.5,
+          "y": 41.5
+        },
+        {
+          "x": 1373.5,
+          "y": 41.5
+        },
+        {
+          "x": 1374.5,
+          "y": 41.5
+        },
+        {
+          "x": 1375.5,
+          "y": 41.5
+        },
+        {
+          "x": 1376.5,
+          "y": 41.5
+        },
+        {
+          "x": 1377.5,
+          "y": 41.5
+        },
+        {
+          "x": 1365.5,
+          "y": 41.5
+        },
+        {
+          "x": 1366.5,
+          "y": 41.5
+        },
+        {
+          "x": 1367.5,
+          "y": 41.5
+        },
+        {
+          "x": 1368.5,
+          "y": 41.5
+        },
+        {
+          "x": 1369.5,
+          "y": 41.5
+        },
+        {
+          "x": 1370.5,
+          "y": 41.5
+        }
+      ],
+      "powerPoints": [
+        {
+          "x": 1364.5,
+          "y": 41.5
+        },
+        {
+          "x": 1371.5,
+          "y": 41.5
+        },
+        {
+          "x": 1378.5,
+          "y": 41.5
+        },
+        {
+          "x": 1385.5,
+          "y": 41.5
+        },
+        {
+          "x": 1392.5,
+          "y": 41.5
+        }
+      ],
+      "waitingLength": 36,
+      "wagons": 4,
+      "trainLimit": 2
+    },
+    {
+      "label": "铁板|输入",
+      "mode": "unload",
+      "item": "iron-plate",
+      "district": "nuclear-campus",
+      "station": {
+        "position": {
+          "x": 1399,
+          "y": 53
+        },
+        "direction": 4
+      },
+      "railCenter": {
+        "position": {
+          "x": 1396,
+          "y": 51
+        },
+        "direction": 4
+      },
+      "port": {
+        "medium": "belt",
+        "item": "iron-plate",
+        "position": {
+          "x": 1359.5,
+          "y": 56.5
+        },
+        "direction": 12
+      },
+      "buffers": [
+        {
+          "x": 1386.5,
+          "y": 53.5
+        },
+        {
+          "x": 1387.5,
+          "y": 53.5
+        },
+        {
+          "x": 1388.5,
+          "y": 53.5
+        },
+        {
+          "x": 1389.5,
+          "y": 53.5
+        },
+        {
+          "x": 1390.5,
+          "y": 53.5
+        },
+        {
+          "x": 1391.5,
+          "y": 53.5
+        },
+        {
+          "x": 1379.5,
+          "y": 53.5
+        },
+        {
+          "x": 1380.5,
+          "y": 53.5
+        },
+        {
+          "x": 1381.5,
+          "y": 53.5
+        },
+        {
+          "x": 1382.5,
+          "y": 53.5
+        },
+        {
+          "x": 1383.5,
+          "y": 53.5
+        },
+        {
+          "x": 1384.5,
+          "y": 53.5
+        },
+        {
+          "x": 1372.5,
+          "y": 53.5
+        },
+        {
+          "x": 1373.5,
+          "y": 53.5
+        },
+        {
+          "x": 1374.5,
+          "y": 53.5
+        },
+        {
+          "x": 1375.5,
+          "y": 53.5
+        },
+        {
+          "x": 1376.5,
+          "y": 53.5
+        },
+        {
+          "x": 1377.5,
+          "y": 53.5
+        },
+        {
+          "x": 1365.5,
+          "y": 53.5
+        },
+        {
+          "x": 1366.5,
+          "y": 53.5
+        },
+        {
+          "x": 1367.5,
+          "y": 53.5
+        },
+        {
+          "x": 1368.5,
+          "y": 53.5
+        },
+        {
+          "x": 1369.5,
+          "y": 53.5
+        },
+        {
+          "x": 1370.5,
+          "y": 53.5
+        }
+      ],
+      "powerPoints": [
+        {
+          "x": 1364.5,
+          "y": 53.5
+        },
+        {
+          "x": 1371.5,
+          "y": 53.5
+        },
+        {
+          "x": 1378.5,
+          "y": 53.5
+        },
+        {
+          "x": 1385.5,
+          "y": 53.5
+        },
+        {
+          "x": 1392.5,
+          "y": 53.5
+        }
+      ],
+      "waitingLength": 36,
+      "wagons": 4,
+      "trainLimit": 2
+    }
+  ],
+  "materialLinks": [
+    {
+      "source": {
+        "medium": "belt",
+        "item": "uranium-ore",
+        "position": {
+          "x": 1359.5,
+          "y": 44.5
+        },
+        "direction": 12
+      },
+      "destination": {
+        "role": "input",
+        "key": "uranium-ore",
+        "medium": "belt",
+        "item": "uranium-ore",
+        "position": {
+          "x": 1324.5,
+          "y": 73.5
+        },
+        "direction": 4,
+        "rate": 600
+      },
+      "distance": 64,
+      "stages": 61
+    },
+    {
+      "source": {
+        "medium": "belt",
+        "item": "iron-plate",
+        "position": {
+          "x": 1359.5,
+          "y": 56.5
+        },
+        "direction": 12
+      },
+      "destination": {
+        "role": "input",
+        "key": "iron-plate",
+        "medium": "belt",
+        "item": "iron-plate",
+        "position": {
+          "x": 1324.5,
+          "y": 87.5
+        },
+        "direction": 4,
+        "rate": 10
+      },
+      "distance": 66,
+      "stages": 57
+    },
+    {
+      "source": {
+        "role": "output",
+        "key": "uranium-fuel-cell",
+        "medium": "belt",
+        "item": "uranium-fuel-cell",
+        "position": {
+          "x": 1324.5,
+          "y": 88.5
+        },
+        "direction": 12,
+        "rate": 10
+      },
+      "destination": {
+        "role": "input",
+        "key": "uranium-fuel-cell",
+        "medium": "belt",
+        "item": "uranium-fuel-cell",
+        "position": {
+          "x": 1361.5,
+          "y": 108.5
+        },
+        "direction": 4,
+        "rate": 0.3
+      },
+      "distance": 57,
+      "stages": 60
+    },
+    {
+      "source": {
+        "role": "output",
+        "key": "depleted-uranium-fuel-cell",
+        "medium": "belt",
+        "item": "depleted-uranium-fuel-cell",
+        "position": {
+          "x": 1361.5,
+          "y": 110.5
+        },
+        "direction": 12,
+        "rate": 0.3
+      },
+      "destination": {
+        "role": "input",
+        "key": "depleted-uranium-fuel-cell",
+        "medium": "belt",
+        "item": "depleted-uranium-fuel-cell",
+        "position": {
+          "x": 1351.5,
+          "y": 95.5
+        },
+        "direction": 12,
+        "rate": 5
+      },
+      "distance": 25,
+      "stages": 22
+    },
+    {
+      "source": {
+        "medium": "pipe",
+        "fluid": "water",
+        "position": {
+          "x": 1373.5,
+          "y": 115.5
+        },
+        "direction": 0
+      },
+      "destination": {
+        "role": "input",
+        "key": "water",
+        "medium": "pipe",
+        "fluid": "water",
+        "position": {
+          "x": 1361.5,
+          "y": 103.5
+        },
+        "direction": 4,
+        "rate": 24742.268041237116
+      },
+      "distance": 24,
+      "stages": 23
+    }
+  ]
+}

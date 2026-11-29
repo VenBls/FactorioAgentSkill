@@ -1,0 +1,74 @@
+{
+  "stage": "complete",
+  "scope": "Isolated engine, identical one-tile belt extensions for each declared port, output counted per cell",
+  "warmupGameMinutes": 5,
+  "measuredGameMinutes": 6,
+  "placedEntities": 72,
+  "blueprintEntities": 72,
+  "blueprintWorldOffset": {
+    "x": 0,
+    "y": 0
+  },
+  "inserterCapacityBonus": 0,
+  "poweredNetworks": 1,
+  "enabledRecipes": [
+    "copper-cable",
+    "electronic-circuit"
+  ],
+  "cells": [
+    {
+      "id": "A",
+      "item": "electronic-circuit",
+      "targetPerGameMinute": 180,
+      "measuredItems": 1080,
+      "perGameMinute": 180,
+      "perLane": [
+        1080,
+        0
+      ],
+      "minuteCounts": [
+        180,
+        180,
+        180,
+        180,
+        180,
+        180
+      ],
+      "belt": "fast-transport-belt",
+      "inputs": [
+        {
+          "item": "copper-plate",
+          "ratedPerGameMinute": 270,
+          "offeredPerGameMinute": 270,
+          "accepted": 1620,
+          "acceptedPerGameMinute": 270,
+          "belt": "fast-transport-belt"
+        },
+        {
+          "item": "iron-plate",
+          "ratedPerGameMinute": 180,
+          "offeredPerGameMinute": 180,
+          "accepted": 1080,
+          "acceptedPerGameMinute": 180,
+          "belt": "fast-transport-belt"
+        }
+      ]
+    }
+  ],
+  "totalsByItem": {
+    "electronic-circuit": {
+      "measuredItems": 1080,
+      "perGameMinute": 180
+    }
+  },
+  "pass": true,
+  "engineVersion": "2.1.25",
+  "activeMods": {
+    "base": "2.1.25",
+    "elevated-rails": "2.1.25",
+    "recycler": "2.1.25",
+    "quality": "2.1.25",
+    "space-age": "2.1.25"
+  },
+  "blueprintSha256": "1b4243193912fd3ad70b4260b14682c6a9ce5c19e4159cff8f662cfdd11fc85c"
+}

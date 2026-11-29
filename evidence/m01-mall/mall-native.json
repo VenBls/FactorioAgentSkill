@@ -1,0 +1,1226 @@
+{
+  "stage": "complete",
+  "durationGameMinutes": 60,
+  "inputPolicy": "Five declared material belts supplied. Optional wood is hand-fed only after the automatic outputs arrive. No intermediate or synthetic product inserted.",
+  "blockedPolicy": "One steel chest is barred from startup. After another delivery reaches its quota and every unblocked automatic output has arrived, the test removes a partial stack from that delivery once and checks its refill.",
+  "enabledRecipes": [
+    "arithmetic-combinator",
+    "assembling-machine-1",
+    "assembling-machine-2",
+    "big-electric-pole",
+    "boiler",
+    "car",
+    "cargo-wagon",
+    "chemical-plant",
+    "constant-combinator",
+    "copper-cable",
+    "decider-combinator",
+    "display-panel",
+    "electric-mining-drill",
+    "electronic-circuit",
+    "engine-unit",
+    "fast-inserter",
+    "fast-splitter",
+    "fast-transport-belt",
+    "fast-underground-belt",
+    "firearm-magazine",
+    "flamethrower",
+    "flamethrower-turret",
+    "fluid-wagon",
+    "gate",
+    "gun-turret",
+    "heat-exchanger",
+    "heat-pipe",
+    "inserter",
+    "iron-gear-wheel",
+    "iron-stick",
+    "lab",
+    "landfill",
+    "locomotive",
+    "long-handed-inserter",
+    "medium-electric-pole",
+    "offshore-pump",
+    "oil-refinery",
+    "piercing-rounds-magazine",
+    "piercing-shotgun-shell",
+    "pipe",
+    "pipe-to-ground",
+    "power-switch",
+    "programmable-speaker",
+    "pump",
+    "pumpjack",
+    "radar",
+    "rail",
+    "rail-chain-signal",
+    "rail-signal",
+    "repair-pack",
+    "rocket-launcher",
+    "shotgun",
+    "shotgun-shell",
+    "small-lamp",
+    "solar-panel",
+    "space-platform-foundation",
+    "splitter",
+    "steam-engine",
+    "steam-turbine",
+    "steel-chest",
+    "steel-furnace",
+    "stone-brick",
+    "stone-furnace",
+    "stone-wall",
+    "storage-tank",
+    "submachine-gun",
+    "train-stop",
+    "transport-belt",
+    "underground-belt"
+  ],
+  "inserterCapacityBonus": 0,
+  "quota": {
+    "item": "pipe",
+    "phase": "complete",
+    "firstCapTick": 197352,
+    "defaultStacks": 1,
+    "firstCap": 100,
+    "removedAtOriginalCap": 25,
+    "removedAtTick": 197952,
+    "refilledOriginalCapTick": 199366,
+    "raisedStacks": 2,
+    "raisedAtTick": 199366,
+    "raisedCapTick": 203727,
+    "raisedCap": 200,
+    "loweredAtTick": 204327,
+    "retainedAfterLowering": 200,
+    "removedAfterLowering": 101,
+    "finalCapTick": 204943,
+    "finalCap": 100,
+    "pass": true
+  },
+  "blockedRestock": {
+    "item": "rail",
+    "phase": "complete",
+    "initialCapTick": 195159,
+    "initialCap": 100,
+    "withdrawn": 25,
+    "withdrawnAtTick": 195759,
+    "refilledAtTick": 199292,
+    "refilled": 100,
+    "secondsToRefill": 58.88333333333333,
+    "pass": true
+  },
+  "manual": {
+    "shotgun": {
+      "ingredient": "wood",
+      "supplied": 5,
+      "suppliedTick": 197352,
+      "outputWasEmpty": true,
+      "receivedTick": 198274,
+      "secondsAfterManualSupply": 15.366666666666667
+    }
+  },
+  "baseline": {
+    "placedEntities": 851,
+    "blueprintWorldOffset": {
+      "x": -39,
+      "y": -13
+    },
+    "outputs": [
+      {
+        "item": "arithmetic-combinator",
+        "firstTick": 10391,
+        "firstGameSeconds": 173.18333333333334,
+        "stored": 50,
+        "maxStored": 50,
+        "blocked": false,
+        "manual": false
+      },
+      {
+        "item": "assembling-machine-2",
+        "firstTick": 8468,
+        "firstGameSeconds": 141.13333333333333,
+        "stored": 50,
+        "maxStored": 50,
+        "blocked": false,
+        "manual": false
+      },
+      {
+        "item": "big-electric-pole",
+        "firstTick": 25882,
+        "firstGameSeconds": 431.3666666666667,
+        "stored": 50,
+        "maxStored": 50,
+        "blocked": false,
+        "manual": false
+      },
+      {
+        "item": "boiler",
+        "firstTick": 7956,
+        "firstGameSeconds": 132.6,
+        "stored": 50,
+        "maxStored": 50,
+        "blocked": false,
+        "manual": false
+      },
+      {
+        "item": "chemical-plant",
+        "firstTick": 4153,
+        "firstGameSeconds": 69.21666666666667,
+        "stored": 10,
+        "maxStored": 10,
+        "blocked": false,
+        "manual": false
+      },
+      {
+        "item": "constant-combinator",
+        "firstTick": 68723,
+        "firstGameSeconds": 1145.3833333333334,
+        "stored": 50,
+        "maxStored": 50,
+        "blocked": false,
+        "manual": false
+      },
+      {
+        "item": "decider-combinator",
+        "firstTick": 127667,
+        "firstGameSeconds": 2127.7833333333333,
+        "stored": 50,
+        "maxStored": 50,
+        "blocked": false,
+        "manual": false
+      },
+      {
+        "item": "display-panel",
+        "firstTick": 39886,
+        "firstGameSeconds": 664.7666666666667,
+        "stored": 10,
+        "maxStored": 10,
+        "blocked": false,
+        "manual": false
+      },
+      {
+        "item": "electric-mining-drill",
+        "firstTick": 43054,
+        "firstGameSeconds": 717.5666666666667,
+        "stored": 50,
+        "maxStored": 50,
+        "blocked": false,
+        "manual": false
+      },
+      {
+        "item": "fast-inserter",
+        "firstTick": 53172,
+        "firstGameSeconds": 886.2,
+        "stored": 50,
+        "maxStored": 50,
+        "blocked": false,
+        "manual": false
+      },
+      {
+        "item": "fast-splitter",
+        "firstTick": 76417,
+        "firstGameSeconds": 1273.6166666666666,
+        "stored": 50,
+        "maxStored": 50,
+        "blocked": false,
+        "manual": false
+      },
+      {
+        "item": "fast-transport-belt",
+        "firstTick": 9803,
+        "firstGameSeconds": 163.38333333333333,
+        "stored": 100,
+        "maxStored": 100,
+        "blocked": false,
+        "manual": false
+      },
+      {
+        "item": "fast-underground-belt",
+        "firstTick": 103858,
+        "firstGameSeconds": 1730.9666666666667,
+        "stored": 50,
+        "maxStored": 50,
+        "blocked": false,
+        "manual": false
+      },
+      {
+        "item": "flamethrower-turret",
+        "firstTick": 92904,
+        "firstGameSeconds": 1548.4,
+        "stored": 46,
+        "maxStored": 46,
+        "blocked": false,
+        "manual": false
+      },
+      {
+        "item": "gate",
+        "firstTick": 109056,
+        "firstGameSeconds": 1817.6,
+        "stored": 50,
+        "maxStored": 50,
+        "blocked": false,
+        "manual": false
+      },
+      {
+        "item": "gun-turret",
+        "firstTick": 73413,
+        "firstGameSeconds": 1223.55,
+        "stored": 50,
+        "maxStored": 50,
+        "blocked": false,
+        "manual": false
+      },
+      {
+        "item": "heat-exchanger",
+        "firstTick": 7943,
+        "firstGameSeconds": 132.38333333333333,
+        "stored": 41,
+        "maxStored": 41,
+        "blocked": false,
+        "manual": false
+      },
+      {
+        "item": "heat-pipe",
+        "firstTick": 3621,
+        "firstGameSeconds": 60.35,
+        "stored": 50,
+        "maxStored": 50,
+        "blocked": false,
+        "manual": false
+      },
+      {
+        "item": "lab",
+        "firstTick": 60942,
+        "firstGameSeconds": 1015.7,
+        "stored": 10,
+        "maxStored": 10,
+        "blocked": false,
+        "manual": false
+      },
+      {
+        "item": "landfill",
+        "firstTick": 16184,
+        "firstGameSeconds": 269.73333333333335,
+        "stored": 57,
+        "maxStored": 57,
+        "blocked": false,
+        "manual": false
+      },
+      {
+        "item": "long-handed-inserter",
+        "firstTick": 44286,
+        "firstGameSeconds": 738.1,
+        "stored": 50,
+        "maxStored": 50,
+        "blocked": false,
+        "manual": false
+      },
+      {
+        "item": "medium-electric-pole",
+        "firstTick": 2896,
+        "firstGameSeconds": 48.266666666666666,
+        "stored": 50,
+        "maxStored": 50,
+        "blocked": false,
+        "manual": false
+      },
+      {
+        "item": "offshore-pump",
+        "firstTick": 26488,
+        "firstGameSeconds": 441.46666666666664,
+        "stored": 20,
+        "maxStored": 20,
+        "blocked": false,
+        "manual": false
+      },
+      {
+        "item": "oil-refinery",
+        "firstTick": 158062,
+        "firstGameSeconds": 2634.366666666667,
+        "stored": 10,
+        "maxStored": 10,
+        "blocked": false,
+        "manual": false
+      },
+      {
+        "item": "pipe",
+        "firstTick": 25092,
+        "firstGameSeconds": 418.2,
+        "stored": 100,
+        "maxStored": 200,
+        "blocked": false,
+        "manual": false
+      },
+      {
+        "item": "pipe-to-ground",
+        "firstTick": 24980,
+        "firstGameSeconds": 416.3333333333333,
+        "stored": 50,
+        "maxStored": 50,
+        "blocked": false,
+        "manual": false
+      },
+      {
+        "item": "power-switch",
+        "firstTick": 23877,
+        "firstGameSeconds": 397.95,
+        "stored": 10,
+        "maxStored": 10,
+        "blocked": false,
+        "manual": false
+      },
+      {
+        "item": "programmable-speaker",
+        "firstTick": 37477,
+        "firstGameSeconds": 624.6166666666667,
+        "stored": 10,
+        "maxStored": 10,
+        "blocked": false,
+        "manual": false
+      },
+      {
+        "item": "pump",
+        "firstTick": 8333,
+        "firstGameSeconds": 138.88333333333333,
+        "stored": 50,
+        "maxStored": 50,
+        "blocked": false,
+        "manual": false
+      },
+      {
+        "item": "pumpjack",
+        "firstTick": 140065,
+        "firstGameSeconds": 2334.4166666666665,
+        "stored": 20,
+        "maxStored": 20,
+        "blocked": false,
+        "manual": false
+      },
+      {
+        "item": "radar",
+        "firstTick": 154550,
+        "firstGameSeconds": 2575.8333333333335,
+        "stored": 42,
+        "maxStored": 42,
+        "blocked": false,
+        "manual": false
+      },
+      {
+        "item": "rail",
+        "firstTick": 6784,
+        "firstGameSeconds": 113.06666666666666,
+        "stored": 100,
+        "maxStored": 100,
+        "blocked": false,
+        "manual": false
+      },
+      {
+        "item": "rail-chain-signal",
+        "firstTick": 42376,
+        "firstGameSeconds": 706.2666666666667,
+        "stored": 50,
+        "maxStored": 50,
+        "blocked": false,
+        "manual": false
+      },
+      {
+        "item": "rail-signal",
+        "firstTick": 44770,
+        "firstGameSeconds": 746.1666666666666,
+        "stored": 50,
+        "maxStored": 50,
+        "blocked": false,
+        "manual": false
+      },
+      {
+        "item": "small-lamp",
+        "firstTick": 45744,
+        "firstGameSeconds": 762.4,
+        "stored": 50,
+        "maxStored": 50,
+        "blocked": false,
+        "manual": false
+      },
+      {
+        "item": "solar-panel",
+        "firstTick": 33303,
+        "firstGameSeconds": 555.05,
+        "stored": 50,
+        "maxStored": 50,
+        "blocked": false,
+        "manual": false
+      },
+      {
+        "item": "space-platform-foundation",
+        "firstTick": 12929,
+        "firstGameSeconds": 215.48333333333332,
+        "stored": 39,
+        "maxStored": 39,
+        "blocked": false,
+        "manual": false
+      },
+      {
+        "item": "steam-engine",
+        "firstTick": 186534,
+        "firstGameSeconds": 3108.9,
+        "stored": 10,
+        "maxStored": 10,
+        "blocked": false,
+        "manual": false
+      },
+      {
+        "item": "steam-turbine",
+        "firstTick": 197352,
+        "firstGameSeconds": 3289.2,
+        "stored": 5,
+        "maxStored": 5,
+        "blocked": false,
+        "manual": false
+      },
+      {
+        "item": "steel-chest",
+        "firstTick": 15004,
+        "firstGameSeconds": 250.06666666666666,
+        "stored": 50,
+        "maxStored": 50,
+        "blocked": false,
+        "manual": false
+      },
+      {
+        "item": "steel-furnace",
+        "firstTick": 34992,
+        "firstGameSeconds": 583.2,
+        "stored": 50,
+        "maxStored": 50,
+        "blocked": false,
+        "manual": false
+      },
+      {
+        "item": "stone-brick",
+        "firstTick": 28998,
+        "firstGameSeconds": 483.3,
+        "stored": 100,
+        "maxStored": 100,
+        "blocked": false,
+        "manual": false
+      },
+      {
+        "item": "stone-wall",
+        "firstTick": 6596,
+        "firstGameSeconds": 109.93333333333334,
+        "stored": 100,
+        "maxStored": 100,
+        "blocked": false,
+        "manual": false
+      },
+      {
+        "item": "storage-tank",
+        "firstTick": 175517,
+        "firstGameSeconds": 2925.2833333333333,
+        "stored": 6,
+        "maxStored": 6,
+        "blocked": false,
+        "manual": false
+      },
+      {
+        "item": "train-stop",
+        "firstTick": 166172,
+        "firstGameSeconds": 2769.5333333333333,
+        "stored": 10,
+        "maxStored": 10,
+        "blocked": false,
+        "manual": false
+      },
+      {
+        "item": "piercing-rounds-magazine",
+        "firstTick": 79670,
+        "firstGameSeconds": 1327.8333333333333,
+        "stored": 100,
+        "maxStored": 100,
+        "blocked": false,
+        "manual": false
+      },
+      {
+        "item": "piercing-shotgun-shell",
+        "firstTick": 79678,
+        "firstGameSeconds": 1327.9666666666667,
+        "stored": 100,
+        "maxStored": 100,
+        "blocked": false,
+        "manual": false
+      },
+      {
+        "item": "repair-pack",
+        "firstTick": 84749,
+        "firstGameSeconds": 1412.4833333333333,
+        "stored": 100,
+        "maxStored": 100,
+        "blocked": false,
+        "manual": false
+      },
+      {
+        "item": "flamethrower",
+        "firstTick": 80726,
+        "firstGameSeconds": 1345.4333333333334,
+        "stored": 5,
+        "maxStored": 5,
+        "blocked": false,
+        "manual": false
+      },
+      {
+        "item": "rocket-launcher",
+        "firstTick": 151800,
+        "firstGameSeconds": 2530,
+        "stored": 5,
+        "maxStored": 5,
+        "blocked": false,
+        "manual": false
+      },
+      {
+        "item": "submachine-gun",
+        "firstTick": 144332,
+        "firstGameSeconds": 2405.5333333333333,
+        "stored": 5,
+        "maxStored": 5,
+        "blocked": false,
+        "manual": false
+      },
+      {
+        "item": "car",
+        "firstTick": 131577,
+        "firstGameSeconds": 2192.95,
+        "stored": 1,
+        "maxStored": 1,
+        "blocked": false,
+        "manual": false
+      },
+      {
+        "item": "cargo-wagon",
+        "firstTick": 92433,
+        "firstGameSeconds": 1540.55,
+        "stored": 5,
+        "maxStored": 5,
+        "blocked": false,
+        "manual": false
+      },
+      {
+        "item": "fluid-wagon",
+        "firstTick": 69551,
+        "firstGameSeconds": 1159.1833333333334,
+        "stored": 5,
+        "maxStored": 5,
+        "blocked": false,
+        "manual": false
+      },
+      {
+        "item": "locomotive",
+        "firstTick": 69967,
+        "firstGameSeconds": 1166.1166666666666,
+        "stored": 5,
+        "maxStored": 5,
+        "blocked": false,
+        "manual": false
+      },
+      {
+        "item": "shotgun",
+        "firstTick": 198274,
+        "firstGameSeconds": 3304.5666666666666,
+        "stored": 1,
+        "maxStored": 1,
+        "blocked": false,
+        "manual": true
+      }
+    ],
+    "inputs": [
+      {
+        "item": "iron-plate",
+        "offeredPerGameMinute": 500,
+        "accepted": 28522
+      },
+      {
+        "item": "copper-plate",
+        "offeredPerGameMinute": 500,
+        "accepted": 14588
+      },
+      {
+        "item": "steel-plate",
+        "offeredPerGameMinute": 500,
+        "accepted": 6601
+      },
+      {
+        "item": "coal",
+        "offeredPerGameMinute": 500,
+        "accepted": 364
+      },
+      {
+        "item": "stone",
+        "offeredPerGameMinute": 500,
+        "accepted": 7044
+      }
+    ],
+    "missing": {},
+    "foreignItems": {},
+    "quotaOvershoots": {},
+    "firstOutputSummary": {
+      "itemsReceived": 55,
+      "earliestGameSeconds": 48.266666666666666,
+      "latestGameSeconds": 3289.2
+    },
+    "pass": true
+  },
+  "blocked": {
+    "placedEntities": 851,
+    "blueprintWorldOffset": {
+      "x": -39,
+      "y": -13
+    },
+    "outputs": [
+      {
+        "item": "arithmetic-combinator",
+        "firstTick": 10391,
+        "firstGameSeconds": 173.18333333333334,
+        "stored": 50,
+        "maxStored": 50,
+        "blocked": false,
+        "manual": false
+      },
+      {
+        "item": "assembling-machine-2",
+        "firstTick": 8468,
+        "firstGameSeconds": 141.13333333333333,
+        "stored": 50,
+        "maxStored": 50,
+        "blocked": false,
+        "manual": false
+      },
+      {
+        "item": "big-electric-pole",
+        "firstTick": 25882,
+        "firstGameSeconds": 431.3666666666667,
+        "stored": 50,
+        "maxStored": 50,
+        "blocked": false,
+        "manual": false
+      },
+      {
+        "item": "boiler",
+        "firstTick": 7956,
+        "firstGameSeconds": 132.6,
+        "stored": 50,
+        "maxStored": 50,
+        "blocked": false,
+        "manual": false
+      },
+      {
+        "item": "chemical-plant",
+        "firstTick": 4153,
+        "firstGameSeconds": 69.21666666666667,
+        "stored": 10,
+        "maxStored": 10,
+        "blocked": false,
+        "manual": false
+      },
+      {
+        "item": "constant-combinator",
+        "firstTick": 120981,
+        "firstGameSeconds": 2016.35,
+        "stored": 50,
+        "maxStored": 50,
+        "blocked": false,
+        "manual": false
+      },
+      {
+        "item": "decider-combinator",
+        "firstTick": 137603,
+        "firstGameSeconds": 2293.383333333333,
+        "stored": 50,
+        "maxStored": 50,
+        "blocked": false,
+        "manual": false
+      },
+      {
+        "item": "display-panel",
+        "firstTick": 39332,
+        "firstGameSeconds": 655.5333333333333,
+        "stored": 10,
+        "maxStored": 10,
+        "blocked": false,
+        "manual": false
+      },
+      {
+        "item": "electric-mining-drill",
+        "firstTick": 42938,
+        "firstGameSeconds": 715.6333333333333,
+        "stored": 50,
+        "maxStored": 50,
+        "blocked": false,
+        "manual": false
+      },
+      {
+        "item": "fast-inserter",
+        "firstTick": 50861,
+        "firstGameSeconds": 847.6833333333333,
+        "stored": 50,
+        "maxStored": 50,
+        "blocked": false,
+        "manual": false
+      },
+      {
+        "item": "fast-splitter",
+        "firstTick": 77187,
+        "firstGameSeconds": 1286.45,
+        "stored": 50,
+        "maxStored": 50,
+        "blocked": false,
+        "manual": false
+      },
+      {
+        "item": "fast-transport-belt",
+        "firstTick": 9803,
+        "firstGameSeconds": 163.38333333333333,
+        "stored": 100,
+        "maxStored": 100,
+        "blocked": false,
+        "manual": false
+      },
+      {
+        "item": "fast-underground-belt",
+        "firstTick": 107037,
+        "firstGameSeconds": 1783.95,
+        "stored": 50,
+        "maxStored": 50,
+        "blocked": false,
+        "manual": false
+      },
+      {
+        "item": "flamethrower-turret",
+        "firstTick": 93350,
+        "firstGameSeconds": 1555.8333333333333,
+        "stored": 45,
+        "maxStored": 45,
+        "blocked": false,
+        "manual": false
+      },
+      {
+        "item": "gate",
+        "firstTick": 108653,
+        "firstGameSeconds": 1810.8833333333334,
+        "stored": 50,
+        "maxStored": 50,
+        "blocked": false,
+        "manual": false
+      },
+      {
+        "item": "gun-turret",
+        "firstTick": 83333,
+        "firstGameSeconds": 1388.8833333333334,
+        "stored": 50,
+        "maxStored": 50,
+        "blocked": false,
+        "manual": false
+      },
+      {
+        "item": "heat-exchanger",
+        "firstTick": 7943,
+        "firstGameSeconds": 132.38333333333333,
+        "stored": 41,
+        "maxStored": 41,
+        "blocked": false,
+        "manual": false
+      },
+      {
+        "item": "heat-pipe",
+        "firstTick": 3621,
+        "firstGameSeconds": 60.35,
+        "stored": 50,
+        "maxStored": 50,
+        "blocked": false,
+        "manual": false
+      },
+      {
+        "item": "lab",
+        "firstTick": 66702,
+        "firstGameSeconds": 1111.7,
+        "stored": 10,
+        "maxStored": 10,
+        "blocked": false,
+        "manual": false
+      },
+      {
+        "item": "landfill",
+        "firstTick": 16184,
+        "firstGameSeconds": 269.73333333333335,
+        "stored": 60,
+        "maxStored": 60,
+        "blocked": false,
+        "manual": false
+      },
+      {
+        "item": "long-handed-inserter",
+        "firstTick": 43881,
+        "firstGameSeconds": 731.35,
+        "stored": 50,
+        "maxStored": 50,
+        "blocked": false,
+        "manual": false
+      },
+      {
+        "item": "medium-electric-pole",
+        "firstTick": 2896,
+        "firstGameSeconds": 48.266666666666666,
+        "stored": 50,
+        "maxStored": 50,
+        "blocked": false,
+        "manual": false
+      },
+      {
+        "item": "offshore-pump",
+        "firstTick": 26488,
+        "firstGameSeconds": 441.46666666666664,
+        "stored": 20,
+        "maxStored": 20,
+        "blocked": false,
+        "manual": false
+      },
+      {
+        "item": "oil-refinery",
+        "firstTick": 157590,
+        "firstGameSeconds": 2626.5,
+        "stored": 10,
+        "maxStored": 10,
+        "blocked": false,
+        "manual": false
+      },
+      {
+        "item": "pipe",
+        "firstTick": 25092,
+        "firstGameSeconds": 418.2,
+        "stored": 100,
+        "maxStored": 100,
+        "blocked": false,
+        "manual": false
+      },
+      {
+        "item": "pipe-to-ground",
+        "firstTick": 24980,
+        "firstGameSeconds": 416.3333333333333,
+        "stored": 50,
+        "maxStored": 50,
+        "blocked": false,
+        "manual": false
+      },
+      {
+        "item": "power-switch",
+        "firstTick": 23877,
+        "firstGameSeconds": 397.95,
+        "stored": 10,
+        "maxStored": 10,
+        "blocked": false,
+        "manual": false
+      },
+      {
+        "item": "programmable-speaker",
+        "firstTick": 34765,
+        "firstGameSeconds": 579.4166666666666,
+        "stored": 10,
+        "maxStored": 10,
+        "blocked": false,
+        "manual": false
+      },
+      {
+        "item": "pump",
+        "firstTick": 8333,
+        "firstGameSeconds": 138.88333333333333,
+        "stored": 50,
+        "maxStored": 50,
+        "blocked": false,
+        "manual": false
+      },
+      {
+        "item": "pumpjack",
+        "firstTick": 123605,
+        "firstGameSeconds": 2060.0833333333335,
+        "stored": 20,
+        "maxStored": 20,
+        "blocked": false,
+        "manual": false
+      },
+      {
+        "item": "radar",
+        "firstTick": 181031,
+        "firstGameSeconds": 3017.1833333333334,
+        "stored": 44,
+        "maxStored": 44,
+        "blocked": false,
+        "manual": false
+      },
+      {
+        "item": "rail",
+        "firstTick": 6784,
+        "firstGameSeconds": 113.06666666666666,
+        "stored": 100,
+        "maxStored": 100,
+        "blocked": false,
+        "manual": false
+      },
+      {
+        "item": "rail-chain-signal",
+        "firstTick": 44196,
+        "firstGameSeconds": 736.6,
+        "stored": 50,
+        "maxStored": 50,
+        "blocked": false,
+        "manual": false
+      },
+      {
+        "item": "rail-signal",
+        "firstTick": 44700,
+        "firstGameSeconds": 745,
+        "stored": 50,
+        "maxStored": 50,
+        "blocked": false,
+        "manual": false
+      },
+      {
+        "item": "small-lamp",
+        "firstTick": 45552,
+        "firstGameSeconds": 759.2,
+        "stored": 50,
+        "maxStored": 50,
+        "blocked": false,
+        "manual": false
+      },
+      {
+        "item": "solar-panel",
+        "firstTick": 33317,
+        "firstGameSeconds": 555.2833333333333,
+        "stored": 50,
+        "maxStored": 50,
+        "blocked": false,
+        "manual": false
+      },
+      {
+        "item": "space-platform-foundation",
+        "firstTick": 12929,
+        "firstGameSeconds": 215.48333333333332,
+        "stored": 39,
+        "maxStored": 39,
+        "blocked": false,
+        "manual": false
+      },
+      {
+        "item": "steam-engine",
+        "firstTick": 185680,
+        "firstGameSeconds": 3094.6666666666665,
+        "stored": 10,
+        "maxStored": 10,
+        "blocked": false,
+        "manual": false
+      },
+      {
+        "item": "steam-turbine",
+        "firstTick": 195159,
+        "firstGameSeconds": 3252.65,
+        "stored": 5,
+        "maxStored": 5,
+        "blocked": false,
+        "manual": false
+      },
+      {
+        "item": "steel-chest",
+        "stored": 0,
+        "maxStored": 0,
+        "blocked": true,
+        "manual": false
+      },
+      {
+        "item": "steel-furnace",
+        "firstTick": 23861,
+        "firstGameSeconds": 397.68333333333334,
+        "stored": 50,
+        "maxStored": 50,
+        "blocked": false,
+        "manual": false
+      },
+      {
+        "item": "stone-brick",
+        "firstTick": 28998,
+        "firstGameSeconds": 483.3,
+        "stored": 100,
+        "maxStored": 100,
+        "blocked": false,
+        "manual": false
+      },
+      {
+        "item": "stone-wall",
+        "firstTick": 6596,
+        "firstGameSeconds": 109.93333333333334,
+        "stored": 100,
+        "maxStored": 100,
+        "blocked": false,
+        "manual": false
+      },
+      {
+        "item": "storage-tank",
+        "firstTick": 177081,
+        "firstGameSeconds": 2951.35,
+        "stored": 8,
+        "maxStored": 8,
+        "blocked": false,
+        "manual": false
+      },
+      {
+        "item": "train-stop",
+        "firstTick": 159139,
+        "firstGameSeconds": 2652.3166666666666,
+        "stored": 10,
+        "maxStored": 10,
+        "blocked": false,
+        "manual": false
+      },
+      {
+        "item": "piercing-rounds-magazine",
+        "firstTick": 57405,
+        "firstGameSeconds": 956.75,
+        "stored": 100,
+        "maxStored": 100,
+        "blocked": false,
+        "manual": false
+      },
+      {
+        "item": "piercing-shotgun-shell",
+        "firstTick": 56566,
+        "firstGameSeconds": 942.7666666666667,
+        "stored": 100,
+        "maxStored": 100,
+        "blocked": false,
+        "manual": false
+      },
+      {
+        "item": "repair-pack",
+        "firstTick": 86732,
+        "firstGameSeconds": 1445.5333333333333,
+        "stored": 100,
+        "maxStored": 100,
+        "blocked": false,
+        "manual": false
+      },
+      {
+        "item": "flamethrower",
+        "firstTick": 81697,
+        "firstGameSeconds": 1361.6166666666666,
+        "stored": 5,
+        "maxStored": 5,
+        "blocked": false,
+        "manual": false
+      },
+      {
+        "item": "rocket-launcher",
+        "firstTick": 143233,
+        "firstGameSeconds": 2387.2166666666667,
+        "stored": 5,
+        "maxStored": 5,
+        "blocked": false,
+        "manual": false
+      },
+      {
+        "item": "submachine-gun",
+        "firstTick": 143113,
+        "firstGameSeconds": 2385.2166666666667,
+        "stored": 5,
+        "maxStored": 5,
+        "blocked": false,
+        "manual": false
+      },
+      {
+        "item": "car",
+        "firstTick": 139345,
+        "firstGameSeconds": 2322.4166666666665,
+        "stored": 1,
+        "maxStored": 1,
+        "blocked": false,
+        "manual": false
+      },
+      {
+        "item": "cargo-wagon",
+        "firstTick": 88798,
+        "firstGameSeconds": 1479.9666666666667,
+        "stored": 5,
+        "maxStored": 5,
+        "blocked": false,
+        "manual": false
+      },
+      {
+        "item": "fluid-wagon",
+        "firstTick": 70786,
+        "firstGameSeconds": 1179.7666666666667,
+        "stored": 5,
+        "maxStored": 5,
+        "blocked": false,
+        "manual": false
+      },
+      {
+        "item": "locomotive",
+        "firstTick": 69241,
+        "firstGameSeconds": 1154.0166666666667,
+        "stored": 5,
+        "maxStored": 5,
+        "blocked": false,
+        "manual": false
+      },
+      {
+        "item": "shotgun",
+        "stored": 0,
+        "maxStored": 0,
+        "blocked": false,
+        "manual": true
+      }
+    ],
+    "inputs": [
+      {
+        "item": "iron-plate",
+        "offeredPerGameMinute": 500,
+        "accepted": 28388
+      },
+      {
+        "item": "copper-plate",
+        "offeredPerGameMinute": 500,
+        "accepted": 14558
+      },
+      {
+        "item": "steel-plate",
+        "offeredPerGameMinute": 500,
+        "accepted": 6207
+      },
+      {
+        "item": "coal",
+        "offeredPerGameMinute": 500,
+        "accepted": 364
+      },
+      {
+        "item": "stone",
+        "offeredPerGameMinute": 500,
+        "accepted": 7229
+      }
+    ],
+    "missing": {},
+    "foreignItems": {},
+    "quotaOvershoots": {},
+    "blockedItem": "steel-chest",
+    "firstOutputSummary": {
+      "itemsReceived": 54,
+      "earliestGameSeconds": 48.266666666666666,
+      "latestGameSeconds": 3252.65
+    },
+    "pass": true
+  },
+  "manualPassed": true,
+  "pass": true,
+  "activeMods": {
+    "base": "2.1.25",
+    "elevated-rails": "2.1.25",
+    "recycler": "2.1.25",
+    "quality": "2.1.25",
+    "space-age": "2.1.25"
+  },
+  "engineVersion": "2.1.25",
+  "blueprintSha256": "eefc0dfa4ad853f2ac36cf74232da512ecc7a8a64c6f7ab594d96d002d7af645"
+}

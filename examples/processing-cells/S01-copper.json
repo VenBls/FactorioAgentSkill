@@ -1,0 +1,59 @@
+{
+  "label": "S01 钢炉精炼 · 铜板",
+  "blueprintSha256": "af15aab5c16d3c138ba18a2b5bdb745ff844ba3d78015e6b1eb466cac3486163",
+  "entityCount": 103,
+  "width": 20,
+  "height": 11,
+  "pitch": {
+    "x": 24,
+    "y": 12
+  },
+  "cells": [
+    {
+      "id": "A",
+      "ports": [
+        {
+          "name": "raw",
+          "role": "input",
+          "item": "copper-ore",
+          "position": {
+            "x": 0.5,
+            "y": 4.5
+          },
+          "direction": 4,
+          "itemsPerMinute": 450
+        },
+        {
+          "name": "fuel",
+          "role": "input",
+          "item": "coal",
+          "position": {
+            "x": 0.5,
+            "y": 6.5
+          },
+          "direction": 4,
+          "itemsPerMinute": 16.2,
+          "supplyPerMinute": 60
+        },
+        {
+          "name": "output",
+          "role": "output",
+          "item": "copper-plate",
+          "position": {
+            "x": 19.5,
+            "y": 5.5
+          },
+          "direction": 4,
+          "itemsPerMinute": 450
+        },
+        {
+          "role": "power",
+          "position": {
+            "x": 0.5,
+            "y": 2.5
+          }
+        }
+      ]
+    }
+  ]
+}

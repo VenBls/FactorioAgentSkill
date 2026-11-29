@@ -1,0 +1,73 @@
+{
+  "stage": "complete",
+  "scope": "Isolated engine, identical one-tile belt extensions for each declared port, output counted per cell",
+  "warmupGameMinutes": 5,
+  "measuredGameMinutes": 6,
+  "placedEntities": 237,
+  "blueprintEntities": 237,
+  "blueprintWorldOffset": {
+    "x": 0,
+    "y": 0
+  },
+  "inserterCapacityBonus": 0,
+  "poweredNetworks": 1,
+  "enabledRecipes": [
+    "steel-plate"
+  ],
+  "cells": [
+    {
+      "id": "A",
+      "item": "steel-plate",
+      "targetPerGameMinute": 90,
+      "measuredItems": 540,
+      "perGameMinute": 90,
+      "perLane": [
+        270,
+        270
+      ],
+      "minuteCounts": [
+        90,
+        90,
+        90,
+        90,
+        90,
+        90
+      ],
+      "belt": "fast-transport-belt",
+      "inputs": [
+        {
+          "item": "iron-ore",
+          "ratedPerGameMinute": 450,
+          "offeredPerGameMinute": 450,
+          "accepted": 2700,
+          "acceptedPerGameMinute": 450,
+          "belt": "fast-transport-belt"
+        },
+        {
+          "item": "coal",
+          "ratedPerGameMinute": 32.4,
+          "offeredPerGameMinute": 60,
+          "accepted": 360,
+          "acceptedPerGameMinute": 60,
+          "belt": "fast-transport-belt"
+        }
+      ]
+    }
+  ],
+  "totalsByItem": {
+    "steel-plate": {
+      "measuredItems": 540,
+      "perGameMinute": 90
+    }
+  },
+  "pass": true,
+  "engineVersion": "2.1.25",
+  "activeMods": {
+    "base": "2.1.25",
+    "elevated-rails": "2.1.25",
+    "recycler": "2.1.25",
+    "quality": "2.1.25",
+    "space-age": "2.1.25"
+  },
+  "blueprintSha256": "6ae87926a296f066df959303c7afd6e2c4004437f6503cda2d08f7bc2e1ee723"
+}

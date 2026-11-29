@@ -1,0 +1,97 @@
+{
+  "label": "G02 紧凑绿板 · 吃满铜板红带 · 东西双联",
+  "blueprintSha256": "d114457c40d9b3fc139116fa7304b65f9fd71b048fda9e0b3a93273b4b0a4fdd",
+  "entityCount": 994,
+  "width": 96,
+  "height": 28,
+  "pitch": {
+    "x": 50,
+    "y": 28
+  },
+  "cells": [
+    {
+      "id": "A",
+      "ports": [
+        {
+          "role": "input",
+          "item": "copper-plate",
+          "direction": 4,
+          "itemsPerMinute": 1800,
+          "position": {
+            "x": 0.5,
+            "y": 12.5
+          }
+        },
+        {
+          "role": "input",
+          "item": "iron-plate",
+          "direction": 4,
+          "itemsPerMinute": 1200,
+          "position": {
+            "x": 0.5,
+            "y": 14.5
+          }
+        },
+        {
+          "role": "output",
+          "item": "electronic-circuit",
+          "direction": 4,
+          "itemsPerMinute": 1200,
+          "position": {
+            "x": 45.5,
+            "y": 13.5
+          }
+        },
+        {
+          "role": "power",
+          "position": {
+            "x": 3.5,
+            "y": 6.5
+          }
+        }
+      ]
+    },
+    {
+      "id": "B",
+      "ports": [
+        {
+          "role": "input",
+          "item": "copper-plate",
+          "direction": 4,
+          "itemsPerMinute": 1800,
+          "position": {
+            "x": 50.5,
+            "y": 12.5
+          }
+        },
+        {
+          "role": "input",
+          "item": "iron-plate",
+          "direction": 4,
+          "itemsPerMinute": 1200,
+          "position": {
+            "x": 50.5,
+            "y": 14.5
+          }
+        },
+        {
+          "role": "output",
+          "item": "electronic-circuit",
+          "direction": 4,
+          "itemsPerMinute": 1200,
+          "position": {
+            "x": 95.5,
+            "y": 13.5
+          }
+        },
+        {
+          "role": "power",
+          "position": {
+            "x": 53.5,
+            "y": 6.5
+          }
+        }
+      ]
+    }
+  ]
+}

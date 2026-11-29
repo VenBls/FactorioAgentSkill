@@ -1,0 +1,1020 @@
+{
+  "id": "stone-1235_-55",
+  "item": "stone",
+  "blueprintOrigin": {
+    "x": 1320,
+    "y": -18
+  },
+  "blueprintSha256": "4b44bfc367258d8f6bb2b7a4e5f36abafd12a9c483951e7ae9d3e697569f2229",
+  "blueprintFileSha256": "3742f276d58220539dc42e0953afe5570eb3c4abc48c5a52e151e8c6c7bf398f",
+  "entityCount": 432,
+  "bounds": {
+    "minX": 1142.5,
+    "maxX": 1322.5,
+    "minY": -72.5,
+    "maxY": 36
+  },
+  "drills": [
+    {
+      "position": {
+        "x": 1223.5,
+        "y": -45.5
+      },
+      "direction": 4,
+      "miningResource": "stone"
+    },
+    {
+      "position": {
+        "x": 1227.5,
+        "y": -45.5
+      },
+      "direction": 12,
+      "miningResource": "stone"
+    },
+    {
+      "position": {
+        "x": 1223.5,
+        "y": -48.5
+      },
+      "direction": 4,
+      "miningResource": "stone"
+    },
+    {
+      "position": {
+        "x": 1227.5,
+        "y": -48.5
+      },
+      "direction": 12,
+      "miningResource": "stone"
+    },
+    {
+      "position": {
+        "x": 1223.5,
+        "y": -51.5
+      },
+      "direction": 4,
+      "miningResource": "stone"
+    },
+    {
+      "position": {
+        "x": 1227.5,
+        "y": -51.5
+      },
+      "direction": 12,
+      "miningResource": "stone"
+    },
+    {
+      "position": {
+        "x": 1223.5,
+        "y": -54.5
+      },
+      "direction": 4,
+      "miningResource": "stone"
+    },
+    {
+      "position": {
+        "x": 1227.5,
+        "y": -54.5
+      },
+      "direction": 12,
+      "miningResource": "stone"
+    },
+    {
+      "position": {
+        "x": 1223.5,
+        "y": -57.5
+      },
+      "direction": 4,
+      "miningResource": "stone"
+    },
+    {
+      "position": {
+        "x": 1227.5,
+        "y": -57.5
+      },
+      "direction": 12,
+      "miningResource": "stone"
+    },
+    {
+      "position": {
+        "x": 1223.5,
+        "y": -60.5
+      },
+      "direction": 4,
+      "miningResource": "stone"
+    },
+    {
+      "position": {
+        "x": 1227.5,
+        "y": -60.5
+      },
+      "direction": 12,
+      "miningResource": "stone"
+    },
+    {
+      "position": {
+        "x": 1223.5,
+        "y": -63.5
+      },
+      "direction": 4,
+      "miningResource": "stone"
+    },
+    {
+      "position": {
+        "x": 1227.5,
+        "y": -63.5
+      },
+      "direction": 12,
+      "miningResource": "stone"
+    },
+    {
+      "position": {
+        "x": 1223.5,
+        "y": -66.5
+      },
+      "direction": 4,
+      "miningResource": "stone"
+    },
+    {
+      "position": {
+        "x": 1227.5,
+        "y": -66.5
+      },
+      "direction": 12,
+      "miningResource": "stone"
+    },
+    {
+      "position": {
+        "x": 1234.5,
+        "y": -45.5
+      },
+      "direction": 4,
+      "miningResource": "stone"
+    },
+    {
+      "position": {
+        "x": 1238.5,
+        "y": -45.5
+      },
+      "direction": 12,
+      "miningResource": "stone"
+    },
+    {
+      "position": {
+        "x": 1234.5,
+        "y": -48.5
+      },
+      "direction": 4,
+      "miningResource": "stone"
+    },
+    {
+      "position": {
+        "x": 1238.5,
+        "y": -48.5
+      },
+      "direction": 12,
+      "miningResource": "stone"
+    },
+    {
+      "position": {
+        "x": 1234.5,
+        "y": -51.5
+      },
+      "direction": 4,
+      "miningResource": "stone"
+    },
+    {
+      "position": {
+        "x": 1238.5,
+        "y": -51.5
+      },
+      "direction": 12,
+      "miningResource": "stone"
+    },
+    {
+      "position": {
+        "x": 1234.5,
+        "y": -54.5
+      },
+      "direction": 4,
+      "miningResource": "stone"
+    },
+    {
+      "position": {
+        "x": 1238.5,
+        "y": -54.5
+      },
+      "direction": 12,
+      "miningResource": "stone"
+    },
+    {
+      "position": {
+        "x": 1234.5,
+        "y": -57.5
+      },
+      "direction": 4,
+      "miningResource": "stone"
+    },
+    {
+      "position": {
+        "x": 1238.5,
+        "y": -57.5
+      },
+      "direction": 12,
+      "miningResource": "stone"
+    },
+    {
+      "position": {
+        "x": 1234.5,
+        "y": -60.5
+      },
+      "direction": 4,
+      "miningResource": "stone"
+    },
+    {
+      "position": {
+        "x": 1238.5,
+        "y": -60.5
+      },
+      "direction": 12,
+      "miningResource": "stone"
+    },
+    {
+      "position": {
+        "x": 1234.5,
+        "y": -63.5
+      },
+      "direction": 4,
+      "miningResource": "stone"
+    },
+    {
+      "position": {
+        "x": 1238.5,
+        "y": -63.5
+      },
+      "direction": 12,
+      "miningResource": "stone"
+    },
+    {
+      "position": {
+        "x": 1234.5,
+        "y": -66.5
+      },
+      "direction": 4,
+      "miningResource": "stone"
+    },
+    {
+      "position": {
+        "x": 1238.5,
+        "y": -66.5
+      },
+      "direction": 12,
+      "miningResource": "stone"
+    },
+    {
+      "position": {
+        "x": 1245.5,
+        "y": -45.5
+      },
+      "direction": 4,
+      "miningResource": "stone"
+    },
+    {
+      "position": {
+        "x": 1249.5,
+        "y": -45.5
+      },
+      "direction": 12,
+      "miningResource": "stone"
+    },
+    {
+      "position": {
+        "x": 1245.5,
+        "y": -48.5
+      },
+      "direction": 4,
+      "miningResource": "stone"
+    },
+    {
+      "position": {
+        "x": 1249.5,
+        "y": -48.5
+      },
+      "direction": 12,
+      "miningResource": "stone"
+    },
+    {
+      "position": {
+        "x": 1245.5,
+        "y": -51.5
+      },
+      "direction": 4,
+      "miningResource": "stone"
+    },
+    {
+      "position": {
+        "x": 1249.5,
+        "y": -51.5
+      },
+      "direction": 12,
+      "miningResource": "stone"
+    },
+    {
+      "position": {
+        "x": 1245.5,
+        "y": -54.5
+      },
+      "direction": 4,
+      "miningResource": "stone"
+    },
+    {
+      "position": {
+        "x": 1249.5,
+        "y": -54.5
+      },
+      "direction": 12,
+      "miningResource": "stone"
+    },
+    {
+      "position": {
+        "x": 1245.5,
+        "y": -57.5
+      },
+      "direction": 4,
+      "miningResource": "stone"
+    },
+    {
+      "position": {
+        "x": 1249.5,
+        "y": -57.5
+      },
+      "direction": 12,
+      "miningResource": "stone"
+    },
+    {
+      "position": {
+        "x": 1245.5,
+        "y": -60.5
+      },
+      "direction": 4,
+      "miningResource": "stone"
+    },
+    {
+      "position": {
+        "x": 1249.5,
+        "y": -60.5
+      },
+      "direction": 12,
+      "miningResource": "stone"
+    },
+    {
+      "position": {
+        "x": 1245.5,
+        "y": -63.5
+      },
+      "direction": 4,
+      "miningResource": "stone"
+    },
+    {
+      "position": {
+        "x": 1249.5,
+        "y": -63.5
+      },
+      "direction": 12,
+      "miningResource": "stone"
+    },
+    {
+      "position": {
+        "x": 1245.5,
+        "y": -66.5
+      },
+      "direction": 4,
+      "miningResource": "stone"
+    },
+    {
+      "position": {
+        "x": 1249.5,
+        "y": -66.5
+      },
+      "direction": 12,
+      "miningResource": "stone"
+    }
+  ],
+  "station": {
+    "item": "stone",
+    "label": "石矿|输出",
+    "mode": "load",
+    "district": "stone-1235_-55",
+    "station": {
+      "position": {
+        "x": 1215,
+        "y": -39
+      },
+      "direction": 12
+    },
+    "railCenter": {
+      "position": {
+        "x": 1218,
+        "y": -37
+      },
+      "direction": 12
+    },
+    "port": {
+      "medium": "belt",
+      "item": "stone",
+      "position": {
+        "x": 1254.5,
+        "y": -42.5
+      },
+      "direction": 12
+    },
+    "buffers": [
+      {
+        "x": 1227.5,
+        "y": -39.5
+      },
+      {
+        "x": 1226.5,
+        "y": -39.5
+      },
+      {
+        "x": 1225.5,
+        "y": -39.5
+      },
+      {
+        "x": 1224.5,
+        "y": -39.5
+      },
+      {
+        "x": 1223.5,
+        "y": -39.5
+      },
+      {
+        "x": 1222.5,
+        "y": -39.5
+      },
+      {
+        "x": 1234.5,
+        "y": -39.5
+      },
+      {
+        "x": 1233.5,
+        "y": -39.5
+      },
+      {
+        "x": 1232.5,
+        "y": -39.5
+      },
+      {
+        "x": 1231.5,
+        "y": -39.5
+      },
+      {
+        "x": 1230.5,
+        "y": -39.5
+      },
+      {
+        "x": 1229.5,
+        "y": -39.5
+      },
+      {
+        "x": 1241.5,
+        "y": -39.5
+      },
+      {
+        "x": 1240.5,
+        "y": -39.5
+      },
+      {
+        "x": 1239.5,
+        "y": -39.5
+      },
+      {
+        "x": 1238.5,
+        "y": -39.5
+      },
+      {
+        "x": 1237.5,
+        "y": -39.5
+      },
+      {
+        "x": 1236.5,
+        "y": -39.5
+      },
+      {
+        "x": 1248.5,
+        "y": -39.5
+      },
+      {
+        "x": 1247.5,
+        "y": -39.5
+      },
+      {
+        "x": 1246.5,
+        "y": -39.5
+      },
+      {
+        "x": 1245.5,
+        "y": -39.5
+      },
+      {
+        "x": 1244.5,
+        "y": -39.5
+      },
+      {
+        "x": 1243.5,
+        "y": -39.5
+      }
+    ],
+    "powerPoints": [
+      {
+        "x": 1249.5,
+        "y": -39.5
+      },
+      {
+        "x": 1242.5,
+        "y": -39.5
+      },
+      {
+        "x": 1235.5,
+        "y": -39.5
+      },
+      {
+        "x": 1228.5,
+        "y": -39.5
+      },
+      {
+        "x": 1221.5,
+        "y": -39.5
+      }
+    ],
+    "waitingLength": 36,
+    "wagons": 4,
+    "trainLimit": 2
+  },
+  "reference": {
+    "name": "train-stop",
+    "position": {
+      "x": 1215,
+      "y": -39
+    },
+    "stationLabel": "石矿|输出"
+  },
+  "receiver": "石矿|输入",
+  "attachment": {
+    "mainline": [
+      {
+        "x": 1321,
+        "y": -17
+      },
+      {
+        "x": 1145,
+        "y": -17
+      }
+    ],
+    "road": "h1-1",
+    "direction": 12,
+    "spurRailCentersLength": 176
+  },
+  "powerConnection": {
+    "from": {
+      "name": "medium-electric-pole",
+      "position": {
+        "x": 1173.5,
+        "y": 42.5
+      }
+    },
+    "to": {
+      "name": "big-electric-pole",
+      "position": {
+        "x": 1176,
+        "y": 36
+      }
+    }
+  },
+  "power": {
+    "connectors": [
+      {
+        "x": 1249.5,
+        "y": -39.5
+      },
+      {
+        "x": 1242.5,
+        "y": -39.5
+      },
+      {
+        "x": 1235.5,
+        "y": -39.5
+      },
+      {
+        "x": 1228.5,
+        "y": -39.5
+      },
+      {
+        "x": 1221.5,
+        "y": -39.5
+      }
+    ],
+    "existingAnchor": {
+      "name": "medium-electric-pole",
+      "position": {
+        "x": 1173.5,
+        "y": 42.5
+      }
+    },
+    "expectedNetwork": 744,
+    "externalWires": [
+      {
+        "from": {
+          "name": "medium-electric-pole",
+          "position": {
+            "x": 1173.5,
+            "y": 42.5
+          }
+        },
+        "to": {
+          "name": "big-electric-pole",
+          "position": {
+            "x": 1176,
+            "y": 36
+          }
+        }
+      }
+    ],
+    "newRelays": [
+      {
+        "name": "big-electric-pole",
+        "position": {
+          "x": 1176,
+          "y": 36
+        }
+      },
+      {
+        "name": "big-electric-pole",
+        "position": {
+          "x": 1196,
+          "y": 12
+        }
+      },
+      {
+        "name": "big-electric-pole",
+        "position": {
+          "x": 1216,
+          "y": -12
+        }
+      },
+      {
+        "name": "big-electric-pole",
+        "position": {
+          "x": 1224,
+          "y": -32
+        }
+      }
+    ],
+    "addedRelayPoles": 4
+  },
+  "collector": {
+    "length": 35,
+    "from": {
+      "role": "output",
+      "key": "stone",
+      "medium": "belt",
+      "item": "stone",
+      "position": {
+        "x": 1251.5,
+        "y": -72.5
+      },
+      "direction": 4,
+      "rate": 1440
+    },
+    "to": {
+      "medium": "belt",
+      "item": "stone",
+      "position": {
+        "x": 1254.5,
+        "y": -42.5
+      },
+      "direction": 12
+    },
+    "beltEntityCount": 34
+  },
+  "naturalCandidates": [
+    {
+      "name": "tree-02",
+      "position": {
+        "x": 1255.4375,
+        "y": -71.1875
+      },
+      "direction": 0
+    },
+    {
+      "name": "tree-02",
+      "position": {
+        "x": 1232.625,
+        "y": -68.75
+      },
+      "direction": 0
+    },
+    {
+      "name": "tree-02",
+      "position": {
+        "x": 1244.6875,
+        "y": -51.5625
+      },
+      "direction": 0
+    },
+    {
+      "name": "tree-02",
+      "position": {
+        "x": 1246.1875,
+        "y": -46.5625
+      },
+      "direction": 0
+    },
+    {
+      "name": "tree-02",
+      "position": {
+        "x": 1224.375,
+        "y": -45
+      },
+      "direction": 0
+    },
+    {
+      "name": "tree-02",
+      "position": {
+        "x": 1246.1875,
+        "y": -45.25
+      },
+      "direction": 0
+    },
+    {
+      "name": "tree-02",
+      "position": {
+        "x": 1229.75,
+        "y": -42.125
+      },
+      "direction": 0
+    },
+    {
+      "name": "tree-02",
+      "position": {
+        "x": 1248.25,
+        "y": -42.3125
+      },
+      "direction": 0
+    },
+    {
+      "name": "tree-02-red",
+      "position": {
+        "x": 1222,
+        "y": -41.5625
+      },
+      "direction": 0
+    },
+    {
+      "name": "tree-02",
+      "position": {
+        "x": 1227.5625,
+        "y": -40.8125
+      },
+      "direction": 0
+    },
+    {
+      "name": "tree-02",
+      "position": {
+        "x": 1231.6875,
+        "y": -42
+      },
+      "direction": 0
+    },
+    {
+      "name": "tree-02",
+      "position": {
+        "x": 1237.5,
+        "y": -41
+      },
+      "direction": 0
+    },
+    {
+      "name": "dead-grey-trunk",
+      "position": {
+        "x": 1240.3125,
+        "y": -40.4375
+      },
+      "direction": 0
+    },
+    {
+      "name": "big-rock",
+      "position": {
+        "x": 1297.75,
+        "y": -40.0625
+      },
+      "direction": 0
+    },
+    {
+      "name": "dead-grey-trunk",
+      "position": {
+        "x": 1226.125,
+        "y": -39.8125
+      },
+      "direction": 0
+    },
+    {
+      "name": "tree-02",
+      "position": {
+        "x": 1230.8125,
+        "y": -39.5625
+      },
+      "direction": 0
+    },
+    {
+      "name": "tree-02",
+      "position": {
+        "x": 1238.25,
+        "y": -39.5625
+      },
+      "direction": 0
+    },
+    {
+      "name": "dead-grey-trunk",
+      "position": {
+        "x": 1243.875,
+        "y": -39.6875
+      },
+      "direction": 0
+    },
+    {
+      "name": "tree-02",
+      "position": {
+        "x": 1242.625,
+        "y": -39.875
+      },
+      "direction": 0
+    },
+    {
+      "name": "tree-02",
+      "position": {
+        "x": 1245.9375,
+        "y": -39.5
+      },
+      "direction": 0
+    },
+    {
+      "name": "tree-02",
+      "position": {
+        "x": 1260.25,
+        "y": -38.1875
+      },
+      "direction": 0
+    },
+    {
+      "name": "tree-02",
+      "position": {
+        "x": 1281.4375,
+        "y": -38.375
+      },
+      "direction": 0
+    },
+    {
+      "name": "tree-01",
+      "position": {
+        "x": 1286.1875,
+        "y": -39.625
+      },
+      "direction": 0
+    },
+    {
+      "name": "tree-01",
+      "position": {
+        "x": 1291.625,
+        "y": -39.9375
+      },
+      "direction": 0
+    },
+    {
+      "name": "tree-07",
+      "position": {
+        "x": 1293.5,
+        "y": -39.8125
+      },
+      "direction": 0
+    },
+    {
+      "name": "tree-01",
+      "position": {
+        "x": 1294.9375,
+        "y": -39
+      },
+      "direction": 0
+    },
+    {
+      "name": "tree-02",
+      "position": {
+        "x": 1238.625,
+        "y": -37.8125
+      },
+      "direction": 0
+    },
+    {
+      "name": "tree-02",
+      "position": {
+        "x": 1244.875,
+        "y": -37.6875
+      },
+      "direction": 0
+    },
+    {
+      "name": "big-rock",
+      "position": {
+        "x": 1251.4375,
+        "y": -37.75
+      },
+      "direction": 0
+    },
+    {
+      "name": "huge-rock",
+      "position": {
+        "x": 1254.75,
+        "y": -37
+      },
+      "direction": 0
+    },
+    {
+      "name": "tree-02",
+      "position": {
+        "x": 1266.1875,
+        "y": -37.6875
+      },
+      "direction": 0
+    },
+    {
+      "name": "tree-01",
+      "position": {
+        "x": 1288.0625,
+        "y": -37.625
+      },
+      "direction": 0
+    },
+    {
+      "name": "tree-07",
+      "position": {
+        "x": 1290,
+        "y": -37.0625
+      },
+      "direction": 0
+    },
+    {
+      "name": "tree-01",
+      "position": {
+        "x": 1294.6875,
+        "y": -37.5625
+      },
+      "direction": 0
+    },
+    {
+      "name": "huge-rock",
+      "position": {
+        "x": 1298.3125,
+        "y": -37.8125
+      },
+      "direction": 0
+    },
+    {
+      "name": "tree-07",
+      "position": {
+        "x": 1283.1875,
+        "y": -35.8125
+      },
+      "direction": 0
+    },
+    {
+      "name": "tree-07",
+      "position": {
+        "x": 1292.1875,
+        "y": -35.9375
+      },
+      "direction": 0
+    }
+  ],
+  "ratings": {
+    "drills": 48,
+    "productPerMinute": 1440,
+    "powerMW": 4.32,
+    "context": "Normal electric miners without productivity. Each drill must cover the named natural resource."
+  },
+  "deposit": {
+    "bounds": {
+      "minX": 1218.5,
+      "maxX": 1250.5,
+      "minY": -71.5,
+      "maxY": -39.5
+    },
+    "center": {
+      "x": 1234.5,
+      "y": -55.5
+    },
+    "tiles": 736,
+    "amount": 3787566,
+    "existingDrills": 0
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "pass": true,
+  "stage": "placement",
+  "importStatus": 0,
+  "expectedEntities": 1105,
+  "importedEntities": 1105,
+  "builtEntities": 1105,
+  "expectedTiles": 0,
+  "importedTiles": 0,
+  "builtTiles": 0,
+  "geometryAligned": true,
+  "directionsAligned": true,
+  "geometryMatchedEntities": 1105,
+  "geometryDifferences": {},
+  "directionDifferences": {},
+  "engineWorldOffset": {
+    "x": -45,
+    "y": -55
+  },
+  "entitiesNotBuilt": {},
+  "tilesNotBuilt": {},
+  "prototypes": {
+    "roboport": 6,
+    "fast-transport-belt": 35,
+    "bulk-inserter": 1,
+    "passive-provider-chest": 112,
+    "fast-inserter": 211,
+    "assembling-machine-2": 96,
+    "requester-chest": 97,
+    "chemical-plant": 6,
+    "constant-combinator": 7,
+    "arithmetic-combinator": 8,
+    "substation": 72,
+    "medium-electric-pole": 3,
+    "pipe": 443,
+    "pipe-to-ground": 8
+  },
+  "stations": {},
+  "activeMods": {
+    "base": "2.1.25",
+    "elevated-rails": "2.1.25",
+    "recycler": "2.1.25",
+    "quality": "2.1.25",
+    "space-age": "2.1.25"
+  },
+  "scope": "Exact engine import and placement on a clean lab tile surface",
+  "engineVersion": "2.1.25",
+  "engineBuild": "build 88022, win64, steam",
+  "game": "space-age",
+  "blueprintSha256": "5a8ca565068fcdf5f6ad456c04a9d9e0297506689df2e5fdca4d543645a4c46f"
+}

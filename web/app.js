@@ -120,6 +120,17 @@ async function loadR12(fillInput) {
   message("已打开 R12 工厂。");
 }
 
+async function loadRevision(id) {
+  if (!/^[a-f0-9]{64}$/.test(id)) throw Error("蓝图修订编号应为 64 位小写十六进制字符串。");
+  const { entry } = await (await request("/api/v1/library/" + id)).json();
+  await readBlueprint(entry.blueprint);
+  setMode("blueprint");
+  input.value = entry.blueprint;
+  input.scrollTop = 0;
+  libraryKey.value = entry.key;
+  message("已打开蓝图库中的 " + (entry.label || entry.key) + "。");
+}
+
 form.addEventListener("change", (event) => {
   if (event.target.name === "mode") setMode(event.target.value);
 });
@@ -185,15 +196,7 @@ async function refreshLibrary() {
     name.textContent = entry.label || entry.key;
     info.textContent = [entry.key, entry.entityCount + " 个实体", entry.blueprintSha256?.slice(0, 8)].filter(Boolean).join(" · ");
     button.append(name, info);
-    button.addEventListener("click", () => withProgress("正在打开已存蓝图…", async () => {
-      const saved = await (await request("/api/v1/library/" + encodeURIComponent(entry.id))).json();
-      await readBlueprint(saved.entry.blueprint);
-      setMode("blueprint");
-      input.value = saved.entry.blueprint;
-      input.scrollTop = 0;
-      libraryKey.value = saved.entry.key;
-      message("已打开蓝图库中的 " + (saved.entry.label || saved.entry.key) + "。");
-    }));
+    button.addEventListener("click", () => withProgress("正在打开已存蓝图…", () => loadRevision(entry.id)));
     row.append(button);
     libraryResults.append(row);
   }
@@ -229,8 +232,18 @@ element("library-save").addEventListener("submit", async (event) => {
 
 refreshLibrary().catch((error) => libraryMessage(error.message, true));
 
-withProgress("正在读取 R12…", async () => {
+const revision = new URLSearchParams(window.location.search).get("revision");
+withProgress(revision === null ? "正在读取 R12…" : "正在读取蓝图修订…", async () => {
   const endpoints = await (await request("/examples/r12/rail-endpoints.json")).json();
   viewer = createBlueprintViewer(endpoints);
+  if (revision !== null) {
+    try {
+      await loadRevision(revision);
+    } catch (error) {
+      await loadR12(false);
+      message("无法打开指定蓝图修订。已显示 R12 工厂。 " + error.message, true);
+    }
+    return;
+  }
   await loadR12(false);
 });

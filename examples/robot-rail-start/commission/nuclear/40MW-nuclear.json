@@ -1,0 +1,76 @@
+{
+  "ports": [
+    {
+      "role": "power",
+      "key": "power",
+      "position": {
+        "x": 0.5,
+        "y": 13.5
+      },
+      "entityNumber": 83
+    },
+    {
+      "role": "input",
+      "key": "water",
+      "medium": "pipe",
+      "fluid": "water",
+      "position": {
+        "x": 0.5,
+        "y": 12.5
+      },
+      "direction": 4,
+      "rate": 24742.268041237116
+    },
+    {
+      "role": "input",
+      "key": "uranium-fuel-cell",
+      "medium": "belt",
+      "item": "uranium-fuel-cell",
+      "position": {
+        "x": 0.5,
+        "y": 17.5
+      },
+      "direction": 4,
+      "rate": 0.3
+    },
+    {
+      "role": "output",
+      "key": "depleted-uranium-fuel-cell",
+      "medium": "belt",
+      "item": "depleted-uranium-fuel-cell",
+      "position": {
+        "x": 0.5,
+        "y": 19.5
+      },
+      "direction": 12,
+      "rate": 0.3
+    }
+  ],
+  "bounds": {
+    "minX": 0,
+    "minY": 0,
+    "maxX": 22,
+    "maxY": 21
+  },
+  "ratings": {
+    "maximumPowerMW": 40,
+    "waterPerSecond": 412.37113402061857,
+    "steamPerSecond": 412.37113402061857,
+    "steamTemperature": 500,
+    "fuelPerMinute": 0.3,
+    "spentCellsPerMinute": 0.3,
+    "secondsPerFuelCell": 200,
+    "reactors": 1,
+    "exchangers": 4,
+    "turbines": 7,
+    "startup": "Initial external power is needed to load the first cell through the inserter. The supplied fuel can instead be inserted by hand."
+  },
+  "pitch": {
+    "x": 30,
+    "y": 29
+  },
+  "width": 22,
+  "height": 21,
+  "entityCount": 89,
+  "sha256": "58edc35cc07e6cc9eb5cb230b90fc21b9b9315276ebbc47b30fb32388c551fad"
+}

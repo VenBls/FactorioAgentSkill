@@ -1,0 +1,59 @@
+{
+  "label": "S01 钢炉精炼 · 铁矿直出钢",
+  "blueprintSha256": "6ae87926a296f066df959303c7afd6e2c4004437f6503cda2d08f7bc2e1ee723",
+  "entityCount": 237,
+  "width": 42,
+  "height": 12,
+  "pitch": {
+    "x": 46,
+    "y": 13
+  },
+  "cells": [
+    {
+      "id": "A",
+      "ports": [
+        {
+          "name": "raw",
+          "role": "input",
+          "item": "iron-ore",
+          "position": {
+            "x": 0.5,
+            "y": 4.5
+          },
+          "direction": 4,
+          "itemsPerMinute": 450
+        },
+        {
+          "name": "fuel",
+          "role": "input",
+          "item": "coal",
+          "position": {
+            "x": 0.5,
+            "y": 6.5
+          },
+          "direction": 4,
+          "itemsPerMinute": 32.4,
+          "supplyPerMinute": 60
+        },
+        {
+          "role": "power",
+          "position": {
+            "x": 0.5,
+            "y": 2.5
+          }
+        },
+        {
+          "name": "output",
+          "role": "output",
+          "item": "steel-plate",
+          "position": {
+            "x": 41.5,
+            "y": 6.5
+          },
+          "direction": 4,
+          "itemsPerMinute": 90
+        }
+      ]
+    }
+  ]
+}

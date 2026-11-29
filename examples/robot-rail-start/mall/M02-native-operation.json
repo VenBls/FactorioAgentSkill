@@ -1,0 +1,805 @@
+{
+  "dimensions": {
+    "minX": 0,
+    "minY": 0,
+    "maxX": 91,
+    "maxY": 111
+  },
+  "placedEntities": 1105,
+  "engineOffset": {
+    "x": -45,
+    "y": -55
+  },
+  "testInputs": "Twelve attached belt inputs, four attached fluid sources, electrical supply and startup logistics robots. No recipes or products injected.",
+  "startingRobots": 360,
+  "solidInputs": {
+    "iron-plate": {
+      "insertedAtBoundary": 29404,
+      "maximumObservedBuffer": 2000
+    },
+    "copper-plate": {
+      "insertedAtBoundary": 14112,
+      "maximumObservedBuffer": 2000
+    },
+    "steel-plate": {
+      "insertedAtBoundary": 14344,
+      "maximumObservedBuffer": 2000
+    },
+    "stone-brick": {
+      "insertedAtBoundary": 5824,
+      "maximumObservedBuffer": 2000
+    },
+    "plastic-bar": {
+      "insertedAtBoundary": 2024,
+      "maximumObservedBuffer": 2000
+    },
+    "stone": {
+      "insertedAtBoundary": 7160,
+      "maximumObservedBuffer": 1000
+    },
+    "coal": {
+      "insertedAtBoundary": 1082,
+      "maximumObservedBuffer": 1000
+    },
+    "electronic-circuit": {
+      "insertedAtBoundary": 10402,
+      "maximumObservedBuffer": 4000
+    },
+    "advanced-circuit": {
+      "insertedAtBoundary": 9362,
+      "maximumObservedBuffer": 4000
+    },
+    "processing-unit": {
+      "insertedAtBoundary": 2024,
+      "maximumObservedBuffer": 2000
+    },
+    "wood": {
+      "insertedAtBoundary": 2290,
+      "maximumObservedBuffer": 2000
+    },
+    "iron-ore": {
+      "insertedAtBoundary": 1366,
+      "maximumObservedBuffer": 1000
+    }
+  },
+  "fluidInputs": {
+    "water": {
+      "temperature": 15,
+      "received": true
+    },
+    "petroleum-gas": {
+      "temperature": 25,
+      "received": true
+    },
+    "heavy-oil": {
+      "temperature": 25,
+      "received": true
+    },
+    "light-oil": {
+      "temperature": 25,
+      "received": true
+    }
+  },
+  "outputs": {
+    "iron-gear-wheel": {
+      "maximumObserved": 78,
+      "cap": 100,
+      "pickup": false,
+      "status": "working",
+      "firstSeenTick": 120
+    },
+    "pipe": {
+      "maximumObserved": 100,
+      "cap": 100,
+      "pickup": true,
+      "status": "full_output",
+      "firstSeenTick": 360
+    },
+    "concrete": {
+      "maximumObserved": 35,
+      "cap": 100,
+      "pickup": true,
+      "status": "working",
+      "firstSeenTick": 1680
+    },
+    "refined-concrete": {
+      "maximumObserved": 100,
+      "cap": 100,
+      "pickup": true,
+      "status": "full_output",
+      "firstSeenTick": 27480
+    },
+    "water-barrel": {
+      "maximumObserved": 10,
+      "cap": 10,
+      "pickup": true,
+      "status": "full_output",
+      "firstSeenTick": 3600
+    },
+    "explosives": {
+      "maximumObserved": 50,
+      "cap": 50,
+      "pickup": false,
+      "status": "full_output",
+      "firstSeenTick": 960
+    },
+    "sulfur": {
+      "maximumObserved": 50,
+      "cap": 50,
+      "pickup": true,
+      "status": "full_output",
+      "firstSeenTick": 120
+    },
+    "battery": {
+      "maximumObserved": 6,
+      "cap": 200,
+      "pickup": true,
+      "status": "working",
+      "firstSeenTick": 2760
+    },
+    "sulfuric-acid-barrel": {
+      "maximumObserved": 10,
+      "cap": 10,
+      "pickup": true,
+      "status": "full_output",
+      "firstSeenTick": 7320
+    },
+    "petroleum-gas-barrel": {
+      "maximumObserved": 10,
+      "cap": 10,
+      "pickup": true,
+      "status": "full_output",
+      "firstSeenTick": 10200
+    },
+    "heavy-oil-barrel": {
+      "maximumObserved": 10,
+      "cap": 10,
+      "pickup": true,
+      "status": "full_output",
+      "firstSeenTick": 14400
+    },
+    "electric-engine-unit": {
+      "maximumObserved": 2,
+      "cap": 50,
+      "pickup": true,
+      "status": "item_ingredient_shortage",
+      "firstSeenTick": 3720
+    },
+    "lubricant-barrel": {
+      "maximumObserved": 10,
+      "cap": 10,
+      "pickup": true,
+      "status": "full_output",
+      "firstSeenTick": 17040
+    },
+    "light-oil-barrel": {
+      "maximumObserved": 10,
+      "cap": 10,
+      "pickup": true,
+      "status": "full_output",
+      "firstSeenTick": 22680
+    },
+    "solid-fuel": {
+      "maximumObserved": 50,
+      "cap": 50,
+      "pickup": true,
+      "status": "full_output",
+      "firstSeenTick": 120
+    },
+    "copper-cable": {
+      "maximumObserved": 12,
+      "cap": 200,
+      "pickup": false,
+      "status": "item_ingredient_shortage",
+      "firstSeenTick": 720
+    },
+    "iron-stick": {
+      "maximumObserved": 12,
+      "cap": 100,
+      "pickup": false,
+      "status": "item_ingredient_shortage",
+      "firstSeenTick": 3720
+    },
+    "steel-chest": {
+      "maximumObserved": 40,
+      "cap": 50,
+      "pickup": true,
+      "status": "item_ingredient_shortage",
+      "firstSeenTick": 5880
+    },
+    "engine-unit": {
+      "maximumObserved": 3,
+      "cap": 50,
+      "pickup": false,
+      "status": "working",
+      "firstSeenTick": 1920
+    },
+    "transport-belt": {
+      "maximumObserved": 7,
+      "cap": 100,
+      "pickup": true,
+      "status": "item_ingredient_shortage",
+      "firstSeenTick": 840
+    },
+    "inserter": {
+      "maximumObserved": 50,
+      "cap": 50,
+      "pickup": true,
+      "status": "full_output",
+      "firstSeenTick": 1200
+    },
+    "underground-belt": {
+      "maximumObserved": 32,
+      "cap": 50,
+      "pickup": true,
+      "status": "item_ingredient_shortage",
+      "firstSeenTick": 19080
+    },
+    "flying-robot-frame": {
+      "maximumObserved": 1,
+      "cap": 50,
+      "pickup": true,
+      "status": "item_ingredient_shortage",
+      "firstSeenTick": 5880
+    },
+    "construction-robot": {
+      "maximumObserved": 17,
+      "cap": 100,
+      "pickup": true,
+      "status": "item_ingredient_shortage",
+      "firstSeenTick": 6240
+    },
+    "logistic-robot": {
+      "maximumObserved": 17,
+      "cap": 100,
+      "pickup": true,
+      "status": "item_ingredient_shortage",
+      "firstSeenTick": 23400
+    },
+    "accumulator": {
+      "maximumObserved": 40,
+      "cap": 50,
+      "pickup": true,
+      "status": "item_ingredient_shortage",
+      "firstSeenTick": 28200
+    },
+    "active-provider-chest": {
+      "maximumObserved": 50,
+      "cap": 50,
+      "pickup": true,
+      "status": "full_output",
+      "firstSeenTick": 7800
+    },
+    "arithmetic-combinator": {
+      "maximumObserved": 18,
+      "cap": 50,
+      "pickup": true,
+      "status": "item_ingredient_shortage",
+      "firstSeenTick": 16560
+    },
+    "assembling-machine-1": {
+      "maximumObserved": 39,
+      "cap": 50,
+      "pickup": true,
+      "status": "item_ingredient_shortage",
+      "firstSeenTick": 8280
+    },
+    "assembling-machine-2": {
+      "maximumObserved": 50,
+      "cap": 50,
+      "pickup": true,
+      "status": "full_output",
+      "firstSeenTick": 8520
+    },
+    "big-electric-pole": {
+      "maximumObserved": 23,
+      "cap": 50,
+      "pickup": true,
+      "status": "item_ingredient_shortage",
+      "firstSeenTick": 26280
+    },
+    "boiler": {
+      "maximumObserved": 50,
+      "cap": 50,
+      "pickup": true,
+      "status": "full_output",
+      "firstSeenTick": 3120
+    },
+    "buffer-chest": {
+      "maximumObserved": 50,
+      "cap": 50,
+      "pickup": true,
+      "status": "full_output",
+      "firstSeenTick": 15840
+    },
+    "bulk-inserter": {
+      "maximumObserved": 32,
+      "cap": 50,
+      "pickup": true,
+      "status": "item_ingredient_shortage",
+      "firstSeenTick": 19560
+    },
+    "burner-inserter": {
+      "maximumObserved": 50,
+      "cap": 50,
+      "pickup": true,
+      "status": "full_output",
+      "firstSeenTick": 1560
+    },
+    "burner-mining-drill": {
+      "maximumObserved": 50,
+      "cap": 50,
+      "pickup": true,
+      "status": "full_output",
+      "firstSeenTick": 4680
+    },
+    "car": {
+      "maximumObserved": 1,
+      "cap": 1,
+      "pickup": true,
+      "status": "full_output",
+      "firstSeenTick": 104400
+    },
+    "cargo-wagon": {
+      "maximumObserved": 5,
+      "cap": 5,
+      "pickup": true,
+      "status": "full_output",
+      "firstSeenTick": 19440
+    },
+    "centrifuge": {
+      "maximumObserved": 4,
+      "cap": 10,
+      "pickup": true,
+      "status": "item_ingredient_shortage",
+      "firstSeenTick": 96120
+    },
+    "chemical-plant": {
+      "maximumObserved": 10,
+      "cap": 10,
+      "pickup": true,
+      "status": "full_output",
+      "firstSeenTick": 7200
+    },
+    "constant-combinator": {
+      "maximumObserved": 18,
+      "cap": 50,
+      "pickup": true,
+      "status": "item_ingredient_shortage",
+      "firstSeenTick": 19200
+    },
+    "decider-combinator": {
+      "maximumObserved": 1,
+      "cap": 50,
+      "pickup": true,
+      "status": "item_ingredient_shortage",
+      "firstSeenTick": 18720
+    },
+    "display-panel": {
+      "maximumObserved": 10,
+      "cap": 10,
+      "pickup": true,
+      "status": "full_output",
+      "firstSeenTick": 1680
+    },
+    "electric-furnace": {
+      "maximumObserved": 50,
+      "cap": 50,
+      "pickup": true,
+      "status": "full_output",
+      "firstSeenTick": 9960
+    },
+    "electric-mining-drill": {
+      "maximumObserved": 50,
+      "cap": 50,
+      "pickup": true,
+      "status": "full_output",
+      "firstSeenTick": 9480
+    },
+    "fast-inserter": {
+      "maximumObserved": 50,
+      "cap": 50,
+      "pickup": true,
+      "status": "full_output",
+      "firstSeenTick": 1800
+    },
+    "fast-splitter": {
+      "maximumObserved": 38,
+      "cap": 50,
+      "pickup": true,
+      "status": "item_ingredient_shortage",
+      "firstSeenTick": 16920
+    },
+    "fast-transport-belt": {
+      "maximumObserved": 93,
+      "cap": 100,
+      "pickup": true,
+      "status": "item_ingredient_shortage",
+      "firstSeenTick": 6960
+    },
+    "fast-underground-belt": {
+      "maximumObserved": 24,
+      "cap": 50,
+      "pickup": true,
+      "status": "item_ingredient_shortage",
+      "firstSeenTick": 45240
+    },
+    "firearm-magazine": {
+      "maximumObserved": 100,
+      "cap": 100,
+      "pickup": true,
+      "status": "full_output",
+      "firstSeenTick": 3240
+    },
+    "flamethrower-turret": {
+      "maximumObserved": 7,
+      "cap": 50,
+      "pickup": true,
+      "status": "item_ingredient_shortage",
+      "firstSeenTick": 58920
+    },
+    "fluid-wagon": {
+      "maximumObserved": 5,
+      "cap": 5,
+      "pickup": true,
+      "status": "full_output",
+      "firstSeenTick": 17760
+    },
+    "gate": {
+      "maximumObserved": 50,
+      "cap": 50,
+      "pickup": true,
+      "status": "full_output",
+      "firstSeenTick": 2760
+    },
+    "gun-turret": {
+      "maximumObserved": 49,
+      "cap": 50,
+      "pickup": true,
+      "status": "item_ingredient_shortage",
+      "firstSeenTick": 14760
+    },
+    "hazard-concrete": {
+      "maximumObserved": 100,
+      "cap": 100,
+      "pickup": true,
+      "status": "full_output",
+      "firstSeenTick": 7200
+    },
+    "heat-exchanger": {
+      "maximumObserved": 50,
+      "cap": 50,
+      "pickup": true,
+      "status": "full_output",
+      "firstSeenTick": 16800
+    },
+    "heat-pipe": {
+      "maximumObserved": 50,
+      "cap": 50,
+      "pickup": true,
+      "status": "full_output",
+      "firstSeenTick": 9600
+    },
+    "iron-chest": {
+      "maximumObserved": 50,
+      "cap": 50,
+      "pickup": true,
+      "status": "full_output",
+      "firstSeenTick": 7560
+    },
+    "lab": {
+      "maximumObserved": 10,
+      "cap": 10,
+      "pickup": true,
+      "status": "full_output",
+      "firstSeenTick": 16320
+    },
+    "land-mine": {
+      "maximumObserved": 100,
+      "cap": 100,
+      "pickup": true,
+      "status": "full_output",
+      "firstSeenTick": 2160
+    },
+    "landfill": {
+      "maximumObserved": 100,
+      "cap": 100,
+      "pickup": true,
+      "status": "full_output",
+      "firstSeenTick": 2280
+    },
+    "laser-turret": {
+      "maximumObserved": 16,
+      "cap": 50,
+      "pickup": true,
+      "status": "item_ingredient_shortage",
+      "firstSeenTick": 39720
+    },
+    "locomotive": {
+      "maximumObserved": 1,
+      "cap": 5,
+      "pickup": true,
+      "status": "item_ingredient_shortage",
+      "firstSeenTick": 216720
+    },
+    "long-handed-inserter": {
+      "maximumObserved": 50,
+      "cap": 50,
+      "pickup": true,
+      "status": "full_output",
+      "firstSeenTick": 6840
+    },
+    "medium-electric-pole": {
+      "maximumObserved": 46,
+      "cap": 50,
+      "pickup": true,
+      "status": "item_ingredient_shortage",
+      "firstSeenTick": 13560
+    },
+    "nuclear-reactor": {
+      "maximumObserved": 3,
+      "cap": 10,
+      "pickup": true,
+      "status": "item_ingredient_shortage",
+      "firstSeenTick": 153720
+    },
+    "offshore-pump": {
+      "maximumObserved": 20,
+      "cap": 20,
+      "pickup": true,
+      "status": "full_output",
+      "firstSeenTick": 3960
+    },
+    "oil-refinery": {
+      "maximumObserved": 10,
+      "cap": 10,
+      "pickup": true,
+      "status": "full_output",
+      "firstSeenTick": 18600
+    },
+    "passive-provider-chest": {
+      "maximumObserved": 50,
+      "cap": 50,
+      "pickup": true,
+      "status": "full_output",
+      "firstSeenTick": 28320
+    },
+    "piercing-rounds-magazine": {
+      "maximumObserved": 100,
+      "cap": 100,
+      "pickup": true,
+      "status": "full_output",
+      "firstSeenTick": 8280
+    },
+    "pipe-to-ground": {
+      "maximumObserved": 50,
+      "cap": 50,
+      "pickup": true,
+      "status": "full_output",
+      "firstSeenTick": 6720
+    },
+    "power-switch": {
+      "maximumObserved": 10,
+      "cap": 10,
+      "pickup": true,
+      "status": "full_output",
+      "firstSeenTick": 19800
+    },
+    "programmable-speaker": {
+      "maximumObserved": 10,
+      "cap": 10,
+      "pickup": true,
+      "status": "full_output",
+      "firstSeenTick": 19560
+    },
+    "pump": {
+      "maximumObserved": 33,
+      "cap": 50,
+      "pickup": true,
+      "status": "item_ingredient_shortage",
+      "firstSeenTick": 12000
+    },
+    "pumpjack": {
+      "maximumObserved": 20,
+      "cap": 20,
+      "pickup": true,
+      "status": "full_output",
+      "firstSeenTick": 14040
+    },
+    "radar": {
+      "maximumObserved": 50,
+      "cap": 50,
+      "pickup": true,
+      "status": "full_output",
+      "firstSeenTick": 10200
+    },
+    "rail": {
+      "maximumObserved": 100,
+      "cap": 100,
+      "pickup": true,
+      "status": "full_output",
+      "firstSeenTick": 11040
+    },
+    "rail-chain-signal": {
+      "maximumObserved": 50,
+      "cap": 50,
+      "pickup": true,
+      "status": "full_output",
+      "firstSeenTick": 5640
+    },
+    "rail-signal": {
+      "maximumObserved": 50,
+      "cap": 50,
+      "pickup": true,
+      "status": "full_output",
+      "firstSeenTick": 4560
+    },
+    "refined-hazard-concrete": {
+      "maximumObserved": 100,
+      "cap": 100,
+      "pickup": true,
+      "status": "full_output",
+      "firstSeenTick": 30840
+    },
+    "repair-pack": {
+      "maximumObserved": 100,
+      "cap": 100,
+      "pickup": true,
+      "status": "full_output",
+      "firstSeenTick": 5160
+    },
+    "requester-chest": {
+      "maximumObserved": 50,
+      "cap": 50,
+      "pickup": true,
+      "status": "full_output",
+      "firstSeenTick": 33840
+    },
+    "roboport": {
+      "maximumObserved": 10,
+      "cap": 10,
+      "pickup": true,
+      "status": "item_ingredient_shortage",
+      "firstSeenTick": 50160
+    },
+    "selector-combinator": {
+      "maximumObserved": 3,
+      "cap": 50,
+      "pickup": true,
+      "status": "item_ingredient_shortage",
+      "firstSeenTick": 122640
+    },
+    "small-electric-pole": {
+      "maximumObserved": 50,
+      "cap": 50,
+      "pickup": true,
+      "status": "full_output",
+      "firstSeenTick": 8760
+    },
+    "small-lamp": {
+      "maximumObserved": 30,
+      "cap": 50,
+      "pickup": true,
+      "status": "item_ingredient_shortage",
+      "firstSeenTick": 16680
+    },
+    "solar-panel": {
+      "maximumObserved": 50,
+      "cap": 50,
+      "pickup": true,
+      "status": "full_output",
+      "firstSeenTick": 12360
+    },
+    "splitter": {
+      "maximumObserved": 1,
+      "cap": 50,
+      "pickup": true,
+      "status": "item_ingredient_shortage",
+      "firstSeenTick": 15480
+    },
+    "steam-engine": {
+      "maximumObserved": 10,
+      "cap": 10,
+      "pickup": true,
+      "status": "full_output",
+      "firstSeenTick": 10320
+    },
+    "steam-turbine": {
+      "maximumObserved": 9,
+      "cap": 10,
+      "pickup": true,
+      "status": "item_ingredient_shortage",
+      "firstSeenTick": 53640
+    },
+    "steel-furnace": {
+      "maximumObserved": 50,
+      "cap": 50,
+      "pickup": true,
+      "status": "full_output",
+      "firstSeenTick": 4440
+    },
+    "stone-furnace": {
+      "maximumObserved": 50,
+      "cap": 50,
+      "pickup": true,
+      "status": "full_output",
+      "firstSeenTick": 2760
+    },
+    "stone-wall": {
+      "maximumObserved": 100,
+      "cap": 100,
+      "pickup": true,
+      "status": "full_output",
+      "firstSeenTick": 1680
+    },
+    "storage-chest": {
+      "maximumObserved": 50,
+      "cap": 50,
+      "pickup": true,
+      "status": "full_output",
+      "firstSeenTick": 45120
+    },
+    "storage-tank": {
+      "maximumObserved": 50,
+      "cap": 50,
+      "pickup": true,
+      "status": "full_output",
+      "firstSeenTick": 15720
+    },
+    "substation": {
+      "maximumObserved": 15,
+      "cap": 50,
+      "pickup": true,
+      "status": "item_ingredient_shortage",
+      "firstSeenTick": 21120
+    },
+    "tank": {
+      "maximumObserved": 1,
+      "cap": 1,
+      "pickup": true,
+      "status": "item_ingredient_shortage",
+      "firstSeenTick": 294720
+    },
+    "train-stop": {
+      "maximumObserved": 10,
+      "cap": 10,
+      "pickup": true,
+      "status": "full_output",
+      "firstSeenTick": 24600
+    },
+    "wooden-chest": {
+      "maximumObserved": 100,
+      "cap": 100,
+      "pickup": true,
+      "status": "full_output",
+      "firstSeenTick": 840
+    },
+    "barrel": {
+      "maximumObserved": 10,
+      "cap": 10,
+      "pickup": false,
+      "status": "full_output",
+      "firstSeenTick": 2280
+    }
+  },
+  "pickupReached": 94,
+  "pickupTotal": 94,
+  "roboportsConnected": true,
+  "overfilled": {},
+  "stockRefill": {
+    "name": "wooden-chest",
+    "target": 50,
+    "removed": 11,
+    "drainedAtTick": 54480,
+    "replenished": true,
+    "refilledAtTick": 64200,
+    "editedTarget": 100,
+    "editedAtTick": 64200,
+    "editedTargetReached": true
+  },
+  "sampleTick": 294720,
+  "minutesInGame": 81.86666666666666,
+  "pass": true,
+  "engineVersion": "2.1.25",
+  "blueprintSha256": "5a8ca565068fcdf5f6ad456c04a9d9e0297506689df2e5fdca4d543645a4c46f"
+}

@@ -1,0 +1,1354 @@
+{
+  "name": "M01 五料超市｜多排钢箱 · 集中补货",
+  "blueprintSha256": "eefc0dfa4ad853f2ac36cf74232da512ecc7a8a64c6f7ab594d96d002d7af645",
+  "planet": "nauvis",
+  "entityCount": 851,
+  "bounds": {
+    "minX": 0,
+    "minY": -10,
+    "maxX": 79,
+    "maxY": 37
+  },
+  "sources": {
+    "version": "2.1.25",
+    "build": 88022,
+    "profile": "space-age",
+    "activeMods": {
+      "base": "2.1.25",
+      "elevated-rails": "2.1.25",
+      "recycler": "2.1.25",
+      "quality": "2.1.25",
+      "space-age": "2.1.25"
+    },
+    "source": "Installed Factorio LuaRecipe, LuaTechnologyPrototype, LuaItemPrototype and LuaEntityPrototype in a fresh isolated headless scenario."
+  },
+  "ports": [
+    {
+      "role": "input",
+      "item": "iron-plate",
+      "itemsPerMinute": 500,
+      "position": {
+        "x": 0.5,
+        "y": -1.5
+      },
+      "direction": 4
+    },
+    {
+      "role": "input",
+      "item": "copper-plate",
+      "itemsPerMinute": 500,
+      "position": {
+        "x": 0.5,
+        "y": -3.5
+      },
+      "direction": 4
+    },
+    {
+      "role": "input",
+      "item": "steel-plate",
+      "itemsPerMinute": 500,
+      "position": {
+        "x": 0.5,
+        "y": -5.5
+      },
+      "direction": 4
+    },
+    {
+      "role": "input",
+      "item": "coal",
+      "itemsPerMinute": 500,
+      "position": {
+        "x": 0.5,
+        "y": -7.5
+      },
+      "direction": 4
+    },
+    {
+      "role": "input",
+      "item": "stone",
+      "itemsPerMinute": 500,
+      "position": {
+        "x": 0.5,
+        "y": -9.5
+      },
+      "direction": 4
+    },
+    {
+      "role": "power",
+      "position": {
+        "x": 5.5,
+        "y": -2.5
+      }
+    }
+  ],
+  "outputs": [
+    {
+      "item": "arithmetic-combinator",
+      "position": {
+        "x": 27.5,
+        "y": -5.5
+      },
+      "stackSize": 50,
+      "defaultStacks": 1,
+      "technologies": [
+        "circuit-network"
+      ],
+      "section": "buildings"
+    },
+    {
+      "item": "assembling-machine-2",
+      "position": {
+        "x": 31.5,
+        "y": -5.5
+      },
+      "stackSize": 50,
+      "defaultStacks": 1,
+      "technologies": [
+        "automation-2"
+      ],
+      "section": "buildings"
+    },
+    {
+      "item": "big-electric-pole",
+      "position": {
+        "x": 35.5,
+        "y": -5.5
+      },
+      "stackSize": 50,
+      "defaultStacks": 1,
+      "technologies": [
+        "electric-energy-distribution-1"
+      ],
+      "section": "buildings"
+    },
+    {
+      "item": "boiler",
+      "position": {
+        "x": 39.5,
+        "y": -5.5
+      },
+      "stackSize": 50,
+      "defaultStacks": 1,
+      "technologies": [
+        "steam-power"
+      ],
+      "section": "buildings"
+    },
+    {
+      "item": "chemical-plant",
+      "position": {
+        "x": 43.5,
+        "y": -5.5
+      },
+      "stackSize": 10,
+      "defaultStacks": 1,
+      "technologies": [
+        "oil-processing"
+      ],
+      "section": "buildings"
+    },
+    {
+      "item": "constant-combinator",
+      "position": {
+        "x": 47.5,
+        "y": -5.5
+      },
+      "stackSize": 50,
+      "defaultStacks": 1,
+      "technologies": [
+        "circuit-network"
+      ],
+      "section": "buildings"
+    },
+    {
+      "item": "decider-combinator",
+      "position": {
+        "x": 51.5,
+        "y": -5.5
+      },
+      "stackSize": 50,
+      "defaultStacks": 1,
+      "technologies": [
+        "circuit-network"
+      ],
+      "section": "buildings"
+    },
+    {
+      "item": "display-panel",
+      "position": {
+        "x": 55.5,
+        "y": -5.5
+      },
+      "stackSize": 10,
+      "defaultStacks": 1,
+      "technologies": [
+        "circuit-network"
+      ],
+      "section": "buildings"
+    },
+    {
+      "item": "electric-mining-drill",
+      "position": {
+        "x": 59.5,
+        "y": -5.5
+      },
+      "stackSize": 50,
+      "defaultStacks": 1,
+      "technologies": [
+        "electric-mining-drill"
+      ],
+      "section": "buildings"
+    },
+    {
+      "item": "fast-inserter",
+      "position": {
+        "x": 63.5,
+        "y": -5.5
+      },
+      "stackSize": 50,
+      "defaultStacks": 1,
+      "technologies": [
+        "fast-inserter"
+      ],
+      "section": "buildings"
+    },
+    {
+      "item": "fast-splitter",
+      "position": {
+        "x": 67.5,
+        "y": -5.5
+      },
+      "stackSize": 50,
+      "defaultStacks": 1,
+      "technologies": [
+        "logistics-2"
+      ],
+      "section": "buildings"
+    },
+    {
+      "item": "fast-transport-belt",
+      "position": {
+        "x": 71.5,
+        "y": -5.5
+      },
+      "stackSize": 100,
+      "defaultStacks": 1,
+      "technologies": [
+        "logistics-2"
+      ],
+      "section": "buildings"
+    },
+    {
+      "item": "fast-underground-belt",
+      "position": {
+        "x": 7.5,
+        "y": 12.5
+      },
+      "stackSize": 50,
+      "defaultStacks": 1,
+      "technologies": [
+        "logistics-2"
+      ],
+      "section": "buildings"
+    },
+    {
+      "item": "flamethrower-turret",
+      "position": {
+        "x": 11.5,
+        "y": 12.5
+      },
+      "stackSize": 50,
+      "defaultStacks": 1,
+      "technologies": [
+        "flamethrower"
+      ],
+      "section": "buildings"
+    },
+    {
+      "item": "gate",
+      "position": {
+        "x": 15.5,
+        "y": 12.5
+      },
+      "stackSize": 50,
+      "defaultStacks": 1,
+      "technologies": [
+        "gate"
+      ],
+      "section": "buildings"
+    },
+    {
+      "item": "gun-turret",
+      "position": {
+        "x": 19.5,
+        "y": 12.5
+      },
+      "stackSize": 50,
+      "defaultStacks": 1,
+      "technologies": [
+        "gun-turret"
+      ],
+      "section": "buildings"
+    },
+    {
+      "item": "heat-exchanger",
+      "position": {
+        "x": 23.5,
+        "y": 12.5
+      },
+      "stackSize": 50,
+      "defaultStacks": 1,
+      "technologies": [
+        "heating-tower",
+        "nuclear-power"
+      ],
+      "section": "buildings"
+    },
+    {
+      "item": "heat-pipe",
+      "position": {
+        "x": 27.5,
+        "y": 12.5
+      },
+      "stackSize": 50,
+      "defaultStacks": 1,
+      "technologies": [
+        "heating-tower",
+        "nuclear-power"
+      ],
+      "section": "buildings"
+    },
+    {
+      "item": "lab",
+      "position": {
+        "x": 31.5,
+        "y": 12.5
+      },
+      "stackSize": 10,
+      "defaultStacks": 1,
+      "technologies": [
+        "electronics"
+      ],
+      "section": "buildings"
+    },
+    {
+      "item": "landfill",
+      "position": {
+        "x": 35.5,
+        "y": 12.5
+      },
+      "stackSize": 100,
+      "defaultStacks": 1,
+      "technologies": [
+        "landfill"
+      ],
+      "section": "buildings"
+    },
+    {
+      "item": "long-handed-inserter",
+      "position": {
+        "x": 39.5,
+        "y": 12.5
+      },
+      "stackSize": 50,
+      "defaultStacks": 1,
+      "technologies": [
+        "automation"
+      ],
+      "section": "buildings"
+    },
+    {
+      "item": "medium-electric-pole",
+      "position": {
+        "x": 43.5,
+        "y": 12.5
+      },
+      "stackSize": 50,
+      "defaultStacks": 1,
+      "technologies": [
+        "electric-energy-distribution-1"
+      ],
+      "section": "buildings"
+    },
+    {
+      "item": "offshore-pump",
+      "position": {
+        "x": 47.5,
+        "y": 12.5
+      },
+      "stackSize": 20,
+      "defaultStacks": 1,
+      "technologies": [
+        "steam-power"
+      ],
+      "section": "buildings"
+    },
+    {
+      "item": "oil-refinery",
+      "position": {
+        "x": 51.5,
+        "y": 12.5
+      },
+      "stackSize": 10,
+      "defaultStacks": 1,
+      "technologies": [
+        "oil-processing"
+      ],
+      "section": "buildings"
+    },
+    {
+      "item": "pipe",
+      "position": {
+        "x": 55.5,
+        "y": 12.5
+      },
+      "stackSize": 100,
+      "defaultStacks": 1,
+      "technologies": [
+        "steam-power"
+      ],
+      "section": "buildings"
+    },
+    {
+      "item": "pipe-to-ground",
+      "position": {
+        "x": 59.5,
+        "y": 12.5
+      },
+      "stackSize": 50,
+      "defaultStacks": 1,
+      "technologies": [
+        "steam-power"
+      ],
+      "section": "buildings"
+    },
+    {
+      "item": "power-switch",
+      "position": {
+        "x": 63.5,
+        "y": 12.5
+      },
+      "stackSize": 10,
+      "defaultStacks": 1,
+      "technologies": [
+        "circuit-network"
+      ],
+      "section": "buildings"
+    },
+    {
+      "item": "programmable-speaker",
+      "position": {
+        "x": 7.5,
+        "y": 20.5
+      },
+      "stackSize": 10,
+      "defaultStacks": 1,
+      "technologies": [
+        "circuit-network"
+      ],
+      "section": "buildings"
+    },
+    {
+      "item": "pump",
+      "position": {
+        "x": 11.5,
+        "y": 20.5
+      },
+      "stackSize": 50,
+      "defaultStacks": 1,
+      "technologies": [
+        "fluid-handling"
+      ],
+      "section": "buildings"
+    },
+    {
+      "item": "pumpjack",
+      "position": {
+        "x": 15.5,
+        "y": 20.5
+      },
+      "stackSize": 20,
+      "defaultStacks": 1,
+      "technologies": [
+        "oil-gathering"
+      ],
+      "section": "buildings"
+    },
+    {
+      "item": "radar",
+      "position": {
+        "x": 19.5,
+        "y": 20.5
+      },
+      "stackSize": 50,
+      "defaultStacks": 1,
+      "technologies": [
+        "radar"
+      ],
+      "section": "buildings"
+    },
+    {
+      "item": "rail",
+      "position": {
+        "x": 23.5,
+        "y": 20.5
+      },
+      "stackSize": 100,
+      "defaultStacks": 1,
+      "technologies": [
+        "railway"
+      ],
+      "section": "buildings"
+    },
+    {
+      "item": "rail-chain-signal",
+      "position": {
+        "x": 27.5,
+        "y": 20.5
+      },
+      "stackSize": 50,
+      "defaultStacks": 1,
+      "technologies": [
+        "automated-rail-transportation"
+      ],
+      "section": "buildings"
+    },
+    {
+      "item": "rail-signal",
+      "position": {
+        "x": 31.5,
+        "y": 20.5
+      },
+      "stackSize": 50,
+      "defaultStacks": 1,
+      "technologies": [
+        "automated-rail-transportation"
+      ],
+      "section": "buildings"
+    },
+    {
+      "item": "small-lamp",
+      "position": {
+        "x": 35.5,
+        "y": 20.5
+      },
+      "stackSize": 50,
+      "defaultStacks": 1,
+      "technologies": [
+        "lamp"
+      ],
+      "section": "buildings"
+    },
+    {
+      "item": "solar-panel",
+      "position": {
+        "x": 39.5,
+        "y": 20.5
+      },
+      "stackSize": 50,
+      "defaultStacks": 1,
+      "technologies": [
+        "solar-energy"
+      ],
+      "section": "buildings"
+    },
+    {
+      "item": "space-platform-foundation",
+      "position": {
+        "x": 43.5,
+        "y": 20.5
+      },
+      "stackSize": 100,
+      "defaultStacks": 1,
+      "technologies": [
+        "rocket-silo"
+      ],
+      "section": "buildings"
+    },
+    {
+      "item": "steam-engine",
+      "position": {
+        "x": 47.5,
+        "y": 20.5
+      },
+      "stackSize": 10,
+      "defaultStacks": 1,
+      "technologies": [
+        "steam-power"
+      ],
+      "section": "buildings"
+    },
+    {
+      "item": "steam-turbine",
+      "position": {
+        "x": 51.5,
+        "y": 20.5
+      },
+      "stackSize": 10,
+      "defaultStacks": 1,
+      "technologies": [
+        "heating-tower",
+        "nuclear-power"
+      ],
+      "section": "buildings"
+    },
+    {
+      "item": "steel-chest",
+      "position": {
+        "x": 55.5,
+        "y": 20.5
+      },
+      "stackSize": 50,
+      "defaultStacks": 1,
+      "technologies": [
+        "steel-processing"
+      ],
+      "section": "buildings"
+    },
+    {
+      "item": "steel-furnace",
+      "position": {
+        "x": 59.5,
+        "y": 20.5
+      },
+      "stackSize": 50,
+      "defaultStacks": 1,
+      "technologies": [
+        "advanced-material-processing"
+      ],
+      "section": "buildings"
+    },
+    {
+      "item": "stone-brick",
+      "position": {
+        "x": 63.5,
+        "y": 19.5
+      },
+      "stackSize": 100,
+      "defaultStacks": 1,
+      "technologies": [],
+      "section": "buildings"
+    },
+    {
+      "item": "stone-wall",
+      "position": {
+        "x": 7.5,
+        "y": 28.5
+      },
+      "stackSize": 100,
+      "defaultStacks": 1,
+      "technologies": [
+        "stone-wall"
+      ],
+      "section": "buildings"
+    },
+    {
+      "item": "storage-tank",
+      "position": {
+        "x": 11.5,
+        "y": 28.5
+      },
+      "stackSize": 50,
+      "defaultStacks": 1,
+      "technologies": [
+        "fluid-handling"
+      ],
+      "section": "buildings"
+    },
+    {
+      "item": "train-stop",
+      "position": {
+        "x": 15.5,
+        "y": 28.5
+      },
+      "stackSize": 10,
+      "defaultStacks": 1,
+      "technologies": [
+        "automated-rail-transportation"
+      ],
+      "section": "buildings"
+    },
+    {
+      "item": "piercing-rounds-magazine",
+      "position": {
+        "x": 19.5,
+        "y": 28.5
+      },
+      "stackSize": 100,
+      "defaultStacks": 1,
+      "technologies": [
+        "military-2"
+      ],
+      "section": "extras"
+    },
+    {
+      "item": "piercing-shotgun-shell",
+      "position": {
+        "x": 23.5,
+        "y": 28.5
+      },
+      "stackSize": 100,
+      "defaultStacks": 1,
+      "technologies": [
+        "military-3"
+      ],
+      "section": "extras"
+    },
+    {
+      "item": "repair-pack",
+      "position": {
+        "x": 27.5,
+        "y": 28.5
+      },
+      "stackSize": 100,
+      "defaultStacks": 1,
+      "technologies": [
+        "repair-pack"
+      ],
+      "section": "extras"
+    },
+    {
+      "item": "flamethrower",
+      "position": {
+        "x": 31.5,
+        "y": 28.5
+      },
+      "stackSize": 5,
+      "defaultStacks": 1,
+      "technologies": [
+        "flamethrower"
+      ],
+      "section": "guns"
+    },
+    {
+      "item": "rocket-launcher",
+      "position": {
+        "x": 35.5,
+        "y": 28.5
+      },
+      "stackSize": 5,
+      "defaultStacks": 1,
+      "technologies": [
+        "rocketry"
+      ],
+      "section": "guns"
+    },
+    {
+      "item": "submachine-gun",
+      "position": {
+        "x": 39.5,
+        "y": 28.5
+      },
+      "stackSize": 5,
+      "defaultStacks": 1,
+      "technologies": [
+        "military"
+      ],
+      "section": "guns"
+    },
+    {
+      "item": "car",
+      "position": {
+        "x": 43.5,
+        "y": 28.5
+      },
+      "stackSize": 1,
+      "defaultStacks": 1,
+      "technologies": [
+        "automobilism"
+      ],
+      "section": "vehicles"
+    },
+    {
+      "item": "cargo-wagon",
+      "position": {
+        "x": 47.5,
+        "y": 28.5
+      },
+      "stackSize": 5,
+      "defaultStacks": 1,
+      "technologies": [
+        "railway"
+      ],
+      "section": "vehicles"
+    },
+    {
+      "item": "fluid-wagon",
+      "position": {
+        "x": 51.5,
+        "y": 28.5
+      },
+      "stackSize": 5,
+      "defaultStacks": 1,
+      "technologies": [
+        "fluid-wagon"
+      ],
+      "section": "vehicles"
+    },
+    {
+      "item": "locomotive",
+      "position": {
+        "x": 55.5,
+        "y": 28.5
+      },
+      "stackSize": 5,
+      "defaultStacks": 1,
+      "technologies": [
+        "railway"
+      ],
+      "section": "vehicles"
+    },
+    {
+      "item": "shotgun",
+      "position": {
+        "x": 59.5,
+        "y": 28.5
+      },
+      "stackSize": 5,
+      "defaultStacks": 1,
+      "technologies": [
+        "military"
+      ],
+      "section": "guns",
+      "manual": true
+    }
+  ],
+  "controls": [
+    {
+      "stackSize": 1,
+      "position": {
+        "x": 7.5,
+        "y": 36.5
+      },
+      "items": [
+        "car"
+      ]
+    },
+    {
+      "stackSize": 5,
+      "position": {
+        "x": 11.5,
+        "y": 36.5
+      },
+      "items": [
+        "flamethrower",
+        "rocket-launcher",
+        "submachine-gun",
+        "cargo-wagon",
+        "fluid-wagon",
+        "locomotive",
+        "shotgun"
+      ]
+    },
+    {
+      "stackSize": 10,
+      "position": {
+        "x": 15.5,
+        "y": 36.5
+      },
+      "items": [
+        "chemical-plant",
+        "display-panel",
+        "lab",
+        "oil-refinery",
+        "power-switch",
+        "programmable-speaker",
+        "steam-engine",
+        "steam-turbine",
+        "train-stop"
+      ]
+    },
+    {
+      "stackSize": 20,
+      "position": {
+        "x": 19.5,
+        "y": 36.5
+      },
+      "items": [
+        "offshore-pump",
+        "pumpjack"
+      ]
+    },
+    {
+      "stackSize": 50,
+      "position": {
+        "x": 23.5,
+        "y": 36.5
+      },
+      "items": [
+        "arithmetic-combinator",
+        "assembling-machine-2",
+        "big-electric-pole",
+        "boiler",
+        "constant-combinator",
+        "decider-combinator",
+        "electric-mining-drill",
+        "fast-inserter",
+        "fast-splitter",
+        "fast-underground-belt",
+        "flamethrower-turret",
+        "gate",
+        "gun-turret",
+        "heat-exchanger",
+        "heat-pipe",
+        "long-handed-inserter",
+        "medium-electric-pole",
+        "pipe-to-ground",
+        "pump",
+        "radar",
+        "rail-chain-signal",
+        "rail-signal",
+        "small-lamp",
+        "solar-panel",
+        "steel-chest",
+        "steel-furnace",
+        "storage-tank"
+      ]
+    },
+    {
+      "stackSize": 100,
+      "position": {
+        "x": 27.5,
+        "y": 36.5
+      },
+      "items": [
+        "fast-transport-belt",
+        "landfill",
+        "pipe",
+        "rail",
+        "space-platform-foundation",
+        "stone-brick",
+        "stone-wall",
+        "piercing-rounds-magazine",
+        "piercing-shotgun-shell",
+        "repair-pack"
+      ]
+    }
+  ],
+  "manualInputs": [
+    {
+      "item": "wood",
+      "perCraft": 5,
+      "feeds": "shotgun",
+      "position": {
+        "x": 62.5,
+        "y": 26.5
+      }
+    }
+  ],
+  "reader": {
+    "x": 4.5,
+    "y": 0.5
+  },
+  "intermediates": [
+    {
+      "item": "iron-stick",
+      "recipe": "iron-stick",
+      "machine": "assembling-machine-2",
+      "seconds": 0.5,
+      "outputCount": 2,
+      "ingredients": [
+        {
+          "name": "iron-plate",
+          "type": "item",
+          "amount": 1
+        }
+      ],
+      "stackSize": 100,
+      "technologies": [
+        "circuit-network",
+        "concrete",
+        "electric-energy-distribution-1",
+        "railway"
+      ],
+      "initiallyEnabled": false,
+      "maxOnBelt": 28
+    },
+    {
+      "item": "copper-cable",
+      "recipe": "copper-cable",
+      "machine": "assembling-machine-2",
+      "seconds": 0.5,
+      "outputCount": 2,
+      "ingredients": [
+        {
+          "name": "copper-plate",
+          "type": "item",
+          "amount": 1
+        }
+      ],
+      "stackSize": 200,
+      "technologies": [
+        "electronics"
+      ],
+      "initiallyEnabled": false,
+      "maxOnBelt": 52
+    },
+    {
+      "item": "firearm-magazine",
+      "recipe": "firearm-magazine",
+      "machine": "assembling-machine-2",
+      "seconds": 1,
+      "outputCount": 1,
+      "ingredients": [
+        {
+          "name": "iron-plate",
+          "type": "item",
+          "amount": 4
+        }
+      ],
+      "stackSize": 100,
+      "technologies": [],
+      "initiallyEnabled": true,
+      "maxOnBelt": 18
+    },
+    {
+      "item": "pipe",
+      "recipe": "pipe",
+      "machine": "assembling-machine-2",
+      "seconds": 0.5,
+      "outputCount": 1,
+      "ingredients": [
+        {
+          "name": "iron-plate",
+          "type": "item",
+          "amount": 1
+        }
+      ],
+      "stackSize": 100,
+      "technologies": [
+        "steam-power"
+      ],
+      "initiallyEnabled": false,
+      "maxOnBelt": 52
+    },
+    {
+      "item": "electronic-circuit",
+      "recipe": "electronic-circuit",
+      "machine": "assembling-machine-2",
+      "seconds": 0.5,
+      "outputCount": 1,
+      "ingredients": [
+        {
+          "name": "iron-plate",
+          "type": "item",
+          "amount": 1
+        },
+        {
+          "name": "copper-cable",
+          "type": "item",
+          "amount": 3
+        }
+      ],
+      "stackSize": 200,
+      "technologies": [
+        "electronics"
+      ],
+      "initiallyEnabled": false,
+      "maxOnBelt": 42
+    },
+    {
+      "item": "iron-gear-wheel",
+      "recipe": "iron-gear-wheel",
+      "machine": "assembling-machine-2",
+      "seconds": 0.5,
+      "outputCount": 1,
+      "ingredients": [
+        {
+          "name": "iron-plate",
+          "type": "item",
+          "amount": 2
+        }
+      ],
+      "stackSize": 100,
+      "technologies": [],
+      "initiallyEnabled": true,
+      "maxOnBelt": 112
+    },
+    {
+      "item": "stone-brick",
+      "recipe": "stone-brick",
+      "machine": "steel-furnace",
+      "seconds": 3.2,
+      "outputCount": 1,
+      "ingredients": [
+        {
+          "name": "stone",
+          "type": "item",
+          "amount": 2
+        }
+      ],
+      "stackSize": 100,
+      "technologies": [],
+      "initiallyEnabled": true,
+      "maxOnBelt": 32
+    },
+    {
+      "item": "assembling-machine-1",
+      "recipe": "assembling-machine-1",
+      "machine": "assembling-machine-2",
+      "seconds": 0.5,
+      "outputCount": 1,
+      "ingredients": [
+        {
+          "name": "iron-plate",
+          "type": "item",
+          "amount": 9
+        },
+        {
+          "name": "iron-gear-wheel",
+          "type": "item",
+          "amount": 5
+        },
+        {
+          "name": "electronic-circuit",
+          "type": "item",
+          "amount": 3
+        }
+      ],
+      "stackSize": 50,
+      "technologies": [
+        "automation"
+      ],
+      "initiallyEnabled": false,
+      "maxOnBelt": 18
+    },
+    {
+      "item": "stone-furnace",
+      "recipe": "stone-furnace",
+      "machine": "assembling-machine-2",
+      "seconds": 0.5,
+      "outputCount": 1,
+      "ingredients": [
+        {
+          "name": "stone",
+          "type": "item",
+          "amount": 5
+        }
+      ],
+      "stackSize": 50,
+      "technologies": [],
+      "initiallyEnabled": true,
+      "maxOnBelt": 18
+    },
+    {
+      "item": "transport-belt",
+      "recipe": "transport-belt",
+      "machine": "assembling-machine-2",
+      "seconds": 0.5,
+      "outputCount": 2,
+      "ingredients": [
+        {
+          "name": "iron-plate",
+          "type": "item",
+          "amount": 1
+        },
+        {
+          "name": "iron-gear-wheel",
+          "type": "item",
+          "amount": 1
+        }
+      ],
+      "stackSize": 100,
+      "technologies": [],
+      "initiallyEnabled": true,
+      "maxOnBelt": 22
+    },
+    {
+      "item": "underground-belt",
+      "recipe": "underground-belt",
+      "machine": "assembling-machine-2",
+      "seconds": 1,
+      "outputCount": 2,
+      "ingredients": [
+        {
+          "name": "iron-plate",
+          "type": "item",
+          "amount": 10
+        },
+        {
+          "name": "transport-belt",
+          "type": "item",
+          "amount": 5
+        }
+      ],
+      "stackSize": 50,
+      "technologies": [
+        "logistics"
+      ],
+      "initiallyEnabled": false,
+      "maxOnBelt": 18
+    },
+    {
+      "item": "engine-unit",
+      "recipe": "engine-unit",
+      "machine": "assembling-machine-2",
+      "seconds": 10,
+      "outputCount": 1,
+      "ingredients": [
+        {
+          "name": "steel-plate",
+          "type": "item",
+          "amount": 1
+        },
+        {
+          "name": "iron-gear-wheel",
+          "type": "item",
+          "amount": 1
+        },
+        {
+          "name": "pipe",
+          "type": "item",
+          "amount": 2
+        }
+      ],
+      "stackSize": 50,
+      "technologies": [
+        "engine"
+      ],
+      "initiallyEnabled": false,
+      "maxOnBelt": 52
+    },
+    {
+      "item": "storage-tank",
+      "recipe": "storage-tank",
+      "machine": "assembling-machine-2",
+      "seconds": 3,
+      "outputCount": 1,
+      "ingredients": [
+        {
+          "name": "iron-plate",
+          "type": "item",
+          "amount": 20
+        },
+        {
+          "name": "steel-plate",
+          "type": "item",
+          "amount": 5
+        }
+      ],
+      "stackSize": 50,
+      "technologies": [
+        "fluid-handling"
+      ],
+      "initiallyEnabled": false,
+      "maxOnBelt": 18
+    },
+    {
+      "item": "stone-wall",
+      "recipe": "stone-wall",
+      "machine": "assembling-machine-2",
+      "seconds": 0.5,
+      "outputCount": 1,
+      "ingredients": [
+        {
+          "name": "stone-brick",
+          "type": "item",
+          "amount": 5
+        }
+      ],
+      "stackSize": 100,
+      "technologies": [
+        "stone-wall"
+      ],
+      "initiallyEnabled": false,
+      "maxOnBelt": 18
+    },
+    {
+      "item": "inserter",
+      "recipe": "inserter",
+      "machine": "assembling-machine-2",
+      "seconds": 0.5,
+      "outputCount": 1,
+      "ingredients": [
+        {
+          "name": "iron-plate",
+          "type": "item",
+          "amount": 1
+        },
+        {
+          "name": "iron-gear-wheel",
+          "type": "item",
+          "amount": 1
+        },
+        {
+          "name": "electronic-circuit",
+          "type": "item",
+          "amount": 1
+        }
+      ],
+      "stackSize": 50,
+      "technologies": [
+        "electronics"
+      ],
+      "initiallyEnabled": false,
+      "maxOnBelt": 18
+    },
+    {
+      "item": "shotgun-shell",
+      "recipe": "shotgun-shell",
+      "machine": "assembling-machine-2",
+      "seconds": 3,
+      "outputCount": 1,
+      "ingredients": [
+        {
+          "name": "iron-plate",
+          "type": "item",
+          "amount": 2
+        },
+        {
+          "name": "copper-plate",
+          "type": "item",
+          "amount": 2
+        }
+      ],
+      "stackSize": 100,
+      "technologies": [
+        "military"
+      ],
+      "initiallyEnabled": false,
+      "maxOnBelt": 18
+    },
+    {
+      "item": "splitter",
+      "recipe": "splitter",
+      "machine": "assembling-machine-2",
+      "seconds": 1,
+      "outputCount": 1,
+      "ingredients": [
+        {
+          "name": "iron-plate",
+          "type": "item",
+          "amount": 5
+        },
+        {
+          "name": "electronic-circuit",
+          "type": "item",
+          "amount": 5
+        },
+        {
+          "name": "transport-belt",
+          "type": "item",
+          "amount": 4
+        }
+      ],
+      "stackSize": 50,
+      "technologies": [
+        "logistics"
+      ],
+      "initiallyEnabled": false,
+      "maxOnBelt": 18
+    }
+  ],
+  "localRestrictions": [
+    {
+      "item": "lightning-rod",
+      "requiredSurfaceProperty": {
+        "name": "magnetic-field",
+        "min": 99,
+        "max": 99
+      }
+    }
+  ],
+  "unavailable": []
+}

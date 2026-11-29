@@ -1,0 +1,92 @@
+{
+  "pass": true,
+  "inputSha256": "12dc50c862eeb153e3501422e39db00d97fa7936a65d6934c6ccf719caf11c9b",
+  "outputSha256": "7338e4e8093ac3fbc030adf4b6e56b86ec11ba13cc5253fa2041d1d320018345",
+  "blueprintSha256": "9b70183e22ed26a4ec59bcf4e8418a9d2ef03702338aa57a15e414a84193b8a8",
+  "campusSha256": "561de82fa327086d28c9379c715797847c93db4a279d47fa421baae40e306bba",
+  "plan": "uranium-ore-1524_-397",
+  "nativeFreeplay": true,
+  "build": {
+    "pass": true,
+    "tick": 17509,
+    "engineVersion": "2.1.25",
+    "positioned": 535,
+    "cleared": {
+      "tree-08": 1,
+      "tree-03": 11,
+      "dead-grey-trunk": 1,
+      "tree-05": 5,
+      "dead-dry-hairy-tree": 2
+    },
+    "clearedDrillObstacles": 3,
+    "foundation": 0,
+    "station": {
+      "y": -355,
+      "x": 1541
+    },
+    "nuclear": {
+      "built": 991,
+      "water": {
+        "y": 117.5,
+        "x": 1373.5
+      },
+      "researched": [
+        "kovarex-enrichment-process",
+        "nuclear-fuel-reprocessing"
+      ],
+      "trains": {
+        "acid": 415,
+        "ore": 424
+      },
+      "acidBatch": 10000,
+      "sulfurBatch": 800,
+      "startupStock": {
+        "uranium235": 40,
+        "uranium238": 30,
+        "fuelCells": 2,
+        "ironPlates": 100,
+        "sulfuricAcidAtSource": 24000
+      }
+    }
+  },
+  "audit": {
+    "pass": true,
+    "tick": 17512,
+    "stop": "铀矿|输出",
+    "position": {
+      "y": -355,
+      "x": 1541
+    },
+    "stationLimit": 2,
+    "automaticExisting": 47,
+    "candidateTrains": [
+      424
+    ],
+    "candidateTrainsWithPath": 1,
+    "outgoingReachable": 126,
+    "outgoingGoals": 126,
+    "receiver": "铀矿|输入",
+    "receiverPositions": [
+      {
+        "y": 41,
+        "x": 1399
+      }
+    ],
+    "sampledTicks": 144000,
+    "nuclear": {
+      "watts": 27402157.30975029,
+      "acidCargoHigh": 10056.164217233658,
+      "acidDestVisits": 2,
+      "oreCargoHigh": 8000,
+      "oreDestVisits": 1,
+      "spentInputHigh": 4,
+      "recoveredBatches": 2,
+      "fuelCrafts": 10,
+      "acidUnloadedHigh": 9737.542900323868,
+      "atOre": false,
+      "atAcid": false,
+      "acidCargoOnArrival": 10006.25068974495,
+      "oreCargoOnArrival": 7952
+    }
+  }
+}

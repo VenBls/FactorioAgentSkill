@@ -23,6 +23,7 @@ export function createBlueprintViewer(railEndPoints) {
     "assembling-machine-1": ["组装机 I", 3, 3, "#829292", "machine"],
     "assembling-machine-3": ["组装机 III", 3, 3, "#baad67", "machine"],
     "electric-furnace": ["电炉", 3, 3, "#c49970", "machine"],
+    "steel-furnace": ["钢炉", 2, 2, "#c49970", "machine"],
     "chemical-plant": ["化工厂", 3, 3, "#a5a575", "machine"],
     "oil-refinery": ["炼油厂", 5, 5, "#a5a575", "machine"],
     "storage-tank": ["储液罐", 3, 3, "#aca5ba", "tank"],

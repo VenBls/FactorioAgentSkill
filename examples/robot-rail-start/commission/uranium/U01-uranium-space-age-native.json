@@ -1,0 +1,71 @@
+{
+  "pass": true,
+  "engineVersion": "2.1.25",
+  "blueprintSha256": "7c78ff1ee8e222b82c842a7a4a3c53ebf3dba8263ba64acef6c02bfa0d24adee",
+  "placedEntities": 251,
+  "powerNetworks": 1,
+  "cells": [
+    {
+      "pass": true,
+      "oreFed": 66251,
+      "oreConsumed": 66220,
+      "rawActiveCentrifuges": 12,
+      "firstKovarexMinute": 106.85,
+      "coldStartOreFed": 64111,
+      "firstRodMinute": 107.59583333333333,
+      "kovarexCrafts": 19,
+      "minCatalystAfterStart": 40,
+      "productRods": 220,
+      "totalProductCrafts": 22,
+      "steadyMinutes": 10,
+      "stableRods": 70,
+      "stableRodsPerMinute": 7,
+      "rawCraftsDuringSteady": 0,
+      "reclaimedU238": 3,
+      "spentRodsFed": 5,
+      "outputBlockedMinutes": 12,
+      "catalystAtResume": 40,
+      "resumedRods": 80,
+      "resumedCrafts": 4,
+      "status": {
+        "cycle": "full_output",
+        "assembler": "item_ingredient_shortage",
+        "seed": [
+          {
+            "name": "uranium-235",
+            "quality": "normal",
+            "count": 40
+          }
+        ],
+        "reserve": [
+          {
+            "name": "uranium-238",
+            "quality": "normal",
+            "count": 617
+          }
+        ],
+        "cycleInput": [
+          {
+            "name": "uranium-238",
+            "quality": "normal",
+            "count": 10
+          }
+        ],
+        "assemblerInput": [
+          {
+            "name": "iron-plate",
+            "quality": "normal",
+            "count": 20
+          },
+          {
+            "name": "uranium-238",
+            "quality": "normal",
+            "count": 38
+          }
+        ]
+      }
+    }
+  ],
+  "isotopeStockInjected": 0,
+  "excessU238OutletDrained": false
+}

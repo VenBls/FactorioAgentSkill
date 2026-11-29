@@ -1,0 +1,36 @@
+{
+  "layout": "2x2 two-axis repeat",
+  "warmupGameMinutes": 9,
+  "sampledGameMinutes": 10,
+  "reactors": [
+    {
+      "powerMW": 39.999999143377934,
+      "spentDelivered": 3,
+      "fuelSuppliedToBelt": 35,
+      "reactorTemperature": 513.1816108144787
+    },
+    {
+      "powerMW": 39.999999143377934,
+      "spentDelivered": 3,
+      "fuelSuppliedToBelt": 35,
+      "reactorTemperature": 513.1816108144787
+    },
+    {
+      "powerMW": 39.999999143377934,
+      "spentDelivered": 3,
+      "fuelSuppliedToBelt": 35,
+      "reactorTemperature": 513.1816108144787
+    },
+    {
+      "powerMW": 39.999999143377934,
+      "spentDelivered": 3,
+      "fuelSuppliedToBelt": 35,
+      "reactorTemperature": 513.1816108144787
+    }
+  ],
+  "electricalNetworks": 4,
+  "context": "Separate declared water inputs and output inventories for each copy. Belt-loaded fuel. The external test supply ends after 10 seconds and is replaced by a 60 MW demand per module.",
+  "pass": true,
+  "engineVersion": "2.1.25",
+  "blueprintSha256": "58edc35cc07e6cc9eb5cb230b90fc21b9b9315276ebbc47b30fb32388c551fad"
+}

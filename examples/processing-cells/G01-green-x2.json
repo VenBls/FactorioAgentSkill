@@ -1,0 +1,103 @@
+{
+  "label": "G01 绿板生产单元 · 南北双联",
+  "blueprintSha256": "1a92b4a75cf0f5a07f3d27da08ff020eacc2613d55f43a778dfee5dd7150689e",
+  "entityCount": 144,
+  "width": 22,
+  "height": 19,
+  "pitch": {
+    "x": 26,
+    "y": 10
+  },
+  "cells": [
+    {
+      "id": "A",
+      "ports": [
+        {
+          "name": "copper",
+          "role": "input",
+          "item": "copper-plate",
+          "position": {
+            "x": 0.5,
+            "y": 0.5
+          },
+          "direction": 4,
+          "itemsPerMinute": 270
+        },
+        {
+          "name": "iron",
+          "role": "input",
+          "item": "iron-plate",
+          "position": {
+            "x": 0.5,
+            "y": 4.5
+          },
+          "direction": 4,
+          "itemsPerMinute": 180
+        },
+        {
+          "name": "output",
+          "role": "output",
+          "item": "electronic-circuit",
+          "position": {
+            "x": 0.5,
+            "y": 8.5
+          },
+          "direction": 12,
+          "itemsPerMinute": 180
+        },
+        {
+          "role": "power",
+          "position": {
+            "x": 1.5,
+            "y": 6.5
+          }
+        }
+      ]
+    },
+    {
+      "id": "B",
+      "ports": [
+        {
+          "name": "copper",
+          "role": "input",
+          "item": "copper-plate",
+          "position": {
+            "x": 0.5,
+            "y": 10.5
+          },
+          "direction": 4,
+          "itemsPerMinute": 270
+        },
+        {
+          "name": "iron",
+          "role": "input",
+          "item": "iron-plate",
+          "position": {
+            "x": 0.5,
+            "y": 14.5
+          },
+          "direction": 4,
+          "itemsPerMinute": 180
+        },
+        {
+          "name": "output",
+          "role": "output",
+          "item": "electronic-circuit",
+          "position": {
+            "x": 0.5,
+            "y": 18.5
+          },
+          "direction": 12,
+          "itemsPerMinute": 180
+        },
+        {
+          "role": "power",
+          "position": {
+            "x": 1.5,
+            "y": 16.5
+          }
+        }
+      ]
+    }
+  ]
+}

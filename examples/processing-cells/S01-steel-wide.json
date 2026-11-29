@@ -1,0 +1,105 @@
+{
+  "label": "S01 钢炉精炼 · 钢板 · 东西双联",
+  "blueprintSha256": "44c56e7ab2c357725f848a98bd8043150cda7cf4d442520917aa87c3ab186526",
+  "entityCount": 206,
+  "width": 44,
+  "height": 11,
+  "pitch": {
+    "x": 24,
+    "y": 12
+  },
+  "cells": [
+    {
+      "id": "A",
+      "ports": [
+        {
+          "name": "raw",
+          "role": "input",
+          "item": "iron-plate",
+          "position": {
+            "x": 0.5,
+            "y": 4.5
+          },
+          "direction": 4,
+          "itemsPerMinute": 450
+        },
+        {
+          "name": "fuel",
+          "role": "input",
+          "item": "coal",
+          "position": {
+            "x": 0.5,
+            "y": 6.5
+          },
+          "direction": 4,
+          "itemsPerMinute": 16.2,
+          "supplyPerMinute": 60
+        },
+        {
+          "name": "output",
+          "role": "output",
+          "item": "steel-plate",
+          "position": {
+            "x": 19.5,
+            "y": 5.5
+          },
+          "direction": 4,
+          "itemsPerMinute": 90
+        },
+        {
+          "role": "power",
+          "position": {
+            "x": 0.5,
+            "y": 2.5
+          }
+        }
+      ]
+    },
+    {
+      "id": "B",
+      "ports": [
+        {
+          "name": "raw",
+          "role": "input",
+          "item": "iron-plate",
+          "position": {
+            "x": 24.5,
+            "y": 4.5
+          },
+          "direction": 4,
+          "itemsPerMinute": 450
+        },
+        {
+          "name": "fuel",
+          "role": "input",
+          "item": "coal",
+          "position": {
+            "x": 24.5,
+            "y": 6.5
+          },
+          "direction": 4,
+          "itemsPerMinute": 16.2,
+          "supplyPerMinute": 60
+        },
+        {
+          "name": "output",
+          "role": "output",
+          "item": "steel-plate",
+          "position": {
+            "x": 43.5,
+            "y": 5.5
+          },
+          "direction": 4,
+          "itemsPerMinute": 90
+        },
+        {
+          "role": "power",
+          "position": {
+            "x": 24.5,
+            "y": 2.5
+          }
+        }
+      ]
+    }
+  ]
+}

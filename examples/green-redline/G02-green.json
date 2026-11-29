@@ -1,0 +1,55 @@
+{
+  "label": "G02 紧凑绿板 · 吃满铜板红带",
+  "blueprintSha256": "9c0ca1d79121f712c39f73db974bc4799ee15f292cb94a52a1c06632663a4a8d",
+  "entityCount": 497,
+  "width": 46,
+  "height": 28,
+  "pitch": {
+    "x": 50,
+    "y": 28
+  },
+  "cells": [
+    {
+      "id": "A",
+      "ports": [
+        {
+          "role": "input",
+          "item": "copper-plate",
+          "direction": 4,
+          "itemsPerMinute": 1800,
+          "position": {
+            "x": 0.5,
+            "y": 12.5
+          }
+        },
+        {
+          "role": "input",
+          "item": "iron-plate",
+          "direction": 4,
+          "itemsPerMinute": 1200,
+          "position": {
+            "x": 0.5,
+            "y": 14.5
+          }
+        },
+        {
+          "role": "output",
+          "item": "electronic-circuit",
+          "direction": 4,
+          "itemsPerMinute": 1200,
+          "position": {
+            "x": 45.5,
+            "y": 13.5
+          }
+        },
+        {
+          "role": "power",
+          "position": {
+            "x": 3.5,
+            "y": 6.5
+          }
+        }
+      ]
+    }
+  ]
+}

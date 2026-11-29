@@ -1,0 +1,295 @@
+{
+  "targetPerGameMinute": 1800,
+  "trainTests": {
+    "raw": {
+      "station": "原料入料",
+      "trackY": 0,
+      "arrivalTick": 630,
+      "cargoWagons": [
+        {
+          "unit": 3240,
+          "x": 33,
+          "linkedInserters": 6
+        },
+        {
+          "unit": 3241,
+          "x": 26,
+          "linkedInserters": 6
+        },
+        {
+          "unit": 3242,
+          "x": 19,
+          "linkedInserters": 6
+        },
+        {
+          "unit": 3243,
+          "x": 12,
+          "linkedInserters": 6
+        }
+      ],
+      "locomotives": 1,
+      "reachedExternalExitTick": 49110
+    },
+    "fuel": {
+      "station": "燃料入料",
+      "trackY": 16,
+      "arrivalTick": 960,
+      "cargoWagons": [
+        {
+          "unit": 3245,
+          "x": 33,
+          "linkedInserters": 6
+        },
+        {
+          "unit": 3246,
+          "x": 26,
+          "linkedInserters": 6
+        },
+        {
+          "unit": 3247,
+          "x": 19,
+          "linkedInserters": 6
+        },
+        {
+          "unit": 3248,
+          "x": 12,
+          "linkedInserters": 6
+        }
+      ],
+      "locomotives": 1,
+      "reachedExternalExitTick": 49800
+    },
+    "product": {
+      "station": "精练出料",
+      "trackY": 32,
+      "arrivalTick": 1650,
+      "cargoWagons": [
+        {
+          "unit": 3260,
+          "x": 33,
+          "linkedInserters": 6
+        },
+        {
+          "unit": 3261,
+          "x": 26,
+          "linkedInserters": 6
+        },
+        {
+          "unit": 3262,
+          "x": 19,
+          "linkedInserters": 6
+        },
+        {
+          "unit": 3263,
+          "x": 12,
+          "linkedInserters": 6
+        }
+      ],
+      "locomotives": 1,
+      "reachedExternalExitTick": 50490
+    }
+  },
+  "fixture": "External eastbound approaches, three 1+4 trains, periodic inbound wagon refill and outbound wagon counting, isolated power",
+  "enabledRecipes": [
+    "iron-plate"
+  ],
+  "placedEntities": 1558,
+  "blueprintEntities": 1558,
+  "blueprintRelativeOriginInWorld": {
+    "x": -12,
+    "y": -23
+  },
+  "poweredNetworks": 1,
+  "equipment": {
+    "assembling-machine": 0,
+    "inserter": 240,
+    "logistic-robot": 0,
+    "logistic-container": 0,
+    "roboport": 0,
+    "furnace": 48
+  },
+  "inserterCapacityBonus": 0,
+  "interfacesVerified": true,
+  "mainlineFixtureAttachment": {
+    "entry": -125,
+    "exit": 147,
+    "trackY": -20
+  },
+  "concurrentInboundMovement": true,
+  "simultaneousDockedTrains": 3,
+  "warmupGameMinutes": 8,
+  "chestsAtMeasurementStart": {
+    "raw": {
+      "count": 14848,
+      "occupiedChests": 12,
+      "chests": 24,
+      "slotsPerChest": 32
+    },
+    "fuel": {
+      "count": 27034,
+      "occupiedChests": 24,
+      "chests": 24,
+      "slotsPerChest": 32
+    },
+    "product": {
+      "count": 2,
+      "occupiedChests": 2,
+      "chests": 24,
+      "slotsPerChest": 32
+    }
+  },
+  "measurement": {
+    "rawUnloaded": 13352,
+    "fuelUnloaded": 11119,
+    "productLoaded": 9000,
+    "minuteCounts": [
+      1800,
+      1800,
+      1800,
+      1800,
+      1800
+    ],
+    "wagonCargo": {
+      "raw": [
+        2176,
+        4500,
+        2176,
+        4500
+      ],
+      "fuel": [
+        2260,
+        3408,
+        2260,
+        3191
+      ],
+      "product": [
+        2250,
+        2250,
+        2250,
+        2250
+      ]
+    },
+    "gameMinutes": 5,
+    "productPerGameMinute": 1800,
+    "rawPerGameMinute": 2670.4,
+    "fuelPerGameMinute": 2223.8,
+    "furnaces": {
+      "iron-plate": {
+        "furnaces": 48,
+        "craftsFinished": 22387,
+        "statuses": {
+          "working": 48
+        }
+      }
+    },
+    "stationBeltInserters": {
+      "raw": {
+        "working/iron-chest/fast-transport-belt": 12,
+        "waiting_for_space_in_destination/iron-chest/fast-transport-belt": 12
+      },
+      "fuel": {
+        "waiting_for_space_in_destination/iron-chest/fast-transport-belt": 23,
+        "working/iron-chest/fast-transport-belt": 1
+      },
+      "product": {
+        "waiting_for_source_items/fast-transport-belt/iron-chest": 12,
+        "working/fast-transport-belt/iron-chest": 12
+      }
+    },
+    "chests": {
+      "raw": {
+        "count": 19200,
+        "occupiedChests": 12,
+        "chests": 24,
+        "slotsPerChest": 32
+      },
+      "fuel": {
+        "count": 37840,
+        "occupiedChests": 24,
+        "chests": 24,
+        "slotsPerChest": 32
+      },
+      "product": {
+        "count": 2,
+        "occupiedChests": 2,
+        "chests": 24,
+        "slotsPerChest": 32
+      }
+    },
+    "itemsTakenFromInputChests": {
+      "raw": 9000,
+      "fuel": 313
+    }
+  },
+  "reserve": {
+    "start": {
+      "raw": {
+        "count": 18252,
+        "occupiedChests": 12,
+        "chests": 24,
+        "slotsPerChest": 32
+      },
+      "fuel": {
+        "count": 37825,
+        "occupiedChests": 24,
+        "chests": 24,
+        "slotsPerChest": 32
+      },
+      "product": {
+        "count": 348,
+        "occupiedChests": 13,
+        "chests": 24,
+        "slotsPerChest": 32
+      }
+    },
+    "gameMinutes": 2,
+    "stationTrains": 0,
+    "finish": {
+      "raw": {
+        "count": 14652,
+        "occupiedChests": 12,
+        "chests": 24,
+        "slotsPerChest": 32
+      },
+      "fuel": {
+        "count": 37682,
+        "occupiedChests": 24,
+        "chests": 24,
+        "slotsPerChest": 32
+      },
+      "product": {
+        "count": 3948,
+        "occupiedChests": 13,
+        "chests": 24,
+        "slotsPerChest": 32
+      }
+    },
+    "productChestIncrease": 3600,
+    "rawChestDecrease": 3600,
+    "fuelChestDecrease": 143,
+    "productPerGameMinute": 1800,
+    "furnaces": {
+      "iron-plate": {
+        "furnaces": 48,
+        "craftsFinished": 27002,
+        "statuses": {
+          "working": 48
+        }
+      }
+    }
+  },
+  "allWagonsConnectedBySixInserters": true,
+  "throughputTargetMet": true,
+  "reserveContinuedProduction": true,
+  "pass": true,
+  "engineVersion": "2.1.25",
+  "activeMods": {
+    "base": "2.1.25",
+    "elevated-rails": "2.1.25",
+    "recycler": "2.1.25",
+    "quality": "2.1.25",
+    "space-age": "2.1.25"
+  },
+  "stage": "complete",
+  "blueprintSha256": "e88955b2168a99b79d0bb763e06275b0b6468b64570f841bf079242e964382d2"
+}

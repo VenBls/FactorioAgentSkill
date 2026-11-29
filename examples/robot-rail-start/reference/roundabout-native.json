@@ -1,0 +1,879 @@
+{
+  "routes": [
+    {
+      "from": "north",
+      "incomingLane": 1,
+      "to": "north",
+      "outgoingLane": 1,
+      "turn": "u-turn",
+      "ticks": 1140,
+      "carriages": 5
+    },
+    {
+      "from": "north",
+      "incomingLane": 1,
+      "to": "north",
+      "outgoingLane": 2,
+      "turn": "u-turn",
+      "ticks": 1120,
+      "carriages": 5
+    },
+    {
+      "from": "north",
+      "incomingLane": 1,
+      "to": "east",
+      "outgoingLane": 1,
+      "turn": "left",
+      "ticks": 1010,
+      "carriages": 5
+    },
+    {
+      "from": "north",
+      "incomingLane": 1,
+      "to": "east",
+      "outgoingLane": 2,
+      "turn": "left",
+      "ticks": 990,
+      "carriages": 5
+    },
+    {
+      "from": "north",
+      "incomingLane": 1,
+      "to": "south",
+      "outgoingLane": 1,
+      "turn": "straight",
+      "ticks": 860,
+      "carriages": 5
+    },
+    {
+      "from": "north",
+      "incomingLane": 1,
+      "to": "south",
+      "outgoingLane": 2,
+      "turn": "straight",
+      "ticks": 840,
+      "carriages": 5
+    },
+    {
+      "from": "north",
+      "incomingLane": 1,
+      "to": "west",
+      "outgoingLane": 1,
+      "turn": "right",
+      "ticks": 690,
+      "carriages": 5
+    },
+    {
+      "from": "north",
+      "incomingLane": 1,
+      "to": "west",
+      "outgoingLane": 2,
+      "turn": "right",
+      "ticks": 670,
+      "carriages": 5
+    },
+    {
+      "from": "north",
+      "incomingLane": 2,
+      "to": "north",
+      "outgoingLane": 1,
+      "turn": "u-turn",
+      "ticks": 1160,
+      "carriages": 5
+    },
+    {
+      "from": "north",
+      "incomingLane": 2,
+      "to": "north",
+      "outgoingLane": 2,
+      "turn": "u-turn",
+      "ticks": 1140,
+      "carriages": 5
+    },
+    {
+      "from": "north",
+      "incomingLane": 2,
+      "to": "east",
+      "outgoingLane": 1,
+      "turn": "left",
+      "ticks": 1020,
+      "carriages": 5
+    },
+    {
+      "from": "north",
+      "incomingLane": 2,
+      "to": "east",
+      "outgoingLane": 2,
+      "turn": "left",
+      "ticks": 1010,
+      "carriages": 5
+    },
+    {
+      "from": "north",
+      "incomingLane": 2,
+      "to": "south",
+      "outgoingLane": 1,
+      "turn": "straight",
+      "ticks": 880,
+      "carriages": 5
+    },
+    {
+      "from": "north",
+      "incomingLane": 2,
+      "to": "south",
+      "outgoingLane": 2,
+      "turn": "straight",
+      "ticks": 860,
+      "carriages": 5
+    },
+    {
+      "from": "north",
+      "incomingLane": 2,
+      "to": "west",
+      "outgoingLane": 1,
+      "turn": "right",
+      "ticks": 720,
+      "carriages": 5
+    },
+    {
+      "from": "north",
+      "incomingLane": 2,
+      "to": "west",
+      "outgoingLane": 2,
+      "turn": "right",
+      "ticks": 690,
+      "carriages": 5
+    },
+    {
+      "from": "east",
+      "incomingLane": 1,
+      "to": "north",
+      "outgoingLane": 1,
+      "turn": "right",
+      "ticks": 690,
+      "carriages": 5
+    },
+    {
+      "from": "east",
+      "incomingLane": 1,
+      "to": "north",
+      "outgoingLane": 2,
+      "turn": "right",
+      "ticks": 670,
+      "carriages": 5
+    },
+    {
+      "from": "east",
+      "incomingLane": 1,
+      "to": "east",
+      "outgoingLane": 1,
+      "turn": "u-turn",
+      "ticks": 1140,
+      "carriages": 5
+    },
+    {
+      "from": "east",
+      "incomingLane": 1,
+      "to": "east",
+      "outgoingLane": 2,
+      "turn": "u-turn",
+      "ticks": 1120,
+      "carriages": 5
+    },
+    {
+      "from": "east",
+      "incomingLane": 1,
+      "to": "south",
+      "outgoingLane": 1,
+      "turn": "left",
+      "ticks": 1010,
+      "carriages": 5
+    },
+    {
+      "from": "east",
+      "incomingLane": 1,
+      "to": "south",
+      "outgoingLane": 2,
+      "turn": "left",
+      "ticks": 990,
+      "carriages": 5
+    },
+    {
+      "from": "east",
+      "incomingLane": 1,
+      "to": "west",
+      "outgoingLane": 1,
+      "turn": "straight",
+      "ticks": 860,
+      "carriages": 5
+    },
+    {
+      "from": "east",
+      "incomingLane": 1,
+      "to": "west",
+      "outgoingLane": 2,
+      "turn": "straight",
+      "ticks": 840,
+      "carriages": 5
+    },
+    {
+      "from": "east",
+      "incomingLane": 2,
+      "to": "north",
+      "outgoingLane": 1,
+      "turn": "right",
+      "ticks": 720,
+      "carriages": 5
+    },
+    {
+      "from": "east",
+      "incomingLane": 2,
+      "to": "north",
+      "outgoingLane": 2,
+      "turn": "right",
+      "ticks": 690,
+      "carriages": 5
+    },
+    {
+      "from": "east",
+      "incomingLane": 2,
+      "to": "east",
+      "outgoingLane": 1,
+      "turn": "u-turn",
+      "ticks": 1160,
+      "carriages": 5
+    },
+    {
+      "from": "east",
+      "incomingLane": 2,
+      "to": "east",
+      "outgoingLane": 2,
+      "turn": "u-turn",
+      "ticks": 1140,
+      "carriages": 5
+    },
+    {
+      "from": "east",
+      "incomingLane": 2,
+      "to": "south",
+      "outgoingLane": 1,
+      "turn": "left",
+      "ticks": 1020,
+      "carriages": 5
+    },
+    {
+      "from": "east",
+      "incomingLane": 2,
+      "to": "south",
+      "outgoingLane": 2,
+      "turn": "left",
+      "ticks": 1010,
+      "carriages": 5
+    },
+    {
+      "from": "east",
+      "incomingLane": 2,
+      "to": "west",
+      "outgoingLane": 1,
+      "turn": "straight",
+      "ticks": 880,
+      "carriages": 5
+    },
+    {
+      "from": "east",
+      "incomingLane": 2,
+      "to": "west",
+      "outgoingLane": 2,
+      "turn": "straight",
+      "ticks": 860,
+      "carriages": 5
+    },
+    {
+      "from": "south",
+      "incomingLane": 1,
+      "to": "north",
+      "outgoingLane": 1,
+      "turn": "straight",
+      "ticks": 860,
+      "carriages": 5
+    },
+    {
+      "from": "south",
+      "incomingLane": 1,
+      "to": "north",
+      "outgoingLane": 2,
+      "turn": "straight",
+      "ticks": 840,
+      "carriages": 5
+    },
+    {
+      "from": "south",
+      "incomingLane": 1,
+      "to": "east",
+      "outgoingLane": 1,
+      "turn": "right",
+      "ticks": 690,
+      "carriages": 5
+    },
+    {
+      "from": "south",
+      "incomingLane": 1,
+      "to": "east",
+      "outgoingLane": 2,
+      "turn": "right",
+      "ticks": 670,
+      "carriages": 5
+    },
+    {
+      "from": "south",
+      "incomingLane": 1,
+      "to": "south",
+      "outgoingLane": 1,
+      "turn": "u-turn",
+      "ticks": 1140,
+      "carriages": 5
+    },
+    {
+      "from": "south",
+      "incomingLane": 1,
+      "to": "south",
+      "outgoingLane": 2,
+      "turn": "u-turn",
+      "ticks": 1120,
+      "carriages": 5
+    },
+    {
+      "from": "south",
+      "incomingLane": 1,
+      "to": "west",
+      "outgoingLane": 1,
+      "turn": "left",
+      "ticks": 1010,
+      "carriages": 5
+    },
+    {
+      "from": "south",
+      "incomingLane": 1,
+      "to": "west",
+      "outgoingLane": 2,
+      "turn": "left",
+      "ticks": 990,
+      "carriages": 5
+    },
+    {
+      "from": "south",
+      "incomingLane": 2,
+      "to": "north",
+      "outgoingLane": 1,
+      "turn": "straight",
+      "ticks": 880,
+      "carriages": 5
+    },
+    {
+      "from": "south",
+      "incomingLane": 2,
+      "to": "north",
+      "outgoingLane": 2,
+      "turn": "straight",
+      "ticks": 860,
+      "carriages": 5
+    },
+    {
+      "from": "south",
+      "incomingLane": 2,
+      "to": "east",
+      "outgoingLane": 1,
+      "turn": "right",
+      "ticks": 720,
+      "carriages": 5
+    },
+    {
+      "from": "south",
+      "incomingLane": 2,
+      "to": "east",
+      "outgoingLane": 2,
+      "turn": "right",
+      "ticks": 690,
+      "carriages": 5
+    },
+    {
+      "from": "south",
+      "incomingLane": 2,
+      "to": "south",
+      "outgoingLane": 1,
+      "turn": "u-turn",
+      "ticks": 1160,
+      "carriages": 5
+    },
+    {
+      "from": "south",
+      "incomingLane": 2,
+      "to": "south",
+      "outgoingLane": 2,
+      "turn": "u-turn",
+      "ticks": 1140,
+      "carriages": 5
+    },
+    {
+      "from": "south",
+      "incomingLane": 2,
+      "to": "west",
+      "outgoingLane": 1,
+      "turn": "left",
+      "ticks": 1020,
+      "carriages": 5
+    },
+    {
+      "from": "south",
+      "incomingLane": 2,
+      "to": "west",
+      "outgoingLane": 2,
+      "turn": "left",
+      "ticks": 1010,
+      "carriages": 5
+    },
+    {
+      "from": "west",
+      "incomingLane": 1,
+      "to": "north",
+      "outgoingLane": 1,
+      "turn": "left",
+      "ticks": 1010,
+      "carriages": 5
+    },
+    {
+      "from": "west",
+      "incomingLane": 1,
+      "to": "north",
+      "outgoingLane": 2,
+      "turn": "left",
+      "ticks": 990,
+      "carriages": 5
+    },
+    {
+      "from": "west",
+      "incomingLane": 1,
+      "to": "east",
+      "outgoingLane": 1,
+      "turn": "straight",
+      "ticks": 860,
+      "carriages": 5
+    },
+    {
+      "from": "west",
+      "incomingLane": 1,
+      "to": "east",
+      "outgoingLane": 2,
+      "turn": "straight",
+      "ticks": 840,
+      "carriages": 5
+    },
+    {
+      "from": "west",
+      "incomingLane": 1,
+      "to": "south",
+      "outgoingLane": 1,
+      "turn": "right",
+      "ticks": 690,
+      "carriages": 5
+    },
+    {
+      "from": "west",
+      "incomingLane": 1,
+      "to": "south",
+      "outgoingLane": 2,
+      "turn": "right",
+      "ticks": 670,
+      "carriages": 5
+    },
+    {
+      "from": "west",
+      "incomingLane": 1,
+      "to": "west",
+      "outgoingLane": 1,
+      "turn": "u-turn",
+      "ticks": 1140,
+      "carriages": 5
+    },
+    {
+      "from": "west",
+      "incomingLane": 1,
+      "to": "west",
+      "outgoingLane": 2,
+      "turn": "u-turn",
+      "ticks": 1120,
+      "carriages": 5
+    },
+    {
+      "from": "west",
+      "incomingLane": 2,
+      "to": "north",
+      "outgoingLane": 1,
+      "turn": "left",
+      "ticks": 1020,
+      "carriages": 5
+    },
+    {
+      "from": "west",
+      "incomingLane": 2,
+      "to": "north",
+      "outgoingLane": 2,
+      "turn": "left",
+      "ticks": 1010,
+      "carriages": 5
+    },
+    {
+      "from": "west",
+      "incomingLane": 2,
+      "to": "east",
+      "outgoingLane": 1,
+      "turn": "straight",
+      "ticks": 880,
+      "carriages": 5
+    },
+    {
+      "from": "west",
+      "incomingLane": 2,
+      "to": "east",
+      "outgoingLane": 2,
+      "turn": "straight",
+      "ticks": 860,
+      "carriages": 5
+    },
+    {
+      "from": "west",
+      "incomingLane": 2,
+      "to": "south",
+      "outgoingLane": 1,
+      "turn": "right",
+      "ticks": 720,
+      "carriages": 5
+    },
+    {
+      "from": "west",
+      "incomingLane": 2,
+      "to": "south",
+      "outgoingLane": 2,
+      "turn": "right",
+      "ticks": 690,
+      "carriages": 5
+    },
+    {
+      "from": "west",
+      "incomingLane": 2,
+      "to": "west",
+      "outgoingLane": 1,
+      "turn": "u-turn",
+      "ticks": 1160,
+      "carriages": 5
+    },
+    {
+      "from": "west",
+      "incomingLane": 2,
+      "to": "west",
+      "outgoingLane": 2,
+      "turn": "u-turn",
+      "ticks": 1140,
+      "carriages": 5
+    }
+  ],
+  "signals": [
+    {
+      "name": "rail-chain-signal",
+      "position": {
+        "x": -6.5,
+        "y": -65.5
+      },
+      "direction": 0,
+      "connectedRails": 1
+    },
+    {
+      "name": "rail-signal",
+      "position": {
+        "x": 8.5,
+        "y": -65.5
+      },
+      "direction": 8,
+      "connectedRails": 1
+    },
+    {
+      "name": "rail-chain-signal",
+      "position": {
+        "x": -18.5,
+        "y": -65.5
+      },
+      "direction": 0,
+      "connectedRails": 1
+    },
+    {
+      "name": "rail-signal",
+      "position": {
+        "x": 20.5,
+        "y": -65.5
+      },
+      "direction": 8,
+      "connectedRails": 1
+    },
+    {
+      "name": "rail-chain-signal",
+      "position": {
+        "x": 67.5,
+        "y": -6.5
+      },
+      "direction": 4,
+      "connectedRails": 1
+    },
+    {
+      "name": "rail-signal",
+      "position": {
+        "x": 67.5,
+        "y": 8.5
+      },
+      "direction": 12,
+      "connectedRails": 1
+    },
+    {
+      "name": "rail-chain-signal",
+      "position": {
+        "x": 67.5,
+        "y": -18.5
+      },
+      "direction": 4,
+      "connectedRails": 1
+    },
+    {
+      "name": "rail-signal",
+      "position": {
+        "x": 67.5,
+        "y": 20.5
+      },
+      "direction": 12,
+      "connectedRails": 1
+    },
+    {
+      "name": "rail-chain-signal",
+      "position": {
+        "x": 8.5,
+        "y": 67.5
+      },
+      "direction": 8,
+      "connectedRails": 1
+    },
+    {
+      "name": "rail-signal",
+      "position": {
+        "x": -6.5,
+        "y": 67.5
+      },
+      "direction": 0,
+      "connectedRails": 1
+    },
+    {
+      "name": "rail-chain-signal",
+      "position": {
+        "x": 20.5,
+        "y": 67.5
+      },
+      "direction": 8,
+      "connectedRails": 1
+    },
+    {
+      "name": "rail-signal",
+      "position": {
+        "x": -18.5,
+        "y": 67.5
+      },
+      "direction": 0,
+      "connectedRails": 1
+    },
+    {
+      "name": "rail-chain-signal",
+      "position": {
+        "x": -65.5,
+        "y": 8.5
+      },
+      "direction": 12,
+      "connectedRails": 1
+    },
+    {
+      "name": "rail-signal",
+      "position": {
+        "x": -65.5,
+        "y": -6.5
+      },
+      "direction": 4,
+      "connectedRails": 1
+    },
+    {
+      "name": "rail-chain-signal",
+      "position": {
+        "x": -65.5,
+        "y": 20.5
+      },
+      "direction": 12,
+      "connectedRails": 1
+    },
+    {
+      "name": "rail-signal",
+      "position": {
+        "x": -65.5,
+        "y": -18.5
+      },
+      "direction": 4,
+      "connectedRails": 1
+    }
+  ],
+  "routesExpected": 64,
+  "routesPassed": 64,
+  "placed": 1092,
+  "pass": true,
+  "blueprintSha256": "d9c449077c2019996501ee97971dc98071eb599fca49214194a92ac8c39f8e67",
+  "engineVersion": "2.1.25",
+  "ports": {
+    "north": {
+      "incoming": [
+        {
+          "position": {
+            "x": -17,
+            "y": -67
+          },
+          "direction": 8
+        },
+        {
+          "position": {
+            "x": -5,
+            "y": -67
+          },
+          "direction": 8
+        }
+      ],
+      "outgoing": [
+        {
+          "position": {
+            "x": 7,
+            "y": -67
+          },
+          "direction": 0
+        },
+        {
+          "position": {
+            "x": 19,
+            "y": -67
+          },
+          "direction": 0
+        }
+      ]
+    },
+    "east": {
+      "incoming": [
+        {
+          "position": {
+            "x": 69,
+            "y": -17
+          },
+          "direction": 12
+        },
+        {
+          "position": {
+            "x": 69,
+            "y": -5
+          },
+          "direction": 12
+        }
+      ],
+      "outgoing": [
+        {
+          "position": {
+            "x": 69,
+            "y": 7
+          },
+          "direction": 4
+        },
+        {
+          "position": {
+            "x": 69,
+            "y": 19
+          },
+          "direction": 4
+        }
+      ]
+    },
+    "south": {
+      "incoming": [
+        {
+          "position": {
+            "x": 19,
+            "y": 69
+          },
+          "direction": 0
+        },
+        {
+          "position": {
+            "x": 7,
+            "y": 69
+          },
+          "direction": 0
+        }
+      ],
+      "outgoing": [
+        {
+          "position": {
+            "x": -5,
+            "y": 69
+          },
+          "direction": 8
+        },
+        {
+          "position": {
+            "x": -17,
+            "y": 69
+          },
+          "direction": 8
+        }
+      ]
+    },
+    "west": {
+      "incoming": [
+        {
+          "position": {
+            "x": -67,
+            "y": 19
+          },
+          "direction": 4
+        },
+        {
+          "position": {
+            "x": -67,
+            "y": 7
+          },
+          "direction": 4
+        }
+      ],
+      "outgoing": [
+        {
+          "position": {
+            "x": -67,
+            "y": -5
+          },
+          "direction": 12
+        },
+        {
+          "position": {
+            "x": -67,
+            "y": -17
+          },
+          "direction": 12
+        }
+      ]
+    }
+  },
+  "bounds": {
+    "minX": -67,
+    "minY": -67,
+    "maxX": 69,
+    "maxY": 69
+  },
+  "fixtureEntityCount": 1092,
+  "moduleEntityCount": 300,
+  "scope": "One signaled intersection, two lanes in each direction on each arm. Separate automatic runs of one locomotive and four wagons from every incoming lane to every outgoing lane."
+}
