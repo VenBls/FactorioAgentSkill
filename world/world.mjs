@@ -3,14 +3,20 @@ import { readFileSync } from 'node:fs';
 import { parseArgs } from 'node:util';
 import { inflateSync } from 'node:zlib';
 import { connectionOptions, createRconCaller, luaString } from './rcon-lua.mjs';
+import { materialBuild, materialReceipt } from './material-build.mjs';
 
 const help = `Usage: node world/world.mjs COMMAND [options]
   status   [--player NAME]
+  tags     --surface NAME --force NAME [--area=L,T,R,B] [--after ID] [--limit 12]
   inspect  --surface NAME --area=L,T,R,B [--force NAME] [--type TYPE] [--name PROTOTYPE] [--ghost-name PROTOTYPE] [--limit 12]
-  place    --blueprint PATH --surface NAME --force NAME --at=X,Y [--mode ghost|built] [--request LABEL] [--apply]
+  place    --blueprint PATH --surface NAME --force NAME --at=X,Y [--protect-area=L,T,R,B] [--mode ghost|built] [--request LABEL] [--apply]
+  material-build --blueprint PATH --surface NAME --force NAME --area=L,T,R,B --source-area=L,T,R,B
+                 [--offset=X,Y] [--protect-area=L,T,R,B] [--clear-natural] [--include-automated] [--vehicles]
+                 [--player-clearance N] [--backpack NAME --backpack-limit N] [--request LABEL] [--apply]
   receipt  --id PLACEMENT_ID
+  material-receipt --id BUILD_ID
 Connection: --ssh USER@HOST [--remote-worker PATH] [--password-file PATH] [--port 27015] [--timeout-ms 45000].
-Omit --ssh only when a local Factorio RCON service is available. Without --apply, place only checks the target.`;
+Omit --ssh only when a local Factorio RCON service is available. Without --apply, place and material-build only check the request.`;
 
 const storageKey = 'factorio_agent_placements_v1';
 const entityLimit = 5000;
@@ -20,10 +26,15 @@ const digest = (value) => createHash('sha256').update(value).digest('hex');
 
 const flags = {
   status: ['player'],
+  tags: ['surface', 'force', 'area', 'after', 'limit'],
   inspect: ['surface', 'area', 'force', 'type', 'name', 'ghost-name', 'limit'],
-  place: ['blueprint', 'surface', 'force', 'at', 'mode', 'request', 'apply'],
+  place: ['blueprint', 'surface', 'force', 'at', 'protect-area', 'mode', 'request', 'apply'],
+  'material-build': ['blueprint', 'surface', 'force', 'area', 'source-area', 'offset', 'protect-area',
+    'clear-natural', 'include-automated', 'vehicles', 'player-clearance', 'backpack', 'backpack-limit', 'request', 'apply'],
   receipt: ['id'],
+  'material-receipt': ['id'],
 };
+const booleanFlags = new Set(['apply', 'clear-natural', 'include-automated', 'vehicles']);
 
 function textOption(options, name) {
   const value = options[name];
@@ -42,10 +53,10 @@ function coordinates(value, size, name) {
   return pieces.map(Number);
 }
 
-function areaBounds(value) {
-  const [left, top, right, bottom] = coordinates(value, 4, 'area');
+function areaBounds(value, name = 'area') {
+  const [left, top, right, bottom] = coordinates(value, 4, name);
   if (right <= left || bottom <= top || right - left > 1024 || bottom - top > 1024) {
-    throw new Error('Use a positive --area up to 1024 by 1024 tiles.');
+    throw new Error(`Use a positive --${name} up to 1024 by 1024 tiles.`);
   }
   return [left, top, right, bottom];
 }
@@ -57,6 +68,12 @@ function luaArea([left, top, right, bottom]) {
 function arrays(reply, keys) {
   for (const key of keys) if (reply[key] && !Array.isArray(reply[key]) && Object.keys(reply[key]).length === 0) reply[key] = [];
   return reply;
+}
+
+function resultLimit(options) {
+  const limit = Number(options.limit ?? 12);
+  if (!Number.isInteger(limit) || limit < 1 || limit > 12) throw new Error('--limit must be an integer from 1 to 12.');
+  return limit;
 }
 
 function status(options, call) {
@@ -74,11 +91,35 @@ function status(options, call) {
   `), ['surfaces', 'forces', 'connectedPlayers']);
 }
 
+function tags(options, call) {
+  const surface = textOption(options, 'surface');
+  const force = textOption(options, 'force');
+  const area = options.area !== undefined && areaBounds(options.area);
+  const after = options.after === undefined ? -1 : Number(options.after);
+  if (options.after !== undefined && (!/^\d+$/.test(options.after) || after > 0xffffffff)) {
+    throw new Error('--after must be an unsigned 32-bit chart tag ID.');
+  }
+  const limit = resultLimit(options);
+  return arrays(call(`
+    local s=assert(game.get_surface(${luaString(surface)}),"Surface not found")
+    local f=assert(game.forces[${luaString(force)}],"Force not found")
+    local found=f.find_chart_tags(s${area ? `,${luaArea(area)}` : ''})
+    table.sort(found,function(a,b) return a.tag_number<b.tag_number end)
+    local rows,next_id={}
+    for _,t in ipairs(found) do
+      if t.tag_number>${after} then
+        if #rows==${limit} then next_id=rows[#rows].id; break end
+        rows[#rows+1]={id=t.tag_number,text=t.text,position=t.position,icon=t.icon}
+      end
+    end
+    return {tick=game.tick,surface=s.name,force=f.name,total=#found,tags=rows,nextAfter=next_id}
+  `), ['tags']);
+}
+
 function inspect(options, call) {
   const surface = textOption(options, 'surface');
   const area = areaBounds(options.area);
-  const limit = Number(options.limit ?? 12);
-  if (!Number.isInteger(limit) || limit < 1 || limit > 12) throw new Error('--limit must be an integer from 1 to 12.');
+  const limit = resultLimit(options);
   const filters = { force: 'force', type: 'type', name: 'name', 'ghost-name': 'ghost_name' };
   const selector = Object.entries(filters).filter(([flag]) => options[flag] !== undefined)
     .map(([flag, key]) => `,${key}=${luaString(textOption(options, flag))}`).join('');
@@ -286,9 +327,14 @@ function place(options, call) {
   const at = coordinates(options.at, 2, 'at');
   const mode = options.mode ?? 'ghost';
   if (!['ghost', 'built'].includes(mode)) throw new Error('--mode must be ghost or built.');
+  const protectedArea = options['protect-area'] !== undefined && areaBounds(options['protect-area'], 'protect-area');
   const request = options.request && textOption(options, 'request');
   const design = readBlueprint(options.blueprint, mode);
   const area = placementArea(design, at, call);
+  if (protectedArea && area[0] <= protectedArea[2] && area[2] >= protectedArea[0]
+      && area[1] <= protectedArea[3] && area[3] >= protectedArea[1]) {
+    throw new Error(`Placement envelope ${area.join(',')} touches protected area ${protectedArea.join(',')}.`);
+  }
   const target = { surface, force, at, mode, area };
   const before = call(`
     ${targetCheck(target)}
@@ -300,6 +346,7 @@ function place(options, call) {
   const ready = before.missingChunks === 0 && before.occupants === 0
     && (previous.status === 'absent' || previous.status === 'staging');
   const plan = { placementId: id, blueprintSha256: design.sha256, target, request, inspection: before,
+    ...(protectedArea ? { protectedArea } : {}),
     expected: { entities: design.entities.length, tiles: design.tiles.length }, ready };
   if (!options.apply) return { ...plan, status: previous.status === 'absent' ? 'preview' : previous.status, receipt: previous };
   if (previous.status !== 'absent' && previous.status !== 'staging') return { ...plan, ...previous, reused: true };
@@ -311,18 +358,55 @@ function place(options, call) {
   }
 }
 
+function buildFromStock(options, call) {
+  const design = readBlueprint(options.blueprint, 'built');
+  const target = {
+    surface: textOption(options, 'surface'),
+    force: textOption(options, 'force'),
+    area: areaBounds(options.area),
+    sourceArea: areaBounds(options['source-area'], 'source-area'),
+    offset: coordinates(options.offset ?? '0,0', 2, 'offset'),
+    protectedArea: options['protect-area'] && areaBounds(options['protect-area'], 'protect-area'),
+    clearNatural: options['clear-natural'] || undefined,
+    includeAutomated: Boolean(options['include-automated']),
+    vehicles: Boolean(options.vehicles),
+    request: options.request && textOption(options, 'request'),
+  };
+  if (options['player-clearance'] !== undefined) {
+    const distance = Number(options['player-clearance']);
+    if (!Number.isInteger(distance) || distance < 1 || distance > 1024) {
+      throw new Error('--player-clearance requires an integer between 1 and 1024.');
+    }
+    target.playerClearance = distance;
+  }
+  if (options.backpack !== undefined || options['backpack-limit'] !== undefined) {
+    const name = textOption(options, 'backpack');
+    const amount = options['backpack-limit'] ?? '';
+    if (!/^[1-9]\d*$/.test(amount) || !Number.isSafeInteger(Number(amount))) {
+      throw new Error('--backpack requires an explicit positive --backpack-limit.');
+    }
+    target.backpack = { name, limit: Number(amount) };
+  }
+  return materialBuild(design, target, options.apply, call);
+}
+
 function main() {
   const { positionals: [command, ...extra], values } = parseArgs({
     allowPositionals: true,
     options: { ...connectionOptions, help: { type: 'boolean', short: 'h' },
-      ...Object.fromEntries(Object.values(flags).flat().map((name) => [name, { type: name === 'apply' ? 'boolean' : 'string' }])) },
+      ...Object.fromEntries(Object.values(flags).flat().map((name) => [name, { type: booleanFlags.has(name) ? 'boolean' : 'string' }])) },
   });
   if (values.help || command === undefined) {
     console.log(help);
     return;
   }
-  const operation = Object.hasOwn(flags, command) && { status, inspect, place, receipt: (options, call) => readReceipt(options.id, call) }[command];
-  if (!operation || extra.length) throw new Error('Choose status, inspect, place, or receipt. See --help.');
+  const operation = Object.hasOwn(flags, command) && {
+    status, tags, inspect, place,
+    'material-build': buildFromStock,
+    receipt: (options, call) => readReceipt(options.id, call),
+    'material-receipt': (options, call) => materialReceipt(options.id, call),
+  }[command];
+  if (!operation || extra.length) throw new Error('Choose a command listed in --help.');
   const allowed = [...flags[command], ...Object.keys(connectionOptions)];
   for (const flag of Object.keys(values)) if (!allowed.includes(flag)) throw new Error(`--${flag} is unavailable for ${command}.`);
   const reply = operation(values, createRconCaller(values));
