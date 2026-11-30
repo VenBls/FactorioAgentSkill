@@ -155,15 +155,12 @@ function audit.roster(surface, force, spec)
     assert(#interruptions == #wanted_interrupts, "Missing freight interrupt")
     for index, entry in ipairs(wanted_interrupts) do
       local actual = interruptions[index]
-      assert(actual.name == entry.name and actual.targets[1].station == entry.targets[1].station
-        and actual.conditions[1].type == entry.conditions[1].type
-        and actual.targets[1].wait_conditions[1].type == entry.targets[1].wait_conditions[1].type,
-        "Incorrect native train interrupt")
-      if entry.conditions[1].type == "fuel_item_count_any" then
-        local limit = actual.conditions[1].condition
-        assert(limit.first_signal.name == "coal" and limit.constant == 50 and limit.comparator == "<", "Wrong fuel interrupt threshold")
-      else
-        assert(actual.targets[1].wait_conditions[1].ticks == 300, "Wrong holding interval")
+      assert(actual.name == entry.name and #actual.targets == #entry.targets,"Incorrect native train interrupt " .. entry.name)
+      dispatch.assert_conditions(actual.conditions,entry.conditions,entry.name .. " trigger")
+      for target_index, target in ipairs(entry.targets) do
+        local native_target = actual.targets[target_index]
+        assert(native_target.station == target.station, "Incorrect native interrupt target for " .. entry.name)
+        dispatch.assert_conditions(native_target.wait_conditions,target.wait_conditions,entry.name .. " at " .. target.station)
       end
     end
     results[#results+1] = {train=train, planned=row}

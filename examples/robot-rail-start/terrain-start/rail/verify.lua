@@ -76,6 +76,17 @@ local function setup()
     end
   end
   report.powerNetworks=1
+  report.shortSignalApproaches={}
+  for _,approach in ipairs(fixture.shortSignalApproaches or {}) do
+    local signal=assert(surface.find_entity("rail-chain-signal",approach.signal),"Missing short-section entry chain")
+    local next_signal=assert(surface.find_entity("rail-chain-signal",approach.next),"Missing short-section exit chain")
+    local connected=false
+    for _,child in ipairs(signal.get_child_signals()) do
+      if child==next_signal then connected=true end
+    end
+    assert(connected,"Short-section chain does not reserve through "..helpers.table_to_json(approach.next))
+    report.shortSignalApproaches[#report.shortSignalApproaches+1]=approach
+  end
   stops={}
   local goals={}
   for _,spec in ipairs(fixture.stations) do

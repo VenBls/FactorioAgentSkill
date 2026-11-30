@@ -1,4 +1,4 @@
-import { directionBetween, distance, moved, opposite, positionKey, samePosition } from './geometry.mjs';
+import { directionBetween, distance, moved, opposite, positionKey, railKey, samePosition } from './geometry.mjs';
 
 function interior(point, segment) {
   return distance(point, segment.from) + distance(point, segment.to) === segment.length &&
@@ -80,4 +80,38 @@ export function safeguardCrossings(corridor, centers) {
 export function outsideCrossing(row, centers) {
   return !['rail-signal', 'rail-chain-signal'].includes(row.name) ||
     !centers.some(center => isInsideSignalZone(row, center, 19));
+}
+
+export function protectShortSignalApproaches(entities) {
+  const minimumBlockLength = 36;
+  const signalAt = new Map(entities.filter(({ name }) => name === 'rail-signal' || name === 'rail-chain-signal')
+    .map((signal) => [`${positionKey(signal.position)}:${signal.direction}`, signal]));
+  const straightRails = new Set(entities.filter(({ name }) => name === 'straight-rail').map(railKey));
+  const approaches = [];
+  let upgraded;
+  do {
+    upgraded = false;
+    for (const signal of signalAt.values()) {
+      if (signal.name !== 'rail-signal') continue;
+      const heading = ((signal.direction + 4) % 16) / 4;
+      const railOrigin = moved(signal.position, heading, -0.5, -1.5);
+      const railDirection = (4 + heading * 4) % 8;
+      for (let length = 0; length < minimumBlockLength; length += 2) {
+        const position = moved(railOrigin, heading, length);
+        if (!straightRails.has(railKey({ name: 'straight-rail', position, direction: railDirection }))) break;
+        if (length === 0) continue;
+        const nextPosition = moved(signal.position, heading, length);
+        const next = signalAt.get(`${positionKey(nextPosition)}:${signal.direction}`);
+        if (!next) continue;
+        if (next.name === 'rail-chain-signal') {
+          // A complete 1+4 train cannot wait here without occupying the previous block.
+          signal.name = 'rail-chain-signal';
+          approaches.push({ signal: signal.position, next: next.position, length });
+          upgraded = true;
+        }
+        break;
+      }
+    }
+  } while (upgraded);
+  return approaches;
 }

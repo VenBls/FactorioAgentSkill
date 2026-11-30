@@ -17,11 +17,57 @@
   "poles": 317,
   "entities": 17025,
   "powerNetworks": 1,
+  "shortSignalApproaches": [
+    {
+      "signal": {
+        "x": -24.5,
+        "y": -306.5
+      },
+      "next": {
+        "x": -24.5,
+        "y": -280.5
+      },
+      "length": 26
+    },
+    {
+      "signal": {
+        "x": 254.5,
+        "y": -143.5
+      },
+      "next": {
+        "x": 254.5,
+        "y": -165.5
+      },
+      "length": 22
+    },
+    {
+      "signal": {
+        "x": -92.5,
+        "y": -635.5
+      },
+      "next": {
+        "x": -80.5,
+        "y": -635.5
+      },
+      "length": 12
+    },
+    {
+      "signal": {
+        "x": -308.5,
+        "y": 13.5
+      },
+      "next": {
+        "x": -308.5,
+        "y": 23.5
+      },
+      "length": 10
+    }
+  ],
   "stations": 55,
   "expectedPaths": 2970,
   "pass": true,
   "engineVersion": "2.1.25",
-  "sourcePlanSha256": "70cd99e7e83b2e7b111c6836a11515716644b3cf75e430e0601767b8348ca975",
+  "sourcePlanSha256": "36442c1dc15712bf487fd38722e5134cde430099e561441301c4b55924f168dc",
   "planned": {
     "placementTerrain": "surveyed dry land",
     "tracks": 10898,

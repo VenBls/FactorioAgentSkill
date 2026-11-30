@@ -5,7 +5,7 @@ function dispatch.records(route)
   if route.maxLoadTicks then
     load[2] = {type="time",compare_type="or",ticks=route.maxLoadTicks}
     load[3] = {type=route.loading.type,compare_type="and",condition={
-      first_signal=route.loading.condition.first_signal,comparator="≥",constant=1,
+      first_signal=route.loading.condition.first_signal,comparator="≥",constant=route.minTimedLoad or 1,
     }}
   end
   local unload = {{type="empty"}}
@@ -17,6 +17,10 @@ end
 
 function dispatch.interrupts(plan, route)
   local interrupts = construction.schedule_interrupts(plan)
+  local fuel = interrupts[1]
+  fuel.name = fuel.name .. " · " .. route.group
+  fuel.conditions[2] = {type="empty",compare_type="and"}
+  fuel.targets[2] = {station=route.destination,wait_conditions={{type="time",ticks=60}}}
   if not route.useHoldingInterrupt then interrupts[2] = nil end
   return interrupts
 end

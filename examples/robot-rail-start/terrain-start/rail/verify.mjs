@@ -29,7 +29,7 @@ const { entities, stations, wires, power } = plan;
 const rails = ['straight-rail', 'curved-rail-a', 'curved-rail-b', 'half-diagonal-rail'];
 const fixture = {
   entities: [...entities].sort((a, b) => Number(rails.includes(b.name)) - Number(rails.includes(a.name))),
-  stations, wires, power,
+  stations, wires, power, shortSignalApproaches: plan.shortSignalApproaches,
 };
 const report = withNativeWorkspace({ factorio: values.factorio, keepWorkdir: values['keep-workdir'] }, ({ scratch, proofs, run }) => {
   const name = 'terrain-rail-proof';

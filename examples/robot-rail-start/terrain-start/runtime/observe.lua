@@ -100,7 +100,10 @@ local function sample_train(row, elapsed)
   if row.station and (not stop or row.station.id ~= stop.unit_number) then close_stop(row, elapsed, cargo, coal) end
   if stop and not row.station then
     local name = stop.backer_name
-    local role = name == row.plan.source and "source" or name == row.plan.destination and "destination"
+    local schedule = train.get_schedule()
+    local entry = schedule.get_records()[schedule.current]
+    local is_return = name == row.plan.destination and entry and entry.created_by_interrupt
+    local role = is_return and "return" or name == row.plan.source and "source" or name == row.plan.destination and "destination"
       or name == spec.demand.fuelLabel and "fuel" or name == spec.demand.waitingLabel and "waiting" or "other"
     row.arrivals[role] = (row.arrivals[role] or 0) + 1
     row.station = {id=stop.unit_number, name=name, position=stop.position, role=role, arriveTick=elapsed,

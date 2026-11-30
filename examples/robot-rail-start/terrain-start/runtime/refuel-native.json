@@ -1,0 +1,86 @@
+{
+  "scope": "Native empty train refuels and returns to its own receiving berth.",
+  "pass": true,
+  "engineVersion": "2.1.25",
+  "wholeWorldPass": false,
+  "wholeWorldFailedGates": [
+    "noPersistentSignalOrPathBlock",
+    "multipleGearLinesActuallyProducing",
+    "yellowBeltReservesBeforeUpgrade",
+    "allBulkPickupOutputAtLeastOnePerMinute",
+    "highFrequencyRedBeltsAndRails"
+  ],
+  "sourceSaveSha256": "74090bdc255e604a8a72574505740e49043f6e9385a7b1db3ba726fd0f3793ab",
+  "sourceReplaySha256": "d6cbe32bd79e18f3bde894964865a876467119c49544c2bbc3f4a619f5f374e6",
+  "elapsedTicks": 144000,
+  "emptyDestinationArrivals": 0,
+  "fuelBerthOccupiedAtFinish": false,
+  "cycles": [
+    {
+      "group": "原油 · chemistry",
+      "fuelBerth": "煤炭|加油",
+      "fuelArrivalTick": 62981,
+      "fuelDepartureTick": 63690,
+      "coalBeforeRefueling": 32,
+      "ownReceivingBerth": "化工区|原油|输入",
+      "returnArrivalTick": 67861,
+      "coalOnReturn": 140,
+      "cargoOnReturn": 0
+    },
+    {
+      "group": "铀矿 · power",
+      "fuelBerth": "煤炭|加油",
+      "fuelArrivalTick": 77845,
+      "fuelDepartureTick": 78578,
+      "coalBeforeRefueling": 27,
+      "ownReceivingBerth": "供电区|铀矿|输入",
+      "returnArrivalTick": 79808,
+      "coalOnReturn": 147,
+      "cargoOnReturn": 0
+    },
+    {
+      "group": "原油 · chemistry",
+      "fuelBerth": "煤炭|加油",
+      "fuelArrivalTick": 116002,
+      "fuelDepartureTick": 116711,
+      "coalBeforeRefueling": 31,
+      "ownReceivingBerth": "化工区|原油|输入",
+      "returnArrivalTick": 120882,
+      "coalOnReturn": 140,
+      "cargoOnReturn": 0
+    },
+    {
+      "group": "煤炭 · 加油场",
+      "fuelBerth": "煤炭|加油",
+      "fuelArrivalTick": 127182,
+      "fuelDepartureTick": 127903,
+      "coalBeforeRefueling": 29,
+      "ownReceivingBerth": "加油场|煤炭|输入",
+      "returnArrivalTick": 133331,
+      "coalOnReturn": 137,
+      "cargoOnReturn": 0
+    },
+    {
+      "group": "煤炭 · chemistry",
+      "fuelBerth": "煤炭|加油",
+      "fuelArrivalTick": 130969,
+      "fuelDepartureTick": 131642,
+      "coalBeforeRefueling": 37,
+      "ownReceivingBerth": "化工区|煤炭|输入",
+      "returnArrivalTick": 136863,
+      "coalOnReturn": 138,
+      "cargoOnReturn": 0
+    },
+    {
+      "group": "煤炭 · power",
+      "fuelBerth": "煤炭|加油",
+      "fuelArrivalTick": 137344,
+      "fuelDepartureTick": 138077,
+      "coalBeforeRefueling": 26,
+      "ownReceivingBerth": "供电区|煤炭|输入",
+      "returnArrivalTick": 139299,
+      "coalOnReturn": 147,
+      "cargoOnReturn": 0
+    }
+  ]
+}

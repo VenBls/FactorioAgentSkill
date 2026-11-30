@@ -17803,7 +17803,7 @@
       "entity_number": 1978
     },
     {
-      "name": "rail-signal",
+      "name": "rail-chain-signal",
       "position": {
         "x": -24.5,
         "y": -306.5
@@ -27289,7 +27289,7 @@
       "entity_number": 3032
     },
     {
-      "name": "rail-signal",
+      "name": "rail-chain-signal",
       "position": {
         "x": 254.5,
         "y": -143.5
@@ -61705,7 +61705,7 @@
       "entity_number": 6856
     },
     {
-      "name": "rail-signal",
+      "name": "rail-chain-signal",
       "position": {
         "x": -92.5,
         "y": -635.5
@@ -158558,7 +158558,7 @@
     },
     {
       "entity_number": 16743,
-      "name": "rail-signal",
+      "name": "rail-chain-signal",
       "position": {
         "x": -308.5,
         "y": 13.5
@@ -175426,5 +175426,51 @@
     "medianPoles": 317,
     "protectedFootprintOverlaps": 0,
     "maxMedianWireLength": 28.844410203711917
-  }
+  },
+  "shortSignalApproaches": [
+    {
+      "signal": {
+        "x": -24.5,
+        "y": -306.5
+      },
+      "next": {
+        "x": -24.5,
+        "y": -280.5
+      },
+      "length": 26
+    },
+    {
+      "signal": {
+        "x": 254.5,
+        "y": -143.5
+      },
+      "next": {
+        "x": 254.5,
+        "y": -165.5
+      },
+      "length": 22
+    },
+    {
+      "signal": {
+        "x": -92.5,
+        "y": -635.5
+      },
+      "next": {
+        "x": -80.5,
+        "y": -635.5
+      },
+      "length": 12
+    },
+    {
+      "signal": {
+        "x": -308.5,
+        "y": 13.5
+      },
+      "next": {
+        "x": -308.5,
+        "y": 23.5
+      },
+      "length": 10
+    }
+  ]
 }

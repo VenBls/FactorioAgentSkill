@@ -52,15 +52,17 @@ function dispatchCondition(stop, batch) {
     condition: { first_signal: signal, comparator: "≥", constant: batch } };
 }
 
-function servicePolicy(stop, material, contested) {
+function servicePolicy(stop, material, contested, batch) {
   const { district } = stop;
-  const maxLoadTicks = district === "smelters" || district === "power" || district === "services" ? 5400 : 3600;
-  if (!contested) return { maxLoadTicks };
+  const minTimedLoad = Math.ceil(batch * (stop.fluid ? 0.5 : 0.35));
+  const maxLoadTicks = district === "smelters" || district === "power" || district === "services" ? 7200 : 5400;
+  if (!contested) return { maxLoadTicks, minTimedLoad };
   if (district === "mall-bulk" || district === "circuits" || district === "smelters" || district === "services") {
-    return { maxLoadTicks, unloadDwellTicks: 1800, departurePriority: 65 };
+    return { maxLoadTicks, minTimedLoad, unloadDwellTicks: 3600, departurePriority: 65 };
   }
   const slowConsumer = (district === "power" && material !== "coal") || district === "mall-catalog";
-  return { maxLoadTicks, unloadDwellTicks: slowConsumer ? 10800 : 3600, departurePriority: slowConsumer ? 35 : 50 };
+  return { maxLoadTicks, minTimedLoad, unloadDwellTicks: slowConsumer ? 14400 : 5400,
+    departurePriority: slowConsumer ? 35 : 50 };
 }
 
 export function planFreight(stops, { startingCoal = 150 } = {}) {
@@ -103,7 +105,7 @@ export function planFreight(stops, { startingCoal = 150 } = {}) {
         group: nativeNames[material] + " · " + (stop.districtLabel ?? stop.district),
         material, source, destination: stop.label,
         wagon: stop.fluid ? "fluid-wagon" : "cargo-wagon", wagonCount, capacity, batch,
-        ...servicePolicy(stop, material, destinations.length > 1),
+        ...servicePolicy(stop, material, destinations.length > 1, batch),
         loading: dispatchCondition(stop, batch), berth: stop,
       });
     }

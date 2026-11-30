@@ -44,6 +44,7 @@ for (const route of demand.trains) {
   const whole = (value, min, max) => value === undefined || (Number.isSafeInteger(value) && value >= min && value <= max);
   if (!whole(route.maxLoadTicks, 1, 0xffffffff) || !whole(route.unloadDwellTicks, 1, 0xffffffff) ||
       !whole(route.departurePriority, 0, 255) ||
+      !whole(route.minTimedLoad, 1, route.batch) || (route.minTimedLoad !== undefined && !route.maxLoadTicks) ||
       (route.useHoldingInterrupt !== undefined && typeof route.useHoldingInterrupt !== 'boolean')) {
     throw new Error('Invalid dispatch timing or priority for ' + route.group);
   }

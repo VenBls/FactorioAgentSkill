@@ -2,7 +2,7 @@ import { buildRailBay } from '../../rails.mjs';
 import { buildCorridor, directionBetween, distance, laneOffset, moved, opposite, positionKey, railKey } from './geometry.mjs';
 import { TileField, footprint, reserveRoute, routeTerrain } from './terrain.mjs';
 import { buildBranchTracks, planBranches, terminalOptions } from './branches.mjs';
-import { crossingsOn, outsideCrossing, safeguardCrossings } from './crossings.mjs';
+import { crossingsOn, outsideCrossing, protectShortSignalApproaches, safeguardCrossings } from './crossings.mjs';
 
 const railNames = new Set(['straight-rail', 'curved-rail-a', 'curved-rail-b', 'half-diagonal-rail']);
 const isSignal = ({ name }) => name === 'rail-chain-signal' || name === 'rail-signal';
@@ -195,6 +195,7 @@ export function createTerrainRail({ survey, districts, order, obstacles = [], to
     }
   }
   const entities = [...deduplicated.values()].map((entity, index) => ({ ...entity, entity_number: index + 1 }));
+  const shortSignalApproaches = protectShortSignalApproaches(entities);
   const surveyedRails = [...entities.filter(row => railNames.has(row.name)),
     ...corridor.entities.filter(row => row.name === 'big-electric-pole')];
   const forbidden = surveyedRails.filter(entity => terrain.hit(...footprint(entity)));
@@ -210,7 +211,7 @@ export function createTerrainRail({ survey, districts, order, obstacles = [], to
   return { entities, wires: [...connectPower(entities, corridor.powerLinks), ...carryAssetWires(sites, entities)],
     stations: sites.flatMap(({ layout }) => layout.stations),
     path: corridor.path, branches: roads?.slice(1).map(({ points }) => points) ?? [], crossings,
-    power: corridor.power, powerLinks: corridor.powerLinks, powerTaps, routes, links,
+    power: corridor.power, powerLinks: corridor.powerLinks, powerTaps, routes, links, shortSignalApproaches,
     audit: { placementTerrain: 'surveyed dry land', tracks: entities.filter((row) => railNames.has(row.name)).length,
       lanes: 2, driving: 'right', signals: entities.filter(isSignal).length,
       turns: roads ? roads.reduce((sum, { points }) => sum + points.length - 2, 0) : corridor.path.length - 2,
