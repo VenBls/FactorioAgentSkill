@@ -9,12 +9,12 @@ const nativeNames = Object.freeze({
   "depleted-uranium-fuel-cell": "贫铀燃料棒",
 });
 const startupBatches = Object.freeze({
-  smelters: { "iron-ore": 3600, "copper-ore": 3200, coal: 900, stone: 1800 },
+  smelters: { "iron-ore": 7800, "copper-ore": 3200, coal: 1500, stone: 1800 },
   power: { coal: 1600, "uranium-ore": 1200 },
   circuits: { "sulfuric-acid": 600 },
   services: { coal: 600 },
-  "mall-bulk": { "iron-ore": 120, "iron-plate": 1200, "copper-plate": 800, "steel-plate": 180,
-    "electronic-circuit": 120, "advanced-circuit": 40, "processing-unit": 30, "plastic-bar": 120,
+  "mall-bulk": { "iron-ore": 120, "iron-plate": 3600, "copper-plate": 1000, "steel-plate": 450,
+    "electronic-circuit": 200, "advanced-circuit": 40, "processing-unit": 30, "plastic-bar": 120,
     stone: 600, "stone-brick": 600, coal: 300 },
 });
 
@@ -55,6 +55,20 @@ function dispatchCondition(stop, batch) {
 function servicePolicy(stop, material, contested, batch) {
   const { district } = stop;
   const minTimedLoad = Math.ceil(batch * (stop.fluid ? 0.5 : 0.35));
+  if (district === "smelters" && material === "iron-ore") {
+    return { maxLoadTicks: 14400, minTimedLoad: 3200, unloadDwellTicks: 3600, departurePriority: 65 };
+  }
+  if (district === "smelters" && material === "coal") {
+    return { maxLoadTicks: 10800, minTimedLoad: 700, unloadDwellTicks: 3600, departurePriority: 65 };
+  }
+  if (district === "mall-bulk" && (material === "iron-plate" || material === "steel-plate")) {
+    const iron = material === "iron-plate";
+    return { maxLoadTicks: iron ? 14400 : 12600, minTimedLoad: iron ? 1450 : 160,
+      unloadDwellTicks: 3600, departurePriority: 70 };
+  }
+  if (district === "mall-bulk" && material === "electronic-circuit") {
+    return { maxLoadTicks: 7200, minTimedLoad: 65 };
+  }
   const maxLoadTicks = district === "smelters" || district === "power" || district === "services" ? 7200 : 5400;
   if (!contested) return { maxLoadTicks, minTimedLoad };
   if (district === "mall-bulk" || district === "circuits" || district === "smelters" || district === "services") {
