@@ -1,0 +1,47 @@
+{
+  "pass": true,
+  "wholeModuleReplayPass": false,
+  "engineVersion": "2.1.25",
+  "blueprintSha256": "65e4011f8363506bc115347e3d0a865ff9bb5ef7b5dc14f8552bbc2335f52ed1",
+  "sourceReportSha256": "419ba169a5ede2979ac7f1891250da4b93a5838aba310b57f16b82c30a2aed24",
+  "warmupGameMinutes": 26,
+  "measuredGameMinutes": 30,
+  "branches": [
+    {
+      "item": "underground-belt",
+      "netPickupPerMinute": 0.4,
+      "closedAfterOpen": 0,
+      "samplesOpenBelowReserve": 21900,
+      "samplesWithUpgradeFlow": 161,
+      "floorTick": 64564,
+      "enabledTick": 64568
+    },
+    {
+      "item": "splitter",
+      "netPickupPerMinute": 0.3,
+      "closedAfterOpen": 0,
+      "samplesOpenBelowReserve": 23984,
+      "samplesWithUpgradeFlow": 93,
+      "floorTick": 65296,
+      "enabledTick": 65296
+    },
+    {
+      "item": "fast-inserter",
+      "netPickupPerMinute": 0.7333333333333333,
+      "closedAfterOpen": 0,
+      "samplesOpenBelowReserve": 25472,
+      "samplesWithUpgradeFlow": 145,
+      "floorTick": 67788,
+      "enabledTick": 67788
+    },
+    {
+      "item": "assembling-machine-1",
+      "netPickupPerMinute": 0.8333333333333334,
+      "closedAfterOpen": 0,
+      "samplesOpenBelowReserve": 23175,
+      "samplesWithUpgradeFlow": 137,
+      "floorTick": 52116,
+      "enabledTick": 52116
+    }
+  ]
+}

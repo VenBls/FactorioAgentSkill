@@ -59,10 +59,12 @@ const intermittentFloors = { 'underground-belt': 4, splitter: 3, inserter: 8, 'f
   'assembling-machine-1': 2, pipe: 24 };
 const intermittentCatalogTargets = { 'electronic-circuit': 48, 'advanced-circuit': 8,
   'processing-unit': 20, 'steel-plate': 56, 'plastic-bar': 24 };
+const sharedUpgrades = new Set(['underground-belt', 'splitter', 'fast-inserter', 'assembling-machine-1']);
 
 const port = (item, position, direction) => ({ item, medium: 'belt', position, direction });
 
-export function buildHybridMall({ intermittentSupply = false } = {}) {
+export function buildHybridMall({ intermittentSupply = false, splitUpgrades = false } = {}) {
+  if (splitUpgrades && !intermittentSupply) throw Error('Shared upgrades require the intermittent supply layout');
   const b = new Builder();
   const machines = [], records = [], buffers = [], solidInputs = [], busLanes = [];
   const consumers = new Map();
@@ -134,6 +136,26 @@ export function buildHybridMall({ intermittentSupply = false } = {}) {
   pairs.forEach(([a, b], index) => mixedInput(index, a, b));
   mixedInput(pairs.length, 'iron-plate', 'coal', false);
 
+  function upgradeHandoff(final, y, product, floor, chest) {
+    const started = { type: 'virtual', name: 'signal-L' };
+    const gate = b.tile('fast-transport-belt', final, y + 10, { direction: east, control_behavior: {
+      circuit_read_hand_contents: false, circuit_contents_read_mode: 0, circuit_enabled: true,
+      circuit_condition: { first_signal: started, comparator: '>', constant: 0 },
+    } });
+    const memory = b.add('decider-combinator', final + 3.5, y + 12, { direction: north, control_behavior: {
+      decider_conditions: { conditions: [
+        { first_signal: { name: product, type: 'item' }, comparator: '≥', constant: floor },
+        { first_signal: started, comparator: '>', constant: 0, compare_type: 'or' },
+      ], outputs: [{ signal: started, copy_count_from_input: false, constant: 1 }] },
+    } }, 1, 2);
+    wire(chest, 1, memory, 1);
+    wire(memory, 4, memory, 2);
+    wire(memory, 4, gate, 2);
+    b.belts(final + 1, y + 10, final + 3, y + 10, east, north);
+    b.belt(final + 3, y + 9, east);
+    return { gate: gate.position, memory: memory.position };
+  }
+
   function productionRow(row, x, y) {
     const product = row.item ?? row.id;
     const details = plan.get(product);
@@ -163,7 +185,12 @@ export function buildHybridMall({ intermittentSupply = false } = {}) {
       else b.belts(a + 3, y + 5, a + 3, y + 7, south);
       b.belt(a + 3, y + 8, south);
     }
-    b.belts(x + 12, y + 9, final, y + 9, east);
+    const sharing = splitUpgrades && sharedUpgrades.has(row.id);
+    b.belts(x + 12, y + 9, sharing ? final - 2 : final, y + 9, east);
+    if (sharing) {
+      b.add('fast-splitter', final - 0.5, y + 10, { direction: east }, 1, 2);
+      b.belt(final, y + 9, east);
+    }
     const inArm = arm(final + 1, y + 9, west);
     const stacks = reserves.get(product) ?? 8;
     const quantity = stacks * items[product].stackSize;
@@ -172,7 +199,11 @@ export function buildHybridMall({ intermittentSupply = false } = {}) {
       comparator: '<', constant: quantity } };
     wire(inArm, 1, chest);
     const floor = (intermittentSupply ? intermittentFloors[row.id] : undefined) ?? row.floor ?? 0;
-    if (downstream.has(row.id)) {
+    let handoff;
+    if (sharing) {
+      handoff = upgradeHandoff(final, y, product, floor, chest);
+      sources.set(row.id, loadPort(final + 4, y + 9, product));
+    } else if (downstream.has(row.id)) {
       const outArm = arm(final + 3, y + 9, west, { control_behavior: {
         circuit_enabled: true, circuit_condition: { first_signal: { name: product }, comparator: '>', constant: floor },
       } });
@@ -181,7 +212,7 @@ export function buildHybridMall({ intermittentSupply = false } = {}) {
     }
     records.push({ key: row.id, item: product, machineCount: row.count, recipe: details.recipe,
       stock: chest.position, quotaInserter: inArm.position, pickup: reserves.has(product), pickupFloor: floor,
-      maxCount: quantity, stackSize: items[product].stackSize,
+      maxCount: quantity, stackSize: items[product].stackSize, ...(handoff && { handoff }),
       rate: (details.amount ?? recipes[details.recipe].products[0].amount) * row.count * 45 /
         (recipes[details.recipe].seconds ?? 0.5) });
   }
@@ -383,7 +414,7 @@ export function buildHybridMall({ intermittentSupply = false } = {}) {
       if (cell) power.push(cell);
     }
   }
-  const electricalLoads = b.entities.filter(({ name }) => /assembling-machine|inserter|roboport/.test(name));
+  const electricalLoads = b.entities.filter(({ name }) => /assembling-machine|inserter|roboport|decider-combinator/.test(name));
   for (const { position } of electricalLoads) {
     if (power.some(row => within(row.position, position, 8.8))) continue;
     const cell = placeAround('substation', Math.floor(position.x), Math.floor(position.y), 2,
