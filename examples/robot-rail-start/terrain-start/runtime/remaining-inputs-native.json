@@ -1,0 +1,91 @@
+{
+  "version": 43,
+  "engine": "2.1.25",
+  "wholeWorldPass": false,
+  "sameFreightAndPickupReplay": true,
+  "saveSha256": "8c5ba5ac78cf74ed4b019dc0127e6b205198be4964807395115d70f756ae5c7a",
+  "mallBlueprintSha256": "65e4011f8363506bc115347e3d0a865ff9bb5ef7b5dc14f8552bbc2335f52ed1",
+  "diagnosticSha256": "3a82e891c202a02ce7442145b5c8efe87f39138e9e12bb1585fffa831d860343",
+  "warmupMinutes": 10,
+  "measuredMinutes": 30,
+  "cadenceTicks": 60,
+  "rows": [
+    {
+      "recipe": "electric-mining-drill",
+      "position": {
+        "y": 184.5,
+        "x": 164.5
+      },
+      "requirement": {
+        "iron-plate": 10,
+        "iron-gear-wheel": 5,
+        "electronic-circuit": 3
+      },
+      "missingSeconds": {
+        "electronic-circuit": 1723
+      },
+      "machineStatusSeconds": {
+        "item_ingredient_shortage": 1723,
+        "working": 77
+      },
+      "observedPeak": {
+        "iron-plate": 24,
+        "iron-gear-wheel": 15,
+        "electronic-circuit": 2
+      },
+      "factoryBatches": 29,
+      "pickupNewItems": 29,
+      "pickupPerMinute": 0.9666666666666666
+    },
+    {
+      "recipe": "underground-belt",
+      "position": {
+        "y": 121.5,
+        "x": 216.5
+      },
+      "requirement": {
+        "iron-plate": 10,
+        "transport-belt": 5
+      },
+      "missingSeconds": {
+        "transport-belt": 1774
+      },
+      "machineStatusSeconds": {
+        "item_ingredient_shortage": 1774,
+        "working": 26
+      },
+      "observedPeak": {
+        "iron-plate": 22,
+        "transport-belt": 2
+      },
+      "factoryBatches": 22,
+      "pickupNewItems": 22,
+      "pickupPerMinute": 0.7333333333333333
+    },
+    {
+      "recipe": "fast-underground-belt",
+      "position": {
+        "y": 121.5,
+        "x": 203.5
+      },
+      "requirement": {
+        "iron-gear-wheel": 40,
+        "underground-belt": 2
+      },
+      "missingSeconds": {
+        "iron-gear-wheel": 1769
+      },
+      "machineStatusSeconds": {
+        "item_ingredient_shortage": 1769,
+        "working": 31
+      },
+      "observedPeak": {
+        "iron-gear-wheel": 37,
+        "underground-belt": 7
+      },
+      "factoryBatches": 11,
+      "pickupNewItems": 22,
+      "pickupPerMinute": 0.7333333333333333
+    }
+  ]
+}

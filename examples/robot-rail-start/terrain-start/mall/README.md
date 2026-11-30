@@ -62,7 +62,7 @@ node examples/robot-rail-start/terrain-start/mall/verify.mjs
 node examples/robot-rail-start/terrain-start/mall/build.mjs --intermittent-supply
 ```
 
-使用整档原生报告比较两种配置时，把报告路径赋给 `$Replay`。复测依据原生列车到站时间和已完成卸货量，按批将原料送入单独模块的入口带。若报告记录的卸货早于采样起点，先按原有时间间隔跑过这一段。取货箱从空箱开始，按同样的需求扣除取货并统计净补产量。
+使用整档原生报告比较两种配置时，把报告路径赋给 `$Replay`。复测依据原生回放开始后的到站时间和已完成卸货量，按批将原料送入单独模块的入口带。取货箱与内部带路从空库存开始，保留原报告的预热和取货时间窗口。整档在保存前形成的库存会在整档重放中体现。
 
 ```powershell
 node examples/robot-rail-start/terrain-start/mall/build.mjs
@@ -70,6 +70,6 @@ node examples/robot-rail-start/terrain-start/mall/verify.mjs --replay $Replay
 node examples/robot-rail-start/terrain-start/mall/verify.mjs --dir out/robot-rail-start/terrain-start/mall-intermittent --replay $Replay
 ```
 
-可在各输出目录查看 `M03-hybrid-mall-replay.json`。以同一组 40 游戏分钟的卸货记录复测，间歇配置的红带从 4.10 增至 5.33 件/分钟，铁轨从 11.67 增至 23.27，加长机械臂和地下管从零增至 1.23 和 1.33。该组供料缺少红板，集装机械臂仍无交付。持续供满入口的选型依据见上面的默认配置实测。
+可在各输出目录查看 `M03-hybrid-mall-replay.json`。用同一份原生报告和同一取货窗口比较，让各布局收到相同数量且按相同节奏到达的原料。持续供满入口的选型依据见上面的默认配置实测。
 
 间歇供料配置可加 `--split-upgrades`。普通分流器、普通地下带、高速机械臂和一级组装机先补基础库存。达到各自保有量后，原版判断运算器记住已开机，实体分流器为玩家取货箱与升级工序各留一条分支。黄带继续执行 200 件保有量。四条分支已实测在基础库存再次下跌后仍持续送到升级端。 [原生分流读回](upgrade-split-native.json)
