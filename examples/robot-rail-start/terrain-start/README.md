@@ -19,7 +19,7 @@
 
 原矿样例另测了六类天然资源逐厢装入，以及铀矿站的硫酸卸料。表中各项使用各自的测试窗口和供料条件。 [原矿样例与逐厢报告](sites/README.md)
 
-当前版在保存前原生开行 15 个游戏分钟。整档重放当中，六类原矿实货到站，轨间电网持续供电，所有列车无持续堵塞和耗尽燃料搁浅。预热后并发取货 30 分钟，24 项高频品均有补产，18 项达到每分钟至少 1 件。每分钟补产黄带 39.60 条、红带 8.20 条、铁轨 38.13 段。黄带达到保有量后才开始补产红带。整档仍需提高红带和几个升级件的持续交付。 [整档原生采样](runtime/world-native.json) · [判定方法](runtime/README.md)
+当前版在保存前原生开行 40 个游戏分钟。整档重放当中，六类原矿实货到站，轨间电网持续供电，所有列车无持续堵塞和耗尽燃料搁浅。预热后并发取货 30 分钟，24 项高频品均有补产，21 项达到每分钟至少 1 件。每分钟补产黄带 46.87 条、红带 12.03 条、铁轨 54.20 段。黄带达到保有量后才开始补产红带。普通地下带、高速地下带和电力采矿机仍低于每分钟 1 件。 [整档原生采样](runtime/world-native.json) · [判定方法](runtime/README.md)
 
 制造端将原矿更多分给铁板炉，保留钢炉的实际供料。石油加工有专供塑料的石油气支路，原生带路逐秒抽样检查单物料接口。对照试跑证实，串料修复后煤炭留在化工带上，塑料、红板和蓝板均已实货发运。起始状态带固定数量的矿料、煤、水、硫酸与核燃料种料，整档产量回放期间仅模拟取货。 [串料前后实测](runtime/belt-isolation-native.json) · [升级件缺料读回](runtime/parts-shortage-native.json)
 
@@ -31,16 +31,18 @@
 $start = 'examples/robot-rail-start/terrain-start'
 $work = 'out/terrain-start-rebuild'
 node "$start/sites/survey.mjs" --seed 1846241027 --area=-1280,-960,1280,1088 --output "$work/nauvis.json"
-node "$start/mall/build.mjs" "$work/mall" --intermittent-supply
+node "$start/mall/build.mjs" "$work/mall" --intermittent-supply --split-upgrades
 node "$start/assemble-world.mjs" "$work/nauvis.json" "$start/layout/sources" "$work/mall" "$start/layout/selection.json" "$work/world" "$start/layout/rail-plan.json"
 node examples/robot-rail-start/stage-native.mjs "$work/world"
 node examples/robot-rail-start/native/build-save.mjs "$work/world/fixture-native.json" --output "$work/base.zip" --report "$work/native-build.json" --timeout 600
-node "$start/runtime/commission.mjs" "$work/base.zip" "$work/world" "$work/mall/M03-hybrid-mall.json" --settle-minutes 15 --output "$work/RobotRailStart-Terrain.zip" --report "$work/replay.json"
+node "$start/runtime/commission.mjs" "$work/base.zip" "$work/world" "$work/mall/M03-hybrid-mall.json" --settle-minutes 40 --output "$work/RobotRailStart-Terrain.zip" --report "$work/replay.json"
 ```
 
 前五条命令从真实地形、已选站场和铁路方案构建候选，保存实际供料接头以及分组需求。最后一步在候选副本中启动列车，再从第二份副本采集真实运输和供货箱补产。默认预热 10 个游戏分钟，采样 30 个。通过运行门槛才写出开局 ZIP，试跑报告记录失败项。可用 `--prepare-only` 单独验证启用车组与重开。
 
-需要可导入的蓝图书时，使用同一次构建的世界布局、独立超市和矿站页。工具附加可独立使用的生产单元，并用原生引擎打开整本蓝图书。
+本例蓝图书包含当前的世界布局、独立超市、矿站和可复用生产单元，32 页均已通过原生导入读回。 [蓝图书](RobotRailStart-TerrainBus.blueprints.txt) · [导入报告](runtime/blueprint-book-native.json)
+
+蓝图书可从同一次构建的世界布局、独立超市和矿站重新导出。
 
 ```powershell
 $sources = @(Get-ChildItem -LiteralPath "$start/layout/sources" -Filter '*.txt' | Sort-Object Name | ForEach-Object FullName)
