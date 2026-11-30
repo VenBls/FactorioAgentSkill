@@ -40,6 +40,11 @@ local function setup(event)
   local starter = audit.starter(surface, force, spec)
   local roster = audit.roster(surface, force, spec)
   local handoff, buses, rows, tracked, machines, transfers = {}, {}, {}, {}, {}, {}
+  local internal = {}
+  for _, product in ipairs(spec.mall.internal or {}) do
+    local chest = audit.find(surface, "steel-chest", product.position)
+    internal[#internal+1] = {config=product, inv=chest.get_inventory(defines.inventory.chest)}
+  end
   for _, product in ipairs(spec.mall.products) do
     local chest = audit.find(surface, "passive-provider-chest", product.position)
     handoff[#handoff+1] = {
@@ -72,7 +77,7 @@ local function setup(event)
   end
   return {surface=surface, force=force, network=network, generators=generators, power=electric, terrain=terrain,
     starter=starter, start=event.tick, handoff=handoff, buses=buses, rows=rows, tracked=tracked, samples={}, machines=machines,
-    sharedInterrupts=rows[1].train.get_schedule().get_interrupts(),
+    sharedInterrupts=rows[1].train.get_schedule().get_interrupts(), internal=internal,
     logistics=logistic_zones(surface, spec.mall), contamination={}, contaminatedTrain={}, emptyDeliveries={},
     transferBelts=transfers, transferContamination={}, strandedFuel={}, strandedTrains={}, prolongedRailWaits={}}
 end
@@ -232,7 +237,7 @@ local function aggregate(elapsed, export_rows)
 end
 
 local function warehouse()
-  local report={bulk={}, catalog={}, buses={}, productionGroups={}}
+  local report={bulk={}, catalog={}, buses={}, internal={}, productionGroups={}}
   local summary={positiveBulk=0, minimumBulk=math.huge, positiveCatalog=0, isolatedLanes=true, activePairedBuses=0}
   local rate_by_item={}
   for _, row in ipairs(state.handoff) do
@@ -263,6 +268,16 @@ local function warehouse()
     if group.recipe == "iron-gear-wheel" and group.crafts > 0 then gear_lines = gear_lines + 1 end
   end
   summary.runningGearLines = gear_lines
+  summary.internalProducts, summary.activeInternal, summary.singleAssemblerForPublic = #state.internal, 0, true
+  for _, row in ipairs(state.internal) do
+    local group = report.productionGroups[row.config.key]
+    report.internal[#report.internal+1] = {item=row.config.item,stock=row.inv.get_item_count(row.config.item),
+      craftsPerMinute=group.craftsPerMinute,machines=group.machines}
+    if group.crafts > 0 then summary.activeInternal = summary.activeInternal + 1 end
+  end
+  for item in pairs(rate_by_item) do
+    if report.productionGroups[item].machines ~= 1 then summary.singleAssemblerForPublic = false end
+  end
   for _, row in ipairs(state.buses) do
     local a, b = next(row.lanes[1]), next(row.lanes[2])
     local wanted = row.expected
@@ -274,8 +289,11 @@ local function warehouse()
     report.buses[#report.buses+1] = {expected=wanted, seen=row.lanes, mixed=not not mixed}
   end
   local low, high = rate_by_item["transport-belt"], rate_by_item["fast-transport-belt"]
-  summary.yellowPriority = low.floorReachedTick ~= nil and high.firstTick ~= nil and low.floorReachedTick <= high.firstTick
-  summary.yellowBeltsPerMinute, summary.redBeltsPerMinute = low.perMinute, high.perMinute
+  if low then
+    summary.yellowPriority = low.floorReachedTick ~= nil and high.firstTick ~= nil and low.floorReachedTick <= high.firstTick
+    summary.yellowBeltsPerMinute = low.perMinute
+  end
+  summary.redBeltsPerMinute = high.perMinute
   summary.railsPerMinute = rate_by_item.rail.perMinute
   return report, summary
 end
@@ -306,7 +324,12 @@ local function complete(elapsed)
   gate("commonMallLogisticsNetwork", logistics.finish.sharedNetwork)
   gate("dualLaneIsolation", summary.isolatedLanes and summary.activePairedBuses > 0)
   gate("multipleGearLinesActuallyProducing", summary.runningGearLines >= 2)
-  gate("yellowBeltReservesBeforeUpgrade", summary.yellowPriority)
+  if summary.internalProducts > 0 then
+    gate("privateLogisticsProduction", summary.activeInternal == summary.internalProducts)
+    gate("singleAssemblerForPublicProducts", summary.singleAssemblerForPublic)
+  else
+    gate("yellowBeltReservesBeforeUpgrade", summary.yellowPriority)
+  end
   gate("allBulkPickupOutputAtLeastOnePerMinute", summary.minimumBulk >= 1)
   gate("highFrequencyRedBeltsAndRails", summary.redBeltsPerMinute >= 12 and summary.railsPerMinute >= 25)
   local generation_windows, watts, nuclear = 0, 0, 0

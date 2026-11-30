@@ -1,0 +1,421 @@
+{
+  "pass": true,
+  "saveSha256": "085a6b553dce8451c55c6229683eb04a96b8a232259fc411d8d64d7834d48f79",
+  "warmupMinutes": 10,
+  "measuredMinutes": 45,
+  "samplingSeconds": 1,
+  "observedSamples": 2700,
+  "engineUnitMachines": 1,
+  "engineUnitRatedPerMinute": 4.5,
+  "rows": {
+    "electric-engine-unit": {
+      "position": {
+        "y": 169.5,
+        "x": -6.5
+      },
+      "crafts": 0,
+      "craftsPerMinute": 0,
+      "statusSeconds": {
+        "item_ingredient_shortage": 2700
+      },
+      "missingSeconds": {
+        "engine-unit": 2700
+      },
+      "requesterStock": {
+        "electronic-circuit": {
+          "minimum": 4,
+          "maximum": 4,
+          "emptySeconds": 0,
+          "seconds": 2700,
+          "mean": 4
+        },
+        "engine-unit": {
+          "minimum": 0,
+          "maximum": 0,
+          "emptySeconds": 2700,
+          "seconds": 2700,
+          "mean": 0
+        }
+      }
+    },
+    "engine-unit": {
+      "position": {
+        "y": 158.5,
+        "x": -2.5
+      },
+      "crafts": 8,
+      "craftsPerMinute": 0.17777777777777778,
+      "statusSeconds": {
+        "item_ingredient_shortage": 2594,
+        "working": 106
+      },
+      "missingSeconds": {
+        "steel-plate": 2594
+      },
+      "requesterStock": {
+        "steel-plate": {
+          "minimum": 0,
+          "maximum": 0,
+          "emptySeconds": 2700,
+          "seconds": 2700,
+          "mean": 0
+        },
+        "iron-gear-wheel": {
+          "minimum": 0,
+          "maximum": 2,
+          "emptySeconds": 1033,
+          "seconds": 2700,
+          "mean": 1.2348148148148148
+        },
+        "pipe": {
+          "minimum": 0,
+          "maximum": 2,
+          "emptySeconds": 68,
+          "seconds": 2700,
+          "mean": 1.9496296296296296
+        }
+      }
+    },
+    "flying-robot-frame": {
+      "position": {
+        "y": 158.5,
+        "x": -22.5
+      },
+      "crafts": 7,
+      "craftsPerMinute": 0.15555555555555556,
+      "statusSeconds": {
+        "full_output": 563,
+        "working": 184,
+        "item_ingredient_shortage": 1953
+      },
+      "missingSeconds": {
+        "electronic-circuit": 1953
+      },
+      "requesterStock": {
+        "steel-plate": {
+          "minimum": 0,
+          "maximum": 2,
+          "emptySeconds": 1282,
+          "seconds": 2700,
+          "mean": 1.0503703703703704
+        },
+        "battery": {
+          "minimum": 0,
+          "maximum": 2,
+          "emptySeconds": 41,
+          "seconds": 2700,
+          "mean": 1.9696296296296296
+        },
+        "electronic-circuit": {
+          "minimum": 0,
+          "maximum": 6,
+          "emptySeconds": 2136,
+          "seconds": 2700,
+          "mean": 1.2525925925925927
+        },
+        "electric-engine-unit": {
+          "minimum": 0,
+          "maximum": 2,
+          "emptySeconds": 24,
+          "seconds": 2700,
+          "mean": 1.9822222222222223
+        }
+      }
+    },
+    "car": {
+      "position": {
+        "y": 150.5,
+        "x": -17.5
+      },
+      "crafts": 0,
+      "craftsPerMinute": 0,
+      "statusSeconds": {
+        "item_ingredient_shortage": 2700
+      },
+      "missingSeconds": {
+        "engine-unit": 2700
+      },
+      "requesterStock": {
+        "iron-plate": {
+          "minimum": 41,
+          "maximum": 41,
+          "emptySeconds": 0,
+          "seconds": 2700,
+          "mean": 41
+        },
+        "steel-plate": {
+          "minimum": 2,
+          "maximum": 10,
+          "emptySeconds": 0,
+          "seconds": 2700,
+          "mean": 6.322222222222222
+        },
+        "engine-unit": {
+          "minimum": 0,
+          "maximum": 0,
+          "emptySeconds": 2700,
+          "seconds": 2700,
+          "mean": 0
+        }
+      }
+    },
+    "flamethrower-turret": {
+      "position": {
+        "y": 142.5,
+        "x": -12.5
+      },
+      "crafts": 0,
+      "craftsPerMinute": 0,
+      "statusSeconds": {
+        "item_ingredient_shortage": 2700
+      },
+      "missingSeconds": {
+        "steel-plate": 2700,
+        "engine-unit": 2700
+      },
+      "requesterStock": {
+        "steel-plate": {
+          "minimum": 0,
+          "maximum": 0,
+          "emptySeconds": 2700,
+          "seconds": 2700,
+          "mean": 0
+        },
+        "iron-gear-wheel": {
+          "minimum": 0,
+          "maximum": 15,
+          "emptySeconds": 373,
+          "seconds": 2700,
+          "mean": 12.512222222222222
+        },
+        "engine-unit": {
+          "minimum": 0,
+          "maximum": 0,
+          "emptySeconds": 2700,
+          "seconds": 2700,
+          "mean": 0
+        },
+        "pipe": {
+          "minimum": 10,
+          "maximum": 10,
+          "emptySeconds": 0,
+          "seconds": 2700,
+          "mean": 10
+        }
+      }
+    },
+    "locomotive": {
+      "position": {
+        "y": 134.5,
+        "x": 7.5
+      },
+      "crafts": 0,
+      "craftsPerMinute": 0,
+      "statusSeconds": {
+        "item_ingredient_shortage": 2700
+      },
+      "missingSeconds": {
+        "steel-plate": 2700,
+        "engine-unit": 2700
+      },
+      "requesterStock": {
+        "steel-plate": {
+          "minimum": 0,
+          "maximum": 0,
+          "emptySeconds": 2700,
+          "seconds": 2700,
+          "mean": 0
+        },
+        "electronic-circuit": {
+          "minimum": 0,
+          "maximum": 16,
+          "emptySeconds": 612,
+          "seconds": 2700,
+          "mean": 6.278518518518519
+        },
+        "engine-unit": {
+          "minimum": 0,
+          "maximum": 0,
+          "emptySeconds": 2700,
+          "seconds": 2700,
+          "mean": 0
+        }
+      }
+    },
+    "pump": {
+      "position": {
+        "y": 134.5,
+        "x": -47.5
+      },
+      "crafts": 0,
+      "craftsPerMinute": 0,
+      "statusSeconds": {
+        "item_ingredient_shortage": 2700
+      },
+      "missingSeconds": {
+        "engine-unit": 2700
+      },
+      "requesterStock": {
+        "steel-plate": {
+          "minimum": 2,
+          "maximum": 2,
+          "emptySeconds": 0,
+          "seconds": 2700,
+          "mean": 2
+        },
+        "engine-unit": {
+          "minimum": 0,
+          "maximum": 0,
+          "emptySeconds": 2700,
+          "seconds": 2700,
+          "mean": 0
+        },
+        "pipe": {
+          "minimum": 2,
+          "maximum": 2,
+          "emptySeconds": 0,
+          "seconds": 2700,
+          "mean": 2
+        }
+      }
+    },
+    "tank": {
+      "position": {
+        "y": 118.5,
+        "x": -2.5
+      },
+      "crafts": 0,
+      "craftsPerMinute": 0,
+      "statusSeconds": {
+        "item_ingredient_shortage": 2700
+      },
+      "missingSeconds": {
+        "steel-plate": 2700,
+        "engine-unit": 2700
+      },
+      "requesterStock": {
+        "steel-plate": {
+          "minimum": 0,
+          "maximum": 0,
+          "emptySeconds": 2700,
+          "seconds": 2700,
+          "mean": 0
+        },
+        "iron-gear-wheel": {
+          "minimum": 0,
+          "maximum": 15,
+          "emptySeconds": 182,
+          "seconds": 2700,
+          "mean": 12.753333333333334
+        },
+        "advanced-circuit": {
+          "minimum": 20,
+          "maximum": 20,
+          "emptySeconds": 0,
+          "seconds": 2700,
+          "mean": 20
+        },
+        "engine-unit": {
+          "minimum": 0,
+          "maximum": 0,
+          "emptySeconds": 2700,
+          "seconds": 2700,
+          "mean": 0
+        }
+      }
+    }
+  },
+  "warehouses": [
+    {
+      "name": "catalog:iron-gear-wheel",
+      "item": "iron-gear-wheel",
+      "position": {
+        "y": 206.5,
+        "x": 13.5
+      },
+      "minimum": 0,
+      "maximum": 3,
+      "emptySeconds": 2466,
+      "seconds": 2700,
+      "mean": 0.09407407407407407
+    },
+    {
+      "name": "catalog:pipe",
+      "item": "pipe",
+      "position": {
+        "y": 202.5,
+        "x": 9.5
+      },
+      "minimum": 0,
+      "maximum": 100,
+      "emptySeconds": 172,
+      "seconds": 2700,
+      "mean": 69.44111111111111
+    },
+    {
+      "name": "catalog:electric-engine-unit",
+      "item": "electric-engine-unit",
+      "position": {
+        "y": 169.5,
+        "x": -9.5
+      },
+      "minimum": 0,
+      "maximum": 94,
+      "emptySeconds": 117,
+      "seconds": 2700,
+      "mean": 45.80074074074074
+    },
+    {
+      "name": "catalog:engine-unit",
+      "item": "engine-unit",
+      "position": {
+        "y": 155.5,
+        "x": -2.5
+      },
+      "minimum": 0,
+      "maximum": 0,
+      "emptySeconds": 2700,
+      "seconds": 2700,
+      "mean": 0
+    },
+    {
+      "name": "raw:iron-plate",
+      "item": "iron-plate",
+      "position": {
+        "y": 52.5,
+        "x": 182.5
+      },
+      "minimum": 0,
+      "maximum": 8,
+      "emptySeconds": 1516,
+      "seconds": 2700,
+      "mean": 2.1685185185185185
+    },
+    {
+      "name": "raw:steel-plate",
+      "item": "steel-plate",
+      "position": {
+        "y": 52.5,
+        "x": 179.5
+      },
+      "minimum": 0,
+      "maximum": 52,
+      "emptySeconds": 2358,
+      "seconds": 2700,
+      "mean": 1.9566666666666668
+    },
+    {
+      "name": "raw:electronic-circuit",
+      "item": "electronic-circuit",
+      "position": {
+        "y": 52.5,
+        "x": 176.5
+      },
+      "minimum": 0,
+      "maximum": 48,
+      "emptySeconds": 2111,
+      "seconds": 2700,
+      "mean": 3.071111111111111
+    }
+  ]
+}

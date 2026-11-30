@@ -23,17 +23,22 @@ local function refresh(event, inspect)
   local roster = audit.roster(surface, force, spec, false)
   if inspect then return {pass=true,tick=event.tick,trains=#roster} end
   local interrupts = dispatch.interrupts(spec.demand)
-  local removed = 0
+  local removed, renamed = 0, 0
   for _, row in ipairs(roster) do
     local train = row.train
     local cargo, coal = fleet.cargo(train), fleet.coal(train)
     local schedule = train.get_schedule()
+    if schedule.group ~= row.planned.group then
+      schedule.group = row.planned.group
+      renamed = renamed + 1
+    end
     schedule.set_interrupts(interrupts)
     removed = removed + cancel_legacy_returns(schedule, row.planned.destination, cargo)
     assert(fleet.cargo(train) == cargo and fleet.coal(train) == coal, "Refreshing interrupts altered a train inventory")
   end
   audit.roster(surface, force, spec)
-  return {pass=true,savedTick=event.tick,updatedTrains=#roster,removedLegacyReturns=removed,engineVersion=script.active_mods.base}
+  return {pass=true,savedTick=event.tick,updatedTrains=#roster,renamedGroups=renamed,
+    removedLegacyReturns=removed,engineVersion=script.active_mods.base}
 end
 
 require("event_handler").add_lib{events={

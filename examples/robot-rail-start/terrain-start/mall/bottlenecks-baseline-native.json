@@ -1,0 +1,992 @@
+{
+  "saveSha256": "085a6b553dce8451c55c6229683eb04a96b8a232259fc411d8d64d7834d48f79",
+  "totalMinutes": 45,
+  "exactMatch": true,
+  "perRow": {
+    "gears-transport": {
+      "recipe": "iron-gear-wheel",
+      "ingredients": {
+        "iron-plate": 2
+      },
+      "status": {
+        "working": 3865,
+        "full_output": 436,
+        "item_ingredient_shortage": 6499
+      },
+      "missing": {
+        "iron-plate": 6499
+      },
+      "crafts": 5799,
+      "seconds": 10800
+    },
+    "gears-machines": {
+      "recipe": "iron-gear-wheel",
+      "ingredients": {
+        "iron-plate": 2
+      },
+      "status": {
+        "item_ingredient_shortage": 5650,
+        "working": 2450
+      },
+      "missing": {
+        "iron-plate": 5650
+      },
+      "crafts": 3618,
+      "seconds": 8100
+    },
+    "copper-cable": {
+      "recipe": "copper-cable",
+      "ingredients": {
+        "copper-plate": 1
+      },
+      "status": {
+        "full_output": 2547,
+        "working": 148,
+        "item_ingredient_shortage": 5
+      },
+      "missing": {
+        "copper-plate": 5
+      },
+      "crafts": 222,
+      "seconds": 2700
+    },
+    "iron-stick": {
+      "recipe": "iron-stick",
+      "ingredients": {
+        "iron-plate": 1
+      },
+      "status": {
+        "item_ingredient_shortage": 2129,
+        "working": 571
+      },
+      "missing": {
+        "iron-plate": 2129
+      },
+      "crafts": 905,
+      "seconds": 2700
+    },
+    "transport-belt": {
+      "recipe": "transport-belt",
+      "ingredients": {
+        "iron-plate": 1,
+        "iron-gear-wheel": 1
+      },
+      "status": {
+        "working": 1009,
+        "item_ingredient_shortage": 4391
+      },
+      "missing": {
+        "iron-gear-wheel": 4391
+      },
+      "crafts": 1513,
+      "seconds": 5400
+    },
+    "fast-transport-belt": {
+      "recipe": "fast-transport-belt",
+      "ingredients": {
+        "iron-gear-wheel": 5,
+        "transport-belt": 1
+      },
+      "status": {
+        "working": 381,
+        "item_ingredient_shortage": 5019
+      },
+      "missing": {
+        "iron-gear-wheel": 5019
+      },
+      "crafts": 603,
+      "seconds": 5400
+    },
+    "underground-belt": {
+      "recipe": "underground-belt",
+      "ingredients": {
+        "iron-plate": 10,
+        "transport-belt": 5
+      },
+      "status": {
+        "item_ingredient_shortage": 2598,
+        "working": 102
+      },
+      "missing": {
+        "transport-belt": 2598
+      },
+      "crafts": 77,
+      "seconds": 2700
+    },
+    "fast-underground-belt": {
+      "recipe": "fast-underground-belt",
+      "ingredients": {
+        "iron-gear-wheel": 40,
+        "underground-belt": 2
+      },
+      "status": {
+        "item_ingredient_shortage": 2630,
+        "working": 70
+      },
+      "missing": {
+        "iron-gear-wheel": 2630,
+        "underground-belt": 15
+      },
+      "crafts": 25,
+      "seconds": 2700
+    },
+    "splitter": {
+      "recipe": "splitter",
+      "ingredients": {
+        "iron-plate": 5,
+        "electronic-circuit": 5,
+        "transport-belt": 4
+      },
+      "status": {
+        "item_ingredient_shortage": 2569,
+        "working": 131
+      },
+      "missing": {
+        "transport-belt": 2569
+      },
+      "crafts": 96,
+      "seconds": 2700
+    },
+    "fast-splitter": {
+      "recipe": "fast-splitter",
+      "ingredients": {
+        "iron-gear-wheel": 10,
+        "electronic-circuit": 10,
+        "splitter": 1
+      },
+      "status": {
+        "item_ingredient_shortage": 2565,
+        "working": 135
+      },
+      "missing": {
+        "splitter": 2565
+      },
+      "crafts": 48,
+      "seconds": 2700
+    },
+    "rail": {
+      "recipe": "rail",
+      "ingredients": {
+        "stone": 1,
+        "steel-plate": 1,
+        "iron-stick": 1
+      },
+      "status": {
+        "item_ingredient_shortage": 4809,
+        "working": 591
+      },
+      "missing": {
+        "iron-stick": 4809
+      },
+      "crafts": 905,
+      "seconds": 5400
+    },
+    "rail-signal": {
+      "recipe": "rail-signal",
+      "ingredients": {
+        "iron-plate": 5,
+        "electronic-circuit": 1
+      },
+      "status": {
+        "item_ingredient_shortage": 2665,
+        "working": 35
+      },
+      "missing": {
+        "iron-plate": 73,
+        "electronic-circuit": 2604
+      },
+      "crafts": 70,
+      "seconds": 2700
+    },
+    "rail-chain-signal": {
+      "recipe": "rail-chain-signal",
+      "ingredients": {
+        "iron-plate": 5,
+        "electronic-circuit": 1
+      },
+      "status": {
+        "item_ingredient_shortage": 2657,
+        "working": 43
+      },
+      "missing": {
+        "iron-plate": 69,
+        "electronic-circuit": 2599
+      },
+      "crafts": 70,
+      "seconds": 2700
+    },
+    "inserter": {
+      "recipe": "inserter",
+      "ingredients": {
+        "iron-plate": 1,
+        "iron-gear-wheel": 1,
+        "electronic-circuit": 1
+      },
+      "status": {
+        "item_ingredient_shortage": 2420,
+        "working": 280
+      },
+      "missing": {
+        "iron-plate": 939,
+        "iron-gear-wheel": 1512
+      },
+      "crafts": 410,
+      "seconds": 2700
+    },
+    "long-handed-inserter": {
+      "recipe": "long-handed-inserter",
+      "ingredients": {
+        "iron-plate": 1,
+        "iron-gear-wheel": 1,
+        "inserter": 1
+      },
+      "status": {
+        "item_ingredient_shortage": 2633,
+        "working": 67
+      },
+      "missing": {
+        "iron-plate": 29,
+        "inserter": 2609
+      },
+      "crafts": 114,
+      "seconds": 2700
+    },
+    "fast-inserter": {
+      "recipe": "fast-inserter",
+      "ingredients": {
+        "iron-plate": 2,
+        "electronic-circuit": 2,
+        "inserter": 1
+      },
+      "status": {
+        "item_ingredient_shortage": 2624,
+        "working": 76
+      },
+      "missing": {
+        "inserter": 2624
+      },
+      "crafts": 111,
+      "seconds": 2700
+    },
+    "bulk-inserter": {
+      "recipe": "bulk-inserter",
+      "ingredients": {
+        "iron-gear-wheel": 15,
+        "electronic-circuit": 15,
+        "advanced-circuit": 1,
+        "fast-inserter": 1
+      },
+      "status": {
+        "item_ingredient_shortage": 2665,
+        "working": 35
+      },
+      "missing": {
+        "iron-gear-wheel": 2665
+      },
+      "crafts": 55,
+      "seconds": 2700
+    },
+    "assembling-machine-1": {
+      "recipe": "assembling-machine-1",
+      "ingredients": {
+        "iron-plate": 9,
+        "iron-gear-wheel": 5,
+        "electronic-circuit": 3
+      },
+      "status": {
+        "item_ingredient_shortage": 2603,
+        "working": 97
+      },
+      "missing": {
+        "iron-gear-wheel": 2603
+      },
+      "crafts": 163,
+      "seconds": 2700
+    },
+    "assembling-machine-2": {
+      "recipe": "assembling-machine-2",
+      "ingredients": {
+        "steel-plate": 2,
+        "iron-gear-wheel": 5,
+        "electronic-circuit": 3,
+        "assembling-machine-1": 1
+      },
+      "status": {
+        "item_ingredient_shortage": 2639,
+        "working": 61
+      },
+      "missing": {
+        "iron-gear-wheel": 1490,
+        "assembling-machine-1": 2639
+      },
+      "crafts": 80,
+      "seconds": 2700
+    },
+    "electric-mining-drill": {
+      "recipe": "electric-mining-drill",
+      "ingredients": {
+        "iron-plate": 10,
+        "iron-gear-wheel": 5,
+        "electronic-circuit": 3
+      },
+      "status": {
+        "item_ingredient_shortage": 2531,
+        "working": 169
+      },
+      "missing": {
+        "iron-plate": 3,
+        "iron-gear-wheel": 189,
+        "electronic-circuit": 2351
+      },
+      "crafts": 63,
+      "seconds": 2700
+    },
+    "steel-furnace": {
+      "recipe": "steel-furnace",
+      "ingredients": {
+        "steel-plate": 6,
+        "stone-brick": 10
+      },
+      "status": {
+        "item_ingredient_shortage": 2492,
+        "working": 208
+      },
+      "missing": {
+        "steel-plate": 2492
+      },
+      "crafts": 52,
+      "seconds": 2700
+    },
+    "stone-furnace": {
+      "recipe": "stone-furnace",
+      "ingredients": {
+        "stone": 5
+      },
+      "status": {
+        "full_output": 2364,
+        "working": 335,
+        "item_ingredient_shortage": 1
+      },
+      "missing": {
+        "stone": 1
+      },
+      "crafts": 494,
+      "seconds": 2700
+    },
+    "steel-chest": {
+      "recipe": "steel-chest",
+      "ingredients": {
+        "steel-plate": 8
+      },
+      "status": {
+        "item_ingredient_shortage": 2651,
+        "working": 49
+      },
+      "missing": {
+        "steel-plate": 2651
+      },
+      "crafts": 78,
+      "seconds": 2700
+    },
+    "pipe": {
+      "recipe": "pipe",
+      "ingredients": {
+        "iron-plate": 1
+      },
+      "status": {
+        "item_ingredient_shortage": 4795,
+        "working": 605
+      },
+      "missing": {
+        "iron-plate": 4795
+      },
+      "crafts": 904,
+      "seconds": 5400
+    },
+    "pipe-to-ground": {
+      "recipe": "pipe-to-ground",
+      "ingredients": {
+        "iron-plate": 5,
+        "pipe": 10
+      },
+      "status": {
+        "item_ingredient_shortage": 2675,
+        "working": 25
+      },
+      "missing": {
+        "pipe": 2675
+      },
+      "crafts": 39,
+      "seconds": 2700
+    },
+    "medium-electric-pole": {
+      "recipe": "medium-electric-pole",
+      "ingredients": {
+        "steel-plate": 2,
+        "iron-stick": 4,
+        "copper-cable": 2
+      },
+      "status": {
+        "item_ingredient_shortage": 2637,
+        "working": 63
+      },
+      "missing": {
+        "iron-stick": 2637
+      },
+      "crafts": 111,
+      "seconds": 2700
+    },
+    "big-electric-pole": {
+      "recipe": "big-electric-pole",
+      "ingredients": {
+        "steel-plate": 5,
+        "iron-stick": 8,
+        "copper-cable": 4
+      },
+      "status": {
+        "item_ingredient_shortage": 2669,
+        "working": 31
+      },
+      "missing": {
+        "iron-stick": 2669
+      },
+      "crafts": 55,
+      "seconds": 2700
+    },
+    "stone-wall": {
+      "recipe": "stone-wall",
+      "ingredients": {
+        "stone-brick": 5
+      },
+      "status": {
+        "item_ingredient_shortage": 2179,
+        "working": 521
+      },
+      "missing": {
+        "stone-brick": 2179
+      },
+      "crafts": 789,
+      "seconds": 2700
+    }
+  },
+  "perMachine": {
+    "255.5,121.5": {
+      "recipe": "iron-gear-wheel",
+      "key": "gears-transport",
+      "status": {
+        "working": 1113,
+        "item_ingredient_shortage": 1587
+      },
+      "missing": {
+        "iron-plate": 1587
+      },
+      "crafts": 1674,
+      "seconds": 2700
+    },
+    "255.5,126.5": {
+      "recipe": "iron-gear-wheel",
+      "key": "gears-transport",
+      "status": {
+        "working": 1101,
+        "item_ingredient_shortage": 1599
+      },
+      "missing": {
+        "iron-plate": 1599
+      },
+      "crafts": 1652,
+      "seconds": 2700
+    },
+    "255.5,131.5": {
+      "recipe": "iron-gear-wheel",
+      "key": "gears-transport",
+      "status": {
+        "working": 1101,
+        "item_ingredient_shortage": 1599
+      },
+      "missing": {
+        "iron-plate": 1599
+      },
+      "crafts": 1651,
+      "seconds": 2700
+    },
+    "255.5,136.5": {
+      "recipe": "iron-gear-wheel",
+      "key": "gears-transport",
+      "status": {
+        "working": 550,
+        "full_output": 436,
+        "item_ingredient_shortage": 1714
+      },
+      "missing": {
+        "iron-plate": 1714
+      },
+      "crafts": 822,
+      "seconds": 2700
+    },
+    "255.5,184.5": {
+      "recipe": "iron-gear-wheel",
+      "key": "gears-machines",
+      "status": {
+        "item_ingredient_shortage": 1576,
+        "working": 1124
+      },
+      "missing": {
+        "iron-plate": 1576
+      },
+      "crafts": 1688,
+      "seconds": 2700
+    },
+    "255.5,189.5": {
+      "recipe": "iron-gear-wheel",
+      "key": "gears-machines",
+      "status": {
+        "item_ingredient_shortage": 1694,
+        "working": 1006
+      },
+      "missing": {
+        "iron-plate": 1694
+      },
+      "crafts": 1508,
+      "seconds": 2700
+    },
+    "255.5,194.5": {
+      "recipe": "iron-gear-wheel",
+      "key": "gears-machines",
+      "status": {
+        "item_ingredient_shortage": 2380,
+        "working": 320
+      },
+      "missing": {
+        "iron-plate": 2380
+      },
+      "crafts": 422,
+      "seconds": 2700
+    },
+    "255.5,247.5": {
+      "recipe": "copper-cable",
+      "key": "copper-cable",
+      "status": {
+        "full_output": 2547,
+        "working": 148,
+        "item_ingredient_shortage": 5
+      },
+      "missing": {
+        "copper-plate": 5
+      },
+      "crafts": 222,
+      "seconds": 2700
+    },
+    "242.5,247.5": {
+      "recipe": "iron-stick",
+      "key": "iron-stick",
+      "status": {
+        "item_ingredient_shortage": 2129,
+        "working": 571
+      },
+      "missing": {
+        "iron-plate": 2129
+      },
+      "crafts": 905,
+      "seconds": 2700
+    },
+    "242.5,121.5": {
+      "recipe": "transport-belt",
+      "key": "transport-belt",
+      "status": {
+        "working": 1009,
+        "item_ingredient_shortage": 1691
+      },
+      "missing": {
+        "iron-gear-wheel": 1691
+      },
+      "crafts": 1513,
+      "seconds": 2700
+    },
+    "242.5,126.5": {
+      "recipe": "transport-belt",
+      "key": "transport-belt",
+      "status": {
+        "item_ingredient_shortage": 2700
+      },
+      "missing": {
+        "iron-gear-wheel": 2700
+      },
+      "crafts": 0,
+      "seconds": 2700
+    },
+    "229.5,121.5": {
+      "recipe": "fast-transport-belt",
+      "key": "fast-transport-belt",
+      "status": {
+        "working": 381,
+        "item_ingredient_shortage": 2319
+      },
+      "missing": {
+        "iron-gear-wheel": 2319
+      },
+      "crafts": 603,
+      "seconds": 2700
+    },
+    "229.5,126.5": {
+      "recipe": "fast-transport-belt",
+      "key": "fast-transport-belt",
+      "status": {
+        "item_ingredient_shortage": 2700
+      },
+      "missing": {
+        "iron-gear-wheel": 2700
+      },
+      "crafts": 0,
+      "seconds": 2700
+    },
+    "216.5,121.5": {
+      "recipe": "underground-belt",
+      "key": "underground-belt",
+      "status": {
+        "item_ingredient_shortage": 2598,
+        "working": 102
+      },
+      "missing": {
+        "transport-belt": 2598
+      },
+      "crafts": 77,
+      "seconds": 2700
+    },
+    "203.5,121.5": {
+      "recipe": "fast-underground-belt",
+      "key": "fast-underground-belt",
+      "status": {
+        "item_ingredient_shortage": 2630,
+        "working": 70
+      },
+      "missing": {
+        "iron-gear-wheel": 2630,
+        "underground-belt": 15
+      },
+      "crafts": 25,
+      "seconds": 2700
+    },
+    "190.5,121.5": {
+      "recipe": "splitter",
+      "key": "splitter",
+      "status": {
+        "item_ingredient_shortage": 2569,
+        "working": 131
+      },
+      "missing": {
+        "transport-belt": 2569
+      },
+      "crafts": 96,
+      "seconds": 2700
+    },
+    "177.5,121.5": {
+      "recipe": "fast-splitter",
+      "key": "fast-splitter",
+      "status": {
+        "item_ingredient_shortage": 2565,
+        "working": 135
+      },
+      "missing": {
+        "splitter": 2565
+      },
+      "crafts": 48,
+      "seconds": 2700
+    },
+    "229.5,247.5": {
+      "recipe": "rail",
+      "key": "rail",
+      "status": {
+        "item_ingredient_shortage": 2109,
+        "working": 591
+      },
+      "missing": {
+        "iron-stick": 2109
+      },
+      "crafts": 905,
+      "seconds": 2700
+    },
+    "229.5,252.5": {
+      "recipe": "rail",
+      "key": "rail",
+      "status": {
+        "item_ingredient_shortage": 2700
+      },
+      "missing": {
+        "iron-stick": 2700
+      },
+      "crafts": 0,
+      "seconds": 2700
+    },
+    "216.5,247.5": {
+      "recipe": "rail-signal",
+      "key": "rail-signal",
+      "status": {
+        "item_ingredient_shortage": 2665,
+        "working": 35
+      },
+      "missing": {
+        "iron-plate": 73,
+        "electronic-circuit": 2604
+      },
+      "crafts": 70,
+      "seconds": 2700
+    },
+    "203.5,247.5": {
+      "recipe": "rail-chain-signal",
+      "key": "rail-chain-signal",
+      "status": {
+        "item_ingredient_shortage": 2657,
+        "working": 43
+      },
+      "missing": {
+        "iron-plate": 69,
+        "electronic-circuit": 2599
+      },
+      "crafts": 70,
+      "seconds": 2700
+    },
+    "242.5,184.5": {
+      "recipe": "inserter",
+      "key": "inserter",
+      "status": {
+        "item_ingredient_shortage": 2420,
+        "working": 280
+      },
+      "missing": {
+        "iron-plate": 939,
+        "iron-gear-wheel": 1512
+      },
+      "crafts": 410,
+      "seconds": 2700
+    },
+    "229.5,184.5": {
+      "recipe": "long-handed-inserter",
+      "key": "long-handed-inserter",
+      "status": {
+        "item_ingredient_shortage": 2633,
+        "working": 67
+      },
+      "missing": {
+        "iron-plate": 29,
+        "inserter": 2609
+      },
+      "crafts": 114,
+      "seconds": 2700
+    },
+    "216.5,184.5": {
+      "recipe": "fast-inserter",
+      "key": "fast-inserter",
+      "status": {
+        "item_ingredient_shortage": 2624,
+        "working": 76
+      },
+      "missing": {
+        "inserter": 2624
+      },
+      "crafts": 111,
+      "seconds": 2700
+    },
+    "203.5,184.5": {
+      "recipe": "bulk-inserter",
+      "key": "bulk-inserter",
+      "status": {
+        "item_ingredient_shortage": 2665,
+        "working": 35
+      },
+      "missing": {
+        "iron-gear-wheel": 2665
+      },
+      "crafts": 55,
+      "seconds": 2700
+    },
+    "190.5,184.5": {
+      "recipe": "assembling-machine-1",
+      "key": "assembling-machine-1",
+      "status": {
+        "item_ingredient_shortage": 2603,
+        "working": 97
+      },
+      "missing": {
+        "iron-gear-wheel": 2603
+      },
+      "crafts": 163,
+      "seconds": 2700
+    },
+    "177.5,184.5": {
+      "recipe": "assembling-machine-2",
+      "key": "assembling-machine-2",
+      "status": {
+        "item_ingredient_shortage": 2639,
+        "working": 61
+      },
+      "missing": {
+        "iron-gear-wheel": 1490,
+        "assembling-machine-1": 2639
+      },
+      "crafts": 80,
+      "seconds": 2700
+    },
+    "164.5,184.5": {
+      "recipe": "electric-mining-drill",
+      "key": "electric-mining-drill",
+      "status": {
+        "item_ingredient_shortage": 2531,
+        "working": 169
+      },
+      "missing": {
+        "iron-plate": 3,
+        "iron-gear-wheel": 189,
+        "electronic-circuit": 2351
+      },
+      "crafts": 63,
+      "seconds": 2700
+    },
+    "190.5,247.5": {
+      "recipe": "steel-furnace",
+      "key": "steel-furnace",
+      "status": {
+        "item_ingredient_shortage": 2492,
+        "working": 208
+      },
+      "missing": {
+        "steel-plate": 2492
+      },
+      "crafts": 52,
+      "seconds": 2700
+    },
+    "177.5,247.5": {
+      "recipe": "stone-furnace",
+      "key": "stone-furnace",
+      "status": {
+        "full_output": 2364,
+        "working": 335,
+        "item_ingredient_shortage": 1
+      },
+      "missing": {
+        "stone": 1
+      },
+      "crafts": 494,
+      "seconds": 2700
+    },
+    "164.5,247.5": {
+      "recipe": "steel-chest",
+      "key": "steel-chest",
+      "status": {
+        "item_ingredient_shortage": 2651,
+        "working": 49
+      },
+      "missing": {
+        "steel-plate": 2651
+      },
+      "crafts": 78,
+      "seconds": 2700
+    },
+    "151.5,247.5": {
+      "recipe": "pipe",
+      "key": "pipe",
+      "status": {
+        "item_ingredient_shortage": 2095,
+        "working": 605
+      },
+      "missing": {
+        "iron-plate": 2095
+      },
+      "crafts": 904,
+      "seconds": 2700
+    },
+    "151.5,252.5": {
+      "recipe": "pipe",
+      "key": "pipe",
+      "status": {
+        "item_ingredient_shortage": 2700
+      },
+      "missing": {
+        "iron-plate": 2700
+      },
+      "crafts": 0,
+      "seconds": 2700
+    },
+    "138.5,247.5": {
+      "recipe": "pipe-to-ground",
+      "key": "pipe-to-ground",
+      "status": {
+        "item_ingredient_shortage": 2675,
+        "working": 25
+      },
+      "missing": {
+        "pipe": 2675
+      },
+      "crafts": 39,
+      "seconds": 2700
+    },
+    "125.5,247.5": {
+      "recipe": "medium-electric-pole",
+      "key": "medium-electric-pole",
+      "status": {
+        "item_ingredient_shortage": 2637,
+        "working": 63
+      },
+      "missing": {
+        "iron-stick": 2637
+      },
+      "crafts": 111,
+      "seconds": 2700
+    },
+    "112.5,247.5": {
+      "recipe": "big-electric-pole",
+      "key": "big-electric-pole",
+      "status": {
+        "item_ingredient_shortage": 2669,
+        "working": 31
+      },
+      "missing": {
+        "iron-stick": 2669
+      },
+      "crafts": 55,
+      "seconds": 2700
+    },
+    "99.5,247.5": {
+      "recipe": "stone-wall",
+      "key": "stone-wall",
+      "status": {
+        "item_ingredient_shortage": 2179,
+        "working": 521
+      },
+      "missing": {
+        "stone-brick": 2179
+      },
+      "crafts": 789,
+      "seconds": 2700
+    }
+  },
+  "stocks": {
+    "transport-belt": {
+      "zero": 0,
+      "seconds": 2700,
+      "atFloor": 0,
+      "belowFloor": 446,
+      "aboveFloor": 2254
+    },
+    "gears-transport": {
+      "zero": 1588,
+      "seconds": 2700,
+      "atFloor": 1588,
+      "belowFloor": 0,
+      "aboveFloor": 1112
+    },
+    "underground-belt": {
+      "zero": 1711,
+      "seconds": 2700,
+      "atFloor": 10,
+      "belowFloor": 1981,
+      "aboveFloor": 709
+    },
+    "splitter": {
+      "zero": 1984,
+      "seconds": 2700,
+      "atFloor": 23,
+      "belowFloor": 2198,
+      "aboveFloor": 479
+    }
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "pass": true,
+  "internal": [
+    {
+      "item": "transport-belt",
+      "site": "mall-bulk",
+      "prototype": "steel-chest",
+      "position": {
+        "y": 134.5,
+        "x": 236.5
+      },
+      "count": 16
+    },
+    {
+      "item": "underground-belt",
+      "site": "mall-bulk",
+      "prototype": "steel-chest",
+      "position": {
+        "y": 129.5,
+        "x": 210.5
+      },
+      "count": 4
+    },
+    {
+      "item": "splitter",
+      "site": "mall-bulk",
+      "prototype": "steel-chest",
+      "position": {
+        "y": 129.5,
+        "x": 184.5
+      },
+      "count": 2
+    },
+    {
+      "item": "inserter",
+      "site": "mall-bulk",
+      "prototype": "steel-chest",
+      "position": {
+        "y": 192.5,
+        "x": 236.5
+      },
+      "count": 4
+    },
+    {
+      "item": "transport-belt",
+      "site": "mall-catalog",
+      "prototype": "steel-chest",
+      "position": {
+        "y": 155.5,
+        "x": -7.5
+      },
+      "count": 0
+    }
+  ],
+  "providersChecked": 122,
+  "leaks": {},
+  "sha256": "0ad7b8f8ae0cc7a06a8a23d0b9ebdc7303abf57135e105bdfb17c6a812def3c5"
+}

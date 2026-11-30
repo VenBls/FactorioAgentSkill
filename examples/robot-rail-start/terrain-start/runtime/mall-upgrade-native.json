@@ -1,0 +1,154 @@
+{
+  "pass": true,
+  "tick": 156428,
+  "removed": 954,
+  "placed": 926,
+  "recovered": {
+    "iron-ore/normal": {
+      "name": "iron-ore",
+      "quality": "normal",
+      "count": 1191
+    },
+    "processing-unit/normal": {
+      "name": "processing-unit",
+      "quality": "normal",
+      "count": 1394
+    },
+    "plastic-bar/normal": {
+      "name": "plastic-bar",
+      "quality": "normal",
+      "count": 1337
+    },
+    "advanced-circuit/normal": {
+      "name": "advanced-circuit",
+      "quality": "normal",
+      "count": 1451
+    },
+    "electronic-circuit/normal": {
+      "name": "electronic-circuit",
+      "quality": "normal",
+      "count": 2277
+    },
+    "stone/normal": {
+      "name": "stone",
+      "quality": "normal",
+      "count": 2743
+    },
+    "copper-plate/normal": {
+      "name": "copper-plate",
+      "quality": "normal",
+      "count": 881
+    },
+    "stone-brick/normal": {
+      "name": "stone-brick",
+      "quality": "normal",
+      "count": 917
+    },
+    "iron-plate/normal": {
+      "name": "iron-plate",
+      "quality": "normal",
+      "count": 1117
+    },
+    "steel-plate/normal": {
+      "name": "steel-plate",
+      "quality": "normal",
+      "count": 1630
+    },
+    "iron-gear-wheel/normal": {
+      "name": "iron-gear-wheel",
+      "quality": "normal",
+      "count": 377
+    },
+    "transport-belt/normal": {
+      "name": "transport-belt",
+      "quality": "normal",
+      "count": 974
+    },
+    "underground-belt/normal": {
+      "name": "underground-belt",
+      "quality": "normal",
+      "count": 42
+    },
+    "inserter/normal": {
+      "name": "inserter",
+      "quality": "normal",
+      "count": 18
+    },
+    "fast-inserter/normal": {
+      "name": "fast-inserter",
+      "quality": "normal",
+      "count": 18
+    },
+    "assembling-machine-1/normal": {
+      "name": "assembling-machine-1",
+      "quality": "normal",
+      "count": 2
+    },
+    "electric-mining-drill/normal": {
+      "name": "electric-mining-drill",
+      "quality": "normal",
+      "count": 1
+    },
+    "assembling-machine-2/normal": {
+      "name": "assembling-machine-2",
+      "quality": "normal",
+      "count": 1
+    },
+    "long-handed-inserter/normal": {
+      "name": "long-handed-inserter",
+      "quality": "normal",
+      "count": 1
+    },
+    "copper-cable/normal": {
+      "name": "copper-cable",
+      "quality": "normal",
+      "count": 1478
+    },
+    "stone-furnace/normal": {
+      "name": "stone-furnace",
+      "quality": "normal",
+      "count": 41
+    },
+    "splitter/normal": {
+      "name": "splitter",
+      "quality": "normal",
+      "count": 23
+    },
+    "pipe/normal": {
+      "name": "pipe",
+      "quality": "normal",
+      "count": 2
+    }
+  },
+  "recoveryChests": [
+    {
+      "y": 34.5,
+      "x": 269.5
+    },
+    {
+      "y": 33.5,
+      "x": 268.5
+    },
+    {
+      "y": 35.5,
+      "x": 268.5
+    },
+    {
+      "y": 33.5,
+      "x": 270.5
+    },
+    {
+      "y": 32.5,
+      "x": 267.5
+    }
+  ],
+  "traffic": {
+    "trains": 33,
+    "renamed": 15,
+    "batchConditionsChanged": 2
+  },
+  "inputSha256": "085a6b553dce8451c55c6229683eb04a96b8a232259fc411d8d64d7834d48f79",
+  "saveSha256": "0ad7b8f8ae0cc7a06a8a23d0b9ebdc7303abf57135e105bdfb17c6a812def3c5",
+  "mapBlueprintSha256": "7797c0f847708e1931db92a9f31f9936bd78c9d73cee787195a2c16e482294d5",
+  "settledGameMinutes": 7
+}

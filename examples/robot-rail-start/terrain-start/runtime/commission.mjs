@@ -65,8 +65,14 @@ const highThroughput = {
   'steel-chest': 15, pipe: 20, 'pipe-to-ground': 6, 'medium-electric-pole': 10, 'big-electric-pole': 6, 'stone-wall': 20,
 };
 const map = (site, position) => translatePoint(position, site.factoryOrigin, site.turns);
-const bulkItems = new Set(bulk.outputs.filter(({ pickup }) => pickup).map(({ item }) => item));
+const bulkItems = new Set(bulk.outputs.filter(({ pickup, internalOnly }) => pickup || internalOnly).map(({ item }) => item));
+const privateBelts = bulk.outputs.some(({ item, internalOnly }) => item === 'transport-belt' && internalOnly);
+const catalogMeasured = new Set(['engine-unit', 'electric-engine-unit', 'lab', 'locomotive']);
+if (privateBelts) catalogMeasured.add('transport-belt');
 const mall = {
+  internal: bulk.outputs.filter(({ internalOnly }) => internalOnly).map(({ item, key, stock, machineCount }) => ({
+    item, key, position: map(bulkSite, stock), machineCount,
+  })),
   products: [
     ...bulk.outputs.filter(({ pickup }) => pickup).map(({ item, stock, maxCount, pickupFloor }) => ({
       item, zone: 'bulk', position: map(bulkSite, stock), quota: maxCount, floor: pickupFloor, requested: highThroughput[item] ?? 5,
@@ -77,7 +83,12 @@ const mall = {
   ],
   bulkPower: { name: 'substation', position: map(bulkSite, bulk.power) },
   buses: bulk.busLanes.map(({ items, sample }) => ({ items, position: map(bulkSite, sample) })),
-  machines: bulk.machines.map(({ key, name, recipe, position }) => ({ key, name, recipe, position: map(bulkSite, position) })),
+  machines: [
+    ...bulk.machines.map(({ key, name, recipe, position }) => ({ key, name, recipe, position: map(bulkSite, position) })),
+    ...low.machineAnchors.filter(({ item }) => catalogMeasured.has(item)).map(({ item, machine, recipe, position }) => ({
+      key: 'catalog-' + item, name: machine, recipe, position: map(lowSite, position),
+    })),
+  ],
   bulkRoboports: [...bulk.roboports.map((position) => map(bulkSite, position)), ...(world.fuelRoboports ?? [])],
   catalogRoboports: low.roboports.map((position) => map(lowSite, position)),
 };

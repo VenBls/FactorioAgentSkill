@@ -137,22 +137,26 @@ local function check_interrupts(schedule, wanted)
 end
 
 function audit.roster(surface, force, spec, verify_interrupts)
-  local train_by_group = {}
+  local train_by_route = {}
   local trains = fleet.find(surface, force)
   local wanted_interrupts = verify_interrupts ~= false and dispatch.interrupts(spec.demand)
   assert(#trains == #spec.demand.trains, "Save freight count differs from demand plan")
   for _, train in ipairs(trains) do
     assert(not train.manual_mode, "Expected automatic startup trains")
     local schedule = train.get_schedule()
-    assert(not train_by_group[schedule.group], "Duplicate native freight group")
-    train_by_group[schedule.group] = train
+    local records = fleet.records(train)
+    assert(#records == 2, "Expected an output-input cycle for " .. schedule.group)
+    local key = verify_interrupts == false and records[2].station or schedule.group
+    assert(not train_by_route[key], "Duplicate native freight route " .. key)
+    train_by_route[key] = {train=train, records=records}
   end
   local results = {}
   for _, row in ipairs(spec.demand.trains) do
-    local train = assert(train_by_group[row.group], "Missing freight group " .. row.group)
+    local key = verify_interrupts == false and row.destination or row.group
+    local match = assert(train_by_route[key], "Missing freight route " .. key)
+    local train, records = match.train, match.records
     local schedule = train.get_schedule()
-    local records = fleet.records(train)
-    assert(#records == 2 and records[1].station == row.source and records[2].station == row.destination,
+    assert(records[1].station == row.source and records[2].station == row.destination,
       "Incorrect regular route for " .. row.group)
     assert(row.loading.condition.comparator == "≥" and row.loading.condition.constant == row.batch
       and row.loading.condition.first_signal.name == row.material, "Incorrect planned load quantity for " .. row.group)

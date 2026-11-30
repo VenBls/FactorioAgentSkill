@@ -4,14 +4,14 @@
 
 [开局存档](RobotRailStart-TerrainBus.zip) · [38 页蓝图书](RobotRailStart-TerrainBus.blueprints.txt) · [超市原生预览](mall/terrain-native.png)
 
-开局 ZIP 是官方太空时代的自由模式。在已开行 40 个游戏分钟的上一版基础上，更新 33 列车的中断并再运行 3 个游戏分钟。直接将 ZIP 放入 Factorio 的存档目录即可加载。蓝图书可导入游戏，也可在仓库工作台选取其中一页预览。 [原生重开报告](runtime/save-reopen-native.json) · [调度更新记录](runtime/dispatch-refresh-native.json)
+开局 ZIP 是官方太空时代的自由模式。在上一版使用通用中断的存档副本中改造超市、更新专供组，再运行 7 个游戏分钟保存。直接将 ZIP 放入 Factorio 的存档目录即可加载。原传送带和改造实体中的物料收入地图标记「超市改造 · 回收箱」。蓝图书可导入游戏，也可在仓库工作台选取其中一页预览。 [原生重开报告](runtime/save-reopen-native.json) · [改造回执](runtime/mall-upgrade-native.json)
 
 ## 布局与物料
 
 - 两处铁矿共用 `铁矿|输出`，铜、煤、石和铀各有专用原矿输出，另设原油与取水站。铀矿有硫酸输入，采掘物用矿边短线集料。冶炼、制板、化工、供电和超市通过用途明确的站名衔接。枢纽有双补煤泊位和一条候车股道。超市的铁板和钢材泊位用本地煤带补煤，小批量线路在仓库旁用机器人补煤。 [原矿站与编组清单](layout/sources/source-plan.json)
-- 所有列车共用补煤和候车中断。缺煤时去同名加油站，补满后继续原运输。下一站满额或无路时，有候车位便驶入并停满 5 游戏秒再尝试。 [共享中断与原生测试](runtime/README.md)
+- 常规列车按物料出站、对应入站循环。超市大宗与目录补货有 15 个按材料命名的专供组。铁板、绿板的目标装车量分别为 6,000、450。所有列车共用补煤和候车中断。 [共享中断与原生测试](runtime/README.md)
 - 主干右侧行车，每方向一股。远距离输电塔沿轨间接续，站台电网接就近塔。预选路线和实体占地按原生地形逐格排查，记录弯轨、岔路、交叉口和矿面避让。 [铁路设计说明](rail/README.md) · [已选场地](layout/selection.json)
-- 超市接纳 12 路固体入料，每条主带两侧分别跑独立物料。铁板用两路半带供给运输件与设备，齿轮分为七台组装机的两组。24 种高频品通过实体带路进入供货箱。黄带取货箱首次补足 200 件后开启升级支路，后续产出物理分给取货与升级。低频货架用同一机器人网络补料和取货，发动机沿短带送到机车生产点。 [M03 混合布局与接口](mall/README.md)
+- 超市有 12 路固体入料，主带两侧各跑一种物料。20 种公开高频品每种一台组装机，用实体带路进供货箱。黄带、黄地下带、黄分流器、普通机械臂进内部钢箱，供给红带系列、蓝臂、绿臂和长臂。齿轮按运输件和设备分两组，保留七台组装机。实验室有本地黄带供给，普通引擎用独立限量的小型炼钢支路。 [M03 混合布局、接口与逐项产量](mall/README.md)
 
 ## 原生验收
 
@@ -24,38 +24,40 @@
 
 原矿样例另测了六类天然资源逐厢装入，以及铀矿站的硫酸卸料。表中各项使用各自的测试窗口和供料条件。 [原矿样例与逐厢报告](sites/README.md)
 
-交付 ZIP 重放时先预热 10 个游戏分钟，随后持续并发取货 45 分钟。24 项高频品的净补产均达到每分钟 1 件。33 列自动列车中有 31 列实际卸货，23 列实际补煤，六类原矿都有实货到站。轨间电网持续供电，最长等信号 112.5 秒，无断油搁浅。原生发电峰值 29.76 MW，核电单独峰值 15.80 MW。 [45 分钟整档报告](runtime/world-native.json) · [30 分钟整档报告](runtime/world-native-30.json) · [判定方法](runtime/README.md)
+交付 ZIP 重放先预热 10 个游戏分钟，再并发取货 45 分钟。20 种公开高频品最低净补产每分钟 1.24 件。33 列自动列车中 31 列实际卸货，24 列实际补煤，六类原矿都实货到站。最长等信号 93.8 秒，未出现断油搁浅。 [45 分钟整档报告](runtime/world-native.json) · [30 分钟整档报告](runtime/world-native-30.json) · [判定方法](runtime/README.md)
 
-| 超市成品 | 45 分钟净补产 | 每游戏分钟 |
+| 超市成品 | 旧档每游戏分钟 | 改造后每游戏分钟 |
 | --- | ---: | ---: |
-| 黄带 | 1,510 | 33.56 |
-| 红带 | 605 | 13.44 |
-| 铁轨 | 1,810 | 40.22 |
-| 普通、高速地下带 | 77 / 52 | 1.71 / 1.16 |
-| 普通、高速分流器 | 48 / 48 | 1.07 / 1.07 |
-| Ⅰ 型、Ⅱ 型组装机 | 81 / 79 | 1.80 / 1.76 |
-| 电力采矿机 | 63 | 1.40 |
-| 钢炉 | 52 | 1.16 |
+| 红带 | 13.44 | 14.11 |
+| 红地下带 | 1.16 | 1.69 |
+| 红分流器 | 1.07 | 1.33 |
+| 蓝臂 | 1.24 | 1.64 |
+| 绿臂 | 1.22 | 1.42 |
+| 铁轨 | 40.22 | 37.07 |
+| 普通引擎机内制作 | 0.18 | 1.42 |
 
-旧配置的逐秒检查定位了黄带、齿轮和绿板三处断料。新版本用实体分流保留黄带补产、向组装机分配更多设备齿轮，并把采矿机与两种信号的绿板按 4∶3 分配。铁板装车以 5,250 件为目标，等待三分钟后达到 1,200 件即可发车。南铁矿汇线的通过列车与矿车共用出侧信号保护，西侧留出两段各 36 格的整列净空。 [旧配置缺料读回](runtime/remaining-inputs-native.json) · [铁路信号布置](rail/README.md)
+表中按相同需求强度比较共有商品。新档停止模拟领取四种基础物流件，把产量送回升级线。铁板等待三分钟后达到 1,200 件仍可发车。南铁矿汇线的通过列车与矿车共用出侧信号保护，西侧留出两段各 36 格的整列净空。 [原生引擎旧档诊断](mall/engine-baseline-native.json) · [铁路信号布置](rail/README.md)
 
 制造端将原矿更多分给铁板炉，保留钢炉的实际供料。石油加工有专供塑料的石油气支路，原生带路逐秒抽样检查单物料接口。对照试跑证实，串料修复后煤炭留在化工带上，塑料、红板和蓝板均已实货发运。起始状态带固定数量的矿料、煤、水、硫酸与核燃料种料，整档产量回放期间仅模拟取货。 [串料前后实测](runtime/belt-isolation-native.json) · [升级件缺料读回](runtime/parts-shortage-native.json)
 
 ## 用仓库内的布局重建
 
-在仓库根目录运行。需要 Node.js 22 或以上和 Factorio 2.1.25 太空时代。为所有输出选新的目录。设置 `FACTORIO_EXE` 可指定本机引擎。`$previous` 指向提交 `8fcbfd7` 中的上一版开局 ZIP。
+在仓库根目录运行。需要 Node.js 22 或以上和 Factorio 2.1.25 太空时代。为所有输出选新的目录。设置 `FACTORIO_EXE` 可指定本机引擎。`$previous` 指向提交 `6ce7d84` 中的上一版开局 ZIP。
 
 ```powershell
 $start = 'examples/robot-rail-start/terrain-start'
 $work = 'out/terrain-start-rebuild'
 $previous = 'PreviousStart.zip'
 node "$start/sites/survey.mjs" --seed 1846241027 --area=-1280,-960,1280,1088 --output "$work/nauvis.json"
-node "$start/mall/build.mjs" "$work/mall" --intermittent-supply --split-upgrades
+node "$start/mall/build.mjs" "$work/old-mall" --intermittent-supply --split-upgrades
+node "$start/assemble-world.mjs" "$work/nauvis.json" "$start/layout/sources" "$work/old-mall" "$start/layout/selection.json" "$work/old-world" "$start/layout/rail-plan.json"
+node "$start/mall/build.mjs" "$work/mall" --tier2-logistics
 node "$start/assemble-world.mjs" "$work/nauvis.json" "$start/layout/sources" "$work/mall" "$start/layout/selection.json" "$work/world" "$start/layout/rail-plan.json"
-node "$start/runtime/commission.mjs" $previous "$work/world" "$work/mall/M03-hybrid-mall.json" --refresh-interrupts --settle-minutes 3 --measured-minutes 45 --output "$work/RobotRailStart-TerrainBus.zip" --report "$work/replay.json"
+node "$start/runtime/upgrade-mall.mjs" $previous "$work/old-world" "$work/world" --settle-minutes 7 --output "$work/RobotRailStart-TerrainBus.zip" --report "$work/upgrade.json"
+node "$start/runtime/commission.mjs" "$work/RobotRailStart-TerrainBus.zip" "$work/world" "$work/mall/M03-hybrid-mall.json" --observe-only --measured-minutes 45 --report "$work/replay.json"
 ```
 
-前三条命令从原生地形、已选站场和铁路方案构建布局及需求清单。最后一步在上一版开局的副本中更新中断，再从第二份副本采集运输和供货箱补产。默认预热 10 个游戏分钟，示例计量 45 分钟。通过运行门槛才输出开局 ZIP。`--prepare-only` 可单独验证调度和重开，`--observe-only` 可用生成的世界目录与超市清单重放任意对应版开局。 [从空白世界构建与启动说明](runtime/README.md)
+布局编译输出旧、新两份同地形方案。升级工具在开局副本里重做超市差异，回收旧带路中的物料，并核对现有车组后更新专供组。验收在另一份副本运行，默认预热 10 个游戏分钟。回放报告给出实际吞吐、全程信号等待以及供料与库存分项。 [开行和原生回放说明](runtime/README.md)
 
 本例蓝图书包含当前的世界布局、独立超市、矿站和可复用生产单元。铀循环与核电各带单份、东西双份和南北双份。38 页均已通过原生导入读回。 [蓝图书](RobotRailStart-TerrainBus.blueprints.txt) · [导入报告](runtime/blueprint-book-native.json) · [铀增殖与后处理](../commission/uranium/README.md) · [核电与乏燃料接口](../commission/nuclear/README.md)
 

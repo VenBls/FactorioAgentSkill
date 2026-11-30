@@ -59,14 +59,17 @@ const intermittentBudgets = {
 };
 const intermittentFloors = { 'underground-belt': 4, splitter: 3, inserter: 8, 'fast-inserter': 4,
   'assembling-machine-1': 2, pipe: 24 };
+const intermediateLogisticsFloors = { 'transport-belt': 16, 'underground-belt': 4, splitter: 2, inserter: 4 };
 const intermittentCatalogTargets = { 'electronic-circuit': 48, 'advanced-circuit': 8,
   'processing-unit': 20, 'steel-plate': 56, 'plastic-bar': 24 };
 const sharedUpgrades = new Set(['transport-belt', 'underground-belt', 'splitter', 'fast-inserter', 'assembling-machine-1']);
 
 const port = (item, position, direction) => ({ item, medium: 'belt', position, direction });
 
-export function buildHybridMall({ intermittentSupply = false, splitUpgrades = false } = {}) {
+export function buildHybridMall({ tier2Logistics = false, intermittentSupply = tier2Logistics,
+  splitUpgrades = tier2Logistics } = {}) {
   if (splitUpgrades && !intermittentSupply) throw Error('Shared upgrades require the intermittent supply layout');
+  if (tier2Logistics && !splitUpgrades) throw Error('Tier 2 logistics requires shared upgrades');
   const b = new Builder();
   const machines = [], records = [], buffers = [], solidInputs = [], busLanes = [];
   const consumers = new Map();
@@ -168,12 +171,14 @@ export function buildHybridMall({ intermittentSupply = false, splitUpgrades = fa
     if (ingredients.length > 4 || ingredients.some(entry => entry.type !== 'item')) throw Error('Only four solid inputs fit ' + row.id);
     const top = ingredients.slice(0, 2);
     const bottom = ingredients.slice(2);
+    const count = tier2Logistics && reserves.has(product) ? 1 : row.count;
+    // Preserve chest and belt endpoint grid positions when reducing finished-product machines.
     const final = x + 15 + (row.count - 1) * 5;
     sideFeed(y, x, top, row.id);
     sideFeed(y + 6, x, bottom, row.id);
     if (top.length) b.belts(x + 7, y, final, y, east);
     if (bottom.length) b.belts(x + 7, y + 6, final, y + 6, east);
-    for (let n = 0; n < row.count; n++) {
+    for (let n = 0; n < count; n++) {
       const a = x + 9 + 5 * n;
       const entity = b.add(details.machine, a + 0.5, y + 3.5, { recipe: details.recipe }, 3, 3);
       machines.push({ item: product, key: row.id, recipe: details.recipe, name: details.machine, position: entity.position });
@@ -187,7 +192,9 @@ export function buildHybridMall({ intermittentSupply = false, splitUpgrades = fa
       else b.belts(a + 3, y + 5, a + 3, y + 7, south);
       b.belt(a + 3, y + 8, south);
     }
-    const sharing = splitUpgrades && sharedUpgrades.has(row.id);
+    const privateFloor = tier2Logistics ? intermediateLogisticsFloors[row.id] : undefined;
+    const pickup = reserves.has(product) && privateFloor === undefined;
+    const sharing = splitUpgrades && pickup && sharedUpgrades.has(row.id);
     b.belts(x + 12, y + 9, sharing ? final - 2 : final, y + 9, east);
     if (sharing) {
       b.add('fast-splitter', final - 0.5, y + 10, { direction: east }, 1, 2);
@@ -196,11 +203,11 @@ export function buildHybridMall({ intermittentSupply = false, splitUpgrades = fa
     const inArm = arm(final + 1, y + 9, west);
     const stacks = reserves.get(product) ?? 8;
     const quantity = stacks * items[product].stackSize;
-    const chest = b.tile(reserves.has(product) ? 'passive-provider-chest' : 'steel-chest', final + 2, y + 9);
+    const chest = b.tile(pickup ? 'passive-provider-chest' : 'steel-chest', final + 2, y + 9);
     inArm.control_behavior = { circuit_enabled: true, circuit_condition: { first_signal: { name: product },
       comparator: '<', constant: quantity } };
     wire(inArm, 1, chest);
-    const floor = (intermittentSupply ? intermittentFloors[row.id] : undefined) ?? row.floor ?? 0;
+    const floor = privateFloor ?? (intermittentSupply ? intermittentFloors[row.id] : undefined) ?? row.floor ?? 0;
     let handoff;
     if (sharing) {
       handoff = upgradeHandoff(final, y, product, floor, chest);
@@ -212,10 +219,10 @@ export function buildHybridMall({ intermittentSupply = false, splitUpgrades = fa
       wire(outArm, 1, chest);
       sources.set(row.id, loadPort(final + 4, y + 9, product));
     }
-    records.push({ key: row.id, item: product, machineCount: row.count, recipe: details.recipe,
-      stock: chest.position, quotaInserter: inArm.position, pickup: reserves.has(product), pickupFloor: floor,
+    records.push({ key: row.id, item: product, machineCount: count, recipe: details.recipe,
+      stock: chest.position, quotaInserter: inArm.position, pickup, ...(privateFloor !== undefined && { internalOnly: true }), pickupFloor: floor,
       maxCount: quantity, stackSize: items[product].stackSize, ...(handoff && { handoff }),
-      rate: (details.amount ?? recipes[details.recipe].products[0].amount) * row.count * 45 /
+      rate: (details.amount ?? recipes[details.recipe].products[0].amount) * count * 45 /
         (recipes[details.recipe].seconds ?? 0.5) });
   }
   // Keep the transport and machinery trees concentrated in separate columns. Rows may be extended independently.
@@ -326,6 +333,19 @@ export function buildHybridMall({ intermittentSupply = false, splitUpgrades = fa
       return entrance;
     }
 
+    // Recombine one of the second splitter outputs onto the larger output lane.
+    function threeToOne(x, y) {
+      const entrance = loadPort(x - 1, y, source.item);
+      b.add('fast-splitter', x + 0.5, y + 1, { direction: east }, 1, 2);
+      b.belts(x + 1, y, x + 6, y, east);
+      const major = loadPort(x + 7, y, source.item);
+      b.belt(x + 1, y + 1, east);
+      b.add('fast-splitter', x + 2.5, y + 2, { direction: east }, 1, 2);
+      b.belts(x + 3, y + 1, x + 5, y + 1, east, north);
+      const minor = loadPort(x + 3, y + 2, source.item);
+      return { entrance, major, minor };
+    }
+
     function partition(x, first, last, root = false) {
       if (splitUpgrades && id === 'electronic-circuit' && last - first === 2 &&
           targets[first].requester === 'electric-mining-drill' &&
@@ -333,7 +353,8 @@ export function buildHybridMall({ intermittentSupply = false, splitUpgrades = fa
         return greenMinerRatio(x, first, last);
       }
       if (splitUpgrades && root && id === 'iron-plate') {
-        const { entrance, major, minor } = twoToOne(x, y0 + first * 3 + 1);
+        const splitIron = tier2Logistics ? threeToOne : twoToOne;
+        const { entrance, major, minor } = splitIron(x, y0 + first * 3 + 1);
         links.push({ source: major, destination: targets[first].destination },
           { source: minor, destination: partition(x + 10, first + 1, last) });
         return entrance;
@@ -380,7 +401,23 @@ export function buildHybridMall({ intermittentSupply = false, splitUpgrades = fa
       }
       return entrance;
     }
-    links.push({ source, destination: partition(x0, 0, targets.length - 1, true) });
+    if (tier2Logistics && transportGears) {
+      const top = y0 + 1;
+      const entrance = loadPort(x0 - 1, top, source.item);
+      b.add('fast-splitter', x0 + 0.5, top + 1, { direction: east }, 1, 2);
+      const redBelts = loadPort(x0 + 1, top, source.item);
+      const remainder = loadPort(x0 + 1, top + 1, source.item);
+      const upgrades = twoToOne(x0 + 8, y0 + 7);
+      const fittings = twoToOne(x0 + 19, y0 + 7);
+      // Keep half for red belts. Private yellow belts use less of the remaining gear allocation.
+      links.push({ source, destination: entrance },
+        { source: redBelts, destination: targets[0].destination },
+        { source: remainder, destination: upgrades.entrance },
+        { source: upgrades.minor, destination: targets[1].destination },
+        { source: upgrades.major, destination: fittings.entrance },
+        { source: fittings.major, destination: targets[2].destination },
+        { source: fittings.minor, destination: targets[3].destination });
+    } else links.push({ source, destination: partition(x0, 0, targets.length - 1, true) });
   }
   for (const [id, requesters] of consumers) {
     const source = sources.get(id);

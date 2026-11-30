@@ -1,14 +1,14 @@
 {
   "pass": true,
-  "sha256": "085a6b553dce8451c55c6229683eb04a96b8a232259fc411d8d64d7834d48f79",
-  "bytes": 3244378,
+  "sha256": "0ad7b8f8ae0cc7a06a8a23d0b9ebdc7303abf57135e105bdfb17c6a812def3c5",
+  "bytes": 3123076,
   "benchmarkTicks": 10,
   "stockOfficialSpaceAge": true,
   "portableRenamedCopy": true,
   "archive": {
     "entries": 63,
     "roots": [
-      "activated"
+      "UpgradedMall"
     ],
     "helpers": [],
     "control": "require('__base__/script/freeplay/control.lua')"

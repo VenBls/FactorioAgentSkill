@@ -2,15 +2,15 @@
   "pass": true,
   "stage": "render",
   "importStatus": 0,
-  "expectedEntities": 10047,
-  "importedEntities": 10047,
-  "builtEntities": 10047,
+  "expectedEntities": 9989,
+  "importedEntities": 9989,
+  "builtEntities": 9989,
   "expectedTiles": 0,
   "importedTiles": 0,
   "builtTiles": 0,
   "geometryAligned": true,
   "directionsAligned": true,
-  "geometryMatchedEntities": 10047,
+  "geometryMatchedEntities": 9989,
   "geometryDifferences": {},
   "directionDifferences": {},
   "engineWorldOffset": {
@@ -20,16 +20,16 @@
   "entitiesNotBuilt": {},
   "tilesNotBuilt": {},
   "prototypes": {
-    "fast-transport-belt": 8325,
-    "fast-splitter": 67,
-    "assembling-machine-2": 37,
-    "fast-inserter": 307,
-    "steel-chest": 4,
-    "passive-provider-chest": 36,
-    "decider-combinator": 5,
-    "fast-underground-belt": 924,
+    "fast-transport-belt": 8303,
+    "fast-splitter": 65,
+    "assembling-machine-2": 33,
+    "fast-inserter": 283,
+    "steel-chest": 8,
+    "passive-provider-chest": 32,
+    "fast-underground-belt": 922,
+    "decider-combinator": 2,
     "roboport": 42,
-    "substation": 300
+    "substation": 299
   },
   "stations": {},
   "activeMods": {
@@ -59,5 +59,5 @@
   "engineVersion": "2.1.25",
   "engineBuild": "build 88022, win64, steam",
   "game": "space-age",
-  "blueprintSha256": "e367670f493a14497d24c10c97aec19556dd24606954162d5718bcfdb59a2203"
+  "blueprintSha256": "da8a3cd86511b461657a46f73e90f69416285abc96550efc684734a61b651d65"
 }

@@ -14,8 +14,8 @@ const startupBatches = Object.freeze({
   circuits: { "sulfuric-acid": 600, "iron-plate": 1100, "plastic-bar": 100 },
   chemistry: { "crude-oil": 6500 },
   services: { coal: 600 },
-  "mall-bulk": { "iron-ore": 120, "iron-plate": 5250, "copper-plate": 1000, "steel-plate": 500,
-    "electronic-circuit": 350, "advanced-circuit": 24, "processing-unit": 20, "plastic-bar": 120,
+  "mall-bulk": { "iron-ore": 120, "iron-plate": 6000, "copper-plate": 1000, "steel-plate": 500,
+    "electronic-circuit": 450, "advanced-circuit": 24, "processing-unit": 20, "plastic-bar": 120,
     stone: 600, "stone-brick": 600, coal: 520 },
 });
 
@@ -134,8 +134,9 @@ export function planFreight(stops, { startingCoal = 150 } = {}) {
       if (!Number.isSafeInteger(capacity)) throw new Error("Unknown wagon capacity for " + material);
       const batch = batchFor(stop, capacity, averageShare);
       if (batch <= 0) throw new Error("Bad freight quantity for " + stop.label);
+      const area = stop.district === "mall-bulk" ? "大宗" : stop.district === "mall-catalog" ? "补货" : null;
       trains.push({
-        group: nativeNames[material] + " · " + (stop.districtLabel ?? stop.district),
+        group: area ? `超市专供 · ${area} · ${nativeNames[material]}` : nativeNames[material] + " · " + (stop.districtLabel ?? stop.district),
         material, source, destination: stop.label,
         wagon: stop.fluid ? "fluid-wagon" : "cargo-wagon", wagonCount, capacity, batch,
         ...servicePolicy(stop, material, destinations.length > 1, batch),
