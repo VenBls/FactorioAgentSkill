@@ -212,13 +212,18 @@ local function clear_blueprint_collisions(surface,force,options,placement,footpr
     if not surface.can_place_entity(args) then
       for _, footprint in ipairs({row.box,row.secondary}) do
         local physical=oriented_box(footprint,placement)
-        local margin=options.cliffs and 2 or 0
+        local padding=options.naturalPadding or 0
+        local margin=options.cliffs and 2 or padding
         local area={{physical.x-physical.dx-margin,physical.y-physical.dy-margin},
           {physical.x+physical.dx+margin,physical.y+physical.dy+margin}}
         for _, obstacle in ipairs(surface.find_entities_filtered{area=area}) do
           if removable_obstacle(obstacle,options) then
             local collision=oriented_box(obstacle.bounding_box,zero)
             local hit=boxes_overlap(physical,collision)
+            if not hit and padding>0 and obstacle.force.name=="neutral" and obstacle.type~="cliff" then
+              hit=math.abs(physical.x-collision.x)<physical.dx+collision.dx+padding
+                and math.abs(physical.y-collision.y)<physical.dy+collision.dy+padding
+            end
             if not hit and obstacle.type=="cliff" then
               local precise_name=obstacle.name
               hit=precise_name=="cliff" and math.abs(physical.x-collision.x)<physical.dx+collision.dx+margin

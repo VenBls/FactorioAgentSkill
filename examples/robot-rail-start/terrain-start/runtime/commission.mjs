@@ -1,0 +1,147 @@
+import { createHash } from 'node:crypto';
+import { constants, copyFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { basename, dirname, join, resolve } from 'node:path';
+import { parseArgs } from 'node:util';
+import { patchArchive, withNativeWorkspace, writeFixture } from '../../commission/commission-save.mjs';
+import { translatePoint } from '../../site-plan.mjs';
+
+const { positionals, values } = parseArgs({ allowPositionals: true, options: {
+  output: { type: 'string' }, report: { type: 'string' }, factorio: { type: 'string' },
+  'observe-only': { type: 'boolean' }, 'prepare-only': { type: 'boolean' }, 'keep-workdir': { type: 'boolean' },
+  'warmup-minutes': { type: 'string', default: '10' }, 'measured-minutes': { type: 'string', default: '30' },
+} });
+const usage = 'Usage: node commission.mjs SOURCE.zip WORLD-DIR M03-hybrid-mall.json --output SAVE.zip --report REPORT.json [--observe-only|--prepare-only]';
+if (positionals.length !== 3 || !values.report || (!values['observe-only'] && !values.output) ||
+    (values['observe-only'] && (values.output || values['prepare-only']))) throw new Error(usage);
+const [source, directory, mallManifest] = positionals.map((path) => resolve(path));
+const output = values.output ? resolve(values.output) : null;
+const reportPath = resolve(values.report);
+if (source === output || source === reportPath || output === reportPath ||
+    (output && (!output.endsWith('.zip') || existsSync(output))) || existsSync(reportPath)) {
+  throw new Error('Choose distinct, nonexistent output save and report paths.');
+}
+const warmupMinutes = Number(values['warmup-minutes']);
+const measuredMinutes = Number(values['measured-minutes']);
+if (![warmupMinutes, measuredMinutes].every(Number.isSafeInteger) || warmupMinutes < 0 || measuredMinutes < 1 ||
+    warmupMinutes + measuredMinutes > 90) throw new Error('Use a whole-minute test window of between 1 and 90 game minutes.');
+
+const read = (file) => readFileSync(file, 'utf8');
+const json = (file) => JSON.parse(read(file));
+const here = (path) => new URL(path, import.meta.url);
+const hash = (file) => createHash('sha256').update(readFileSync(file)).digest('hex');
+const world = json(join(directory, 'world-plan.json'));
+const fixture = json(join(directory, 'fixture.json'));
+const demand = json(join(directory, 'demand-chain.json'));
+const bulk = json(mallManifest);
+const low = json(here('../../mall/M02-robot-mall.json'));
+const bulkSite = world.areas.find(({ id }) => id === 'mall-bulk');
+const lowSite = world.areas.find(({ id }) => id === 'mall-catalog');
+if (!bulkSite || !lowSite || !demand.trains.length || !world.stations.length ||
+    new Set(demand.trains.map(({ group }) => group)).size !== demand.trains.length) {
+  throw new Error('Expected both shop areas, native docks, and uniquely named freight groups.');
+}
+for (const route of demand.trains) {
+  const whole = (value, min, max) => value === undefined || (Number.isSafeInteger(value) && value >= min && value <= max);
+  if (!whole(route.maxLoadTicks, 1, 0xffffffff) || !whole(route.unloadDwellTicks, 1, 0xffffffff) ||
+      !whole(route.departurePriority, 0, 255) ||
+      (route.useHoldingInterrupt !== undefined && typeof route.useHoldingInterrupt !== 'boolean')) {
+    throw new Error('Invalid dispatch timing or priority for ' + route.group);
+  }
+}
+const highThroughput = {
+  rail: 90, 'fast-transport-belt': 24, 'transport-belt': 60, 'underground-belt': 6, 'fast-underground-belt': 4,
+  splitter: 5, 'fast-splitter': 3, 'rail-signal': 8, 'rail-chain-signal': 6, inserter: 8,
+  'long-handed-inserter': 6, 'fast-inserter': 8, 'bulk-inserter': 3, 'assembling-machine-1': 4,
+  'assembling-machine-2': 4, 'electric-mining-drill': 5, 'steel-furnace': 15, 'stone-furnace': 10,
+  'steel-chest': 15, pipe: 20, 'pipe-to-ground': 6, 'medium-electric-pole': 10, 'big-electric-pole': 6, 'stone-wall': 20,
+};
+const map = (site, position) => translatePoint(position, site.factoryOrigin, site.turns);
+const bulkItems = new Set(bulk.outputs.filter(({ pickup }) => pickup).map(({ item }) => item));
+const mall = {
+  products: [
+    ...bulk.outputs.filter(({ pickup }) => pickup).map(({ item, stock, maxCount, pickupFloor }) => ({
+      item, zone: 'bulk', position: map(bulkSite, stock), quota: maxCount, floor: pickupFloor, requested: highThroughput[item] ?? 5,
+    })),
+    ...low.outputs.filter(({ pickup, item }) => pickup && !bulkItems.has(item)).map(({ item, position, stackSize, defaultStacks }) => ({
+      item, zone: 'catalog', position: map(lowSite, position), quota: stackSize * defaultStacks, floor: 0, requested: 2,
+    })),
+  ],
+  bulkPower: { name: 'substation', position: map(bulkSite, bulk.power) },
+  buses: bulk.busLanes.map(({ items, sample }) => ({ items, position: map(bulkSite, sample) })),
+  machines: bulk.machines.map(({ key, name, recipe, position }) => ({ key, name, recipe, position: map(bulkSite, position) })),
+  bulkRoboports: bulk.roboports.map((position) => map(bulkSite, position)),
+  catalogRoboports: low.roboports.map((position) => map(lowSite, position)),
+};
+const inputSha256 = hash(source);
+const median = world.medianPower ?? { positions: world.poleTaps.map(({ position }) => position), connections: [] };
+const native = {
+  stationSpecs: world.stations, oreSites: world.oreSites, median, networkAnchor: world.sourcePole,
+  seed: world.seed, mapBlueprintSha256: world.blueprintSha256, mallBlueprintSha256: bulk.blueprintSha256,
+  armor: fixture.armor, research: fixture.researched, spawn: fixture.spawn,
+  demand, mall, batchSize: 4, batchSpacing: 180, quietTicks: 180,
+  warmupTicks: warmupMinutes * 3600, sampleTicks: measuredMinutes * 3600,
+};
+
+function module(name, path) {
+  return 'local ' + name + ' = (function()\n' + read(here(path)) + '\nend)()\n';
+}
+
+function readProof(run, args, path, label) {
+  try {
+    run(args, label);
+  } catch (error) {
+    if (existsSync(path)) {
+      const result = json(path);
+      if (result.pass === false) return result;
+    }
+    throw error;
+  }
+  return json(path);
+}
+
+withNativeWorkspace({ factorio: values.factorio, keepWorkdir: values['keep-workdir'] }, ({ scratch, saves, proofs, run }) => {
+  const original = join(scratch, 'original-control.lua');
+  const archive = join(saves, output ? basename(output) : 'terrain-replay.zip');
+  const proof = (name) => join(proofs, name + '.json');
+  const moduleBase = module('construction', '../../native/build-world.lua') +
+    module('fleet', '../../commission/fleet-launch.lua') + module('dispatch', './dispatch.lua') + module('audit', './audit.lua');
+  const activation = moduleBase + module('loading', '../../commission/fleet-loading.lua') + read(here('./commission.lua'));
+  const observation = moduleBase + read(here('./observe.lua'));
+  copyFileSync(source, archive);
+  if (hash(archive) !== inputSha256 || hash(source) !== inputSha256) throw new Error('The source save changed during copying.');
+  let build;
+  if (!values['observe-only']) {
+    writeFileSync(join(scratch, 'bootstrap.lua'), activation);
+    patchArchive(archive, 'Attach', original, scratch, writeFixture(scratch, 'build', native));
+    const initial = readProof(run, ['--test-save', archive, '--test-arg', 'inspect', '--test-ticks', '60'],
+      proof('terrain-activation-inspect'), 'Native world before activation');
+    if (!initial.pass) throw new Error(initial.error ?? 'Native world is not ready for activation.');
+    const endTick = initial.tick + (Math.ceil(demand.trains.length / native.batchSize) - 1) * native.batchSpacing + native.quietTicks;
+    build = readProof(run, ['--load-game', archive, '--until-tick', String(endTick + 1)], proof('terrain-activation'),
+      'Native grouped freight activation');
+    if (!build.pass || build.savedTick !== endTick) throw new Error(build.error ?? 'Native save ended before the full fleet was activated.');
+    patchArchive(archive, 'Restore', original, scratch);
+    run(['--benchmark', archive, '--benchmark-ticks', '1'], 'Stock scenario reopen');
+  }
+  const saveSha256 = hash(archive);
+  const replay = join(saves, 'terrain-observe.zip');
+  copyFileSync(archive, replay);
+  writeFileSync(join(scratch, 'bootstrap.lua'), observation);
+  patchArchive(replay, 'Attach', original, scratch, writeFixture(scratch, 'observe', native));
+  const ticks = values['prepare-only'] ? 60 : native.warmupTicks + native.sampleTicks + 120;
+  const testArgs = ['--test-save', replay, '--test-ticks', String(ticks)];
+  if (values['prepare-only']) testArgs.push('--test-arg', 'inspect');
+  const observationResult = readProof(run, testArgs, proof('terrain-observation'), 'Native saved-rail and supermarket replay');
+  const pass = observationResult.pass && (!build || observationResult.initialTick > build.savedTick);
+  const report = { pass, inputSha256, saveSha256, nativeFreeplay: true, build,
+    observedUnmodifiedSave: !values['prepare-only'], observation: observationResult };
+  mkdirSync(dirname(reportPath), { recursive: true });
+  writeFileSync(reportPath, JSON.stringify(report, null, 2) + '\n', { flag: 'wx' });
+  if (output && pass) {
+    mkdirSync(dirname(output), { recursive: true });
+    copyFileSync(archive, output, constants.COPYFILE_EXCL);
+  }
+  console.log(JSON.stringify({ pass, output: pass ? output : null, reportPath, sha256: saveSha256, summary: observationResult.summary,
+    gates: observationResult.gates, errors: observationResult.error }));
+  if (!pass) process.exitCode = 1;
+});

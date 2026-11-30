@@ -164,8 +164,16 @@ function closestUnconnected(poles, connectedTo, components, counts, abandoned, e
   return best;
 }
 
-export function createPowerPlan(entities, wires = [], anchors = [], occupiedTiles) {
+export function createPowerPlan(entities, wires = [], anchors = [], occupiedTiles, { isAvailable } = {}) {
   const occupied = new Set(occupiedTiles ?? createRouter(entities).occupied);
+  const relayObstacles = {
+    has(key) {
+      if (occupied.has(key)) return true;
+      if (!isAvailable) return false;
+      const [x, y] = key.split(",").map(Number);
+      return !isAvailable({ x, y });
+    },
+  };
   const all = [...entities];
   const joinedWires = [...wires];
   const addedPoles = [];
@@ -227,7 +235,7 @@ export function createPowerPlan(entities, wires = [], anchors = [], occupiedTile
   const exposure = new Map();
   function exposed(pole) {
     if (!exposure.has(pole.entity_number)) {
-      const free = (position) => tilesOfRelay(position).every((tile) => !occupied.has(tile));
+      const free = (position) => tilesOfRelay(position).every((tile) => !relayObstacles.has(tile));
       exposure.set(pole.entity_number, eligibleRelays(pole, 1, free).length > 0);
     }
     return exposure.get(pole.entity_number);
@@ -240,9 +248,9 @@ export function createPowerPlan(entities, wires = [], anchors = [], occupiedTile
       throw new Error(`Could not join ${union.count - 1} electrical networks with available pole sites. Example: ${key(remaining[0].position)}.`);
     }
     const { first, last } = pair;
-    const route = findRelays(first, last, occupied, 4, 72, 3000)
-      ?? findRelays(first, last, occupied, 2, 112, 3500)
-      ?? findRelays(first, last, occupied, 1, 144, 1600);
+    const route = findRelays(first, last, relayObstacles, 4, 72, 3000)
+      ?? findRelays(first, last, relayObstacles, 2, 112, 3500)
+      ?? findRelays(first, last, relayObstacles, 1, 144, 1600);
     if (!route) {
       abandoned.add(`${first.entity_number},${last.entity_number}`);
       continue;
@@ -250,7 +258,7 @@ export function createPowerPlan(entities, wires = [], anchors = [], occupiedTile
     let previous = first;
     for (const position of route) {
       const tiles = tilesOfRelay(position);
-      if (tiles.some((tile) => occupied.has(tile))) throw new Error(`Relay overlaps occupied tile near ${key(position)}.`);
+      if (tiles.some((tile) => relayObstacles.has(tile))) throw new Error(`Relay overlaps occupied tile near ${key(position)}.`);
       for (const tile of tiles) occupied.add(tile);
       const relay = { entity_number: nextId++, name: relayName, position };
       all.push(relay);

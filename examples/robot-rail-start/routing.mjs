@@ -82,7 +82,7 @@ class Queue {
   }
 }
 
-export function createRouter(existing) {
+export function createRouter(existing, { isAvailable } = {}) {
   const occupied = new Set();
   const pipeConnections = new Map();
   const tunnels = new Set();
@@ -136,7 +136,7 @@ export function createRouter(existing) {
     function safe(p, outward) {
       const k = tileKey(p);
       const allowed = reservedEntrances.get(k);
-      if (occupied.has(k) || (allowed && !allowed.has(sourceKey) && !allowed.has(targetKey))) return false;
+      if (isAvailable?.(p) === false || occupied.has(k) || (allowed && !allowed.has(sourceKey) && !allowed.has(targetKey))) return false;
       if (belt) return true;
       return steps.every((d) => {
         if (outward != null && d.direction !== outward) return true;

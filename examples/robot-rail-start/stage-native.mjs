@@ -67,8 +67,9 @@ for (const { key, origin, entities, wires } of parts) {
     path: 'native-parts/' + filename,
     position: origin,
     origin: { x: 0, y: 0 },
-    foundation: 'landfill',
-    clearCollisions: { natural: true, cliffs: true, hostile: true },
+    ...(fixture.preserveTerrain ? {} : { foundation: 'landfill' }),
+    clearCollisions: fixture.preserveTerrain ? { natural: true, naturalPadding: 0.5, hostile: true }
+      : { natural: true, cliffs: true, hostile: true },
   });
 }
 fixture.entities = [...(fixture.entities ?? []), ...direct];

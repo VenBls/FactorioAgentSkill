@@ -1,0 +1,13 @@
+{
+  "pass": true,
+  "engineVersion": "2.1.25",
+  "elapsedTicks": 36000,
+  "sources": [
+    {"id": "iron-ore--553_19", "material": "iron-ore", "sourceCount": 48, "remainingTargets": 47, "loaded": 8000, "perWagon": [2000, 2000, 2000, 2000]},
+    {"id": "copper-ore-39_55", "material": "copper-ore", "sourceCount": 32, "remainingTargets": 29, "loaded": 7525, "perWagon": [1753, 2000, 1772, 2000]},
+    {"id": "coal--540_169", "material": "coal", "sourceCount": 32, "remainingTargets": 32, "loaded": 7982, "perWagon": [1982, 2000, 2000, 2000]},
+    {"id": "stone-216_153", "material": "stone", "sourceCount": 36, "remainingTargets": 33, "loaded": 8000, "perWagon": [2000, 2000, 2000, 2000]},
+    {"id": "uranium-ore--335_468", "material": "uranium-ore", "sourceCount": 40, "remainingTargets": 38, "loaded": 4267, "perWagon": [124, 2000, 143, 2000], "acidUnloaded": 40000},
+    {"id": "crude-oil--717_437", "material": "crude-oil", "sourceCount": 8, "remainingTargets": 8, "loaded": 58100.6262588501, "perWagon": [14467.841854095459, 14505.983905792236, 14544.228763580322, 14582.57173538208]}
+  ]
+}

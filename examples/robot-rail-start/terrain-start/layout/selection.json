@@ -1,0 +1,220 @@
+{
+  "score": 1785.3357708409114,
+  "workshops": [
+    {
+      "id": "mall-bulk",
+      "origin": {
+        "x": 385,
+        "y": 25
+      },
+      "turns": 1,
+      "trackPitch": 8,
+      "length": 256,
+      "factoryOrigin": {
+        "x": 267,
+        "y": 40
+      },
+      "yards": {
+        "left": 275,
+        "right": 387,
+        "top": 19,
+        "bottom": 289
+      },
+      "main": {
+        "left": 382,
+        "right": 401,
+        "top": -15,
+        "bottom": 321
+      },
+      "pad": {
+        "left": 71,
+        "right": 267,
+        "top": 38,
+        "bottom": 269
+      },
+      "score": 303.9561700517781,
+      "materialDistance": 1930
+    },
+    {
+      "id": "circuits",
+      "origin": {
+        "x": 145,
+        "y": -271
+      },
+      "turns": 1,
+      "trackPitch": 8,
+      "length": 224,
+      "factoryOrigin": {
+        "x": 57,
+        "y": -257
+      },
+      "yards": {
+        "left": 67,
+        "right": 147,
+        "top": -277,
+        "bottom": -39
+      },
+      "main": {
+        "left": 142,
+        "right": 161,
+        "top": -311,
+        "bottom": -7
+      },
+      "pad": {
+        "left": 10,
+        "right": 59,
+        "top": -247,
+        "bottom": -41
+      },
+      "score": 199.54401617855223,
+      "materialDistance": 977
+    },
+    {
+      "id": "chemistry",
+      "origin": {
+        "x": -295,
+        "y": 153
+      },
+      "turns": 3,
+      "trackPitch": 8,
+      "length": 240,
+      "factoryOrigin": {
+        "x": -191,
+        "y": 139
+      },
+      "yards": {
+        "left": -297,
+        "right": -201,
+        "top": -95,
+        "bottom": 159
+      },
+      "main": {
+        "left": -311,
+        "right": -292,
+        "top": -127,
+        "bottom": 193
+      },
+      "pad": {
+        "left": -193,
+        "right": -139,
+        "top": -11,
+        "bottom": 129
+      },
+      "score": 341.22750338523315,
+      "materialDistance": 1181
+    },
+    {
+      "id": "smelters",
+      "origin": {
+        "x": -23,
+        "y": -279
+      },
+      "turns": 1,
+      "trackPitch": 8,
+      "length": 232,
+      "factoryOrigin": {
+        "x": -119,
+        "y": -267
+      },
+      "yards": {
+        "left": -109,
+        "right": -21,
+        "top": -285,
+        "bottom": -39
+      },
+      "main": {
+        "left": -26,
+        "right": -7,
+        "top": -319,
+        "bottom": -7
+      },
+      "pad": {
+        "left": -190,
+        "right": -117,
+        "top": -255,
+        "bottom": -58
+      },
+      "score": 392.1257158977672,
+      "materialDistance": 1236
+    },
+    {
+      "id": "power",
+      "origin": {
+        "x": -231,
+        "y": 353
+      },
+      "turns": 0,
+      "trackPitch": 8,
+      "length": 200,
+      "factoryOrigin": {
+        "x": -191,
+        "y": 414
+      },
+      "yards": {
+        "left": -237,
+        "right": -23,
+        "top": 351,
+        "bottom": 407
+      },
+      "main": {
+        "left": -271,
+        "right": 9,
+        "top": 337,
+        "bottom": 356
+      },
+      "pad": {
+        "left": -181,
+        "right": -80,
+        "top": 415,
+        "bottom": 480
+      },
+      "score": 243.58755516746817,
+      "materialDistance": 470
+    },
+    {
+      "id": "mall-catalog",
+      "origin": {
+        "x": 49,
+        "y": 273
+      },
+      "turns": 2,
+      "trackPitch": 8,
+      "length": 200,
+      "factoryOrigin": {
+        "x": 23,
+        "y": 209
+      },
+      "yards": {
+        "left": -159,
+        "right": 55,
+        "top": 219,
+        "bottom": 275
+      },
+      "main": {
+        "left": -191,
+        "right": 89,
+        "top": 270,
+        "bottom": 289
+      },
+      "pad": {
+        "left": -69,
+        "right": 25,
+        "top": 96,
+        "bottom": 211
+      },
+      "score": 93.51715455467651,
+      "materialDistance": 448
+    }
+  ],
+  "service": {
+    "origin": {
+      "x": -307,
+      "y": -119
+    },
+    "turns": 1,
+    "parking": 2,
+    "groupSize": 2,
+    "fuelBerths": 1,
+    "inline": true
+  }
+}

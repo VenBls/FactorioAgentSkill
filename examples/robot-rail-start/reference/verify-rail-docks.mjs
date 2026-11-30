@@ -8,7 +8,9 @@ import { parseArgs } from 'node:util';
 
 const name = 'factorio-agent-rail-docks';
 const prefix = `${name}-`;
-const { values } = parseArgs({ options: { factorio: { type: 'string' }, report: { type: 'string' } } });
+const { values } = parseArgs({ options: {
+  factorio: { type: 'string' }, report: { type: 'string' }, 'track-pitch': { type: 'string', default: '12' },
+} });
 const executable = resolve(values.factorio ?? process.env.FACTORIO_EXE ?? 'D:/Steam/steamapps/common/Factorio/bin/x64/factorio.exe');
 const dataDirectory = resolve(dirname(executable), '..', '..', 'data');
 if (!existsSync(executable) || !existsSync(dataDirectory)) throw new Error('Set FACTORIO_EXE to the Factorio executable');
@@ -24,7 +26,8 @@ const work = mkdtempSync(join(parent, prefix));
 try {
   const generator = new URL('../rails-smoke.mjs', import.meta.url);
   const assets = join(work, 'assets');
-  const generated = spawnSync(process.execPath, [fileURLToPath(generator), assets], { cwd: work, encoding: 'utf8', windowsHide: true });
+  const generated = spawnSync(process.execPath, [fileURLToPath(generator), assets, values['track-pitch']],
+    { cwd: work, encoding: 'utf8', windowsHide: true });
   if (generated.status !== 0) throw new Error(generated.error?.message ?? generated.stderr);
   const blueprint = readFileSync(join(assets, 'tracks.txt'), 'utf8');
   const fixture = JSON.parse(readFileSync(join(assets, 'fixture.json'), 'utf8'));

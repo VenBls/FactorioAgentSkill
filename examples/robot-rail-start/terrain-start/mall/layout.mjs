@@ -1,0 +1,368 @@
+import { Builder, east, north, south, west } from '../../industries/builder.mjs';
+import { createPowerPlan } from '../../power.mjs';
+import { createRouter } from '../../routing.mjs';
+import { buildMallPlan } from '../../mall/plan.mjs';
+import { items, recipes } from '../../../m01-mall/recipes.mjs';
+
+const plan = new Map(buildMallPlan().processes.map(row => [row.item, row]));
+const pairs = [
+  ['iron-plate', 'copper-plate'], ['steel-plate', 'stone'], ['electronic-circuit', 'advanced-circuit'],
+  ['stone-brick', 'coal'], ['plastic-bar', 'processing-unit'], ['wood', 'iron-ore'],
+];
+const rows = [
+  { id: 'gears-transport', item: 'iron-gear-wheel', count: 4 },
+  { id: 'gears-machines', item: 'iron-gear-wheel', count: 3 },
+  { id: 'copper-cable', count: 1 },
+  { id: 'iron-stick', count: 1 },
+  { id: 'transport-belt', count: 2, floor: 200, gear: 'gears-transport' },
+  { id: 'fast-transport-belt', count: 2, gear: 'gears-transport' },
+  { id: 'underground-belt', count: 1, floor: 20 },
+  { id: 'fast-underground-belt', count: 1, gear: 'gears-transport' },
+  { id: 'splitter', count: 1, floor: 20 },
+  { id: 'fast-splitter', count: 1, gear: 'gears-transport' },
+  { id: 'rail', count: 2 }, { id: 'rail-signal', count: 1 }, { id: 'rail-chain-signal', count: 1 },
+  { id: 'inserter', count: 1, floor: 30 }, { id: 'long-handed-inserter', count: 1 },
+  { id: 'fast-inserter', count: 1, floor: 40 }, { id: 'bulk-inserter', count: 1 },
+  { id: 'assembling-machine-1', count: 1, floor: 20 }, { id: 'assembling-machine-2', count: 1 },
+  { id: 'electric-mining-drill', count: 1 }, { id: 'steel-furnace', count: 1 }, { id: 'stone-furnace', count: 1 },
+  { id: 'steel-chest', count: 1 }, { id: 'pipe', count: 2, floor: 100 }, { id: 'pipe-to-ground', count: 1 },
+  { id: 'medium-electric-pole', count: 1 }, { id: 'big-electric-pole', count: 1 }, { id: 'stone-wall', count: 1 },
+];
+const reserves = new Map(Object.entries({
+  'transport-belt': 20, 'fast-transport-belt': 20, 'underground-belt': 20, 'fast-underground-belt': 20,
+  splitter: 20, 'fast-splitter': 20, rail: 20, 'rail-signal': 20, 'rail-chain-signal': 20,
+  inserter: 6, 'long-handed-inserter': 8, 'fast-inserter': 10, 'bulk-inserter': 10,
+  'assembling-machine-1': 4, 'assembling-machine-2': 10, 'electric-mining-drill': 10,
+  'steel-furnace': 10, 'stone-furnace': 10, 'steel-chest': 10, pipe: 12, 'pipe-to-ground': 8,
+  'medium-electric-pole': 10, 'big-electric-pole': 10, 'stone-wall': 12,
+}));
+const transport = new Set(['gears-transport', 'transport-belt', 'fast-transport-belt',
+  'underground-belt', 'fast-underground-belt', 'splitter', 'fast-splitter']);
+const ironBudget = {
+  'assembling-machine-1': 112, 'electric-mining-drill': 80, pipe: 50, 'rail-signal': 50, 'rail-chain-signal': 40,
+  'pipe-to-ground': 34, inserter: 28, 'fast-inserter': 28, 'long-handed-inserter': 18, 'iron-stick': 110,
+};
+
+const port = (item, position, direction) => ({ item, medium: 'belt', position, direction });
+
+export function buildHybridMall() {
+  const b = new Builder();
+  const machines = [], records = [], buffers = [], solidInputs = [], busLanes = [];
+  const consumers = new Map();
+  const sources = new Map();
+  const sourceNames = new Map(rows.map(row => [row.id, row.item ?? row.id]));
+  const keyItems = new Set(pairs.flat());
+  const downstream = new Set(rows.flatMap(row => plan.get(row.item ?? row.id).ingredients.map(ingredient =>
+    ingredient.name === 'iron-gear-wheel' ? row.gear ?? 'gears-machines' : ingredient.name)));
+  const wasRouted = new Set();
+
+  function arm(x, y, direction, options = {}) {
+    return b.tile('fast-inserter', x, y, { direction, ...options });
+  }
+  function wire(first, lead, second, terminal = lead) {
+    b.wires.push([first.entity_number, lead, second.entity_number, terminal]);
+  }
+  function loadPort(x, y, item) {
+    return port(item, b.belt(x, y, east).position, east);
+  }
+  function addConsumer(id, destination, weight = 1, requester = '') {
+    if (!consumers.has(id)) consumers.set(id, []);
+    consumers.get(id).push({ destination, requester, weight });
+  }
+  function sideFeed(y, x, ingredients, requester) {
+    if (!ingredients.length) return;
+    for (const [index, ingredient] of ingredients.entries()) {
+      const offset = index === 0 ? -2 : 2;
+      b.belts(x, y + offset, x + 5, y + offset, east, index === 0 ? south : north);
+      b.belt(x + 5, y + offset / 2, index === 0 ? south : north);
+      const expected = ingredient.id === 'iron-plate-secondary' ? ironBudget[requester] ?? ingredient.amount : ingredient.amount;
+      addConsumer(ingredient.id, port(ingredient.name, { x: x + 0.5, y: y + offset + 0.5 }, east), expected, requester);
+    }
+    b.belts(x + 5, y, x + 6, y, east);
+  }
+  const links = [];
+  let extraIron;
+  function mixedInput(index, itemA, itemB, initial = true) {
+    const y = initial ? 4 + index * 12 : 114;
+    const x = initial ? 0 : 10;
+    for (const [slot, item] of [itemA, itemB].entries()) {
+      const dy = slot === 0 ? -2 : 2;
+      const direction = slot === 0 ? south : north;
+      const entry = { x: x + 0.5, y: y + dy + 0.5 };
+      if (index === 0 && slot === 0) {
+        b.belts(0, y + dy, 1, y + dy, east);
+        b.add('fast-splitter', 2.5, y + dy + 1, { direction: east }, 1, 2);
+        b.belt(3, y + dy + 1, east);
+        extraIron = port(item, b.belt(4, y + dy + 1, south).position, south);
+        b.belts(3, y + dy, 5, y + dy, east, direction);
+      } else {
+        b.belts(x, y + dy, x + 5, y + dy, east, direction);
+      }
+      b.belt(x + 5, y + Math.sign(dy), direction);
+      if (initial) solidInputs.push({ item, position: entry, direction: east, entryFrom: west,
+        capacityPerSecond: item === 'iron-plate' ? 30 : 15, bus: index + 1 });
+      else if (slot === 0) links.push({ source: extraIron, destination: port(item, entry, east) });
+      else addConsumer(item, port(item, entry, east));
+    }
+    b.belts(x + 5, y, x + 26, y, east);
+    const filter = b.add('fast-splitter', x + 27.5, y + 1, { direction: east, output_priority: 'right', filter: itemB }, 1, 2);
+    const outA = loadPort(x + 28, y, itemA);
+    const outB = loadPort(x + 28, y + 1, itemB);
+    const suffix = initial ? '' : '-secondary';
+    sources.set(itemA + suffix, outA);
+    sources.set(itemB + suffix, outB);
+    busLanes.push({ belt: index + 1, items: [itemA, itemB], sample: { x: x + 12.5, y: y + 0.5 },
+      filter: filter.position, capacityPerLanePerSecond: 15 });
+  }
+  pairs.forEach(([a, b], index) => mixedInput(index, a, b));
+  mixedInput(pairs.length, 'iron-plate', 'coal', false);
+
+  function productionRow(row, x, y) {
+    const product = row.item ?? row.id;
+    const details = plan.get(product);
+    const ingredients = details.ingredients.map(ingredient => ({
+      ...ingredient, id: ingredient.name === 'iron-gear-wheel' ? row.gear ?? 'gears-machines'
+        : ingredient.name === 'iron-plate' && !transport.has(row.id) ? 'iron-plate-secondary' : ingredient.name,
+    }));
+    if (ingredients.length > 4 || ingredients.some(entry => entry.type !== 'item')) throw Error('Only four solid inputs fit ' + row.id);
+    const top = ingredients.slice(0, 2);
+    const bottom = ingredients.slice(2);
+    const final = x + 15 + (row.count - 1) * 5;
+    sideFeed(y, x, top, row.id);
+    sideFeed(y + 6, x, bottom, row.id);
+    if (top.length) b.belts(x + 7, y, final, y, east);
+    if (bottom.length) b.belts(x + 7, y + 6, final, y + 6, east);
+    for (let n = 0; n < row.count; n++) {
+      const a = x + 9 + 5 * n;
+      const entity = b.add(details.machine, a + 0.5, y + 3.5, { recipe: details.recipe }, 3, 3);
+      machines.push({ item: product, key: row.id, recipe: details.recipe, name: details.machine, position: entity.position });
+      for (const offset of [-1, 0, 1]) {
+        if (top.length) arm(a + offset, y + 1, north);
+        if (bottom.length) arm(a + offset, y + 5, south);
+        arm(a + 2, y + 3 + offset, west);
+      }
+      b.belts(a + 3, y + 2, a + 3, y + 4, south);
+      if (bottom.length) b.beltTunnel(a + 3, y + 5, y + 7);
+      else b.belts(a + 3, y + 5, a + 3, y + 7, south);
+      b.belt(a + 3, y + 8, south);
+    }
+    b.belts(x + 12, y + 9, final, y + 9, east);
+    const inArm = arm(final + 1, y + 9, west);
+    const stacks = reserves.get(product) ?? 8;
+    const quantity = stacks * items[product].stackSize;
+    const chest = b.tile(reserves.has(product) ? 'passive-provider-chest' : 'steel-chest', final + 2, y + 9);
+    inArm.control_behavior = { circuit_enabled: true, circuit_condition: { first_signal: { name: product },
+      comparator: '<', constant: quantity } };
+    wire(inArm, 1, chest);
+    const floor = row.floor ?? 0;
+    if (downstream.has(row.id)) {
+      const outArm = arm(final + 3, y + 9, west, { control_behavior: {
+        circuit_enabled: true, circuit_condition: { first_signal: { name: product }, comparator: '>', constant: floor },
+      } });
+      wire(outArm, 1, chest);
+      sources.set(row.id, loadPort(final + 4, y + 9, product));
+    }
+    records.push({ key: row.id, item: product, machineCount: row.count, recipe: details.recipe,
+      stock: chest.position, quotaInserter: inArm.position, pickup: reserves.has(product), pickupFloor: floor,
+      maxCount: quantity, stackSize: items[product].stackSize,
+      rate: (details.amount ?? recipes[details.recipe].products[0].amount) * row.count * 45 /
+        (recipes[details.recipe].seconds ?? 0.5) });
+  }
+  // Keep the transport and machinery trees concentrated in separate columns. Rows may be extended independently.
+  for (const [index, row] of rows.entries()) {
+    const column = [0, 4, 5, 6, 7, 8, 9].includes(index) ? 0
+      : [1, 13, 14, 15, 16, 17, 18, 19].includes(index) ? 1 : 2;
+    const prior = rows.slice(0, index).filter((_, j) => {
+      return ([0, 4, 5, 6, 7, 8, 9].includes(j) ? 0 : [1, 13, 14, 15, 16, 17, 18, 19].includes(j) ? 1 : 2) === column;
+    }).length;
+    productionRow(row, 72 + column * 63, 8 + prior * 13);
+  }
+
+  function provider(x, y, item) {
+    const input = loadPort(x, y, item);
+    arm(x + 1, y, west);
+    const chest = b.tile('passive-provider-chest', x + 2, y, { bar: 20 });
+    buffers.push({ item, position: chest.position, inlet: input.position, stacks: 20 });
+    return input;
+  }
+  pairs.flat().forEach((item, i) => addConsumer(item === 'coal' || item === 'iron-plate' ? item + '-secondary' : item,
+    provider(10 + (i % 2) * 9, 84 + Math.floor(i / 2) * 3, item)));
+  function fan(source, sinks) {
+    const { x, y } = { x: source.position.x - 0.5, y: source.position.y - 0.5 };
+    let from = source;
+    for (const [index, sink] of sinks.entries()) {
+      if (index === sinks.length - 1) {
+        links.push({ source: from, destination: sink.destination });
+        continue;
+      }
+      // For the second raw material, spread its fan on the opposite side of the first raw fan.
+      const side = (x === 28 && y % 12 === 5) || (x === 38 && y === 115) ? 1 : -1;
+      const left = x + 1 + index * 3;
+      b.add('fast-splitter', left + 0.5, y + 0.5 + side / 2, { direction: east }, 1, 2);
+      b.belt(left + 1, y + side, east);
+      const branch = b.belt(left + 2, y + side, side === 1 ? south : north);
+      links.push({ source: port(source.item, branch.position, side === 1 ? south : north), destination: sink.destination });
+      b.belts(left + 1, y, left + 2, y, east);
+      from = port(source.item, { x: left + 2.5, y: y + 0.5 }, east);
+    }
+  }
+  const panels = {
+    'iron-plate': [40, 8], 'iron-plate-secondary': [42, 128],
+    'gears-transport': [41, 34], 'gears-machines': [42, 168],
+    'electronic-circuit': [41, 66], 'steel-plate': [101, 113],
+  };
+  function distribute(id, source, targets) {
+    if (!panels[id] || targets.length < 2) return fan(source, targets);
+    const [x0, y0] = panels[id];
+    const special = id === 'iron-plate' || id === 'iron-plate-secondary';
+    const maker = special ? targets.findIndex(target => target.requester.startsWith('gears-')) : -1;
+    if (maker > 0) targets.unshift(...targets.splice(maker, 1));
+    if (id === 'iron-plate-secondary') {
+      targets.splice(1, targets.length - 1, ...targets.slice(1).toSorted((a, b) => b.weight - a.weight));
+    }
+    function partition(x, first, last, root = false) {
+      if (first === last) {
+        const output = loadPort(x, y0 + first * 3, source.item);
+        links.push({ source: output, destination: targets[first].destination });
+        return output;
+      }
+      let middle = root && special ? first : (first + last) >> 1;
+      if (!root && id === 'iron-plate-secondary') {
+        const total = targets.slice(first, last + 1).reduce((sum, target) => sum + target.weight, 0);
+        let bestError = Infinity;
+        let side = 0;
+        for (let i = first; i < last; i++) {
+          side += targets[i].weight;
+          const error = Math.abs(total - side * 2);
+          if (error >= bestError) break;
+          bestError = error;
+          middle = i;
+        }
+      }
+      const y = y0 + middle * 3 + 1;
+      const entrance = loadPort(x - 1, y, source.item);
+      b.add('fast-splitter', x + 0.5, y + 1, { direction: east }, 1, 2);
+      for (const [section, from] of [
+        [partition(x + 6, first, middle), y],
+        [partition(x + 6, middle + 1, last), y + 1],
+      ]) {
+        const to = section.position.y - 0.5;
+        const turn = to > from ? south : north;
+        b.belt(x + 1, from, east);
+        if (to === from) b.belt(x + 2, from, east);
+        else b.belts(x + 2, from, x + 2, to, turn, east);
+        b.belts(x + 3, to, section.position.x - 1.5, to, east);
+      }
+      return entrance;
+    }
+    links.push({ source, destination: partition(x0, 0, targets.length - 1, true) });
+  }
+  for (const [id, requesters] of consumers) {
+    const source = sources.get(id);
+    if (!source) throw new Error('No source for ' + id);
+    const targets = requesters.slice().sort((a, b) =>
+      Math.abs(a.destination.position.y - source.position.y) - Math.abs(b.destination.position.y - source.position.y));
+    try { distribute(id, source, targets); } catch (error) { throw new Error('Distributor ' + id + ' failed: ' + error.message); }
+    wasRouted.add(id);
+  }
+  if ([...sourceNames].some(([id]) => downstream.has(id) && !wasRouted.has(id))) throw Error('A declared producer was never connected');
+
+  const length = ({ source, destination }) => Math.hypot(source.position.x - destination.position.x, source.position.y - destination.position.y);
+  const order = links.toSorted((a, b) => length(b) - length(a));
+  const attempts = [order, links.toSorted((a, b) => length(a) - length(b)), links];
+  let seed = 473921;
+  function random(max) {
+    seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+    return seed % max;
+  }
+  let router, blocked;
+  for (let attempt = 0, paths = order; attempt < 80; attempt++) {
+    const trial = createRouter(b.entities);
+    trial.protectEndpoints(links);
+    let next = 0;
+    try {
+      for (; next < paths.length; next++) {
+        const link = paths[next];
+        trial.route(link.source, link.destination);
+      }
+      router = trial;
+      break;
+    } catch (error) {
+      blocked = error;
+      if (process.env.FACTORIO_MALL_DEBUG) console.log(attempt, next, error.message, trial.entities.length);
+      if (attempt < 2) paths = attempts[attempt + 1];
+      else if (attempt % 7 === 0) {
+        paths = order.slice();
+        for (let index = paths.length - 1; index > 0; index--) {
+          const destination = random(index + 1);
+          [paths[index], paths[destination]] = [paths[destination], paths[index]];
+        }
+      } else if (next > 0) {
+        paths = paths.slice();
+        const [failed] = paths.splice(next, 1);
+        paths.splice(random(Math.max(1, next / 3 | 0)), 0, failed);
+      }
+    }
+  }
+  if (!router) {
+    if (process.env.FACTORIO_MALL_DEBUG) {
+      for (const link of links) {
+        const probe = createRouter(b.entities);
+        probe.protectEndpoints(links);
+        try { probe.route(link.source, link.destination); } catch(error) { console.log('unroutable alone',error.message); }
+      }
+    }
+    throw blocked;
+  }
+  for (const { name, position, ...rest } of router.entities) b.add(name, position.x, position.y, rest);
+
+  const { bounds } = b.finish({});
+  const power = [], roboports = [];
+  const close = (x, y, size, offsets) => offsets.find(([dx, dy]) => Array.from({ length: size }, (_, a) =>
+    Array.from({ length: size }, (_, i) => [x + dx - size / 2 + a, y + dy - size / 2 + i]))
+    .flat().every(([a, c]) => !b.occupied.has(a + ',' + c)));
+  const offsets = [[0, 0], [0, -1], [0, 1], [-1, 0], [1, 0], [1, 1], [-1, -1], [-1, 1], [1, -1],
+    [0, -2], [0, 2], [-2, 0], [2, 0], [0, -3], [0, 3], [-3, 0], [3, 0]];
+  const candidates = Array.from({ length: 17 }, (_, y) =>
+    Array.from({ length: 17 }, (_, x) => [x - 8, y - 8])).flat()
+    .toSorted((a, b) => Math.hypot(...a) - Math.hypot(...b));
+  const within = (a, c, range) => Math.max(Math.abs(a.x - c.x), Math.abs(a.y - c.y)) <= range;
+  function placeAround(name, x, y, size, choices) {
+    const patch = close(x, y, size, choices);
+    return patch && b.add(name, x + patch[0], y + patch[1], {}, size, size);
+  }
+  for (let y = 14; y < bounds.maxY + 13; y += 36) {
+    for (let x = 11; x < bounds.maxX + 12; x += 36) {
+      const cell = placeAround('roboport', x, y, 4, candidates);
+      if (cell) roboports.push(cell.position);
+    }
+  }
+  const pickups = b.entities.filter(({ name }) => name === 'passive-provider-chest');
+  for (const { position } of pickups) {
+    if (roboports.some(p => within(p, position, 24))) continue;
+    const cell = placeAround('roboport', Math.floor(position.x), Math.floor(position.y), 4, candidates);
+    if (!cell) throw Error('No logistics coverage for ' + JSON.stringify(position));
+    roboports.push(cell.position);
+  }
+  for (let y = bounds.minY + 5; y < bounds.maxY + 8; y += 12) {
+    for (let x = bounds.minX + 5; x < bounds.maxX + 8; x += 12) {
+      const cell = placeAround('substation', x, y, 2, offsets);
+      if (cell) power.push(cell);
+    }
+  }
+  const electricalLoads = b.entities.filter(({ name }) => /assembling-machine|inserter|roboport/.test(name));
+  for (const { position } of electricalLoads) {
+    if (power.some(row => within(row.position, position, 8.8))) continue;
+    const cell = placeAround('substation', Math.floor(position.x), Math.floor(position.y), 2,
+      candidates.filter(([x, y]) => Math.max(Math.abs(x), Math.abs(y)) <= 8));
+    if (!cell) throw Error('No electrical coverage for ' + JSON.stringify(position));
+    power.push(cell);
+  }
+  const root = power.toSorted((a, c) => a.position.x - c.position.x || a.position.y - c.position.y)[0];
+  const electrical = createPowerPlan(b.entities, b.wires, [root], new Set(b.occupied.keys()));
+  for (const { position } of electrical.addedPoles) b.add('big-electric-pole', position.x, position.y, {}, 2, 2);
+  b.wires.splice(0, b.wires.length, ...electrical.wires);
+  b.power(root);
+  return b.finish({ pickupCount: records.filter(row => row.pickup).length, rawMaterials: keyItems.size, busCount: busLanes.length },
+    { solidInputs, busLanes, machines, outputs: records, rawProviders: buffers, roboports, power: root.position });
+}

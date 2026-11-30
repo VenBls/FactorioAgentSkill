@@ -1,0 +1,1024 @@
+{
+  "pass": true,
+  "engineVersion": "2.1.25",
+  "seed": 1846241027,
+  "verifiedEntities": 32020,
+  "nativePlacements": 45,
+  "foundationTiles": 0,
+  "covered": "Ore stations and factory bays before attaching the inter-district main line",
+  "material": {
+    "belt": 50,
+    "pipe": 22,
+    "links": [
+      {
+        "title": "iron-ore",
+        "source": {
+          "x": -48.5,
+          "y": -184.5
+        },
+        "destination": {
+          "x": -87.5,
+          "y": -218.5
+        },
+        "medium": "belt",
+        "connected": true,
+        "nativeSteps": 48
+      },
+      {
+        "title": "iron-ore",
+        "source": {
+          "x": -86.5,
+          "y": -220.5
+        },
+        "destination": {
+          "x": -119.5,
+          "y": -252.5
+        },
+        "medium": "belt",
+        "connected": true,
+        "nativeSteps": 55
+      },
+      {
+        "title": "iron-ore",
+        "source": {
+          "x": -87.5,
+          "y": -220.5
+        },
+        "destination": {
+          "x": -146.5,
+          "y": -252.5
+        },
+        "medium": "belt",
+        "connected": true,
+        "nativeSteps": 63
+      },
+      {
+        "title": "coal",
+        "source": {
+          "x": -56.5,
+          "y": -184.5
+        },
+        "destination": {
+          "x": -96.5,
+          "y": -192.5
+        },
+        "medium": "belt",
+        "connected": true,
+        "nativeSteps": 22
+      },
+      {
+        "title": "coal",
+        "source": {
+          "x": -95.5,
+          "y": -194.5
+        },
+        "destination": {
+          "x": -127.5,
+          "y": -148.5
+        },
+        "medium": "belt",
+        "connected": true,
+        "nativeSteps": 76
+      },
+      {
+        "title": "coal",
+        "source": {
+          "x": -96.5,
+          "y": -194.5
+        },
+        "destination": {
+          "x": -119.5,
+          "y": -206.5
+        },
+        "medium": "belt",
+        "connected": true,
+        "nativeSteps": 25
+      },
+      {
+        "title": "coal",
+        "source": {
+          "x": -118.5,
+          "y": -208.5
+        },
+        "destination": {
+          "x": -127.5,
+          "y": -252.5
+        },
+        "medium": "belt",
+        "connected": true,
+        "nativeSteps": 47
+      },
+      {
+        "title": "coal",
+        "source": {
+          "x": -119.5,
+          "y": -208.5
+        },
+        "destination": {
+          "x": -139.5,
+          "y": -204.5
+        },
+        "medium": "belt",
+        "connected": true,
+        "nativeSteps": 22
+      },
+      {
+        "title": "coal",
+        "source": {
+          "x": -140.5,
+          "y": -202.5
+        },
+        "destination": {
+          "x": -163.5,
+          "y": -148.5
+        },
+        "medium": "belt",
+        "connected": true,
+        "nativeSteps": 67
+      },
+      {
+        "title": "coal",
+        "source": {
+          "x": -139.5,
+          "y": -202.5
+        },
+        "destination": {
+          "x": -154.5,
+          "y": -252.5
+        },
+        "medium": "belt",
+        "connected": true,
+        "nativeSteps": 53
+      },
+      {
+        "title": "iron-plate",
+        "source": {
+          "x": -135.5,
+          "y": -252.5
+        },
+        "destination": {
+          "x": -64.5,
+          "y": -184.5
+        },
+        "medium": "belt",
+        "connected": true,
+        "nativeSteps": 104
+      },
+      {
+        "title": "copper-ore",
+        "source": {
+          "x": -72.5,
+          "y": -184.5
+        },
+        "destination": {
+          "x": -119.5,
+          "y": -148.5
+        },
+        "medium": "belt",
+        "connected": true,
+        "nativeSteps": 57
+      },
+      {
+        "title": "copper-plate",
+        "source": {
+          "x": -135.5,
+          "y": -148.5
+        },
+        "destination": {
+          "x": -80.5,
+          "y": -184.5
+        },
+        "medium": "belt",
+        "connected": true,
+        "nativeSteps": 62
+      },
+      {
+        "title": "steel-plate",
+        "source": {
+          "x": -162.5,
+          "y": -252.5
+        },
+        "destination": {
+          "x": -88.5,
+          "y": -184.5
+        },
+        "medium": "belt",
+        "connected": true,
+        "nativeSteps": 112
+      },
+      {
+        "title": "stone",
+        "source": {
+          "x": -96.5,
+          "y": -184.5
+        },
+        "destination": {
+          "x": -146.5,
+          "y": -148.5
+        },
+        "medium": "belt",
+        "connected": true,
+        "nativeSteps": 76
+      },
+      {
+        "title": "stone-brick",
+        "source": {
+          "x": -154.5,
+          "y": -148.5
+        },
+        "destination": {
+          "x": -104.5,
+          "y": -184.5
+        },
+        "medium": "belt",
+        "connected": true,
+        "nativeSteps": 68
+      },
+      {
+        "title": "copper-plate",
+        "source": {
+          "x": 119.5,
+          "y": -180.5
+        },
+        "destination": {
+          "x": 87.5,
+          "y": -194.5
+        },
+        "medium": "belt",
+        "connected": true,
+        "nativeSteps": 26
+      },
+      {
+        "title": "copper-plate",
+        "source": {
+          "x": 88.5,
+          "y": -196.5
+        },
+        "destination": {
+          "x": 54.5,
+          "y": -172.5
+        },
+        "medium": "belt",
+        "connected": true,
+        "nativeSteps": 44
+      },
+      {
+        "title": "copper-plate",
+        "source": {
+          "x": 87.5,
+          "y": -196.5
+        },
+        "destination": {
+          "x": 44.5,
+          "y": -244.5
+        },
+        "medium": "belt",
+        "connected": true,
+        "nativeSteps": 69
+      },
+      {
+        "title": "iron-plate",
+        "source": {
+          "x": 111.5,
+          "y": -180.5
+        },
+        "destination": {
+          "x": 42.5,
+          "y": -244.5
+        },
+        "medium": "belt",
+        "connected": true,
+        "nativeSteps": 95
+      },
+      {
+        "title": "electronic-circuit",
+        "source": {
+          "x": 43.5,
+          "y": -199.5
+        },
+        "destination": {
+          "x": 49.5,
+          "y": -187.5
+        },
+        "medium": "belt",
+        "connected": true,
+        "nativeSteps": 18
+      },
+      {
+        "title": "electronic-circuit",
+        "source": {
+          "x": 51.5,
+          "y": -186.5
+        },
+        "destination": {
+          "x": 44.5,
+          "y": -172.5
+        },
+        "medium": "belt",
+        "connected": true,
+        "nativeSteps": 25
+      },
+      {
+        "title": "electronic-circuit",
+        "source": {
+          "x": 51.5,
+          "y": -187.5
+        },
+        "destination": {
+          "x": 55.5,
+          "y": -181.5
+        },
+        "medium": "belt",
+        "connected": true,
+        "nativeSteps": 10
+      },
+      {
+        "title": "electronic-circuit",
+        "source": {
+          "x": 57.5,
+          "y": -180.5
+        },
+        "destination": {
+          "x": 16.5,
+          "y": -172.5
+        },
+        "medium": "belt",
+        "connected": true,
+        "nativeSteps": 33
+      },
+      {
+        "title": "electronic-circuit",
+        "source": {
+          "x": 57.5,
+          "y": -181.5
+        },
+        "destination": {
+          "x": 103.5,
+          "y": -180.5
+        },
+        "medium": "belt",
+        "connected": true,
+        "nativeSteps": 19
+      },
+      {
+        "title": "plastic-bar",
+        "source": {
+          "x": 95.5,
+          "y": -180.5
+        },
+        "destination": {
+          "x": 43.5,
+          "y": -172.5
+        },
+        "medium": "belt",
+        "connected": true,
+        "nativeSteps": 40
+      },
+      {
+        "title": "advanced-circuit",
+        "source": {
+          "x": 40.5,
+          "y": -44.5
+        },
+        "destination": {
+          "x": 52.5,
+          "y": -110.5
+        },
+        "medium": "belt",
+        "connected": true,
+        "nativeSteps": 68
+      },
+      {
+        "title": "advanced-circuit",
+        "source": {
+          "x": 53.5,
+          "y": -112.5
+        },
+        "destination": {
+          "x": 15.5,
+          "y": -172.5
+        },
+        "medium": "belt",
+        "connected": true,
+        "nativeSteps": 84
+      },
+      {
+        "title": "advanced-circuit",
+        "source": {
+          "x": 52.5,
+          "y": -112.5
+        },
+        "destination": {
+          "x": 87.5,
+          "y": -180.5
+        },
+        "medium": "belt",
+        "connected": true,
+        "nativeSteps": 90
+      },
+      {
+        "title": "sulfuric-acid",
+        "source": {
+          "x": 78.5,
+          "y": -180.5
+        },
+        "destination": {
+          "x": 26.5,
+          "y": -172.5
+        },
+        "medium": "pipe",
+        "connected": true,
+        "nativeSteps": 27
+      },
+      {
+        "title": "processing-unit",
+        "source": {
+          "x": 12.5,
+          "y": -134.5
+        },
+        "destination": {
+          "x": 71.5,
+          "y": -180.5
+        },
+        "medium": "belt",
+        "connected": true,
+        "nativeSteps": 92
+      },
+      {
+        "title": "crude-oil",
+        "source": {
+          "x": -268.5,
+          "y": 54.5
+        },
+        "destination": {
+          "x": -171.5,
+          "y": 126.5
+        },
+        "medium": "pipe",
+        "connected": true,
+        "nativeSteps": 105
+      },
+      {
+        "title": "water",
+        "source": {
+          "x": -260.5,
+          "y": 54.5
+        },
+        "destination": {
+          "x": -214.5,
+          "y": 78.5
+        },
+        "medium": "pipe",
+        "connected": true,
+        "nativeSteps": 38
+      },
+      {
+        "title": "water",
+        "source": {
+          "x": -214.5,
+          "y": 79.5
+        },
+        "destination": {
+          "x": -156.5,
+          "y": 54.5
+        },
+        "medium": "pipe",
+        "connected": true,
+        "nativeSteps": 59
+      },
+      {
+        "title": "water",
+        "source": {
+          "x": -213.5,
+          "y": 78.5
+        },
+        "destination": {
+          "x": -192.5,
+          "y": 102.5
+        },
+        "medium": "pipe",
+        "connected": true,
+        "nativeSteps": 27
+      },
+      {
+        "title": "water",
+        "source": {
+          "x": -193.5,
+          "y": 102.5
+        },
+        "destination": {
+          "x": -173.5,
+          "y": 126.5
+        },
+        "medium": "pipe",
+        "connected": true,
+        "nativeSteps": 19
+      },
+      {
+        "title": "water",
+        "source": {
+          "x": -192.5,
+          "y": 103.5
+        },
+        "destination": {
+          "x": -156.5,
+          "y": 126.5
+        },
+        "medium": "pipe",
+        "connected": true,
+        "nativeSteps": 38
+      },
+      {
+        "title": "heavy-oil",
+        "source": {
+          "x": -190.5,
+          "y": 58.5
+        },
+        "destination": {
+          "x": -252.5,
+          "y": 54.5
+        },
+        "medium": "pipe",
+        "connected": true,
+        "nativeSteps": 27
+      },
+      {
+        "title": "light-oil",
+        "source": {
+          "x": -188.5,
+          "y": 58.5
+        },
+        "destination": {
+          "x": -244.5,
+          "y": 54.5
+        },
+        "medium": "pipe",
+        "connected": true,
+        "nativeSteps": 20
+      },
+      {
+        "title": "petroleum-gas",
+        "source": {
+          "x": -186.5,
+          "y": 58.5
+        },
+        "destination": {
+          "x": -192.5,
+          "y": 65.5
+        },
+        "medium": "pipe",
+        "connected": true,
+        "nativeSteps": 10
+      },
+      {
+        "title": "petroleum-gas",
+        "source": {
+          "x": -193.5,
+          "y": 65.5
+        },
+        "destination": {
+          "x": -187.5,
+          "y": 34.5
+        },
+        "medium": "pipe",
+        "connected": true,
+        "nativeSteps": 21
+      },
+      {
+        "title": "petroleum-gas",
+        "source": {
+          "x": -192.5,
+          "y": 66.5
+        },
+        "destination": {
+          "x": -193.5,
+          "y": 78.5
+        },
+        "medium": "pipe",
+        "connected": true,
+        "nativeSteps": 13
+      },
+      {
+        "title": "petroleum-gas",
+        "source": {
+          "x": -194.5,
+          "y": 78.5
+        },
+        "destination": {
+          "x": -236.5,
+          "y": 54.5
+        },
+        "medium": "pipe",
+        "connected": true,
+        "nativeSteps": 32
+      },
+      {
+        "title": "petroleum-gas",
+        "source": {
+          "x": -193.5,
+          "y": 79.5
+        },
+        "destination": {
+          "x": -153.5,
+          "y": 126.5
+        },
+        "medium": "pipe",
+        "connected": true,
+        "nativeSteps": 38
+      },
+      {
+        "title": "coal",
+        "source": {
+          "x": -229.5,
+          "y": 54.5
+        },
+        "destination": {
+          "x": -180.5,
+          "y": 34.5
+        },
+        "medium": "belt",
+        "connected": true,
+        "nativeSteps": 40
+      },
+      {
+        "title": "plastic-bar",
+        "source": {
+          "x": -176.5,
+          "y": -8.5
+        },
+        "destination": {
+          "x": -221.5,
+          "y": 54.5
+        },
+        "medium": "belt",
+        "connected": true,
+        "nativeSteps": 94
+      },
+      {
+        "title": "sulfur",
+        "source": {
+          "x": -142.5,
+          "y": 99.5
+        },
+        "destination": {
+          "x": -146.5,
+          "y": 54.5
+        },
+        "medium": "belt",
+        "connected": true,
+        "nativeSteps": 49
+      },
+      {
+        "title": "iron-plate",
+        "source": {
+          "x": -213.5,
+          "y": 54.5
+        },
+        "destination": {
+          "x": -152.5,
+          "y": 54.5
+        },
+        "medium": "belt",
+        "connected": true,
+        "nativeSteps": 49
+      },
+      {
+        "title": "sulfuric-acid",
+        "source": {
+          "x": -141.5,
+          "y": 35.5
+        },
+        "destination": {
+          "x": -204.5,
+          "y": 54.5
+        },
+        "medium": "pipe",
+        "connected": true,
+        "nativeSteps": 48
+      },
+      {
+        "title": "water",
+        "source": {
+          "x": -152.5,
+          "y": 379.5
+        },
+        "destination": {
+          "x": -141.5,
+          "y": 411.5
+        },
+        "medium": "pipe",
+        "connected": true,
+        "nativeSteps": 22
+      },
+      {
+        "title": "water",
+        "source": {
+          "x": -141.5,
+          "y": 412.5
+        },
+        "destination": {
+          "x": -142.5,
+          "y": 429.5
+        },
+        "medium": "pipe",
+        "connected": true,
+        "nativeSteps": 9
+      },
+      {
+        "title": "water",
+        "source": {
+          "x": -140.5,
+          "y": 411.5
+        },
+        "destination": {
+          "x": -119.5,
+          "y": 458.5
+        },
+        "medium": "pipe",
+        "connected": true,
+        "nativeSteps": 57
+      },
+      {
+        "title": "coal",
+        "source": {
+          "x": -152.5,
+          "y": 386.5
+        },
+        "destination": {
+          "x": -142.5,
+          "y": 431.5
+        },
+        "medium": "belt",
+        "connected": true,
+        "nativeSteps": 41
+      },
+      {
+        "title": "uranium-ore",
+        "source": {
+          "x": -152.5,
+          "y": 394.5
+        },
+        "destination": {
+          "x": -178.5,
+          "y": 454.5
+        },
+        "medium": "belt",
+        "connected": true,
+        "nativeSteps": 82
+      },
+      {
+        "title": "iron-plate",
+        "source": {
+          "x": -152.5,
+          "y": 402.5
+        },
+        "destination": {
+          "x": -178.5,
+          "y": 468.5
+        },
+        "medium": "belt",
+        "connected": true,
+        "nativeSteps": 88
+      },
+      {
+        "title": "uranium-fuel-cell",
+        "source": {
+          "x": -178.5,
+          "y": 469.5
+        },
+        "destination": {
+          "x": -119.5,
+          "y": 463.5
+        },
+        "medium": "belt",
+        "connected": true,
+        "nativeSteps": 59
+      },
+      {
+        "title": "depleted-uranium-fuel-cell",
+        "source": {
+          "x": -119.5,
+          "y": 465.5
+        },
+        "destination": {
+          "x": -151.5,
+          "y": 476.5
+        },
+        "medium": "belt",
+        "connected": true,
+        "nativeSteps": 43
+      },
+      {
+        "title": "iron-plate",
+        "source": {
+          "x": 359.5,
+          "y": 131.5
+        },
+        "destination": {
+          "x": 264.5,
+          "y": 40.5
+        },
+        "medium": "belt",
+        "connected": true,
+        "nativeSteps": 143
+      },
+      {
+        "title": "copper-plate",
+        "source": {
+          "x": 351.5,
+          "y": 131.5
+        },
+        "destination": {
+          "x": 260.5,
+          "y": 40.5
+        },
+        "medium": "belt",
+        "connected": true,
+        "nativeSteps": 120
+      },
+      {
+        "title": "steel-plate",
+        "source": {
+          "x": 343.5,
+          "y": 131.5
+        },
+        "destination": {
+          "x": 252.5,
+          "y": 40.5
+        },
+        "medium": "belt",
+        "connected": true,
+        "nativeSteps": 136
+      },
+      {
+        "title": "stone",
+        "source": {
+          "x": 335.5,
+          "y": 131.5
+        },
+        "destination": {
+          "x": 248.5,
+          "y": 40.5
+        },
+        "medium": "belt",
+        "connected": true,
+        "nativeSteps": 112
+      },
+      {
+        "title": "electronic-circuit",
+        "source": {
+          "x": 327.5,
+          "y": 131.5
+        },
+        "destination": {
+          "x": 240.5,
+          "y": 40.5
+        },
+        "medium": "belt",
+        "connected": true,
+        "nativeSteps": 133
+      },
+      {
+        "title": "advanced-circuit",
+        "source": {
+          "x": 319.5,
+          "y": 131.5
+        },
+        "destination": {
+          "x": 236.5,
+          "y": 40.5
+        },
+        "medium": "belt",
+        "connected": true,
+        "nativeSteps": 126
+      },
+      {
+        "title": "stone-brick",
+        "source": {
+          "x": 311.5,
+          "y": 131.5
+        },
+        "destination": {
+          "x": 228.5,
+          "y": 40.5
+        },
+        "medium": "belt",
+        "connected": true,
+        "nativeSteps": 116
+      },
+      {
+        "title": "coal",
+        "source": {
+          "x": 303.5,
+          "y": 131.5
+        },
+        "destination": {
+          "x": 224.5,
+          "y": 40.5
+        },
+        "medium": "belt",
+        "connected": true,
+        "nativeSteps": 120
+      },
+      {
+        "title": "plastic-bar",
+        "source": {
+          "x": 295.5,
+          "y": 131.5
+        },
+        "destination": {
+          "x": 216.5,
+          "y": 40.5
+        },
+        "medium": "belt",
+        "connected": true,
+        "nativeSteps": 105
+      },
+      {
+        "title": "processing-unit",
+        "source": {
+          "x": 287.5,
+          "y": 131.5
+        },
+        "destination": {
+          "x": 212.5,
+          "y": 40.5
+        },
+        "medium": "belt",
+        "connected": true,
+        "nativeSteps": 109
+      },
+      {
+        "title": "iron-ore",
+        "source": {
+          "x": 279.5,
+          "y": 131.5
+        },
+        "destination": {
+          "x": 200.5,
+          "y": 40.5
+        },
+        "medium": "belt",
+        "connected": true,
+        "nativeSteps": 111
+      },
+      {
+        "title": "water",
+        "source": {
+          "x": -29.5,
+          "y": 246.5
+        },
+        "destination": {
+          "x": 22.5,
+          "y": 180.5
+        },
+        "medium": "pipe",
+        "connected": true,
+        "nativeSteps": 91
+      },
+      {
+        "title": "petroleum-gas",
+        "source": {
+          "x": -29.5,
+          "y": 238.5
+        },
+        "destination": {
+          "x": 22.5,
+          "y": 176.5
+        },
+        "medium": "pipe",
+        "connected": true,
+        "nativeSteps": 68
+      },
+      {
+        "title": "heavy-oil",
+        "source": {
+          "x": -29.5,
+          "y": 230.5
+        },
+        "destination": {
+          "x": 22.5,
+          "y": 172.5
+        },
+        "medium": "pipe",
+        "connected": true,
+        "nativeSteps": 84
+      },
+      {
+        "title": "light-oil",
+        "source": {
+          "x": -29.5,
+          "y": 222.5
+        },
+        "destination": {
+          "x": 22.5,
+          "y": 168.5
+        },
+        "medium": "pipe",
+        "connected": true,
+        "nativeSteps": 90
+      }
+    ],
+    "failures": {}
+  }
+}

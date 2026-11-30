@@ -1,0 +1,872 @@
+{
+  "pass": true,
+  "engineVersion": "2.1.25",
+  "blueprintSha256": "bfd9ef745d0a27c27e9f4134c341dc1d9ac7bd6f8b289e90c027bef29be84402",
+  "case": "Two isolated copies of the same four-stop track blueprint. Each train loads out of station buffers, runs to the marked unloading stop, and transfers into its station buffers. Only downstream cargo belt arms were removed to measure exact chest totals.",
+  "cargo": {
+    "medium": "cargo",
+    "placedEntities": 1826,
+    "blueprintOffset": {
+      "x": -6,
+      "y": 34
+    },
+    "from": "铁板|输出",
+    "to": "超市|铁板|输入",
+    "load": {
+      "arrivalTick": 195,
+      "station": {
+        "x": 113,
+        "y": 109
+      },
+      "wagons": [
+        {
+          "unit": 3762,
+          "position": {
+            "x": 123,
+            "y": 111
+          },
+          "amount": 900,
+          "linkedInserters": 6
+        },
+        {
+          "unit": 3763,
+          "position": {
+            "x": 130,
+            "y": 111
+          },
+          "amount": 1080,
+          "linkedInserters": 6
+        },
+        {
+          "unit": 3764,
+          "position": {
+            "x": 137,
+            "y": 111
+          },
+          "amount": 1260,
+          "linkedInserters": 6
+        },
+        {
+          "unit": 3765,
+          "position": {
+            "x": 144,
+            "y": 111
+          },
+          "amount": 1440,
+          "linkedInserters": 6
+        }
+      ],
+      "equipment": [
+        {
+          "position": {
+            "x": 125.5,
+            "y": 109.5
+          },
+          "direction": 0,
+          "status": "waiting_for_source_items",
+          "wagon": 3762
+        },
+        {
+          "position": {
+            "x": 124.5,
+            "y": 109.5
+          },
+          "direction": 0,
+          "status": "waiting_for_source_items",
+          "wagon": 3762
+        },
+        {
+          "position": {
+            "x": 123.5,
+            "y": 109.5
+          },
+          "direction": 0,
+          "status": "waiting_for_source_items",
+          "wagon": 3762
+        },
+        {
+          "position": {
+            "x": 122.5,
+            "y": 109.5
+          },
+          "direction": 0,
+          "status": "waiting_for_source_items",
+          "wagon": 3762
+        },
+        {
+          "position": {
+            "x": 121.5,
+            "y": 109.5
+          },
+          "direction": 0,
+          "status": "waiting_for_source_items",
+          "wagon": 3762
+        },
+        {
+          "position": {
+            "x": 120.5,
+            "y": 109.5
+          },
+          "direction": 0,
+          "status": "waiting_for_source_items",
+          "wagon": 3762
+        },
+        {
+          "position": {
+            "x": 132.5,
+            "y": 109.5
+          },
+          "direction": 0,
+          "status": "waiting_for_source_items",
+          "wagon": 3763
+        },
+        {
+          "position": {
+            "x": 131.5,
+            "y": 109.5
+          },
+          "direction": 0,
+          "status": "waiting_for_source_items",
+          "wagon": 3763
+        },
+        {
+          "position": {
+            "x": 130.5,
+            "y": 109.5
+          },
+          "direction": 0,
+          "status": "waiting_for_source_items",
+          "wagon": 3763
+        },
+        {
+          "position": {
+            "x": 129.5,
+            "y": 109.5
+          },
+          "direction": 0,
+          "status": "waiting_for_source_items",
+          "wagon": 3763
+        },
+        {
+          "position": {
+            "x": 128.5,
+            "y": 109.5
+          },
+          "direction": 0,
+          "status": "waiting_for_source_items",
+          "wagon": 3763
+        },
+        {
+          "position": {
+            "x": 127.5,
+            "y": 109.5
+          },
+          "direction": 0,
+          "status": "waiting_for_source_items",
+          "wagon": 3763
+        },
+        {
+          "position": {
+            "x": 139.5,
+            "y": 109.5
+          },
+          "direction": 0,
+          "status": "waiting_for_source_items",
+          "wagon": 3764
+        },
+        {
+          "position": {
+            "x": 138.5,
+            "y": 109.5
+          },
+          "direction": 0,
+          "status": "waiting_for_source_items",
+          "wagon": 3764
+        },
+        {
+          "position": {
+            "x": 137.5,
+            "y": 109.5
+          },
+          "direction": 0,
+          "status": "waiting_for_source_items",
+          "wagon": 3764
+        },
+        {
+          "position": {
+            "x": 136.5,
+            "y": 109.5
+          },
+          "direction": 0,
+          "status": "waiting_for_source_items",
+          "wagon": 3764
+        },
+        {
+          "position": {
+            "x": 135.5,
+            "y": 109.5
+          },
+          "direction": 0,
+          "status": "waiting_for_source_items",
+          "wagon": 3764
+        },
+        {
+          "position": {
+            "x": 134.5,
+            "y": 109.5
+          },
+          "direction": 0,
+          "status": "waiting_for_source_items",
+          "wagon": 3764
+        },
+        {
+          "position": {
+            "x": 146.5,
+            "y": 109.5
+          },
+          "direction": 0,
+          "status": "waiting_for_source_items",
+          "wagon": 3765
+        },
+        {
+          "position": {
+            "x": 145.5,
+            "y": 109.5
+          },
+          "direction": 0,
+          "status": "waiting_for_source_items",
+          "wagon": 3765
+        },
+        {
+          "position": {
+            "x": 144.5,
+            "y": 109.5
+          },
+          "direction": 0,
+          "status": "waiting_for_source_items",
+          "wagon": 3765
+        },
+        {
+          "position": {
+            "x": 143.5,
+            "y": 109.5
+          },
+          "direction": 0,
+          "status": "waiting_for_source_items",
+          "wagon": 3765
+        },
+        {
+          "position": {
+            "x": 142.5,
+            "y": 109.5
+          },
+          "direction": 0,
+          "status": "waiting_for_source_items",
+          "wagon": 3765
+        },
+        {
+          "position": {
+            "x": 141.5,
+            "y": 109.5
+          },
+          "direction": 0,
+          "status": "waiting_for_source_items",
+          "wagon": 3765
+        }
+      ],
+      "buffers": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "completedTick": 5955
+    },
+    "unload": {
+      "arrivalTick": 7620,
+      "station": {
+        "x": -105,
+        "y": -177
+      },
+      "wagons": [
+        {
+          "unit": 3762,
+          "position": {
+            "x": -115,
+            "y": -179
+          },
+          "amount": 0,
+          "linkedInserters": 6,
+          "delivered": 900
+        },
+        {
+          "unit": 3763,
+          "position": {
+            "x": -122,
+            "y": -179
+          },
+          "amount": 0,
+          "linkedInserters": 6,
+          "delivered": 1080
+        },
+        {
+          "unit": 3764,
+          "position": {
+            "x": -129,
+            "y": -179
+          },
+          "amount": 0,
+          "linkedInserters": 6,
+          "delivered": 1260
+        },
+        {
+          "unit": 3765,
+          "position": {
+            "x": -136,
+            "y": -179
+          },
+          "amount": 0,
+          "linkedInserters": 6,
+          "delivered": 1440
+        }
+      ],
+      "equipment": [
+        {
+          "position": {
+            "x": -117.5,
+            "y": -177.5
+          },
+          "direction": 0,
+          "status": "waiting_for_source_items",
+          "wagon": 3762
+        },
+        {
+          "position": {
+            "x": -116.5,
+            "y": -177.5
+          },
+          "direction": 0,
+          "status": "waiting_for_source_items",
+          "wagon": 3762
+        },
+        {
+          "position": {
+            "x": -115.5,
+            "y": -177.5
+          },
+          "direction": 0,
+          "status": "waiting_for_source_items",
+          "wagon": 3762
+        },
+        {
+          "position": {
+            "x": -114.5,
+            "y": -177.5
+          },
+          "direction": 0,
+          "status": "waiting_for_source_items",
+          "wagon": 3762
+        },
+        {
+          "position": {
+            "x": -113.5,
+            "y": -177.5
+          },
+          "direction": 0,
+          "status": "waiting_for_source_items",
+          "wagon": 3762
+        },
+        {
+          "position": {
+            "x": -112.5,
+            "y": -177.5
+          },
+          "direction": 0,
+          "status": "waiting_for_source_items",
+          "wagon": 3762
+        },
+        {
+          "position": {
+            "x": -124.5,
+            "y": -177.5
+          },
+          "direction": 0,
+          "status": "waiting_for_source_items",
+          "wagon": 3763
+        },
+        {
+          "position": {
+            "x": -123.5,
+            "y": -177.5
+          },
+          "direction": 0,
+          "status": "waiting_for_source_items",
+          "wagon": 3763
+        },
+        {
+          "position": {
+            "x": -122.5,
+            "y": -177.5
+          },
+          "direction": 0,
+          "status": "waiting_for_source_items",
+          "wagon": 3763
+        },
+        {
+          "position": {
+            "x": -121.5,
+            "y": -177.5
+          },
+          "direction": 0,
+          "status": "waiting_for_source_items",
+          "wagon": 3763
+        },
+        {
+          "position": {
+            "x": -120.5,
+            "y": -177.5
+          },
+          "direction": 0,
+          "status": "waiting_for_source_items",
+          "wagon": 3763
+        },
+        {
+          "position": {
+            "x": -119.5,
+            "y": -177.5
+          },
+          "direction": 0,
+          "status": "waiting_for_source_items",
+          "wagon": 3763
+        },
+        {
+          "position": {
+            "x": -131.5,
+            "y": -177.5
+          },
+          "direction": 0,
+          "status": "waiting_for_source_items",
+          "wagon": 3764
+        },
+        {
+          "position": {
+            "x": -130.5,
+            "y": -177.5
+          },
+          "direction": 0,
+          "status": "waiting_for_source_items",
+          "wagon": 3764
+        },
+        {
+          "position": {
+            "x": -129.5,
+            "y": -177.5
+          },
+          "direction": 0,
+          "status": "waiting_for_source_items",
+          "wagon": 3764
+        },
+        {
+          "position": {
+            "x": -128.5,
+            "y": -177.5
+          },
+          "direction": 0,
+          "status": "waiting_for_source_items",
+          "wagon": 3764
+        },
+        {
+          "position": {
+            "x": -127.5,
+            "y": -177.5
+          },
+          "direction": 0,
+          "status": "waiting_for_source_items",
+          "wagon": 3764
+        },
+        {
+          "position": {
+            "x": -126.5,
+            "y": -177.5
+          },
+          "direction": 0,
+          "status": "waiting_for_source_items",
+          "wagon": 3764
+        },
+        {
+          "position": {
+            "x": -138.5,
+            "y": -177.5
+          },
+          "direction": 0,
+          "status": "working",
+          "wagon": 3765
+        },
+        {
+          "position": {
+            "x": -137.5,
+            "y": -177.5
+          },
+          "direction": 0,
+          "status": "working",
+          "wagon": 3765
+        },
+        {
+          "position": {
+            "x": -136.5,
+            "y": -177.5
+          },
+          "direction": 0,
+          "status": "working",
+          "wagon": 3765
+        },
+        {
+          "position": {
+            "x": -135.5,
+            "y": -177.5
+          },
+          "direction": 0,
+          "status": "working",
+          "wagon": 3765
+        },
+        {
+          "position": {
+            "x": -134.5,
+            "y": -177.5
+          },
+          "direction": 0,
+          "status": "working",
+          "wagon": 3765
+        },
+        {
+          "position": {
+            "x": -133.5,
+            "y": -177.5
+          },
+          "direction": 0,
+          "status": "working",
+          "wagon": 3765
+        }
+      ],
+      "buffers": [
+        150,
+        150,
+        150,
+        150,
+        150,
+        150,
+        180,
+        180,
+        180,
+        180,
+        180,
+        180,
+        210,
+        210,
+        210,
+        210,
+        210,
+        210,
+        240,
+        240,
+        240,
+        240,
+        240,
+        240
+      ],
+      "completedTick": 13365
+    },
+    "seedBuffered": [
+      150,
+      150,
+      150,
+      150,
+      150,
+      150,
+      180,
+      180,
+      180,
+      180,
+      180,
+      180,
+      210,
+      210,
+      210,
+      210,
+      210,
+      210,
+      240,
+      240,
+      240,
+      240,
+      240,
+      240
+    ],
+    "locomotiveCount": 1,
+    "wagonCount": 4,
+    "phase": "complete",
+    "train": {
+      "position": {
+        "x": -108,
+        "y": -179
+      },
+      "speed": 0,
+      "state": "wait_station"
+    }
+  },
+  "fluid": {
+    "medium": "fluid",
+    "placedEntities": 1826,
+    "blueprintOffset": {
+      "x": -6,
+      "y": 34
+    },
+    "from": "水|输出",
+    "to": "超市|水|输入",
+    "load": {
+      "arrivalTick": 195,
+      "station": {
+        "x": 113,
+        "y": 101
+      },
+      "wagons": [
+        {
+          "unit": 7475,
+          "position": {
+            "x": 123,
+            "y": 103
+          },
+          "amount": 11050.884227752686
+        },
+        {
+          "unit": 7476,
+          "position": {
+            "x": 130,
+            "y": 103
+          },
+          "amount": 11055.843162536621
+        },
+        {
+          "unit": 7477,
+          "position": {
+            "x": 137,
+            "y": 103
+          },
+          "amount": 11060.817756652832
+        },
+        {
+          "unit": 7478,
+          "position": {
+            "x": 144,
+            "y": 103
+          },
+          "amount": 11065.769844055176
+        }
+      ],
+      "equipment": [
+        {
+          "position": {
+            "x": 125.5,
+            "y": 101
+          },
+          "direction": 8,
+          "status": "working",
+          "pipeTarget": "storage-tank",
+          "targetPosition": {
+            "x": 124.5,
+            "y": 98.5
+          }
+        },
+        {
+          "position": {
+            "x": 132.5,
+            "y": 101
+          },
+          "direction": 8,
+          "status": "working",
+          "pipeTarget": "storage-tank",
+          "targetPosition": {
+            "x": 131.5,
+            "y": 98.5
+          }
+        },
+        {
+          "position": {
+            "x": 139.5,
+            "y": 101
+          },
+          "direction": 8,
+          "status": "working",
+          "pipeTarget": "storage-tank",
+          "targetPosition": {
+            "x": 138.5,
+            "y": 98.5
+          }
+        },
+        {
+          "position": {
+            "x": 146.5,
+            "y": 101
+          },
+          "direction": 8,
+          "status": "working",
+          "pipeTarget": "storage-tank",
+          "targetPosition": {
+            "x": 145.5,
+            "y": 98.5
+          }
+        }
+      ],
+      "buffers": [
+        13.17093151807785,
+        13.17093151807785,
+        13.17093151807785,
+        13.17093151807785
+      ],
+      "completedTick": 1095
+    },
+    "unload": {
+      "arrivalTick": 2760,
+      "station": {
+        "x": -105,
+        "y": -169
+      },
+      "wagons": [
+        {
+          "unit": 7475,
+          "position": {
+            "x": -115,
+            "y": -171
+          },
+          "amount": 0,
+          "delivered": 11050.884227752686
+        },
+        {
+          "unit": 7476,
+          "position": {
+            "x": -122,
+            "y": -171
+          },
+          "amount": 0,
+          "delivered": 11055.843162536621
+        },
+        {
+          "unit": 7477,
+          "position": {
+            "x": -129,
+            "y": -171
+          },
+          "amount": 0,
+          "delivered": 11060.817756652832
+        },
+        {
+          "unit": 7478,
+          "position": {
+            "x": -136,
+            "y": -171
+          },
+          "amount": 0,
+          "delivered": 11065.769844055176
+        }
+      ],
+      "equipment": [
+        {
+          "position": {
+            "x": -117.5,
+            "y": -169
+          },
+          "direction": 8,
+          "status": "working",
+          "pipeTarget": "storage-tank",
+          "targetPosition": {
+            "x": -116.5,
+            "y": -166.5
+          }
+        },
+        {
+          "position": {
+            "x": -124.5,
+            "y": -169
+          },
+          "direction": 8,
+          "status": "working",
+          "pipeTarget": "storage-tank",
+          "targetPosition": {
+            "x": -123.5,
+            "y": -166.5
+          }
+        },
+        {
+          "position": {
+            "x": -131.5,
+            "y": -169
+          },
+          "direction": 8,
+          "status": "working",
+          "pipeTarget": "storage-tank",
+          "targetPosition": {
+            "x": -130.5,
+            "y": -166.5
+          }
+        },
+        {
+          "position": {
+            "x": -138.5,
+            "y": -169
+          },
+          "direction": 8,
+          "status": "working",
+          "pipeTarget": "storage-tank",
+          "targetPosition": {
+            "x": -137.5,
+            "y": -166.5
+          }
+        }
+      ],
+      "buffers": [
+        10705.061711251736,
+        10705.061711251736,
+        10705.061711251736,
+        10705.061711251736
+      ],
+      "completedTick": 3390
+    },
+    "seedBuffered": [
+      10718.397107720375,
+      10718.397107720375,
+      10718.397107720375,
+      10718.397107720375
+    ],
+    "locomotiveCount": 1,
+    "wagonCount": 4,
+    "phase": "complete",
+    "train": {
+      "position": {
+        "x": -108,
+        "y": -171
+      },
+      "speed": 0,
+      "state": "wait_station"
+    }
+  }
+}

@@ -10,7 +10,7 @@ const approach = [6, 6, 0, 0, 8, 14, 14];
 const departure = [12, 12, 2, 2, 10, 4, 4];
 const wagonCount = 4;
 const elbow = 14;
-const trackPitch = 12;
+const defaultTrackPitch = 12;
 const headroom = 20;
 const queueSpace = 36;
 const cargoSpace = 44;
@@ -24,7 +24,8 @@ function stationTransform(origin, turns, x, y, direction) {
   return { position: { x: origin.x + dx, y: origin.y + dy }, direction: (direction + 4 * turns) % 16 };
 }
 
-export function bayLength(stops) {
+export function bayLength(stops, trackPitch = defaultTrackPitch) {
+  if (![8, 12].includes(trackPitch)) throw new RangeError("Station spacing must be 8 or 12 tiles");
   const widestThroat = 28 + Math.max(0, stops.length - 1) * trackPitch / 2;
   return 2 * widestThroat + 2 * headroom + queueSpace + cargoSpace;
 }
@@ -109,7 +110,7 @@ function fluidDock(add, trainStopX, railY, unload, fluid) {
   return { x: portX, y: pipeY, direction: unload ? 12 : east, medium: 'pipe', fluid, buffers, powerPoints };
 }
 
-export function buildRailBay({ origin, turns, id, stops, trainLimit = 2 }) {
+export function buildRailBay({ origin, turns, id, stops, trainLimit = 2, trackPitch = defaultTrackPitch }) {
   const entities = [];
   const marks = new Set();
   function add(name, x, y, direction, extra = {}) {
@@ -120,7 +121,7 @@ export function buildRailBay({ origin, turns, id, stops, trainLimit = 2 }) {
     marks.add(key);
     entities.push({ name, ...result, ...extra });
   }
-  const length = bayLength(stops);
+  const length = bayLength(stops, trackPitch);
   const shaft = 28 + (stops.length - 1) * trackPitch / 2;
   const queue = shaft + 6;
   const berth = queue + queueSpace;
@@ -199,7 +200,7 @@ export function createRailGrid(rectangle, districts, shortcuts = []) {
     const intervals = districts.filter(({ side }) => side === ['north', 'east', 'south', 'west'][turns])
       .map((district) => {
         const start = [district.x - origin.x, district.y - origin.y, origin.x - district.x, origin.y - district.y][turns];
-        return [start - 10, start + bayLength(district.stops) + 10];
+        return [start - 10, start + bayLength(district.stops, district.trackPitch) + 10];
       });
     // The district supplies its own entry and exit signals on each approach.
     for (let offset = 42; offset < length - 40; offset += 48) {
@@ -228,7 +229,7 @@ export function createRailGrid(rectangle, districts, shortcuts = []) {
       { x: district.x, y: bottom }, { x: left, y: district.y },
     ][turns];
     const bay = buildRailBay({ origin, turns, id: district.id, stops: district.stops,
-      trainLimit: district.trainLimit ?? 2 });
+      trainLimit: district.trainLimit ?? 2, trackPitch: district.trackPitch });
     for (const { name, position, direction, ...extra } of bay.entities) {
       put(name, position, direction, extra);
     }

@@ -1,0 +1,4976 @@
+[
+  {
+    "id": "iron-ore-67_-795",
+    "item": "iron-ore",
+    "blueprintOrigin": {
+      "x": 14,
+      "y": -724
+    },
+    "blueprintSha256": "88a41ad0dc4686b9ed7d779351770070515d8d94309fcc0736d4c8690ac522fb",
+    "blueprintFileSha256": "2d16ba2903db0e09326bd7efbbc683180ee00242fe559cc94c9f718c9d252c97",
+    "entityCount": 402,
+    "bounds": {
+      "minX": 15,
+      "maxX": 75.5,
+      "minY": -901.5,
+      "maxY": -721.5
+    },
+    "drills": [
+      {
+        "position": {
+          "x": 73.5,
+          "y": -812.5
+        },
+        "direction": 12,
+        "miningResource": "iron-ore"
+      },
+      {
+        "position": {
+          "x": 69.5,
+          "y": -812.5
+        },
+        "direction": 4,
+        "miningResource": "iron-ore"
+      },
+      {
+        "position": {
+          "x": 73.5,
+          "y": -809.5
+        },
+        "direction": 12,
+        "miningResource": "iron-ore"
+      },
+      {
+        "position": {
+          "x": 69.5,
+          "y": -809.5
+        },
+        "direction": 4,
+        "miningResource": "iron-ore"
+      },
+      {
+        "position": {
+          "x": 73.5,
+          "y": -806.5
+        },
+        "direction": 12,
+        "miningResource": "iron-ore"
+      },
+      {
+        "position": {
+          "x": 69.5,
+          "y": -806.5
+        },
+        "direction": 4,
+        "miningResource": "iron-ore"
+      },
+      {
+        "position": {
+          "x": 73.5,
+          "y": -803.5
+        },
+        "direction": 12,
+        "miningResource": "iron-ore"
+      },
+      {
+        "position": {
+          "x": 69.5,
+          "y": -803.5
+        },
+        "direction": 4,
+        "miningResource": "iron-ore"
+      },
+      {
+        "position": {
+          "x": 73.5,
+          "y": -800.5
+        },
+        "direction": 12,
+        "miningResource": "iron-ore"
+      },
+      {
+        "position": {
+          "x": 69.5,
+          "y": -800.5
+        },
+        "direction": 4,
+        "miningResource": "iron-ore"
+      },
+      {
+        "position": {
+          "x": 73.5,
+          "y": -797.5
+        },
+        "direction": 12,
+        "miningResource": "iron-ore"
+      },
+      {
+        "position": {
+          "x": 69.5,
+          "y": -797.5
+        },
+        "direction": 4,
+        "miningResource": "iron-ore"
+      },
+      {
+        "position": {
+          "x": 73.5,
+          "y": -794.5
+        },
+        "direction": 12,
+        "miningResource": "iron-ore"
+      },
+      {
+        "position": {
+          "x": 69.5,
+          "y": -794.5
+        },
+        "direction": 4,
+        "miningResource": "iron-ore"
+      },
+      {
+        "position": {
+          "x": 73.5,
+          "y": -791.5
+        },
+        "direction": 12,
+        "miningResource": "iron-ore"
+      },
+      {
+        "position": {
+          "x": 69.5,
+          "y": -791.5
+        },
+        "direction": 4,
+        "miningResource": "iron-ore"
+      },
+      {
+        "position": {
+          "x": 62.5,
+          "y": -812.5
+        },
+        "direction": 12,
+        "miningResource": "iron-ore"
+      },
+      {
+        "position": {
+          "x": 58.5,
+          "y": -812.5
+        },
+        "direction": 4,
+        "miningResource": "iron-ore"
+      },
+      {
+        "position": {
+          "x": 62.5,
+          "y": -809.5
+        },
+        "direction": 12,
+        "miningResource": "iron-ore"
+      },
+      {
+        "position": {
+          "x": 58.5,
+          "y": -809.5
+        },
+        "direction": 4,
+        "miningResource": "iron-ore"
+      },
+      {
+        "position": {
+          "x": 62.5,
+          "y": -806.5
+        },
+        "direction": 12,
+        "miningResource": "iron-ore"
+      },
+      {
+        "position": {
+          "x": 58.5,
+          "y": -806.5
+        },
+        "direction": 4,
+        "miningResource": "iron-ore"
+      },
+      {
+        "position": {
+          "x": 62.5,
+          "y": -803.5
+        },
+        "direction": 12,
+        "miningResource": "iron-ore"
+      },
+      {
+        "position": {
+          "x": 58.5,
+          "y": -803.5
+        },
+        "direction": 4,
+        "miningResource": "iron-ore"
+      },
+      {
+        "position": {
+          "x": 62.5,
+          "y": -800.5
+        },
+        "direction": 12,
+        "miningResource": "iron-ore"
+      },
+      {
+        "position": {
+          "x": 58.5,
+          "y": -800.5
+        },
+        "direction": 4,
+        "miningResource": "iron-ore"
+      },
+      {
+        "position": {
+          "x": 62.5,
+          "y": -797.5
+        },
+        "direction": 12,
+        "miningResource": "iron-ore"
+      },
+      {
+        "position": {
+          "x": 58.5,
+          "y": -797.5
+        },
+        "direction": 4,
+        "miningResource": "iron-ore"
+      },
+      {
+        "position": {
+          "x": 62.5,
+          "y": -794.5
+        },
+        "direction": 12,
+        "miningResource": "iron-ore"
+      },
+      {
+        "position": {
+          "x": 58.5,
+          "y": -794.5
+        },
+        "direction": 4,
+        "miningResource": "iron-ore"
+      },
+      {
+        "position": {
+          "x": 62.5,
+          "y": -791.5
+        },
+        "direction": 12,
+        "miningResource": "iron-ore"
+      },
+      {
+        "position": {
+          "x": 58.5,
+          "y": -791.5
+        },
+        "direction": 4,
+        "miningResource": "iron-ore"
+      },
+      {
+        "position": {
+          "x": 51.5,
+          "y": -812.5
+        },
+        "direction": 12,
+        "miningResource": "iron-ore"
+      },
+      {
+        "position": {
+          "x": 47.5,
+          "y": -812.5
+        },
+        "direction": 4,
+        "miningResource": "iron-ore"
+      },
+      {
+        "position": {
+          "x": 51.5,
+          "y": -809.5
+        },
+        "direction": 12,
+        "miningResource": "iron-ore"
+      },
+      {
+        "position": {
+          "x": 47.5,
+          "y": -809.5
+        },
+        "direction": 4,
+        "miningResource": "iron-ore"
+      },
+      {
+        "position": {
+          "x": 51.5,
+          "y": -806.5
+        },
+        "direction": 12,
+        "miningResource": "iron-ore"
+      },
+      {
+        "position": {
+          "x": 47.5,
+          "y": -806.5
+        },
+        "direction": 4,
+        "miningResource": "iron-ore"
+      },
+      {
+        "position": {
+          "x": 51.5,
+          "y": -803.5
+        },
+        "direction": 12,
+        "miningResource": "iron-ore"
+      },
+      {
+        "position": {
+          "x": 47.5,
+          "y": -803.5
+        },
+        "direction": 4,
+        "miningResource": "iron-ore"
+      },
+      {
+        "position": {
+          "x": 51.5,
+          "y": -800.5
+        },
+        "direction": 12,
+        "miningResource": "iron-ore"
+      },
+      {
+        "position": {
+          "x": 47.5,
+          "y": -800.5
+        },
+        "direction": 4,
+        "miningResource": "iron-ore"
+      },
+      {
+        "position": {
+          "x": 51.5,
+          "y": -797.5
+        },
+        "direction": 12,
+        "miningResource": "iron-ore"
+      },
+      {
+        "position": {
+          "x": 47.5,
+          "y": -797.5
+        },
+        "direction": 4,
+        "miningResource": "iron-ore"
+      },
+      {
+        "position": {
+          "x": 51.5,
+          "y": -794.5
+        },
+        "direction": 12,
+        "miningResource": "iron-ore"
+      },
+      {
+        "position": {
+          "x": 47.5,
+          "y": -794.5
+        },
+        "direction": 4,
+        "miningResource": "iron-ore"
+      },
+      {
+        "position": {
+          "x": 51.5,
+          "y": -791.5
+        },
+        "direction": 12,
+        "miningResource": "iron-ore"
+      },
+      {
+        "position": {
+          "x": 47.5,
+          "y": -791.5
+        },
+        "direction": 4,
+        "miningResource": "iron-ore"
+      }
+    ],
+    "station": {
+      "item": "iron-ore",
+      "label": "铁矿|输出",
+      "mode": "load",
+      "district": "iron-ore-67_-795",
+      "station": {
+        "position": {
+          "x": 37,
+          "y": -829
+        },
+        "direction": 0
+      },
+      "railCenter": {
+        "position": {
+          "x": 35,
+          "y": -826
+        },
+        "direction": 0
+      },
+      "port": {
+        "medium": "belt",
+        "item": "iron-ore",
+        "position": {
+          "x": 40.5,
+          "y": -789.5
+        },
+        "direction": 0
+      },
+      "buffers": [
+        {
+          "x": 37.5,
+          "y": -816.5
+        },
+        {
+          "x": 37.5,
+          "y": -817.5
+        },
+        {
+          "x": 37.5,
+          "y": -818.5
+        },
+        {
+          "x": 37.5,
+          "y": -819.5
+        },
+        {
+          "x": 37.5,
+          "y": -820.5
+        },
+        {
+          "x": 37.5,
+          "y": -821.5
+        },
+        {
+          "x": 37.5,
+          "y": -809.5
+        },
+        {
+          "x": 37.5,
+          "y": -810.5
+        },
+        {
+          "x": 37.5,
+          "y": -811.5
+        },
+        {
+          "x": 37.5,
+          "y": -812.5
+        },
+        {
+          "x": 37.5,
+          "y": -813.5
+        },
+        {
+          "x": 37.5,
+          "y": -814.5
+        },
+        {
+          "x": 37.5,
+          "y": -802.5
+        },
+        {
+          "x": 37.5,
+          "y": -803.5
+        },
+        {
+          "x": 37.5,
+          "y": -804.5
+        },
+        {
+          "x": 37.5,
+          "y": -805.5
+        },
+        {
+          "x": 37.5,
+          "y": -806.5
+        },
+        {
+          "x": 37.5,
+          "y": -807.5
+        },
+        {
+          "x": 37.5,
+          "y": -795.5
+        },
+        {
+          "x": 37.5,
+          "y": -796.5
+        },
+        {
+          "x": 37.5,
+          "y": -797.5
+        },
+        {
+          "x": 37.5,
+          "y": -798.5
+        },
+        {
+          "x": 37.5,
+          "y": -799.5
+        },
+        {
+          "x": 37.5,
+          "y": -800.5
+        }
+      ],
+      "powerPoints": [
+        {
+          "x": 37.5,
+          "y": -794.5
+        },
+        {
+          "x": 37.5,
+          "y": -801.5
+        },
+        {
+          "x": 37.5,
+          "y": -808.5
+        },
+        {
+          "x": 37.5,
+          "y": -815.5
+        },
+        {
+          "x": 37.5,
+          "y": -822.5
+        }
+      ],
+      "waitingLength": 36,
+      "wagons": 4,
+      "trainLimit": 2,
+      "rate": 1440
+    },
+    "reference": {
+      "name": "train-stop",
+      "position": {
+        "x": 37,
+        "y": -829
+      },
+      "stationLabel": "铁矿|输出"
+    },
+    "receiver": "铁矿|输入",
+    "attachment": {
+      "mainline": [
+        {
+          "x": 15,
+          "y": -723
+        },
+        {
+          "x": 15,
+          "y": -899
+        }
+      ],
+      "direction": 0,
+      "spurRailCentersLength": 176
+    },
+    "power": {
+      "connectors": [
+        {
+          "x": 37.5,
+          "y": -794.5
+        },
+        {
+          "x": 37.5,
+          "y": -801.5
+        },
+        {
+          "x": 37.5,
+          "y": -808.5
+        },
+        {
+          "x": 37.5,
+          "y": -815.5
+        },
+        {
+          "x": 37.5,
+          "y": -822.5
+        }
+      ],
+      "existingAnchor": null,
+      "expectedNetwork": null,
+      "externalWires": [],
+      "newRelays": [],
+      "addedRelayPoles": 0
+    },
+    "collector": {
+      "length": 9,
+      "from": {
+        "role": "output",
+        "key": "iron-ore",
+        "medium": "belt",
+        "item": "iron-ore",
+        "position": {
+          "x": 45.5,
+          "y": -785.5
+        },
+        "direction": 12,
+        "rate": 1440
+      },
+      "to": {
+        "medium": "belt",
+        "item": "iron-ore",
+        "position": {
+          "x": 40.5,
+          "y": -789.5
+        },
+        "direction": 0
+      },
+      "beltEntityCount": 8
+    },
+    "naturalCandidates": [],
+    "ratings": {
+      "drills": 48,
+      "productPerMinute": 1440,
+      "powerMW": 4.32,
+      "context": "Normal electric miners without productivity. Each drill must cover the named natural resource."
+    },
+    "deposit": {
+      "bounds": {
+        "minX": 42.5,
+        "maxX": 90.5,
+        "minY": -818.5,
+        "maxY": -771.5
+      },
+      "center": {
+        "x": 66.5,
+        "y": -795
+      },
+      "tiles": 1531,
+      "amount": 7921308,
+      "existingDrills": 0
+    },
+    "material": "iron-ore",
+    "bay": {
+      "id": "iron-ore-67_-795",
+      "origin": {
+        "x": 15,
+        "y": -723
+      },
+      "turns": 3,
+      "from": {
+        "x": 15,
+        "y": -723
+      },
+      "to": {
+        "x": 15,
+        "y": -899
+      },
+      "travel": 0,
+      "stops": [
+        {
+          "item": "iron-ore",
+          "label": "铁矿|输出",
+          "mode": "load",
+          "rate": 1440
+        }
+      ],
+      "runwayLength": 54
+    },
+    "file": "iron-ore-67_-795.txt",
+    "poles": [
+      {
+        "name": "medium-electric-pole",
+        "position": {
+          "x": 75.5,
+          "y": -812.5
+        }
+      },
+      {
+        "name": "medium-electric-pole",
+        "position": {
+          "x": 67.5,
+          "y": -812.5
+        }
+      },
+      {
+        "name": "medium-electric-pole",
+        "position": {
+          "x": 75.5,
+          "y": -806.5
+        }
+      },
+      {
+        "name": "medium-electric-pole",
+        "position": {
+          "x": 67.5,
+          "y": -806.5
+        }
+      },
+      {
+        "name": "medium-electric-pole",
+        "position": {
+          "x": 75.5,
+          "y": -800.5
+        }
+      },
+      {
+        "name": "medium-electric-pole",
+        "position": {
+          "x": 67.5,
+          "y": -800.5
+        }
+      },
+      {
+        "name": "medium-electric-pole",
+        "position": {
+          "x": 75.5,
+          "y": -794.5
+        }
+      },
+      {
+        "name": "medium-electric-pole",
+        "position": {
+          "x": 67.5,
+          "y": -794.5
+        }
+      },
+      {
+        "name": "medium-electric-pole",
+        "position": {
+          "x": 64.5,
+          "y": -812.5
+        }
+      },
+      {
+        "name": "medium-electric-pole",
+        "position": {
+          "x": 56.5,
+          "y": -812.5
+        }
+      },
+      {
+        "name": "medium-electric-pole",
+        "position": {
+          "x": 64.5,
+          "y": -806.5
+        }
+      },
+      {
+        "name": "medium-electric-pole",
+        "position": {
+          "x": 56.5,
+          "y": -806.5
+        }
+      },
+      {
+        "name": "medium-electric-pole",
+        "position": {
+          "x": 64.5,
+          "y": -800.5
+        }
+      },
+      {
+        "name": "medium-electric-pole",
+        "position": {
+          "x": 56.5,
+          "y": -800.5
+        }
+      },
+      {
+        "name": "medium-electric-pole",
+        "position": {
+          "x": 64.5,
+          "y": -794.5
+        }
+      },
+      {
+        "name": "medium-electric-pole",
+        "position": {
+          "x": 56.5,
+          "y": -794.5
+        }
+      },
+      {
+        "name": "medium-electric-pole",
+        "position": {
+          "x": 53.5,
+          "y": -812.5
+        }
+      },
+      {
+        "name": "medium-electric-pole",
+        "position": {
+          "x": 45.5,
+          "y": -812.5
+        }
+      },
+      {
+        "name": "medium-electric-pole",
+        "position": {
+          "x": 53.5,
+          "y": -806.5
+        }
+      },
+      {
+        "name": "medium-electric-pole",
+        "position": {
+          "x": 45.5,
+          "y": -806.5
+        }
+      },
+      {
+        "name": "medium-electric-pole",
+        "position": {
+          "x": 53.5,
+          "y": -800.5
+        }
+      },
+      {
+        "name": "medium-electric-pole",
+        "position": {
+          "x": 45.5,
+          "y": -800.5
+        }
+      },
+      {
+        "name": "medium-electric-pole",
+        "position": {
+          "x": 53.5,
+          "y": -794.5
+        }
+      },
+      {
+        "name": "medium-electric-pole",
+        "position": {
+          "x": 45.5,
+          "y": -794.5
+        }
+      },
+      {
+        "name": "medium-electric-pole",
+        "position": {
+          "x": 37.5,
+          "y": -794.5
+        }
+      },
+      {
+        "name": "medium-electric-pole",
+        "position": {
+          "x": 37.5,
+          "y": -801.5
+        }
+      },
+      {
+        "name": "medium-electric-pole",
+        "position": {
+          "x": 37.5,
+          "y": -808.5
+        }
+      },
+      {
+        "name": "medium-electric-pole",
+        "position": {
+          "x": 37.5,
+          "y": -815.5
+        }
+      },
+      {
+        "name": "medium-electric-pole",
+        "position": {
+          "x": 37.5,
+          "y": -822.5
+        }
+      }
+    ]
+  },
+  {
+    "id": "uranium-ore-263_727",
+    "item": "uranium-ore",
+    "blueprintOrigin": {
+      "x": 184,
+      "y": 622
+    },
+    "blueprintSha256": "1fdb24b918d48ddb07b266bfd2c62850534e7098a917f8fe9b493e8997518e0b",
+    "blueprintFileSha256": "5e5c6fa2eb22c5fa126eb1426915c2cc314e560e29ad795419a29c9e2ae123df",
+    "entityCount": 694,
+    "bounds": {
+      "minX": 183.5,
+      "maxX": 375.5,
+      "minY": 623,
+      "maxY": 741.5
+    },
+    "drills": [
+      {
+        "position": {
+          "x": 274.5,
+          "y": 738.5
+        },
+        "direction": 0,
+        "miningResource": "uranium-ore"
+      },
+      {
+        "position": {
+          "x": 274.5,
+          "y": 734.5
+        },
+        "direction": 8,
+        "miningResource": "uranium-ore"
+      },
+      {
+        "position": {
+          "x": 271.5,
+          "y": 738.5
+        },
+        "direction": 0,
+        "miningResource": "uranium-ore"
+      },
+      {
+        "position": {
+          "x": 271.5,
+          "y": 734.5
+        },
+        "direction": 8,
+        "miningResource": "uranium-ore"
+      },
+      {
+        "position": {
+          "x": 268.5,
+          "y": 738.5
+        },
+        "direction": 0,
+        "miningResource": "uranium-ore"
+      },
+      {
+        "position": {
+          "x": 268.5,
+          "y": 734.5
+        },
+        "direction": 8,
+        "miningResource": "uranium-ore"
+      },
+      {
+        "position": {
+          "x": 265.5,
+          "y": 738.5
+        },
+        "direction": 0,
+        "miningResource": "uranium-ore"
+      },
+      {
+        "position": {
+          "x": 265.5,
+          "y": 734.5
+        },
+        "direction": 8,
+        "miningResource": "uranium-ore"
+      },
+      {
+        "position": {
+          "x": 262.5,
+          "y": 738.5
+        },
+        "direction": 0,
+        "miningResource": "uranium-ore"
+      },
+      {
+        "position": {
+          "x": 262.5,
+          "y": 734.5
+        },
+        "direction": 8,
+        "miningResource": "uranium-ore"
+      },
+      {
+        "position": {
+          "x": 259.5,
+          "y": 738.5
+        },
+        "direction": 0,
+        "miningResource": "uranium-ore"
+      },
+      {
+        "position": {
+          "x": 259.5,
+          "y": 734.5
+        },
+        "direction": 8,
+        "miningResource": "uranium-ore"
+      },
+      {
+        "position": {
+          "x": 256.5,
+          "y": 738.5
+        },
+        "direction": 0,
+        "miningResource": "uranium-ore"
+      },
+      {
+        "position": {
+          "x": 256.5,
+          "y": 734.5
+        },
+        "direction": 8,
+        "miningResource": "uranium-ore"
+      },
+      {
+        "position": {
+          "x": 253.5,
+          "y": 738.5
+        },
+        "direction": 0,
+        "miningResource": "uranium-ore"
+      },
+      {
+        "position": {
+          "x": 253.5,
+          "y": 734.5
+        },
+        "direction": 8,
+        "miningResource": "uranium-ore"
+      },
+      {
+        "position": {
+          "x": 274.5,
+          "y": 727.5
+        },
+        "direction": 0,
+        "miningResource": "uranium-ore"
+      },
+      {
+        "position": {
+          "x": 274.5,
+          "y": 723.5
+        },
+        "direction": 8,
+        "miningResource": "uranium-ore"
+      },
+      {
+        "position": {
+          "x": 271.5,
+          "y": 727.5
+        },
+        "direction": 0,
+        "miningResource": "uranium-ore"
+      },
+      {
+        "position": {
+          "x": 271.5,
+          "y": 723.5
+        },
+        "direction": 8,
+        "miningResource": "uranium-ore"
+      },
+      {
+        "position": {
+          "x": 268.5,
+          "y": 727.5
+        },
+        "direction": 0,
+        "miningResource": "uranium-ore"
+      },
+      {
+        "position": {
+          "x": 268.5,
+          "y": 723.5
+        },
+        "direction": 8,
+        "miningResource": "uranium-ore"
+      },
+      {
+        "position": {
+          "x": 265.5,
+          "y": 727.5
+        },
+        "direction": 0,
+        "miningResource": "uranium-ore"
+      },
+      {
+        "position": {
+          "x": 265.5,
+          "y": 723.5
+        },
+        "direction": 8,
+        "miningResource": "uranium-ore"
+      },
+      {
+        "position": {
+          "x": 262.5,
+          "y": 727.5
+        },
+        "direction": 0,
+        "miningResource": "uranium-ore"
+      },
+      {
+        "position": {
+          "x": 262.5,
+          "y": 723.5
+        },
+        "direction": 8,
+        "miningResource": "uranium-ore"
+      },
+      {
+        "position": {
+          "x": 259.5,
+          "y": 727.5
+        },
+        "direction": 0,
+        "miningResource": "uranium-ore"
+      },
+      {
+        "position": {
+          "x": 259.5,
+          "y": 723.5
+        },
+        "direction": 8,
+        "miningResource": "uranium-ore"
+      },
+      {
+        "position": {
+          "x": 256.5,
+          "y": 727.5
+        },
+        "direction": 0,
+        "miningResource": "uranium-ore"
+      },
+      {
+        "position": {
+          "x": 256.5,
+          "y": 723.5
+        },
+        "direction": 8,
+        "miningResource": "uranium-ore"
+      },
+      {
+        "position": {
+          "x": 253.5,
+          "y": 727.5
+        },
+        "direction": 0,
+        "miningResource": "uranium-ore"
+      },
+      {
+        "position": {
+          "x": 253.5,
+          "y": 723.5
+        },
+        "direction": 8,
+        "miningResource": "uranium-ore"
+      },
+      {
+        "position": {
+          "x": 274.5,
+          "y": 716.5
+        },
+        "direction": 0,
+        "miningResource": "uranium-ore"
+      },
+      {
+        "position": {
+          "x": 274.5,
+          "y": 712.5
+        },
+        "direction": 8,
+        "miningResource": "uranium-ore"
+      },
+      {
+        "position": {
+          "x": 271.5,
+          "y": 716.5
+        },
+        "direction": 0,
+        "miningResource": "uranium-ore"
+      },
+      {
+        "position": {
+          "x": 271.5,
+          "y": 712.5
+        },
+        "direction": 8,
+        "miningResource": "uranium-ore"
+      },
+      {
+        "position": {
+          "x": 268.5,
+          "y": 716.5
+        },
+        "direction": 0,
+        "miningResource": "uranium-ore"
+      },
+      {
+        "position": {
+          "x": 268.5,
+          "y": 712.5
+        },
+        "direction": 8,
+        "miningResource": "uranium-ore"
+      },
+      {
+        "position": {
+          "x": 265.5,
+          "y": 716.5
+        },
+        "direction": 0,
+        "miningResource": "uranium-ore"
+      },
+      {
+        "position": {
+          "x": 265.5,
+          "y": 712.5
+        },
+        "direction": 8,
+        "miningResource": "uranium-ore"
+      },
+      {
+        "position": {
+          "x": 262.5,
+          "y": 716.5
+        },
+        "direction": 0,
+        "miningResource": "uranium-ore"
+      },
+      {
+        "position": {
+          "x": 262.5,
+          "y": 712.5
+        },
+        "direction": 8,
+        "miningResource": "uranium-ore"
+      },
+      {
+        "position": {
+          "x": 259.5,
+          "y": 716.5
+        },
+        "direction": 0,
+        "miningResource": "uranium-ore"
+      },
+      {
+        "position": {
+          "x": 259.5,
+          "y": 712.5
+        },
+        "direction": 8,
+        "miningResource": "uranium-ore"
+      },
+      {
+        "position": {
+          "x": 256.5,
+          "y": 716.5
+        },
+        "direction": 0,
+        "miningResource": "uranium-ore"
+      },
+      {
+        "position": {
+          "x": 256.5,
+          "y": 712.5
+        },
+        "direction": 8,
+        "miningResource": "uranium-ore"
+      },
+      {
+        "position": {
+          "x": 253.5,
+          "y": 716.5
+        },
+        "direction": 0,
+        "miningResource": "uranium-ore"
+      },
+      {
+        "position": {
+          "x": 253.5,
+          "y": 712.5
+        },
+        "direction": 8,
+        "miningResource": "uranium-ore"
+      }
+    ],
+    "station": {
+      "item": "uranium-ore",
+      "label": "铀矿|输出",
+      "mode": "load",
+      "district": "uranium-ore-263_727",
+      "station": {
+        "position": {
+          "x": 297,
+          "y": 645
+        },
+        "direction": 4
+      },
+      "railCenter": {
+        "position": {
+          "x": 294,
+          "y": 643
+        },
+        "direction": 4
+      },
+      "port": {
+        "medium": "belt",
+        "item": "uranium-ore",
+        "position": {
+          "x": 257.5,
+          "y": 648.5
+        },
+        "direction": 4
+      },
+      "buffers": [
+        {
+          "x": 284.5,
+          "y": 645.5
+        },
+        {
+          "x": 285.5,
+          "y": 645.5
+        },
+        {
+          "x": 286.5,
+          "y": 645.5
+        },
+        {
+          "x": 287.5,
+          "y": 645.5
+        },
+        {
+          "x": 288.5,
+          "y": 645.5
+        },
+        {
+          "x": 289.5,
+          "y": 645.5
+        },
+        {
+          "x": 277.5,
+          "y": 645.5
+        },
+        {
+          "x": 278.5,
+          "y": 645.5
+        },
+        {
+          "x": 279.5,
+          "y": 645.5
+        },
+        {
+          "x": 280.5,
+          "y": 645.5
+        },
+        {
+          "x": 281.5,
+          "y": 645.5
+        },
+        {
+          "x": 282.5,
+          "y": 645.5
+        },
+        {
+          "x": 270.5,
+          "y": 645.5
+        },
+        {
+          "x": 271.5,
+          "y": 645.5
+        },
+        {
+          "x": 272.5,
+          "y": 645.5
+        },
+        {
+          "x": 273.5,
+          "y": 645.5
+        },
+        {
+          "x": 274.5,
+          "y": 645.5
+        },
+        {
+          "x": 275.5,
+          "y": 645.5
+        },
+        {
+          "x": 263.5,
+          "y": 645.5
+        },
+        {
+          "x": 264.5,
+          "y": 645.5
+        },
+        {
+          "x": 265.5,
+          "y": 645.5
+        },
+        {
+          "x": 266.5,
+          "y": 645.5
+        },
+        {
+          "x": 267.5,
+          "y": 645.5
+        },
+        {
+          "x": 268.5,
+          "y": 645.5
+        }
+      ],
+      "powerPoints": [
+        {
+          "x": 262.5,
+          "y": 645.5
+        },
+        {
+          "x": 269.5,
+          "y": 645.5
+        },
+        {
+          "x": 276.5,
+          "y": 645.5
+        },
+        {
+          "x": 283.5,
+          "y": 645.5
+        },
+        {
+          "x": 290.5,
+          "y": 645.5
+        }
+      ],
+      "waitingLength": 36,
+      "wagons": 4,
+      "trainLimit": 2,
+      "rate": 720
+    },
+    "reference": {
+      "name": "train-stop",
+      "position": {
+        "x": 297,
+        "y": 645
+      },
+      "stationLabel": "铀矿|输出"
+    },
+    "receiver": "铀矿|输入",
+    "attachment": {
+      "mainline": [
+        {
+          "x": 185,
+          "y": 623
+        },
+        {
+          "x": 373,
+          "y": 623
+        }
+      ],
+      "direction": 4,
+      "spurRailCentersLength": 188
+    },
+    "power": {
+      "connectors": [
+        {
+          "x": 262.5,
+          "y": 645.5
+        },
+        {
+          "x": 269.5,
+          "y": 645.5
+        },
+        {
+          "x": 276.5,
+          "y": 645.5
+        },
+        {
+          "x": 283.5,
+          "y": 645.5
+        },
+        {
+          "x": 290.5,
+          "y": 645.5
+        }
+      ],
+      "existingAnchor": null,
+      "expectedNetwork": null,
+      "externalWires": [],
+      "newRelays": [
+        {
+          "name": "big-electric-pole",
+          "position": {
+            "x": 272,
+            "y": 704
+          }
+        },
+        {
+          "name": "big-electric-pole",
+          "position": {
+            "x": 272,
+            "y": 672
+          }
+        },
+        {
+          "name": "big-electric-pole",
+          "position": {
+            "x": 268,
+            "y": 652
+          }
+        },
+        {
+          "name": "big-electric-pole",
+          "position": {
+            "x": 264,
+            "y": 640
+          }
+        }
+      ],
+      "addedRelayPoles": 4
+    },
+    "collector": {
+      "length": 72,
+      "from": {
+        "role": "output",
+        "key": "stone",
+        "medium": "belt",
+        "item": "uranium-ore",
+        "position": {
+          "x": 247.5,
+          "y": 710.5
+        },
+        "direction": 0,
+        "rate": 720
+      },
+      "to": {
+        "medium": "belt",
+        "item": "uranium-ore",
+        "position": {
+          "x": 257.5,
+          "y": 648.5
+        },
+        "direction": 4
+      },
+      "beltEntityCount": 65
+    },
+    "acidStation": {
+      "fluid": "sulfuric-acid",
+      "label": "铀矿|硫酸|输入",
+      "mode": "unload",
+      "district": "uranium-ore-263_727",
+      "station": {
+        "position": {
+          "x": 297,
+          "y": 657
+        },
+        "direction": 4
+      },
+      "railCenter": {
+        "position": {
+          "x": 294,
+          "y": 655
+        },
+        "direction": 4
+      },
+      "port": {
+        "medium": "pipe",
+        "fluid": "sulfuric-acid",
+        "position": {
+          "x": 257.5,
+          "y": 661.5
+        },
+        "direction": 12
+      },
+      "buffers": [
+        {
+          "x": 285.5,
+          "y": 659.5
+        },
+        {
+          "x": 278.5,
+          "y": 659.5
+        },
+        {
+          "x": 271.5,
+          "y": 659.5
+        },
+        {
+          "x": 264.5,
+          "y": 659.5
+        }
+      ],
+      "powerPoints": [
+        {
+          "x": 287.5,
+          "y": 658.5
+        },
+        {
+          "x": 280.5,
+          "y": 658.5
+        },
+        {
+          "x": 273.5,
+          "y": 658.5
+        },
+        {
+          "x": 266.5,
+          "y": 658.5
+        }
+      ],
+      "waitingLength": 36,
+      "wagons": 4,
+      "trainLimit": 2,
+      "rate": 720
+    },
+    "acid": {
+      "sourceStation": "硫酸|输出",
+      "from": {
+        "medium": "pipe",
+        "fluid": "sulfuric-acid",
+        "position": {
+          "x": 257.5,
+          "y": 661.5
+        },
+        "direction": 12
+      },
+      "to": {
+        "role": "input",
+        "medium": "pipe",
+        "fluid": "sulfuric-acid",
+        "position": {
+          "x": 276.5,
+          "y": 739.5
+        },
+        "direction": 0
+      },
+      "length": 101,
+      "pipeEntityCount": 75
+    },
+    "naturalCandidates": [],
+    "ratings": {
+      "drills": 48,
+      "productPerMinute": 720,
+      "powerMW": 4.32,
+      "context": "Normal electric drills at 0.25 uranium ore/s with sulfuric acid. No productivity bonuses.",
+      "acidUnitsPerMinute": 720
+    },
+    "deposit": {
+      "bounds": {
+        "minX": 243.5,
+        "maxX": 281.5,
+        "minY": 709.5,
+        "maxY": 744.5
+      },
+      "center": {
+        "x": 262.5,
+        "y": 727
+      },
+      "tiles": 906,
+      "amount": 5363580,
+      "existingDrills": 0
+    },
+    "material": "uranium-ore",
+    "bay": {
+      "id": "uranium-ore-263_727",
+      "origin": {
+        "x": 185,
+        "y": 623
+      },
+      "turns": 0,
+      "from": {
+        "x": 185,
+        "y": 623
+      },
+      "to": {
+        "x": 373,
+        "y": 623
+      },
+      "travel": 4,
+      "stops": [
+        {
+          "item": "uranium-ore",
+          "label": "铀矿|输出",
+          "mode": "load",
+          "rate": 720
+        },
+        {
+          "fluid": "sulfuric-acid",
+          "label": "铀矿|硫酸|输入",
+          "mode": "unload",
+          "rate": 720
+        }
+      ],
+      "runwayLength": 54
+    },
+    "file": "uranium-ore-263_727.txt",
+    "poles": [
+      {
+        "name": "medium-electric-pole",
+        "position": {
+          "x": 274.5,
+          "y": 740.5
+        }
+      },
+      {
+        "name": "medium-electric-pole",
+        "position": {
+          "x": 274.5,
+          "y": 732.5
+        }
+      },
+      {
+        "name": "medium-electric-pole",
+        "position": {
+          "x": 268.5,
+          "y": 740.5
+        }
+      },
+      {
+        "name": "medium-electric-pole",
+        "position": {
+          "x": 268.5,
+          "y": 732.5
+        }
+      },
+      {
+        "name": "medium-electric-pole",
+        "position": {
+          "x": 262.5,
+          "y": 740.5
+        }
+      },
+      {
+        "name": "medium-electric-pole",
+        "position": {
+          "x": 262.5,
+          "y": 732.5
+        }
+      },
+      {
+        "name": "medium-electric-pole",
+        "position": {
+          "x": 256.5,
+          "y": 740.5
+        }
+      },
+      {
+        "name": "medium-electric-pole",
+        "position": {
+          "x": 256.5,
+          "y": 732.5
+        }
+      },
+      {
+        "name": "medium-electric-pole",
+        "position": {
+          "x": 274.5,
+          "y": 729.5
+        }
+      },
+      {
+        "name": "medium-electric-pole",
+        "position": {
+          "x": 274.5,
+          "y": 721.5
+        }
+      },
+      {
+        "name": "medium-electric-pole",
+        "position": {
+          "x": 268.5,
+          "y": 729.5
+        }
+      },
+      {
+        "name": "medium-electric-pole",
+        "position": {
+          "x": 268.5,
+          "y": 721.5
+        }
+      },
+      {
+        "name": "medium-electric-pole",
+        "position": {
+          "x": 262.5,
+          "y": 729.5
+        }
+      },
+      {
+        "name": "medium-electric-pole",
+        "position": {
+          "x": 262.5,
+          "y": 721.5
+        }
+      },
+      {
+        "name": "medium-electric-pole",
+        "position": {
+          "x": 256.5,
+          "y": 729.5
+        }
+      },
+      {
+        "name": "medium-electric-pole",
+        "position": {
+          "x": 256.5,
+          "y": 721.5
+        }
+      },
+      {
+        "name": "medium-electric-pole",
+        "position": {
+          "x": 274.5,
+          "y": 718.5
+        }
+      },
+      {
+        "name": "medium-electric-pole",
+        "position": {
+          "x": 274.5,
+          "y": 710.5
+        }
+      },
+      {
+        "name": "medium-electric-pole",
+        "position": {
+          "x": 268.5,
+          "y": 718.5
+        }
+      },
+      {
+        "name": "medium-electric-pole",
+        "position": {
+          "x": 268.5,
+          "y": 710.5
+        }
+      },
+      {
+        "name": "medium-electric-pole",
+        "position": {
+          "x": 262.5,
+          "y": 718.5
+        }
+      },
+      {
+        "name": "medium-electric-pole",
+        "position": {
+          "x": 262.5,
+          "y": 710.5
+        }
+      },
+      {
+        "name": "medium-electric-pole",
+        "position": {
+          "x": 256.5,
+          "y": 718.5
+        }
+      },
+      {
+        "name": "medium-electric-pole",
+        "position": {
+          "x": 256.5,
+          "y": 710.5
+        }
+      },
+      {
+        "name": "medium-electric-pole",
+        "position": {
+          "x": 262.5,
+          "y": 645.5
+        }
+      },
+      {
+        "name": "medium-electric-pole",
+        "position": {
+          "x": 269.5,
+          "y": 645.5
+        }
+      },
+      {
+        "name": "medium-electric-pole",
+        "position": {
+          "x": 276.5,
+          "y": 645.5
+        }
+      },
+      {
+        "name": "medium-electric-pole",
+        "position": {
+          "x": 283.5,
+          "y": 645.5
+        }
+      },
+      {
+        "name": "medium-electric-pole",
+        "position": {
+          "x": 290.5,
+          "y": 645.5
+        }
+      },
+      {
+        "name": "medium-electric-pole",
+        "position": {
+          "x": 287.5,
+          "y": 658.5
+        }
+      },
+      {
+        "name": "medium-electric-pole",
+        "position": {
+          "x": 280.5,
+          "y": 658.5
+        }
+      },
+      {
+        "name": "medium-electric-pole",
+        "position": {
+          "x": 273.5,
+          "y": 658.5
+        }
+      },
+      {
+        "name": "medium-electric-pole",
+        "position": {
+          "x": 266.5,
+          "y": 658.5
+        }
+      },
+      {
+        "name": "big-electric-pole",
+        "position": {
+          "x": 272,
+          "y": 704
+        }
+      },
+      {
+        "name": "big-electric-pole",
+        "position": {
+          "x": 272,
+          "y": 672
+        }
+      },
+      {
+        "name": "big-electric-pole",
+        "position": {
+          "x": 268,
+          "y": 652
+        }
+      },
+      {
+        "name": "big-electric-pole",
+        "position": {
+          "x": 264,
+          "y": 640
+        }
+      }
+    ]
+  },
+  {
+    "id": "stone-289_-232",
+    "item": "stone",
+    "blueprintOrigin": {
+      "x": 252,
+      "y": -168
+    },
+    "blueprintSha256": "a244ed3aabe230091eef43b0f45c8fc54e07078e76bc8eb700c2f71d699da62a",
+    "blueprintFileSha256": "30b8ded9e596c43092038f3ad531da910b17dd98615adf758a5b8748eba96d2f",
+    "entityCount": 339,
+    "bounds": {
+      "minX": 253,
+      "maxX": 299.5,
+      "minY": -345.5,
+      "maxY": -165.5
+    },
+    "drills": [
+      {
+        "position": {
+          "x": 297.5,
+          "y": -240.5
+        },
+        "direction": 12,
+        "miningResource": "stone"
+      },
+      {
+        "position": {
+          "x": 293.5,
+          "y": -240.5
+        },
+        "direction": 4,
+        "miningResource": "stone"
+      },
+      {
+        "position": {
+          "x": 297.5,
+          "y": -237.5
+        },
+        "direction": 12,
+        "miningResource": "stone"
+      },
+      {
+        "position": {
+          "x": 293.5,
+          "y": -237.5
+        },
+        "direction": 4,
+        "miningResource": "stone"
+      },
+      {
+        "position": {
+          "x": 297.5,
+          "y": -234.5
+        },
+        "direction": 12,
+        "miningResource": "stone"
+      },
+      {
+        "position": {
+          "x": 293.5,
+          "y": -234.5
+        },
+        "direction": 4,
+        "miningResource": "stone"
+      },
+      {
+        "position": {
+          "x": 297.5,
+          "y": -231.5
+        },
+        "direction": 12,
+        "miningResource": "stone"
+      },
+      {
+        "position": {
+          "x": 293.5,
+          "y": -231.5
+        },
+        "direction": 4,
+        "miningResource": "stone"
+      },
+      {
+        "position": {
+          "x": 297.5,
+          "y": -228.5
+        },
+        "direction": 12,
+        "miningResource": "stone"
+      },
+      {
+        "position": {
+          "x": 293.5,
+          "y": -228.5
+        },
+        "direction": 4,
+        "miningResource": "stone"
+      },
+      {
+        "position": {
+          "x": 297.5,
+          "y": -225.5
+        },
+        "direction": 12,
+        "miningResource": "stone"
+      },
+      {
+        "position": {
+          "x": 293.5,
+          "y": -225.5
+        },
+        "direction": 4,
+        "miningResource": "stone"
+      },
+      {
+        "position": {
+          "x": 297.5,
+          "y": -222.5
+        },
+        "direction": 12,
+        "miningResource": "stone"
+      },
+      {
+        "position": {
+          "x": 293.5,
+          "y": -222.5
+        },
+        "direction": 4,
+        "miningResource": "stone"
+      },
+      {
+        "position": {
+          "x": 286.5,
+          "y": -240.5
+        },
+        "direction": 12,
+        "miningResource": "stone"
+      },
+      {
+        "position": {
+          "x": 282.5,
+          "y": -240.5
+        },
+        "direction": 4,
+        "miningResource": "stone"
+      },
+      {
+        "position": {
+          "x": 286.5,
+          "y": -237.5
+        },
+        "direction": 12,
+        "miningResource": "stone"
+      },
+      {
+        "position": {
+          "x": 282.5,
+          "y": -237.5
+        },
+        "direction": 4,
+        "miningResource": "stone"
+      },
+      {
+        "position": {
+          "x": 286.5,
+          "y": -234.5
+        },
+        "direction": 12,
+        "miningResource": "stone"
+      },
+      {
+        "position": {
+          "x": 282.5,
+          "y": -234.5
+        },
+        "direction": 4,
+        "miningResource": "stone"
+      },
+      {
+        "position": {
+          "x": 286.5,
+          "y": -231.5
+        },
+        "direction": 12,
+        "miningResource": "stone"
+      },
+      {
+        "position": {
+          "x": 282.5,
+          "y": -231.5
+        },
+        "direction": 4,
+        "miningResource": "stone"
+      },
+      {
+        "position": {
+          "x": 286.5,
+          "y": -228.5
+        },
+        "direction": 12,
+        "miningResource": "stone"
+      },
+      {
+        "position": {
+          "x": 282.5,
+          "y": -228.5
+        },
+        "direction": 4,
+        "miningResource": "stone"
+      },
+      {
+        "position": {
+          "x": 286.5,
+          "y": -225.5
+        },
+        "direction": 12,
+        "miningResource": "stone"
+      },
+      {
+        "position": {
+          "x": 282.5,
+          "y": -225.5
+        },
+        "direction": 4,
+        "miningResource": "stone"
+      },
+      {
+        "position": {
+          "x": 286.5,
+          "y": -222.5
+        },
+        "direction": 12,
+        "miningResource": "stone"
+      },
+      {
+        "position": {
+          "x": 282.5,
+          "y": -222.5
+        },
+        "direction": 4,
+        "miningResource": "stone"
+      }
+    ],
+    "station": {
+      "item": "stone",
+      "label": "石矿|输出",
+      "mode": "load",
+      "district": "stone-289_-232",
+      "station": {
+        "position": {
+          "x": 275,
+          "y": -273
+        },
+        "direction": 0
+      },
+      "railCenter": {
+        "position": {
+          "x": 273,
+          "y": -270
+        },
+        "direction": 0
+      },
+      "port": {
+        "medium": "belt",
+        "item": "stone",
+        "position": {
+          "x": 278.5,
+          "y": -233.5
+        },
+        "direction": 0
+      },
+      "buffers": [
+        {
+          "x": 275.5,
+          "y": -260.5
+        },
+        {
+          "x": 275.5,
+          "y": -261.5
+        },
+        {
+          "x": 275.5,
+          "y": -262.5
+        },
+        {
+          "x": 275.5,
+          "y": -263.5
+        },
+        {
+          "x": 275.5,
+          "y": -264.5
+        },
+        {
+          "x": 275.5,
+          "y": -265.5
+        },
+        {
+          "x": 275.5,
+          "y": -253.5
+        },
+        {
+          "x": 275.5,
+          "y": -254.5
+        },
+        {
+          "x": 275.5,
+          "y": -255.5
+        },
+        {
+          "x": 275.5,
+          "y": -256.5
+        },
+        {
+          "x": 275.5,
+          "y": -257.5
+        },
+        {
+          "x": 275.5,
+          "y": -258.5
+        },
+        {
+          "x": 275.5,
+          "y": -246.5
+        },
+        {
+          "x": 275.5,
+          "y": -247.5
+        },
+        {
+          "x": 275.5,
+          "y": -248.5
+        },
+        {
+          "x": 275.5,
+          "y": -249.5
+        },
+        {
+          "x": 275.5,
+          "y": -250.5
+        },
+        {
+          "x": 275.5,
+          "y": -251.5
+        },
+        {
+          "x": 275.5,
+          "y": -239.5
+        },
+        {
+          "x": 275.5,
+          "y": -240.5
+        },
+        {
+          "x": 275.5,
+          "y": -241.5
+        },
+        {
+          "x": 275.5,
+          "y": -242.5
+        },
+        {
+          "x": 275.5,
+          "y": -243.5
+        },
+        {
+          "x": 275.5,
+          "y": -244.5
+        }
+      ],
+      "powerPoints": [
+        {
+          "x": 275.5,
+          "y": -238.5
+        },
+        {
+          "x": 275.5,
+          "y": -245.5
+        },
+        {
+          "x": 275.5,
+          "y": -252.5
+        },
+        {
+          "x": 275.5,
+          "y": -259.5
+        },
+        {
+          "x": 275.5,
+          "y": -266.5
+        }
+      ],
+      "waitingLength": 36,
+      "wagons": 4,
+      "trainLimit": 2,
+      "rate": 840
+    },
+    "reference": {
+      "name": "train-stop",
+      "position": {
+        "x": 275,
+        "y": -273
+      },
+      "stationLabel": "石矿|输出"
+    },
+    "receiver": "石矿|输入",
+    "attachment": {
+      "mainline": [
+        {
+          "x": 253,
+          "y": -167
+        },
+        {
+          "x": 253,
+          "y": -343
+        }
+      ],
+      "direction": 0,
+      "spurRailCentersLength": 176
+    },
+    "power": {
+      "connectors": [
+        {
+          "x": 275.5,
+          "y": -238.5
+        },
+        {
+          "x": 275.5,
+          "y": -245.5
+        },
+        {
+          "x": 275.5,
+          "y": -252.5
+        },
+        {
+          "x": 275.5,
+          "y": -259.5
+        },
+        {
+          "x": 275.5,
+          "y": -266.5
+        }
+      ],
+      "existingAnchor": null,
+      "expectedNetwork": null,
+      "externalWires": [],
+      "newRelays": [],
+      "addedRelayPoles": 0
+    },
+    "collector": {
+      "length": 19,
+      "from": {
+        "role": "output",
+        "key": "stone",
+        "medium": "belt",
+        "item": "stone",
+        "position": {
+          "x": 280.5,
+          "y": -216.5
+        },
+        "direction": 12,
+        "rate": 840
+      },
+      "to": {
+        "medium": "belt",
+        "item": "stone",
+        "position": {
+          "x": 278.5,
+          "y": -233.5
+        },
+        "direction": 0
+      },
+      "beltEntityCount": 18
+    },
+    "naturalCandidates": [],
+    "ratings": {
+      "drills": 28,
+      "productPerMinute": 840,
+      "powerMW": 2.52,
+      "context": "Normal electric miners without productivity. Each drill must cover the named natural resource."
+    },
+    "deposit": {
+      "bounds": {
+        "minX": 278.5,
+        "maxX": 298.5,
+        "minY": -243.5,
+        "maxY": -220.5
+      },
+      "center": {
+        "x": 288.5,
+        "y": -232
+      },
+      "tiles": 335,
+      "amount": 846167,
+      "existingDrills": 0
+    },
+    "material": "stone",
+    "bay": {
+      "id": "stone-289_-232",
+      "origin": {
+        "x": 253,
+        "y": -167
+      },
+      "turns": 3,
+      "from": {
+        "x": 253,
+        "y": -167
+      },
+      "to": {
+        "x": 253,
+        "y": -343
+      },
+      "travel": 0,
+      "stops": [
+        {
+          "item": "stone",
+          "label": "石矿|输出",
+          "mode": "load",
+          "rate": 840
+        }
+      ],
+      "runwayLength": 54
+    },
+    "file": "stone-289_-232.txt",
+    "poles": [
+      {
+        "name": "medium-electric-pole",
+        "position": {
+          "x": 299.5,
+          "y": -240.5
+        }
+      },
+      {
+        "name": "medium-electric-pole",
+        "position": {
+          "x": 291.5,
+          "y": -240.5
+        }
+      },
+      {
+        "name": "medium-electric-pole",
+        "position": {
+          "x": 299.5,
+          "y": -234.5
+        }
+      },
+      {
+        "name": "medium-electric-pole",
+        "position": {
+          "x": 291.5,
+          "y": -234.5
+        }
+      },
+      {
+        "name": "medium-electric-pole",
+        "position": {
+          "x": 299.5,
+          "y": -228.5
+        }
+      },
+      {
+        "name": "medium-electric-pole",
+        "position": {
+          "x": 291.5,
+          "y": -228.5
+        }
+      },
+      {
+        "name": "medium-electric-pole",
+        "position": {
+          "x": 299.5,
+          "y": -222.5
+        }
+      },
+      {
+        "name": "medium-electric-pole",
+        "position": {
+          "x": 291.5,
+          "y": -222.5
+        }
+      },
+      {
+        "name": "medium-electric-pole",
+        "position": {
+          "x": 288.5,
+          "y": -240.5
+        }
+      },
+      {
+        "name": "medium-electric-pole",
+        "position": {
+          "x": 280.5,
+          "y": -240.5
+        }
+      },
+      {
+        "name": "medium-electric-pole",
+        "position": {
+          "x": 288.5,
+          "y": -234.5
+        }
+      },
+      {
+        "name": "medium-electric-pole",
+        "position": {
+          "x": 280.5,
+          "y": -234.5
+        }
+      },
+      {
+        "name": "medium-electric-pole",
+        "position": {
+          "x": 288.5,
+          "y": -228.5
+        }
+      },
+      {
+        "name": "medium-electric-pole",
+        "position": {
+          "x": 280.5,
+          "y": -228.5
+        }
+      },
+      {
+        "name": "medium-electric-pole",
+        "position": {
+          "x": 288.5,
+          "y": -222.5
+        }
+      },
+      {
+        "name": "medium-electric-pole",
+        "position": {
+          "x": 280.5,
+          "y": -222.5
+        }
+      },
+      {
+        "name": "medium-electric-pole",
+        "position": {
+          "x": 275.5,
+          "y": -238.5
+        }
+      },
+      {
+        "name": "medium-electric-pole",
+        "position": {
+          "x": 275.5,
+          "y": -245.5
+        }
+      },
+      {
+        "name": "medium-electric-pole",
+        "position": {
+          "x": 275.5,
+          "y": -252.5
+        }
+      },
+      {
+        "name": "medium-electric-pole",
+        "position": {
+          "x": 275.5,
+          "y": -259.5
+        }
+      },
+      {
+        "name": "medium-electric-pole",
+        "position": {
+          "x": 275.5,
+          "y": -266.5
+        }
+      }
+    ]
+  },
+  {
+    "id": "coal--370_-120",
+    "item": "coal",
+    "blueprintOrigin": {
+      "x": -444,
+      "y": -228
+    },
+    "blueprintSha256": "6661c5774277394ec87c7925ded6f39710ee6837297ee5cdd16c13f1d433655a",
+    "blueprintFileSha256": "baed2ae5e05b9cf5cdaf74e2386a6048e22a1461f65da2ca117c5b974391d62d",
+    "entityCount": 469,
+    "bounds": {
+      "minX": -444.5,
+      "maxX": -264.5,
+      "minY": -227,
+      "maxY": -106.5
+    },
+    "drills": [
+      {
+        "position": {
+          "x": -357.5,
+          "y": -108.5
+        },
+        "direction": 0,
+        "miningResource": "coal"
+      },
+      {
+        "position": {
+          "x": -357.5,
+          "y": -112.5
+        },
+        "direction": 8,
+        "miningResource": "coal"
+      },
+      {
+        "position": {
+          "x": -360.5,
+          "y": -108.5
+        },
+        "direction": 0,
+        "miningResource": "coal"
+      },
+      {
+        "position": {
+          "x": -360.5,
+          "y": -112.5
+        },
+        "direction": 8,
+        "miningResource": "coal"
+      },
+      {
+        "position": {
+          "x": -363.5,
+          "y": -108.5
+        },
+        "direction": 0,
+        "miningResource": "coal"
+      },
+      {
+        "position": {
+          "x": -363.5,
+          "y": -112.5
+        },
+        "direction": 8,
+        "miningResource": "coal"
+      },
+      {
+        "position": {
+          "x": -366.5,
+          "y": -108.5
+        },
+        "direction": 0,
+        "miningResource": "coal"
+      },
+      {
+        "position": {
+          "x": -366.5,
+          "y": -112.5
+        },
+        "direction": 8,
+        "miningResource": "coal"
+      },
+      {
+        "position": {
+          "x": -369.5,
+          "y": -108.5
+        },
+        "direction": 0,
+        "miningResource": "coal"
+      },
+      {
+        "position": {
+          "x": -369.5,
+          "y": -112.5
+        },
+        "direction": 8,
+        "miningResource": "coal"
+      },
+      {
+        "position": {
+          "x": -372.5,
+          "y": -108.5
+        },
+        "direction": 0,
+        "miningResource": "coal"
+      },
+      {
+        "position": {
+          "x": -372.5,
+          "y": -112.5
+        },
+        "direction": 8,
+        "miningResource": "coal"
+      },
+      {
+        "position": {
+          "x": -375.5,
+          "y": -108.5
+        },
+        "direction": 0,
+        "miningResource": "coal"
+      },
+      {
+        "position": {
+          "x": -375.5,
+          "y": -112.5
+        },
+        "direction": 8,
+        "miningResource": "coal"
+      },
+      {
+        "position": {
+          "x": -378.5,
+          "y": -108.5
+        },
+        "direction": 0,
+        "miningResource": "coal"
+      },
+      {
+        "position": {
+          "x": -378.5,
+          "y": -112.5
+        },
+        "direction": 8,
+        "miningResource": "coal"
+      },
+      {
+        "position": {
+          "x": -357.5,
+          "y": -119.5
+        },
+        "direction": 0,
+        "miningResource": "coal"
+      },
+      {
+        "position": {
+          "x": -357.5,
+          "y": -123.5
+        },
+        "direction": 8,
+        "miningResource": "coal"
+      },
+      {
+        "position": {
+          "x": -360.5,
+          "y": -119.5
+        },
+        "direction": 0,
+        "miningResource": "coal"
+      },
+      {
+        "position": {
+          "x": -360.5,
+          "y": -123.5
+        },
+        "direction": 8,
+        "miningResource": "coal"
+      },
+      {
+        "position": {
+          "x": -363.5,
+          "y": -119.5
+        },
+        "direction": 0,
+        "miningResource": "coal"
+      },
+      {
+        "position": {
+          "x": -363.5,
+          "y": -123.5
+        },
+        "direction": 8,
+        "miningResource": "coal"
+      },
+      {
+        "position": {
+          "x": -366.5,
+          "y": -119.5
+        },
+        "direction": 0,
+        "miningResource": "coal"
+      },
+      {
+        "position": {
+          "x": -366.5,
+          "y": -123.5
+        },
+        "direction": 8,
+        "miningResource": "coal"
+      },
+      {
+        "position": {
+          "x": -369.5,
+          "y": -119.5
+        },
+        "direction": 0,
+        "miningResource": "coal"
+      },
+      {
+        "position": {
+          "x": -369.5,
+          "y": -123.5
+        },
+        "direction": 8,
+        "miningResource": "coal"
+      },
+      {
+        "position": {
+          "x": -372.5,
+          "y": -119.5
+        },
+        "direction": 0,
+        "miningResource": "coal"
+      },
+      {
+        "position": {
+          "x": -372.5,
+          "y": -123.5
+        },
+        "direction": 8,
+        "miningResource": "coal"
+      },
+      {
+        "position": {
+          "x": -375.5,
+          "y": -119.5
+        },
+        "direction": 0,
+        "miningResource": "coal"
+      },
+      {
+        "position": {
+          "x": -375.5,
+          "y": -123.5
+        },
+        "direction": 8,
+        "miningResource": "coal"
+      },
+      {
+        "position": {
+          "x": -378.5,
+          "y": -119.5
+        },
+        "direction": 0,
+        "miningResource": "coal"
+      },
+      {
+        "position": {
+          "x": -378.5,
+          "y": -123.5
+        },
+        "direction": 8,
+        "miningResource": "coal"
+      },
+      {
+        "position": {
+          "x": -357.5,
+          "y": -130.5
+        },
+        "direction": 0,
+        "miningResource": "coal"
+      },
+      {
+        "position": {
+          "x": -357.5,
+          "y": -134.5
+        },
+        "direction": 8,
+        "miningResource": "coal"
+      },
+      {
+        "position": {
+          "x": -360.5,
+          "y": -130.5
+        },
+        "direction": 0,
+        "miningResource": "coal"
+      },
+      {
+        "position": {
+          "x": -360.5,
+          "y": -134.5
+        },
+        "direction": 8,
+        "miningResource": "coal"
+      },
+      {
+        "position": {
+          "x": -363.5,
+          "y": -130.5
+        },
+        "direction": 0,
+        "miningResource": "coal"
+      },
+      {
+        "position": {
+          "x": -363.5,
+          "y": -134.5
+        },
+        "direction": 8,
+        "miningResource": "coal"
+      },
+      {
+        "position": {
+          "x": -366.5,
+          "y": -130.5
+        },
+        "direction": 0,
+        "miningResource": "coal"
+      },
+      {
+        "position": {
+          "x": -366.5,
+          "y": -134.5
+        },
+        "direction": 8,
+        "miningResource": "coal"
+      },
+      {
+        "position": {
+          "x": -369.5,
+          "y": -130.5
+        },
+        "direction": 0,
+        "miningResource": "coal"
+      },
+      {
+        "position": {
+          "x": -369.5,
+          "y": -134.5
+        },
+        "direction": 8,
+        "miningResource": "coal"
+      },
+      {
+        "position": {
+          "x": -372.5,
+          "y": -130.5
+        },
+        "direction": 0,
+        "miningResource": "coal"
+      },
+      {
+        "position": {
+          "x": -372.5,
+          "y": -134.5
+        },
+        "direction": 8,
+        "miningResource": "coal"
+      },
+      {
+        "position": {
+          "x": -375.5,
+          "y": -130.5
+        },
+        "direction": 0,
+        "miningResource": "coal"
+      },
+      {
+        "position": {
+          "x": -375.5,
+          "y": -134.5
+        },
+        "direction": 8,
+        "miningResource": "coal"
+      },
+      {
+        "position": {
+          "x": -378.5,
+          "y": -130.5
+        },
+        "direction": 0,
+        "miningResource": "coal"
+      },
+      {
+        "position": {
+          "x": -378.5,
+          "y": -134.5
+        },
+        "direction": 8,
+        "miningResource": "coal"
+      }
+    ],
+    "station": {
+      "item": "coal",
+      "label": "煤炭|输出",
+      "mode": "load",
+      "district": "coal--370_-120",
+      "station": {
+        "position": {
+          "x": -337,
+          "y": -205
+        },
+        "direction": 4
+      },
+      "railCenter": {
+        "position": {
+          "x": -340,
+          "y": -207
+        },
+        "direction": 4
+      },
+      "port": {
+        "medium": "belt",
+        "item": "coal",
+        "position": {
+          "x": -376.5,
+          "y": -201.5
+        },
+        "direction": 4
+      },
+      "buffers": [
+        {
+          "x": -349.5,
+          "y": -204.5
+        },
+        {
+          "x": -348.5,
+          "y": -204.5
+        },
+        {
+          "x": -347.5,
+          "y": -204.5
+        },
+        {
+          "x": -346.5,
+          "y": -204.5
+        },
+        {
+          "x": -345.5,
+          "y": -204.5
+        },
+        {
+          "x": -344.5,
+          "y": -204.5
+        },
+        {
+          "x": -356.5,
+          "y": -204.5
+        },
+        {
+          "x": -355.5,
+          "y": -204.5
+        },
+        {
+          "x": -354.5,
+          "y": -204.5
+        },
+        {
+          "x": -353.5,
+          "y": -204.5
+        },
+        {
+          "x": -352.5,
+          "y": -204.5
+        },
+        {
+          "x": -351.5,
+          "y": -204.5
+        },
+        {
+          "x": -363.5,
+          "y": -204.5
+        },
+        {
+          "x": -362.5,
+          "y": -204.5
+        },
+        {
+          "x": -361.5,
+          "y": -204.5
+        },
+        {
+          "x": -360.5,
+          "y": -204.5
+        },
+        {
+          "x": -359.5,
+          "y": -204.5
+        },
+        {
+          "x": -358.5,
+          "y": -204.5
+        },
+        {
+          "x": -370.5,
+          "y": -204.5
+        },
+        {
+          "x": -369.5,
+          "y": -204.5
+        },
+        {
+          "x": -368.5,
+          "y": -204.5
+        },
+        {
+          "x": -367.5,
+          "y": -204.5
+        },
+        {
+          "x": -366.5,
+          "y": -204.5
+        },
+        {
+          "x": -365.5,
+          "y": -204.5
+        }
+      ],
+      "powerPoints": [
+        {
+          "x": -371.5,
+          "y": -204.5
+        },
+        {
+          "x": -364.5,
+          "y": -204.5
+        },
+        {
+          "x": -357.5,
+          "y": -204.5
+        },
+        {
+          "x": -350.5,
+          "y": -204.5
+        },
+        {
+          "x": -343.5,
+          "y": -204.5
+        }
+      ],
+      "waitingLength": 36,
+      "wagons": 4,
+      "trainLimit": 2,
+      "rate": 1440
+    },
+    "reference": {
+      "name": "train-stop",
+      "position": {
+        "x": -337,
+        "y": -205
+      },
+      "stationLabel": "煤炭|输出"
+    },
+    "receiver": "煤|输入",
+    "attachment": {
+      "mainline": [
+        {
+          "x": -443,
+          "y": -227
+        },
+        {
+          "x": -267,
+          "y": -227
+        }
+      ],
+      "direction": 4,
+      "spurRailCentersLength": 176
+    },
+    "power": {
+      "connectors": [
+        {
+          "x": -371.5,
+          "y": -204.5
+        },
+        {
+          "x": -364.5,
+          "y": -204.5
+        },
+        {
+          "x": -357.5,
+          "y": -204.5
+        },
+        {
+          "x": -350.5,
+          "y": -204.5
+        },
+        {
+          "x": -343.5,
+          "y": -204.5
+        }
+      ],
+      "existingAnchor": null,
+      "expectedNetwork": null,
+      "externalWires": [],
+      "newRelays": [
+        {
+          "name": "big-electric-pole",
+          "position": {
+            "x": -356,
+            "y": -144
+          }
+        },
+        {
+          "name": "big-electric-pole",
+          "position": {
+            "x": -356,
+            "y": -176
+          }
+        },
+        {
+          "name": "big-electric-pole",
+          "position": {
+            "x": -360,
+            "y": -196
+          }
+        }
+      ],
+      "addedRelayPoles": 3
+    },
+    "collector": {
+      "length": 73,
+      "from": {
+        "role": "output",
+        "key": "coal",
+        "medium": "belt",
+        "item": "coal",
+        "position": {
+          "x": -384.5,
+          "y": -136.5
+        },
+        "direction": 0,
+        "rate": 1440
+      },
+      "to": {
+        "medium": "belt",
+        "item": "coal",
+        "position": {
+          "x": -376.5,
+          "y": -201.5
+        },
+        "direction": 4
+      },
+      "beltEntityCount": 72
+    },
+    "naturalCandidates": [],
+    "ratings": {
+      "drills": 48,
+      "productPerMinute": 1440,
+      "powerMW": 4.32,
+      "context": "Normal electric miners without productivity. Each drill must cover the named natural resource."
+    },
+    "deposit": {
+      "bounds": {
+        "minX": -388.5,
+        "maxX": -351.5,
+        "minY": -137.5,
+        "maxY": -103.5
+      },
+      "center": {
+        "x": -370,
+        "y": -120.5
+      },
+      "tiles": 914,
+      "amount": 4975702,
+      "existingDrills": 0
+    },
+    "material": "coal",
+    "bay": {
+      "id": "coal--370_-120",
+      "origin": {
+        "x": -443,
+        "y": -227
+      },
+      "turns": 0,
+      "from": {
+        "x": -443,
+        "y": -227
+      },
+      "to": {
+        "x": -267,
+        "y": -227
+      },
+      "travel": 4,
+      "stops": [
+        {
+          "item": "coal",
+          "label": "煤炭|输出",
+          "mode": "load",
+          "rate": 1440
+        }
+      ],
+      "runwayLength": 54
+    },
+    "file": "coal--370_-120.txt",
+    "poles": [
+      {
+        "name": "medium-electric-pole",
+        "position": {
+          "x": -357.5,
+          "y": -106.5
+        }
+      },
+      {
+        "name": "medium-electric-pole",
+        "position": {
+          "x": -357.5,
+          "y": -114.5
+        }
+      },
+      {
+        "name": "medium-electric-pole",
+        "position": {
+          "x": -363.5,
+          "y": -106.5
+        }
+      },
+      {
+        "name": "medium-electric-pole",
+        "position": {
+          "x": -363.5,
+          "y": -114.5
+        }
+      },
+      {
+        "name": "medium-electric-pole",
+        "position": {
+          "x": -369.5,
+          "y": -106.5
+        }
+      },
+      {
+        "name": "medium-electric-pole",
+        "position": {
+          "x": -369.5,
+          "y": -114.5
+        }
+      },
+      {
+        "name": "medium-electric-pole",
+        "position": {
+          "x": -375.5,
+          "y": -106.5
+        }
+      },
+      {
+        "name": "medium-electric-pole",
+        "position": {
+          "x": -375.5,
+          "y": -114.5
+        }
+      },
+      {
+        "name": "medium-electric-pole",
+        "position": {
+          "x": -357.5,
+          "y": -117.5
+        }
+      },
+      {
+        "name": "medium-electric-pole",
+        "position": {
+          "x": -357.5,
+          "y": -125.5
+        }
+      },
+      {
+        "name": "medium-electric-pole",
+        "position": {
+          "x": -363.5,
+          "y": -117.5
+        }
+      },
+      {
+        "name": "medium-electric-pole",
+        "position": {
+          "x": -363.5,
+          "y": -125.5
+        }
+      },
+      {
+        "name": "medium-electric-pole",
+        "position": {
+          "x": -369.5,
+          "y": -117.5
+        }
+      },
+      {
+        "name": "medium-electric-pole",
+        "position": {
+          "x": -369.5,
+          "y": -125.5
+        }
+      },
+      {
+        "name": "medium-electric-pole",
+        "position": {
+          "x": -375.5,
+          "y": -117.5
+        }
+      },
+      {
+        "name": "medium-electric-pole",
+        "position": {
+          "x": -375.5,
+          "y": -125.5
+        }
+      },
+      {
+        "name": "medium-electric-pole",
+        "position": {
+          "x": -357.5,
+          "y": -128.5
+        }
+      },
+      {
+        "name": "medium-electric-pole",
+        "position": {
+          "x": -357.5,
+          "y": -136.5
+        }
+      },
+      {
+        "name": "medium-electric-pole",
+        "position": {
+          "x": -363.5,
+          "y": -128.5
+        }
+      },
+      {
+        "name": "medium-electric-pole",
+        "position": {
+          "x": -363.5,
+          "y": -136.5
+        }
+      },
+      {
+        "name": "medium-electric-pole",
+        "position": {
+          "x": -369.5,
+          "y": -128.5
+        }
+      },
+      {
+        "name": "medium-electric-pole",
+        "position": {
+          "x": -369.5,
+          "y": -136.5
+        }
+      },
+      {
+        "name": "medium-electric-pole",
+        "position": {
+          "x": -375.5,
+          "y": -128.5
+        }
+      },
+      {
+        "name": "medium-electric-pole",
+        "position": {
+          "x": -375.5,
+          "y": -136.5
+        }
+      },
+      {
+        "name": "medium-electric-pole",
+        "position": {
+          "x": -371.5,
+          "y": -204.5
+        }
+      },
+      {
+        "name": "medium-electric-pole",
+        "position": {
+          "x": -364.5,
+          "y": -204.5
+        }
+      },
+      {
+        "name": "medium-electric-pole",
+        "position": {
+          "x": -357.5,
+          "y": -204.5
+        }
+      },
+      {
+        "name": "medium-electric-pole",
+        "position": {
+          "x": -350.5,
+          "y": -204.5
+        }
+      },
+      {
+        "name": "medium-electric-pole",
+        "position": {
+          "x": -343.5,
+          "y": -204.5
+        }
+      },
+      {
+        "name": "big-electric-pole",
+        "position": {
+          "x": -356,
+          "y": -144
+        }
+      },
+      {
+        "name": "big-electric-pole",
+        "position": {
+          "x": -356,
+          "y": -176
+        }
+      },
+      {
+        "name": "big-electric-pole",
+        "position": {
+          "x": -360,
+          "y": -196
+        }
+      }
+    ]
+  },
+  {
+    "id": "water--9_-561",
+    "material": "water",
+    "blueprintOrigin": {
+      "x": -80,
+      "y": -638
+    },
+    "bay": {
+      "id": "water--9_-561",
+      "origin": {
+        "x": -79,
+        "y": -637
+      },
+      "turns": 0,
+      "from": {
+        "x": -79,
+        "y": -637
+      },
+      "to": {
+        "x": 97,
+        "y": -637
+      },
+      "travel": 4,
+      "stops": [
+        {
+          "fluid": "water",
+          "label": "水|输出",
+          "mode": "load",
+          "rate": 72000
+        }
+      ],
+      "runwayLength": 54
+    },
+    "station": {
+      "fluid": "water",
+      "label": "水|输出",
+      "mode": "load",
+      "district": "water--9_-561",
+      "station": {
+        "position": {
+          "x": 27,
+          "y": -615
+        },
+        "direction": 4
+      },
+      "railCenter": {
+        "position": {
+          "x": 24,
+          "y": -617
+        },
+        "direction": 4
+      },
+      "port": {
+        "medium": "pipe",
+        "fluid": "water",
+        "position": {
+          "x": -12.5,
+          "y": -610.5
+        },
+        "direction": 4
+      },
+      "buffers": [
+        {
+          "x": 15.5,
+          "y": -612.5
+        },
+        {
+          "x": 8.5,
+          "y": -612.5
+        },
+        {
+          "x": 1.5,
+          "y": -612.5
+        },
+        {
+          "x": -5.5,
+          "y": -612.5
+        }
+      ],
+      "powerPoints": [
+        {
+          "x": 17.5,
+          "y": -613.5
+        },
+        {
+          "x": 10.5,
+          "y": -613.5
+        },
+        {
+          "x": 3.5,
+          "y": -613.5
+        },
+        {
+          "x": -3.5,
+          "y": -613.5
+        }
+      ],
+      "waitingLength": 36,
+      "wagons": 4,
+      "trainLimit": 2,
+      "rate": 72000
+    },
+    "file": "water--9_-561.txt",
+    "entityCount": 165,
+    "blueprintSha256": "397a34e48403f73be8cfef30de5fb54e833b50f3f524d2a6a43972f208560cd1",
+    "poles": [
+      {
+        "name": "medium-electric-pole",
+        "position": {
+          "x": 17.5,
+          "y": -613.5
+        }
+      },
+      {
+        "name": "medium-electric-pole",
+        "position": {
+          "x": 10.5,
+          "y": -613.5
+        }
+      },
+      {
+        "name": "medium-electric-pole",
+        "position": {
+          "x": 3.5,
+          "y": -613.5
+        }
+      },
+      {
+        "name": "medium-electric-pole",
+        "position": {
+          "x": -3.5,
+          "y": -613.5
+        }
+      }
+    ],
+    "bounds": {
+      "left": -81.5,
+      "top": -638,
+      "right": 100.5,
+      "bottom": -582.5
+    },
+    "shore": {
+      "x": -0.5,
+      "y": -583.5,
+      "direction": 8,
+      "sourceTile": "water"
+    },
+    "ratings": {
+      "pumpingPerSecond": 1200,
+      "productPerMinute": 72000,
+      "powerMW": 0
+    },
+    "links": [
+      {
+        "source": {
+          "role": "output",
+          "key": "water",
+          "medium": "pipe",
+          "fluid": "water",
+          "position": {
+            "x": -0.5,
+            "y": -585.5
+          },
+          "direction": 0,
+          "rate": 72000
+        },
+        "destination": {
+          "medium": "pipe",
+          "fluid": "water",
+          "position": {
+            "x": -12.5,
+            "y": -610.5
+          },
+          "direction": 4
+        },
+        "distance": 37
+      }
+    ]
+  },
+  {
+    "id": "copper-ore-415_-229",
+    "item": "copper-ore",
+    "blueprintOrigin": {
+      "x": 318,
+      "y": -166
+    },
+    "blueprintSha256": "429bb231235409b441cd990d86b915f14526e3e6d06f2e5202b4c1fc95e26d16",
+    "blueprintFileSha256": "e963f423e259b446c48866cfc9974600e68db94c3d14292e1797f2c578b7d142",
+    "entityCount": 454,
+    "bounds": {
+      "minX": 319,
+      "maxX": 428.5,
+      "minY": -343.5,
+      "maxY": -163.5
+    },
+    "drills": [
+      {
+        "position": {
+          "x": 426.5,
+          "y": -244.5
+        },
+        "direction": 12,
+        "miningResource": "copper-ore"
+      },
+      {
+        "position": {
+          "x": 422.5,
+          "y": -244.5
+        },
+        "direction": 4,
+        "miningResource": "copper-ore"
+      },
+      {
+        "position": {
+          "x": 426.5,
+          "y": -241.5
+        },
+        "direction": 12,
+        "miningResource": "copper-ore"
+      },
+      {
+        "position": {
+          "x": 422.5,
+          "y": -241.5
+        },
+        "direction": 4,
+        "miningResource": "copper-ore"
+      },
+      {
+        "position": {
+          "x": 426.5,
+          "y": -238.5
+        },
+        "direction": 12,
+        "miningResource": "copper-ore"
+      },
+      {
+        "position": {
+          "x": 422.5,
+          "y": -238.5
+        },
+        "direction": 4,
+        "miningResource": "copper-ore"
+      },
+      {
+        "position": {
+          "x": 426.5,
+          "y": -235.5
+        },
+        "direction": 12,
+        "miningResource": "copper-ore"
+      },
+      {
+        "position": {
+          "x": 422.5,
+          "y": -235.5
+        },
+        "direction": 4,
+        "miningResource": "copper-ore"
+      },
+      {
+        "position": {
+          "x": 426.5,
+          "y": -232.5
+        },
+        "direction": 12,
+        "miningResource": "copper-ore"
+      },
+      {
+        "position": {
+          "x": 422.5,
+          "y": -232.5
+        },
+        "direction": 4,
+        "miningResource": "copper-ore"
+      },
+      {
+        "position": {
+          "x": 426.5,
+          "y": -229.5
+        },
+        "direction": 12,
+        "miningResource": "copper-ore"
+      },
+      {
+        "position": {
+          "x": 422.5,
+          "y": -229.5
+        },
+        "direction": 4,
+        "miningResource": "copper-ore"
+      },
+      {
+        "position": {
+          "x": 426.5,
+          "y": -226.5
+        },
+        "direction": 12,
+        "miningResource": "copper-ore"
+      },
+      {
+        "position": {
+          "x": 422.5,
+          "y": -226.5
+        },
+        "direction": 4,
+        "miningResource": "copper-ore"
+      },
+      {
+        "position": {
+          "x": 426.5,
+          "y": -223.5
+        },
+        "direction": 12,
+        "miningResource": "copper-ore"
+      },
+      {
+        "position": {
+          "x": 422.5,
+          "y": -223.5
+        },
+        "direction": 4,
+        "miningResource": "copper-ore"
+      },
+      {
+        "position": {
+          "x": 415.5,
+          "y": -244.5
+        },
+        "direction": 12,
+        "miningResource": "copper-ore"
+      },
+      {
+        "position": {
+          "x": 411.5,
+          "y": -244.5
+        },
+        "direction": 4,
+        "miningResource": "copper-ore"
+      },
+      {
+        "position": {
+          "x": 415.5,
+          "y": -241.5
+        },
+        "direction": 12,
+        "miningResource": "copper-ore"
+      },
+      {
+        "position": {
+          "x": 411.5,
+          "y": -241.5
+        },
+        "direction": 4,
+        "miningResource": "copper-ore"
+      },
+      {
+        "position": {
+          "x": 415.5,
+          "y": -238.5
+        },
+        "direction": 12,
+        "miningResource": "copper-ore"
+      },
+      {
+        "position": {
+          "x": 411.5,
+          "y": -238.5
+        },
+        "direction": 4,
+        "miningResource": "copper-ore"
+      },
+      {
+        "position": {
+          "x": 415.5,
+          "y": -235.5
+        },
+        "direction": 12,
+        "miningResource": "copper-ore"
+      },
+      {
+        "position": {
+          "x": 411.5,
+          "y": -235.5
+        },
+        "direction": 4,
+        "miningResource": "copper-ore"
+      },
+      {
+        "position": {
+          "x": 415.5,
+          "y": -232.5
+        },
+        "direction": 12,
+        "miningResource": "copper-ore"
+      },
+      {
+        "position": {
+          "x": 411.5,
+          "y": -232.5
+        },
+        "direction": 4,
+        "miningResource": "copper-ore"
+      },
+      {
+        "position": {
+          "x": 415.5,
+          "y": -229.5
+        },
+        "direction": 12,
+        "miningResource": "copper-ore"
+      },
+      {
+        "position": {
+          "x": 411.5,
+          "y": -229.5
+        },
+        "direction": 4,
+        "miningResource": "copper-ore"
+      },
+      {
+        "position": {
+          "x": 415.5,
+          "y": -226.5
+        },
+        "direction": 12,
+        "miningResource": "copper-ore"
+      },
+      {
+        "position": {
+          "x": 411.5,
+          "y": -226.5
+        },
+        "direction": 4,
+        "miningResource": "copper-ore"
+      },
+      {
+        "position": {
+          "x": 415.5,
+          "y": -223.5
+        },
+        "direction": 12,
+        "miningResource": "copper-ore"
+      },
+      {
+        "position": {
+          "x": 411.5,
+          "y": -223.5
+        },
+        "direction": 4,
+        "miningResource": "copper-ore"
+      },
+      {
+        "position": {
+          "x": 404.5,
+          "y": -244.5
+        },
+        "direction": 12,
+        "miningResource": "copper-ore"
+      },
+      {
+        "position": {
+          "x": 400.5,
+          "y": -244.5
+        },
+        "direction": 4,
+        "miningResource": "copper-ore"
+      },
+      {
+        "position": {
+          "x": 404.5,
+          "y": -241.5
+        },
+        "direction": 12,
+        "miningResource": "copper-ore"
+      },
+      {
+        "position": {
+          "x": 400.5,
+          "y": -241.5
+        },
+        "direction": 4,
+        "miningResource": "copper-ore"
+      },
+      {
+        "position": {
+          "x": 404.5,
+          "y": -238.5
+        },
+        "direction": 12,
+        "miningResource": "copper-ore"
+      },
+      {
+        "position": {
+          "x": 400.5,
+          "y": -238.5
+        },
+        "direction": 4,
+        "miningResource": "copper-ore"
+      },
+      {
+        "position": {
+          "x": 404.5,
+          "y": -235.5
+        },
+        "direction": 12,
+        "miningResource": "copper-ore"
+      },
+      {
+        "position": {
+          "x": 400.5,
+          "y": -235.5
+        },
+        "direction": 4,
+        "miningResource": "copper-ore"
+      },
+      {
+        "position": {
+          "x": 404.5,
+          "y": -232.5
+        },
+        "direction": 12,
+        "miningResource": "copper-ore"
+      },
+      {
+        "position": {
+          "x": 400.5,
+          "y": -232.5
+        },
+        "direction": 4,
+        "miningResource": "copper-ore"
+      },
+      {
+        "position": {
+          "x": 404.5,
+          "y": -229.5
+        },
+        "direction": 12,
+        "miningResource": "copper-ore"
+      },
+      {
+        "position": {
+          "x": 400.5,
+          "y": -229.5
+        },
+        "direction": 4,
+        "miningResource": "copper-ore"
+      },
+      {
+        "position": {
+          "x": 404.5,
+          "y": -226.5
+        },
+        "direction": 12,
+        "miningResource": "copper-ore"
+      },
+      {
+        "position": {
+          "x": 400.5,
+          "y": -226.5
+        },
+        "direction": 4,
+        "miningResource": "copper-ore"
+      },
+      {
+        "position": {
+          "x": 404.5,
+          "y": -223.5
+        },
+        "direction": 12,
+        "miningResource": "copper-ore"
+      },
+      {
+        "position": {
+          "x": 400.5,
+          "y": -223.5
+        },
+        "direction": 4,
+        "miningResource": "copper-ore"
+      }
+    ],
+    "station": {
+      "item": "copper-ore",
+      "label": "铜矿|输出",
+      "mode": "load",
+      "district": "copper-ore-415_-229",
+      "station": {
+        "position": {
+          "x": 341,
+          "y": -271
+        },
+        "direction": 0
+      },
+      "railCenter": {
+        "position": {
+          "x": 339,
+          "y": -268
+        },
+        "direction": 0
+      },
+      "port": {
+        "medium": "belt",
+        "item": "copper-ore",
+        "position": {
+          "x": 344.5,
+          "y": -231.5
+        },
+        "direction": 0
+      },
+      "buffers": [
+        {
+          "x": 341.5,
+          "y": -258.5
+        },
+        {
+          "x": 341.5,
+          "y": -259.5
+        },
+        {
+          "x": 341.5,
+          "y": -260.5
+        },
+        {
+          "x": 341.5,
+          "y": -261.5
+        },
+        {
+          "x": 341.5,
+          "y": -262.5
+        },
+        {
+          "x": 341.5,
+          "y": -263.5
+        },
+        {
+          "x": 341.5,
+          "y": -251.5
+        },
+        {
+          "x": 341.5,
+          "y": -252.5
+        },
+        {
+          "x": 341.5,
+          "y": -253.5
+        },
+        {
+          "x": 341.5,
+          "y": -254.5
+        },
+        {
+          "x": 341.5,
+          "y": -255.5
+        },
+        {
+          "x": 341.5,
+          "y": -256.5
+        },
+        {
+          "x": 341.5,
+          "y": -244.5
+        },
+        {
+          "x": 341.5,
+          "y": -245.5
+        },
+        {
+          "x": 341.5,
+          "y": -246.5
+        },
+        {
+          "x": 341.5,
+          "y": -247.5
+        },
+        {
+          "x": 341.5,
+          "y": -248.5
+        },
+        {
+          "x": 341.5,
+          "y": -249.5
+        },
+        {
+          "x": 341.5,
+          "y": -237.5
+        },
+        {
+          "x": 341.5,
+          "y": -238.5
+        },
+        {
+          "x": 341.5,
+          "y": -239.5
+        },
+        {
+          "x": 341.5,
+          "y": -240.5
+        },
+        {
+          "x": 341.5,
+          "y": -241.5
+        },
+        {
+          "x": 341.5,
+          "y": -242.5
+        }
+      ],
+      "powerPoints": [
+        {
+          "x": 341.5,
+          "y": -236.5
+        },
+        {
+          "x": 341.5,
+          "y": -243.5
+        },
+        {
+          "x": 341.5,
+          "y": -250.5
+        },
+        {
+          "x": 341.5,
+          "y": -257.5
+        },
+        {
+          "x": 341.5,
+          "y": -264.5
+        }
+      ],
+      "waitingLength": 36,
+      "wagons": 4,
+      "trainLimit": 2,
+      "rate": 1440
+    },
+    "reference": {
+      "name": "train-stop",
+      "position": {
+        "x": 341,
+        "y": -271
+      },
+      "stationLabel": "铜矿|输出"
+    },
+    "receiver": "铜矿|输入",
+    "attachment": {
+      "mainline": [
+        {
+          "x": 319,
+          "y": -165
+        },
+        {
+          "x": 319,
+          "y": -341
+        }
+      ],
+      "direction": 0,
+      "spurRailCentersLength": 176
+    },
+    "power": {
+      "connectors": [
+        {
+          "x": 341.5,
+          "y": -236.5
+        },
+        {
+          "x": 341.5,
+          "y": -243.5
+        },
+        {
+          "x": 341.5,
+          "y": -250.5
+        },
+        {
+          "x": 341.5,
+          "y": -257.5
+        },
+        {
+          "x": 341.5,
+          "y": -264.5
+        }
+      ],
+      "existingAnchor": null,
+      "expectedNetwork": null,
+      "externalWires": [],
+      "newRelays": [
+        {
+          "name": "big-electric-pole",
+          "position": {
+            "x": 392,
+            "y": -244
+          }
+        },
+        {
+          "name": "big-electric-pole",
+          "position": {
+            "x": 360,
+            "y": -244
+          }
+        },
+        {
+          "name": "big-electric-pole",
+          "position": {
+            "x": 336,
+            "y": -248
+          }
+        }
+      ],
+      "addedRelayPoles": 3
+    },
+    "collector": {
+      "length": 70,
+      "from": {
+        "role": "output",
+        "key": "copper-ore",
+        "medium": "belt",
+        "item": "copper-ore",
+        "position": {
+          "x": 398.5,
+          "y": -217.5
+        },
+        "direction": 12,
+        "rate": 1440
+      },
+      "to": {
+        "medium": "belt",
+        "item": "copper-ore",
+        "position": {
+          "x": 344.5,
+          "y": -231.5
+        },
+        "direction": 0
+      },
+      "beltEntityCount": 57
+    },
+    "naturalCandidates": [],
+    "ratings": {
+      "drills": 48,
+      "productPerMinute": 1440,
+      "powerMW": 4.32,
+      "context": "Normal electric miners without productivity. Each drill must cover the named natural resource."
+    },
+    "deposit": {
+      "bounds": {
+        "minX": 398.5,
+        "maxX": 431.5,
+        "minY": -246.5,
+        "maxY": -212.5
+      },
+      "center": {
+        "x": 415,
+        "y": -229.5
+      },
+      "tiles": 746,
+      "amount": 3072027,
+      "existingDrills": 0
+    },
+    "material": "copper-ore",
+    "bay": {
+      "id": "copper-ore-415_-229",
+      "origin": {
+        "x": 319,
+        "y": -165
+      },
+      "turns": 3,
+      "from": {
+        "x": 319,
+        "y": -165
+      },
+      "to": {
+        "x": 319,
+        "y": -341
+      },
+      "travel": 0,
+      "stops": [
+        {
+          "item": "copper-ore",
+          "label": "铜矿|输出",
+          "mode": "load",
+          "rate": 1440
+        }
+      ],
+      "runwayLength": 54
+    },
+    "file": "copper-ore-415_-229.txt",
+    "poles": [
+      {
+        "name": "medium-electric-pole",
+        "position": {
+          "x": 428.5,
+          "y": -244.5
+        }
+      },
+      {
+        "name": "medium-electric-pole",
+        "position": {
+          "x": 420.5,
+          "y": -244.5
+        }
+      },
+      {
+        "name": "medium-electric-pole",
+        "position": {
+          "x": 428.5,
+          "y": -238.5
+        }
+      },
+      {
+        "name": "medium-electric-pole",
+        "position": {
+          "x": 420.5,
+          "y": -238.5
+        }
+      },
+      {
+        "name": "medium-electric-pole",
+        "position": {
+          "x": 428.5,
+          "y": -232.5
+        }
+      },
+      {
+        "name": "medium-electric-pole",
+        "position": {
+          "x": 420.5,
+          "y": -232.5
+        }
+      },
+      {
+        "name": "medium-electric-pole",
+        "position": {
+          "x": 428.5,
+          "y": -226.5
+        }
+      },
+      {
+        "name": "medium-electric-pole",
+        "position": {
+          "x": 420.5,
+          "y": -226.5
+        }
+      },
+      {
+        "name": "medium-electric-pole",
+        "position": {
+          "x": 417.5,
+          "y": -244.5
+        }
+      },
+      {
+        "name": "medium-electric-pole",
+        "position": {
+          "x": 409.5,
+          "y": -244.5
+        }
+      },
+      {
+        "name": "medium-electric-pole",
+        "position": {
+          "x": 417.5,
+          "y": -238.5
+        }
+      },
+      {
+        "name": "medium-electric-pole",
+        "position": {
+          "x": 409.5,
+          "y": -238.5
+        }
+      },
+      {
+        "name": "medium-electric-pole",
+        "position": {
+          "x": 417.5,
+          "y": -232.5
+        }
+      },
+      {
+        "name": "medium-electric-pole",
+        "position": {
+          "x": 409.5,
+          "y": -232.5
+        }
+      },
+      {
+        "name": "medium-electric-pole",
+        "position": {
+          "x": 417.5,
+          "y": -226.5
+        }
+      },
+      {
+        "name": "medium-electric-pole",
+        "position": {
+          "x": 409.5,
+          "y": -226.5
+        }
+      },
+      {
+        "name": "medium-electric-pole",
+        "position": {
+          "x": 406.5,
+          "y": -244.5
+        }
+      },
+      {
+        "name": "medium-electric-pole",
+        "position": {
+          "x": 398.5,
+          "y": -244.5
+        }
+      },
+      {
+        "name": "medium-electric-pole",
+        "position": {
+          "x": 406.5,
+          "y": -238.5
+        }
+      },
+      {
+        "name": "medium-electric-pole",
+        "position": {
+          "x": 398.5,
+          "y": -238.5
+        }
+      },
+      {
+        "name": "medium-electric-pole",
+        "position": {
+          "x": 406.5,
+          "y": -232.5
+        }
+      },
+      {
+        "name": "medium-electric-pole",
+        "position": {
+          "x": 398.5,
+          "y": -232.5
+        }
+      },
+      {
+        "name": "medium-electric-pole",
+        "position": {
+          "x": 406.5,
+          "y": -226.5
+        }
+      },
+      {
+        "name": "medium-electric-pole",
+        "position": {
+          "x": 398.5,
+          "y": -226.5
+        }
+      },
+      {
+        "name": "medium-electric-pole",
+        "position": {
+          "x": 341.5,
+          "y": -236.5
+        }
+      },
+      {
+        "name": "medium-electric-pole",
+        "position": {
+          "x": 341.5,
+          "y": -243.5
+        }
+      },
+      {
+        "name": "medium-electric-pole",
+        "position": {
+          "x": 341.5,
+          "y": -250.5
+        }
+      },
+      {
+        "name": "medium-electric-pole",
+        "position": {
+          "x": 341.5,
+          "y": -257.5
+        }
+      },
+      {
+        "name": "medium-electric-pole",
+        "position": {
+          "x": 341.5,
+          "y": -264.5
+        }
+      },
+      {
+        "name": "big-electric-pole",
+        "position": {
+          "x": 392,
+          "y": -244
+        }
+      },
+      {
+        "name": "big-electric-pole",
+        "position": {
+          "x": 360,
+          "y": -244
+        }
+      },
+      {
+        "name": "big-electric-pole",
+        "position": {
+          "x": 336,
+          "y": -248
+        }
+      }
+    ]
+  },
+  {
+    "id": "crude-oil-365_276",
+    "material": "crude-oil",
+    "blueprintOrigin": {
+      "x": 348,
+      "y": 388
+    },
+    "bay": {
+      "id": "crude-oil-365_276",
+      "origin": {
+        "x": 349,
+        "y": 389
+      },
+      "turns": 2,
+      "from": {
+        "x": 349,
+        "y": 389
+      },
+      "to": {
+        "x": 173,
+        "y": 389
+      },
+      "travel": 12,
+      "stops": [
+        {
+          "fluid": "crude-oil",
+          "label": "原油|输出",
+          "mode": "load",
+          "rate": 1244.304
+        }
+      ],
+      "runwayLength": 54
+    },
+    "station": {
+      "fluid": "crude-oil",
+      "label": "原油|输出",
+      "mode": "load",
+      "district": "crude-oil-365_276",
+      "station": {
+        "position": {
+          "x": 243,
+          "y": 367
+        },
+        "direction": 12
+      },
+      "railCenter": {
+        "position": {
+          "x": 246,
+          "y": 369
+        },
+        "direction": 12
+      },
+      "port": {
+        "medium": "pipe",
+        "fluid": "crude-oil",
+        "position": {
+          "x": 282.5,
+          "y": 362.5
+        },
+        "direction": 12
+      },
+      "buffers": [
+        {
+          "x": 254.5,
+          "y": 364.5
+        },
+        {
+          "x": 261.5,
+          "y": 364.5
+        },
+        {
+          "x": 268.5,
+          "y": 364.5
+        },
+        {
+          "x": 275.5,
+          "y": 364.5
+        }
+      ],
+      "powerPoints": [
+        {
+          "x": 252.5,
+          "y": 365.5
+        },
+        {
+          "x": 259.5,
+          "y": 365.5
+        },
+        {
+          "x": 266.5,
+          "y": 365.5
+        },
+        {
+          "x": 273.5,
+          "y": 365.5
+        }
+      ],
+      "waitingLength": 36,
+      "wagons": 4,
+      "trainLimit": 2,
+      "rate": 1244.304
+    },
+    "file": "crude-oil-365_276.txt",
+    "entityCount": 286,
+    "blueprintSha256": "9d0863deaf341aa6d6abaeb29d43beadcebbb9e946ab5e147c51c1928c8ae4f3",
+    "poles": [
+      {
+        "name": "medium-electric-pole",
+        "position": {
+          "x": 252.5,
+          "y": 365.5
+        }
+      },
+      {
+        "name": "medium-electric-pole",
+        "position": {
+          "x": 259.5,
+          "y": 365.5
+        }
+      },
+      {
+        "name": "medium-electric-pole",
+        "position": {
+          "x": 266.5,
+          "y": 365.5
+        }
+      },
+      {
+        "name": "medium-electric-pole",
+        "position": {
+          "x": 273.5,
+          "y": 365.5
+        }
+      },
+      {
+        "name": "medium-electric-pole",
+        "position": {
+          "x": 370.5,
+          "y": 292.5
+        }
+      },
+      {
+        "name": "medium-electric-pole",
+        "position": {
+          "x": 354.5,
+          "y": 292.5
+        }
+      },
+      {
+        "name": "big-electric-pole",
+        "position": {
+          "x": 280,
+          "y": 360
+        }
+      },
+      {
+        "name": "big-electric-pole",
+        "position": {
+          "x": 304,
+          "y": 340
+        }
+      },
+      {
+        "name": "big-electric-pole",
+        "position": {
+          "x": 328,
+          "y": 320
+        }
+      },
+      {
+        "name": "big-electric-pole",
+        "position": {
+          "x": 348,
+          "y": 296
+        }
+      },
+      {
+        "name": "big-electric-pole",
+        "position": {
+          "x": 360,
+          "y": 292
+        }
+      },
+      {
+        "name": "big-electric-pole",
+        "position": {
+          "x": 364,
+          "y": 292
+        }
+      }
+    ],
+    "bounds": {
+      "left": 169.5,
+      "top": 288.5,
+      "right": 371.5,
+      "bottom": 390
+    },
+    "wells": [
+      {
+        "x": 370.5,
+        "y": 290.5,
+        "amount": 332921,
+        "direction": 12
+      },
+      {
+        "x": 354.5,
+        "y": 290.5,
+        "amount": 289231,
+        "direction": 12
+      }
+    ],
+    "links": [
+      {
+        "source": {
+          "role": "output",
+          "key": "crude-oil",
+          "medium": "pipe",
+          "fluid": "crude-oil",
+          "position": {
+            "x": 367.5,
+            "y": 289.5
+          },
+          "direction": 12,
+          "rate": 665.842
+        },
+        "destination": {
+          "position": {
+            "x": 340.5,
+            "y": 290.5
+          },
+          "fluid": "crude-oil",
+          "medium": "pipe",
+          "direction": 0
+        },
+        "distance": 28
+      },
+      {
+        "source": {
+          "role": "output",
+          "key": "crude-oil",
+          "medium": "pipe",
+          "fluid": "crude-oil",
+          "position": {
+            "x": 351.5,
+            "y": 289.5
+          },
+          "direction": 12,
+          "rate": 578.462
+        },
+        "destination": {
+          "position": {
+            "x": 344.5,
+            "y": 290.5
+          },
+          "fluid": "crude-oil",
+          "medium": "pipe",
+          "direction": 0
+        },
+        "distance": 8
+      },
+      {
+        "source": {
+          "position": {
+            "x": 338.5,
+            "y": 290.5
+          },
+          "fluid": "crude-oil",
+          "medium": "pipe",
+          "direction": 12
+        },
+        "destination": {
+          "medium": "pipe",
+          "fluid": "crude-oil",
+          "position": {
+            "x": 282.5,
+            "y": 362.5
+          },
+          "direction": 12
+        },
+        "distance": 128
+      }
+    ],
+    "deposit": {
+      "bounds": {
+        "minX": 352.5,
+        "maxX": 376.5,
+        "minY": 260.5,
+        "maxY": 290.5
+      },
+      "center": {
+        "x": 364.5,
+        "y": 275.5
+      },
+      "tiles": 8,
+      "amount": 3989145
+    },
+    "ratings": {
+      "productPerMinute": 1244.304
+    }
+  }
+]

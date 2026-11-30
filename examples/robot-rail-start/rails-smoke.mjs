@@ -4,13 +4,14 @@ import { designBlueprint } from '../../lib/index.mjs';
 import { createRailGrid } from './rails.mjs';
 
 const directory = process.argv[2] ?? 'out/robot-rail-start/rails-smoke';
+const trackPitch = process.argv[3] == null ? undefined : Number(process.argv[3]);
 const rectangle = { left: -257, top: -199, right: 271, bottom: 131 };
 const districts = [
-  { id: 'unload-yard', side: 'north', x: -215, stops: [
+  { id: 'unload-yard', side: 'north', x: -215, trackPitch, stops: [
     { label: '超市|铁板|输入', mode: 'unload', item: 'iron-plate' },
     { label: '超市|水|输入', mode: 'unload', fluid: 'water' },
   ] },
-  { id: 'load-yard', side: 'south', x: 223, stops: [
+  { id: 'load-yard', side: 'south', x: 223, trackPitch, stops: [
     { label: '铁板|输出', mode: 'load', item: 'iron-plate' },
     { label: '水|输出', mode: 'load', fluid: 'water' },
   ] },

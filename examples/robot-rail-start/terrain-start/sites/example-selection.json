@@ -1,0 +1,12 @@
+{
+  "anchor": {"x": -145, "y": 145},
+  "reservations": [{"left": -288, "top": 64, "right": -8, "bottom": 224}],
+  "sites": [
+    {"material": "iron-ore", "id": "iron-ore--553_19", "origin": {"x": -617, "y": -29}, "turns": 0},
+    {"material": "copper-ore", "id": "copper-ore-39_55", "origin": {"x": 79, "y": -9}, "turns": 1},
+    {"material": "coal", "id": "coal--540_169", "origin": {"x": -611, "y": 233}, "turns": 3},
+    {"material": "stone", "id": "stone-216_153", "origin": {"x": 177, "y": 217}, "turns": 3},
+    {"material": "uranium-ore", "id": "uranium-ore--335_468", "origin": {"x": -283, "y": 349}, "turns": 1},
+    {"material": "crude-oil", "id": "crude-oil--717_437", "origin": {"x": -757, "y": 501}, "turns": 3}
+  ]
+}

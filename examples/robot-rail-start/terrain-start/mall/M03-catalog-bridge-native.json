@@ -1,0 +1,382 @@
+{
+  "pass": true,
+  "singleNetwork": true,
+  "robots": 360,
+  "maximumProvider": 30,
+  "maximumRequester": 2,
+  "maximumGear": 18,
+  "firstSupply": 2100,
+  "firstRequest": 99600,
+  "inputs": {
+    "iron-plate": 49802,
+    "copper-plate": 8337,
+    "steel-plate": 21656,
+    "stone": 10608,
+    "electronic-circuit": 18510,
+    "advanced-circuit": 7807,
+    "stone-brick": 16479,
+    "coal": 1895,
+    "plastic-bar": 2442,
+    "processing-unit": 2443,
+    "wood": 2530,
+    "iron-ore": 1411
+  },
+  "provider": {
+    "x": 156.5,
+    "y": 55.5
+  },
+  "requester": {
+    "x": 19.5,
+    "y": 206.5
+  },
+  "items": {
+    "iron-gear-wheel": {
+      "crafts": 51,
+      "status": "item_ingredient_shortage",
+      "input": {}
+    },
+    "pipe": {
+      "crafts": 104,
+      "status": "item_ingredient_shortage",
+      "input": {}
+    },
+    "engine-unit": {
+      "crafts": 33,
+      "status": "working",
+      "input": [
+        {
+          "name": "steel-plate",
+          "quality": "normal",
+          "count": 2
+        }
+      ]
+    },
+    "locomotive": {
+      "crafts": 1,
+      "status": "item_ingredient_shortage",
+      "input": [
+        {
+          "name": "steel-plate",
+          "quality": "normal",
+          "count": 60
+        },
+        {
+          "name": "electronic-circuit",
+          "quality": "normal",
+          "count": 20
+        },
+        {
+          "name": "engine-unit",
+          "quality": "normal",
+          "count": 13
+        }
+      ]
+    },
+    "train-stop": {
+      "crafts": 5,
+      "status": "working",
+      "input": [
+        {
+          "name": "iron-plate",
+          "quality": "normal",
+          "count": 12
+        },
+        {
+          "name": "steel-plate",
+          "quality": "normal",
+          "count": 6
+        },
+        {
+          "name": "electronic-circuit",
+          "quality": "normal",
+          "count": 10
+        }
+      ]
+    }
+  },
+  "tick": 99600,
+  "entities": 11005,
+  "catalogDuplicatesRemoved": [
+    "transport-belt",
+    "fast-transport-belt",
+    "underground-belt",
+    "fast-underground-belt",
+    "splitter",
+    "fast-splitter",
+    "rail",
+    "rail-signal",
+    "rail-chain-signal",
+    "inserter",
+    "long-handed-inserter",
+    "fast-inserter",
+    "bulk-inserter",
+    "assembling-machine-1",
+    "assembling-machine-2",
+    "electric-mining-drill",
+    "steel-furnace",
+    "stone-furnace",
+    "steel-chest",
+    "pipe-to-ground",
+    "medium-electric-pole",
+    "big-electric-pole",
+    "stone-wall"
+  ],
+  "sharedEngineFeed": {
+    "source": {
+      "x": 25.5,
+      "y": 53.5
+    },
+    "destination": {
+      "x": 15.5,
+      "y": 71.5
+    },
+    "beltStages": 27,
+    "threshold": 40
+  },
+  "concurrentHigh": {
+    "transport-belt": {
+      "perMinute": 59.4,
+      "taken": 600,
+      "stockStart": 200,
+      "stockEnd": 194
+    },
+    "fast-transport-belt": {
+      "perMinute": 14.4,
+      "taken": 240,
+      "stockStart": 142,
+      "stockEnd": 46
+    },
+    "underground-belt": {
+      "perMinute": 5.8,
+      "taken": 60,
+      "stockStart": 20,
+      "stockEnd": 18
+    },
+    "fast-underground-belt": {
+      "perMinute": 3.6,
+      "taken": 40,
+      "stockStart": 34,
+      "stockEnd": 30
+    },
+    "splitter": {
+      "perMinute": 4.9,
+      "taken": 50,
+      "stockStart": 19,
+      "stockEnd": 18
+    },
+    "fast-splitter": {
+      "perMinute": 4,
+      "taken": 30,
+      "stockStart": 70,
+      "stockEnd": 80
+    },
+    "rail": {
+      "perMinute": 170.6,
+      "taken": 900,
+      "stockStart": 1096,
+      "stockEnd": 1902
+    },
+    "rail-signal": {
+      "perMinute": 5.5,
+      "taken": 80,
+      "stockStart": 53,
+      "stockEnd": 28
+    },
+    "rail-chain-signal": {
+      "perMinute": 5.5,
+      "taken": 60,
+      "stockStart": 53,
+      "stockEnd": 48
+    },
+    "inserter": {
+      "perMinute": 7.8,
+      "taken": 80,
+      "stockStart": 30,
+      "stockEnd": 28
+    },
+    "long-handed-inserter": {
+      "perMinute": 9.8,
+      "taken": 60,
+      "stockStart": 83,
+      "stockEnd": 121
+    },
+    "fast-inserter": {
+      "perMinute": 7.8,
+      "taken": 80,
+      "stockStart": 40,
+      "stockEnd": 38
+    },
+    "bulk-inserter": {
+      "perMinute": 2.2,
+      "taken": 30,
+      "stockStart": 26,
+      "stockEnd": 18
+    },
+    "assembling-machine-1": {
+      "perMinute": 3.9,
+      "taken": 40,
+      "stockStart": 19,
+      "stockEnd": 18
+    },
+    "assembling-machine-2": {
+      "perMinute": 1.6,
+      "taken": 36,
+      "stockStart": 20,
+      "stockEnd": 0
+    },
+    "electric-mining-drill": {
+      "perMinute": 8.7,
+      "taken": 50,
+      "stockStart": 59,
+      "stockEnd": 96
+    },
+    "steel-furnace": {
+      "perMinute": 15,
+      "taken": 150,
+      "stockStart": 153,
+      "stockEnd": 153
+    },
+    "stone-furnace": {
+      "perMinute": 9.8,
+      "taken": 100,
+      "stockStart": 501,
+      "stockEnd": 499
+    },
+    "steel-chest": {
+      "perMinute": 31.6,
+      "taken": 150,
+      "stockStart": 333,
+      "stockEnd": 499
+    },
+    "pipe": {
+      "perMinute": 19.8,
+      "taken": 200,
+      "stockStart": 99,
+      "stockEnd": 97
+    },
+    "pipe-to-ground": {
+      "perMinute": 3.4,
+      "taken": 44,
+      "stockStart": 10,
+      "stockEnd": 0
+    },
+    "medium-electric-pole": {
+      "perMinute": 10.6,
+      "taken": 100,
+      "stockStart": 63,
+      "stockEnd": 69
+    },
+    "big-electric-pole": {
+      "perMinute": 5.3,
+      "taken": 60,
+      "stockStart": 31,
+      "stockEnd": 24
+    },
+    "stone-wall": {
+      "perMinute": 62.4,
+      "taken": 200,
+      "stockStart": 775,
+      "stockEnd": 1199
+    }
+  },
+  "allHighProducts": true,
+  "engineVersion": "2.1.25",
+  "placements": {
+    "bulkPlacement": {
+      "id": "mall-bulk",
+      "origin": {
+        "x": 385,
+        "y": 25
+      },
+      "turns": 1,
+      "trackPitch": 8,
+      "length": 256,
+      "factoryOrigin": {
+        "x": 267,
+        "y": 40
+      },
+      "yards": {
+        "left": 275,
+        "right": 387,
+        "top": 19,
+        "bottom": 289
+      },
+      "main": {
+        "left": 382,
+        "right": 401,
+        "top": -15,
+        "bottom": 321
+      },
+      "pad": {
+        "left": 71,
+        "right": 267,
+        "top": 38,
+        "bottom": 269
+      },
+      "score": 303.9561700517781,
+      "materialDistance": 1930
+    },
+    "catalogPlacement": {
+      "id": "mall-catalog",
+      "origin": {
+        "x": 49,
+        "y": 273
+      },
+      "turns": 2,
+      "trackPitch": 8,
+      "length": 200,
+      "factoryOrigin": {
+        "x": 23,
+        "y": 209
+      },
+      "yards": {
+        "left": -159,
+        "right": 55,
+        "top": 219,
+        "bottom": 275
+      },
+      "main": {
+        "left": -191,
+        "right": 89,
+        "top": 270,
+        "bottom": 289
+      },
+      "pad": {
+        "left": -69,
+        "right": 25,
+        "top": 96,
+        "bottom": 211
+      },
+      "score": 93.51715455467651,
+      "materialDistance": 448
+    }
+  },
+  "placementBridge": {
+    "seed": 1846241027,
+    "roboports": [
+      {
+        "x": 37,
+        "y": 81
+      }
+    ],
+    "power": {
+      "x": 37,
+      "y": 77
+    },
+    "spans": [
+      36,
+      36
+    ]
+  },
+  "reach": {
+    "bulk": {
+      "x": 73,
+      "y": 51
+    },
+    "catalog": {
+      "x": 1,
+      "y": 110
+    },
+    "separation": 72
+  }
+}

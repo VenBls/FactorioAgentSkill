@@ -1,0 +1,186 @@
+{
+  "inputSha256": "4181bacbf3c959c3cced960697f6ce009ecb81a8cd6d3f4d859dad65d59bbae8",
+  "engine": "2.1.25",
+  "seed": 2662405899,
+  "startTick": 242224,
+  "products": {
+    "pipe": {
+      "initialStock": 778,
+      "delivered": 852,
+      "maxInOneMinute": 88,
+      "perMinute": 85.2
+    },
+    "transport-belt": {
+      "initialStock": 2,
+      "delivered": 83,
+      "maxInOneMinute": 12,
+      "perMinute": 8.3
+    },
+    "assembling-machine-2": {
+      "initialStock": 38,
+      "delivered": 0,
+      "maxInOneMinute": 0,
+      "perMinute": 0
+    },
+    "bulk-inserter": {
+      "initialStock": 0,
+      "delivered": 3,
+      "maxInOneMinute": 1,
+      "perMinute": 0.3
+    },
+    "electric-mining-drill": {
+      "initialStock": 0,
+      "delivered": 9,
+      "maxInOneMinute": 2,
+      "perMinute": 0.9
+    },
+    "fast-inserter": {
+      "initialStock": 2,
+      "delivered": 20,
+      "maxInOneMinute": 3,
+      "perMinute": 2
+    },
+    "fast-splitter": {
+      "initialStock": 0,
+      "delivered": 5,
+      "maxInOneMinute": 1,
+      "perMinute": 0.5
+    },
+    "fast-transport-belt": {
+      "initialStock": 0,
+      "delivered": 5,
+      "maxInOneMinute": 1,
+      "perMinute": 0.5
+    },
+    "fast-underground-belt": {
+      "initialStock": 0,
+      "delivered": 4,
+      "maxInOneMinute": 2,
+      "perMinute": 0.4
+    },
+    "medium-electric-pole": {
+      "initialStock": 0,
+      "delivered": 0,
+      "maxInOneMinute": 0,
+      "perMinute": 0
+    },
+    "rail": {
+      "initialStock": 0,
+      "delivered": 0,
+      "maxInOneMinute": 0,
+      "perMinute": 0
+    },
+    "rail-chain-signal": {
+      "initialStock": 68,
+      "delivered": 52,
+      "maxInOneMinute": 6,
+      "perMinute": 5.2
+    },
+    "rail-signal": {
+      "initialStock": 21,
+      "delivered": 54,
+      "maxInOneMinute": 6,
+      "perMinute": 5.4
+    },
+    "steel-furnace": {
+      "initialStock": 107,
+      "delivered": 0,
+      "maxInOneMinute": 0,
+      "perMinute": 0
+    },
+    "stone-furnace": {
+      "initialStock": 59,
+      "delivered": 37,
+      "maxInOneMinute": 5,
+      "perMinute": 3.7
+    }
+  },
+  "robots": {
+    "total": 360,
+    "samples": 600,
+    "minimumAvailable": 142
+  },
+  "stations": [
+    {
+      "name": "超市|铁矿|输入",
+      "reserved": 0,
+      "limit": 1
+    },
+    {
+      "name": "超市|木材|输入",
+      "reserved": 0,
+      "limit": 1
+    },
+    {
+      "name": "超市|蓝板|输入",
+      "reserved": 0,
+      "limit": 1
+    },
+    {
+      "name": "超市|红板|输入",
+      "reserved": 0,
+      "limit": 1
+    },
+    {
+      "name": "超市|绿板|输入",
+      "reserved": 0,
+      "limit": 1
+    },
+    {
+      "name": "超市|煤炭|输入",
+      "reserved": 0,
+      "limit": 1
+    },
+    {
+      "name": "超市|石矿|输入",
+      "reserved": 1,
+      "limit": 1
+    },
+    {
+      "name": "超市|塑料|输入",
+      "reserved": 0,
+      "limit": 1
+    },
+    {
+      "name": "超市|石砖|输入",
+      "reserved": 0,
+      "limit": 1
+    },
+    {
+      "name": "超市|钢材|输入",
+      "reserved": 0,
+      "limit": 1
+    },
+    {
+      "name": "超市|铜板|输入",
+      "reserved": 0,
+      "limit": 1
+    },
+    {
+      "name": "超市|铁板|输入",
+      "reserved": 1,
+      "limit": 1
+    },
+    {
+      "name": "超市|水|输入",
+      "reserved": 1,
+      "limit": 1
+    },
+    {
+      "name": "超市|石油气|输入",
+      "reserved": 0,
+      "limit": 1
+    },
+    {
+      "name": "超市|重油|输入",
+      "reserved": 0,
+      "limit": 1
+    },
+    {
+      "name": "超市|轻油|输入",
+      "reserved": 0,
+      "limit": 1
+    }
+  ],
+  "minutes": 10
+}

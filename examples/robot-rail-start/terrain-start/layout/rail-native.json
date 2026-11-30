@@ -1,0 +1,38 @@
+{
+  "nativePaths": 2970,
+  "missingPaths": {},
+  "driven": [
+    {
+      "from": "铁矿|输出",
+      "to": "煤炭|加油",
+      "ticks": 5735
+    },
+    {
+      "from": "煤炭|加油",
+      "to": "铁矿|输出",
+      "ticks": 4255
+    }
+  ],
+  "signals": 300,
+  "poles": 317,
+  "entities": 17025,
+  "powerNetworks": 1,
+  "stations": 55,
+  "expectedPaths": 2970,
+  "pass": true,
+  "engineVersion": "2.1.25",
+  "sourcePlanSha256": "70cd99e7e83b2e7b111c6836a11515716644b3cf75e430e0601767b8348ca975",
+  "planned": {
+    "placementTerrain": "surveyed dry land",
+    "tracks": 10898,
+    "lanes": 2,
+    "driving": "right",
+    "signals": 300,
+    "turns": 43,
+    "teeJunctions": 3,
+    "levelCrossings": 1,
+    "medianPoles": 317,
+    "protectedFootprintOverlaps": 0,
+    "maxMedianWireLength": 28.844410203711917
+  }
+}

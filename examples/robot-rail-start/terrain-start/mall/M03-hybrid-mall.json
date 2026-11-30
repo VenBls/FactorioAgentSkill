@@ -1,0 +1,1501 @@
+{
+  "ports": [
+    {
+      "role": "power",
+      "key": "power",
+      "position": {
+        "x": 5,
+        "y": 8
+      },
+      "entityNumber": 9680
+    }
+  ],
+  "bounds": {
+    "minX": 0,
+    "minY": 2,
+    "maxX": 229,
+    "maxY": 196
+  },
+  "ratings": {
+    "pickupCount": 24,
+    "rawMaterials": 12,
+    "busCount": 7
+  },
+  "solidInputs": [
+    {
+      "item": "iron-plate",
+      "position": {
+        "x": 0.5,
+        "y": 2.5
+      },
+      "direction": 4,
+      "entryFrom": 12,
+      "capacityPerSecond": 30,
+      "bus": 1
+    },
+    {
+      "item": "copper-plate",
+      "position": {
+        "x": 0.5,
+        "y": 6.5
+      },
+      "direction": 4,
+      "entryFrom": 12,
+      "capacityPerSecond": 15,
+      "bus": 1
+    },
+    {
+      "item": "steel-plate",
+      "position": {
+        "x": 0.5,
+        "y": 14.5
+      },
+      "direction": 4,
+      "entryFrom": 12,
+      "capacityPerSecond": 15,
+      "bus": 2
+    },
+    {
+      "item": "stone",
+      "position": {
+        "x": 0.5,
+        "y": 18.5
+      },
+      "direction": 4,
+      "entryFrom": 12,
+      "capacityPerSecond": 15,
+      "bus": 2
+    },
+    {
+      "item": "electronic-circuit",
+      "position": {
+        "x": 0.5,
+        "y": 26.5
+      },
+      "direction": 4,
+      "entryFrom": 12,
+      "capacityPerSecond": 15,
+      "bus": 3
+    },
+    {
+      "item": "advanced-circuit",
+      "position": {
+        "x": 0.5,
+        "y": 30.5
+      },
+      "direction": 4,
+      "entryFrom": 12,
+      "capacityPerSecond": 15,
+      "bus": 3
+    },
+    {
+      "item": "stone-brick",
+      "position": {
+        "x": 0.5,
+        "y": 38.5
+      },
+      "direction": 4,
+      "entryFrom": 12,
+      "capacityPerSecond": 15,
+      "bus": 4
+    },
+    {
+      "item": "coal",
+      "position": {
+        "x": 0.5,
+        "y": 42.5
+      },
+      "direction": 4,
+      "entryFrom": 12,
+      "capacityPerSecond": 15,
+      "bus": 4
+    },
+    {
+      "item": "plastic-bar",
+      "position": {
+        "x": 0.5,
+        "y": 50.5
+      },
+      "direction": 4,
+      "entryFrom": 12,
+      "capacityPerSecond": 15,
+      "bus": 5
+    },
+    {
+      "item": "processing-unit",
+      "position": {
+        "x": 0.5,
+        "y": 54.5
+      },
+      "direction": 4,
+      "entryFrom": 12,
+      "capacityPerSecond": 15,
+      "bus": 5
+    },
+    {
+      "item": "wood",
+      "position": {
+        "x": 0.5,
+        "y": 62.5
+      },
+      "direction": 4,
+      "entryFrom": 12,
+      "capacityPerSecond": 15,
+      "bus": 6
+    },
+    {
+      "item": "iron-ore",
+      "position": {
+        "x": 0.5,
+        "y": 66.5
+      },
+      "direction": 4,
+      "entryFrom": 12,
+      "capacityPerSecond": 15,
+      "bus": 6
+    }
+  ],
+  "busLanes": [
+    {
+      "belt": 1,
+      "items": [
+        "iron-plate",
+        "copper-plate"
+      ],
+      "sample": {
+        "x": 12.5,
+        "y": 4.5
+      },
+      "filter": {
+        "x": 27.5,
+        "y": 5
+      },
+      "capacityPerLanePerSecond": 15
+    },
+    {
+      "belt": 2,
+      "items": [
+        "steel-plate",
+        "stone"
+      ],
+      "sample": {
+        "x": 12.5,
+        "y": 16.5
+      },
+      "filter": {
+        "x": 27.5,
+        "y": 17
+      },
+      "capacityPerLanePerSecond": 15
+    },
+    {
+      "belt": 3,
+      "items": [
+        "electronic-circuit",
+        "advanced-circuit"
+      ],
+      "sample": {
+        "x": 12.5,
+        "y": 28.5
+      },
+      "filter": {
+        "x": 27.5,
+        "y": 29
+      },
+      "capacityPerLanePerSecond": 15
+    },
+    {
+      "belt": 4,
+      "items": [
+        "stone-brick",
+        "coal"
+      ],
+      "sample": {
+        "x": 12.5,
+        "y": 40.5
+      },
+      "filter": {
+        "x": 27.5,
+        "y": 41
+      },
+      "capacityPerLanePerSecond": 15
+    },
+    {
+      "belt": 5,
+      "items": [
+        "plastic-bar",
+        "processing-unit"
+      ],
+      "sample": {
+        "x": 12.5,
+        "y": 52.5
+      },
+      "filter": {
+        "x": 27.5,
+        "y": 53
+      },
+      "capacityPerLanePerSecond": 15
+    },
+    {
+      "belt": 6,
+      "items": [
+        "wood",
+        "iron-ore"
+      ],
+      "sample": {
+        "x": 12.5,
+        "y": 64.5
+      },
+      "filter": {
+        "x": 27.5,
+        "y": 65
+      },
+      "capacityPerLanePerSecond": 15
+    },
+    {
+      "belt": 7,
+      "items": [
+        "iron-plate",
+        "coal"
+      ],
+      "sample": {
+        "x": 22.5,
+        "y": 114.5
+      },
+      "filter": {
+        "x": 37.5,
+        "y": 115
+      },
+      "capacityPerLanePerSecond": 15
+    }
+  ],
+  "machines": [
+    {
+      "item": "iron-gear-wheel",
+      "key": "gears-transport",
+      "recipe": "iron-gear-wheel",
+      "name": "assembling-machine-2",
+      "position": {
+        "x": 81.5,
+        "y": 11.5
+      }
+    },
+    {
+      "item": "iron-gear-wheel",
+      "key": "gears-transport",
+      "recipe": "iron-gear-wheel",
+      "name": "assembling-machine-2",
+      "position": {
+        "x": 86.5,
+        "y": 11.5
+      }
+    },
+    {
+      "item": "iron-gear-wheel",
+      "key": "gears-transport",
+      "recipe": "iron-gear-wheel",
+      "name": "assembling-machine-2",
+      "position": {
+        "x": 91.5,
+        "y": 11.5
+      }
+    },
+    {
+      "item": "iron-gear-wheel",
+      "key": "gears-transport",
+      "recipe": "iron-gear-wheel",
+      "name": "assembling-machine-2",
+      "position": {
+        "x": 96.5,
+        "y": 11.5
+      }
+    },
+    {
+      "item": "iron-gear-wheel",
+      "key": "gears-machines",
+      "recipe": "iron-gear-wheel",
+      "name": "assembling-machine-2",
+      "position": {
+        "x": 144.5,
+        "y": 11.5
+      }
+    },
+    {
+      "item": "iron-gear-wheel",
+      "key": "gears-machines",
+      "recipe": "iron-gear-wheel",
+      "name": "assembling-machine-2",
+      "position": {
+        "x": 149.5,
+        "y": 11.5
+      }
+    },
+    {
+      "item": "iron-gear-wheel",
+      "key": "gears-machines",
+      "recipe": "iron-gear-wheel",
+      "name": "assembling-machine-2",
+      "position": {
+        "x": 154.5,
+        "y": 11.5
+      }
+    },
+    {
+      "item": "copper-cable",
+      "key": "copper-cable",
+      "recipe": "copper-cable",
+      "name": "assembling-machine-2",
+      "position": {
+        "x": 207.5,
+        "y": 11.5
+      }
+    },
+    {
+      "item": "iron-stick",
+      "key": "iron-stick",
+      "recipe": "iron-stick",
+      "name": "assembling-machine-2",
+      "position": {
+        "x": 207.5,
+        "y": 24.5
+      }
+    },
+    {
+      "item": "transport-belt",
+      "key": "transport-belt",
+      "recipe": "transport-belt",
+      "name": "assembling-machine-2",
+      "position": {
+        "x": 81.5,
+        "y": 24.5
+      }
+    },
+    {
+      "item": "transport-belt",
+      "key": "transport-belt",
+      "recipe": "transport-belt",
+      "name": "assembling-machine-2",
+      "position": {
+        "x": 86.5,
+        "y": 24.5
+      }
+    },
+    {
+      "item": "fast-transport-belt",
+      "key": "fast-transport-belt",
+      "recipe": "fast-transport-belt",
+      "name": "assembling-machine-2",
+      "position": {
+        "x": 81.5,
+        "y": 37.5
+      }
+    },
+    {
+      "item": "fast-transport-belt",
+      "key": "fast-transport-belt",
+      "recipe": "fast-transport-belt",
+      "name": "assembling-machine-2",
+      "position": {
+        "x": 86.5,
+        "y": 37.5
+      }
+    },
+    {
+      "item": "underground-belt",
+      "key": "underground-belt",
+      "recipe": "underground-belt",
+      "name": "assembling-machine-2",
+      "position": {
+        "x": 81.5,
+        "y": 50.5
+      }
+    },
+    {
+      "item": "fast-underground-belt",
+      "key": "fast-underground-belt",
+      "recipe": "fast-underground-belt",
+      "name": "assembling-machine-2",
+      "position": {
+        "x": 81.5,
+        "y": 63.5
+      }
+    },
+    {
+      "item": "splitter",
+      "key": "splitter",
+      "recipe": "splitter",
+      "name": "assembling-machine-2",
+      "position": {
+        "x": 81.5,
+        "y": 76.5
+      }
+    },
+    {
+      "item": "fast-splitter",
+      "key": "fast-splitter",
+      "recipe": "fast-splitter",
+      "name": "assembling-machine-2",
+      "position": {
+        "x": 81.5,
+        "y": 89.5
+      }
+    },
+    {
+      "item": "rail",
+      "key": "rail",
+      "recipe": "rail",
+      "name": "assembling-machine-2",
+      "position": {
+        "x": 207.5,
+        "y": 37.5
+      }
+    },
+    {
+      "item": "rail",
+      "key": "rail",
+      "recipe": "rail",
+      "name": "assembling-machine-2",
+      "position": {
+        "x": 212.5,
+        "y": 37.5
+      }
+    },
+    {
+      "item": "rail-signal",
+      "key": "rail-signal",
+      "recipe": "rail-signal",
+      "name": "assembling-machine-2",
+      "position": {
+        "x": 207.5,
+        "y": 50.5
+      }
+    },
+    {
+      "item": "rail-chain-signal",
+      "key": "rail-chain-signal",
+      "recipe": "rail-chain-signal",
+      "name": "assembling-machine-2",
+      "position": {
+        "x": 207.5,
+        "y": 63.5
+      }
+    },
+    {
+      "item": "inserter",
+      "key": "inserter",
+      "recipe": "inserter",
+      "name": "assembling-machine-2",
+      "position": {
+        "x": 144.5,
+        "y": 24.5
+      }
+    },
+    {
+      "item": "long-handed-inserter",
+      "key": "long-handed-inserter",
+      "recipe": "long-handed-inserter",
+      "name": "assembling-machine-2",
+      "position": {
+        "x": 144.5,
+        "y": 37.5
+      }
+    },
+    {
+      "item": "fast-inserter",
+      "key": "fast-inserter",
+      "recipe": "fast-inserter",
+      "name": "assembling-machine-2",
+      "position": {
+        "x": 144.5,
+        "y": 50.5
+      }
+    },
+    {
+      "item": "bulk-inserter",
+      "key": "bulk-inserter",
+      "recipe": "bulk-inserter",
+      "name": "assembling-machine-2",
+      "position": {
+        "x": 144.5,
+        "y": 63.5
+      }
+    },
+    {
+      "item": "assembling-machine-1",
+      "key": "assembling-machine-1",
+      "recipe": "assembling-machine-1",
+      "name": "assembling-machine-2",
+      "position": {
+        "x": 144.5,
+        "y": 76.5
+      }
+    },
+    {
+      "item": "assembling-machine-2",
+      "key": "assembling-machine-2",
+      "recipe": "assembling-machine-2",
+      "name": "assembling-machine-2",
+      "position": {
+        "x": 144.5,
+        "y": 89.5
+      }
+    },
+    {
+      "item": "electric-mining-drill",
+      "key": "electric-mining-drill",
+      "recipe": "electric-mining-drill",
+      "name": "assembling-machine-2",
+      "position": {
+        "x": 144.5,
+        "y": 102.5
+      }
+    },
+    {
+      "item": "steel-furnace",
+      "key": "steel-furnace",
+      "recipe": "steel-furnace",
+      "name": "assembling-machine-2",
+      "position": {
+        "x": 207.5,
+        "y": 76.5
+      }
+    },
+    {
+      "item": "stone-furnace",
+      "key": "stone-furnace",
+      "recipe": "stone-furnace",
+      "name": "assembling-machine-2",
+      "position": {
+        "x": 207.5,
+        "y": 89.5
+      }
+    },
+    {
+      "item": "steel-chest",
+      "key": "steel-chest",
+      "recipe": "steel-chest",
+      "name": "assembling-machine-2",
+      "position": {
+        "x": 207.5,
+        "y": 102.5
+      }
+    },
+    {
+      "item": "pipe",
+      "key": "pipe",
+      "recipe": "pipe",
+      "name": "assembling-machine-2",
+      "position": {
+        "x": 207.5,
+        "y": 115.5
+      }
+    },
+    {
+      "item": "pipe",
+      "key": "pipe",
+      "recipe": "pipe",
+      "name": "assembling-machine-2",
+      "position": {
+        "x": 212.5,
+        "y": 115.5
+      }
+    },
+    {
+      "item": "pipe-to-ground",
+      "key": "pipe-to-ground",
+      "recipe": "pipe-to-ground",
+      "name": "assembling-machine-2",
+      "position": {
+        "x": 207.5,
+        "y": 128.5
+      }
+    },
+    {
+      "item": "medium-electric-pole",
+      "key": "medium-electric-pole",
+      "recipe": "medium-electric-pole",
+      "name": "assembling-machine-2",
+      "position": {
+        "x": 207.5,
+        "y": 141.5
+      }
+    },
+    {
+      "item": "big-electric-pole",
+      "key": "big-electric-pole",
+      "recipe": "big-electric-pole",
+      "name": "assembling-machine-2",
+      "position": {
+        "x": 207.5,
+        "y": 154.5
+      }
+    },
+    {
+      "item": "stone-wall",
+      "key": "stone-wall",
+      "recipe": "stone-wall",
+      "name": "assembling-machine-2",
+      "position": {
+        "x": 207.5,
+        "y": 167.5
+      }
+    }
+  ],
+  "outputs": [
+    {
+      "key": "gears-transport",
+      "item": "iron-gear-wheel",
+      "machineCount": 4,
+      "recipe": "iron-gear-wheel",
+      "stock": {
+        "x": 104.5,
+        "y": 17.5
+      },
+      "quotaInserter": {
+        "x": 103.5,
+        "y": 17.5
+      },
+      "pickup": false,
+      "pickupFloor": 0,
+      "maxCount": 800,
+      "stackSize": 100,
+      "rate": 360
+    },
+    {
+      "key": "gears-machines",
+      "item": "iron-gear-wheel",
+      "machineCount": 3,
+      "recipe": "iron-gear-wheel",
+      "stock": {
+        "x": 162.5,
+        "y": 17.5
+      },
+      "quotaInserter": {
+        "x": 161.5,
+        "y": 17.5
+      },
+      "pickup": false,
+      "pickupFloor": 0,
+      "maxCount": 800,
+      "stackSize": 100,
+      "rate": 270
+    },
+    {
+      "key": "copper-cable",
+      "item": "copper-cable",
+      "machineCount": 1,
+      "recipe": "copper-cable",
+      "stock": {
+        "x": 215.5,
+        "y": 17.5
+      },
+      "quotaInserter": {
+        "x": 214.5,
+        "y": 17.5
+      },
+      "pickup": false,
+      "pickupFloor": 0,
+      "maxCount": 1600,
+      "stackSize": 200,
+      "rate": 180
+    },
+    {
+      "key": "iron-stick",
+      "item": "iron-stick",
+      "machineCount": 1,
+      "recipe": "iron-stick",
+      "stock": {
+        "x": 215.5,
+        "y": 30.5
+      },
+      "quotaInserter": {
+        "x": 214.5,
+        "y": 30.5
+      },
+      "pickup": false,
+      "pickupFloor": 0,
+      "maxCount": 800,
+      "stackSize": 100,
+      "rate": 180
+    },
+    {
+      "key": "transport-belt",
+      "item": "transport-belt",
+      "machineCount": 2,
+      "recipe": "transport-belt",
+      "stock": {
+        "x": 94.5,
+        "y": 30.5
+      },
+      "quotaInserter": {
+        "x": 93.5,
+        "y": 30.5
+      },
+      "pickup": true,
+      "pickupFloor": 200,
+      "maxCount": 2000,
+      "stackSize": 100,
+      "rate": 360
+    },
+    {
+      "key": "fast-transport-belt",
+      "item": "fast-transport-belt",
+      "machineCount": 2,
+      "recipe": "fast-transport-belt",
+      "stock": {
+        "x": 94.5,
+        "y": 43.5
+      },
+      "quotaInserter": {
+        "x": 93.5,
+        "y": 43.5
+      },
+      "pickup": true,
+      "pickupFloor": 0,
+      "maxCount": 2000,
+      "stackSize": 100,
+      "rate": 180
+    },
+    {
+      "key": "underground-belt",
+      "item": "underground-belt",
+      "machineCount": 1,
+      "recipe": "underground-belt",
+      "stock": {
+        "x": 89.5,
+        "y": 56.5
+      },
+      "quotaInserter": {
+        "x": 88.5,
+        "y": 56.5
+      },
+      "pickup": true,
+      "pickupFloor": 20,
+      "maxCount": 1000,
+      "stackSize": 50,
+      "rate": 90
+    },
+    {
+      "key": "fast-underground-belt",
+      "item": "fast-underground-belt",
+      "machineCount": 1,
+      "recipe": "fast-underground-belt",
+      "stock": {
+        "x": 89.5,
+        "y": 69.5
+      },
+      "quotaInserter": {
+        "x": 88.5,
+        "y": 69.5
+      },
+      "pickup": true,
+      "pickupFloor": 0,
+      "maxCount": 1000,
+      "stackSize": 50,
+      "rate": 45
+    },
+    {
+      "key": "splitter",
+      "item": "splitter",
+      "machineCount": 1,
+      "recipe": "splitter",
+      "stock": {
+        "x": 89.5,
+        "y": 82.5
+      },
+      "quotaInserter": {
+        "x": 88.5,
+        "y": 82.5
+      },
+      "pickup": true,
+      "pickupFloor": 20,
+      "maxCount": 1000,
+      "stackSize": 50,
+      "rate": 45
+    },
+    {
+      "key": "fast-splitter",
+      "item": "fast-splitter",
+      "machineCount": 1,
+      "recipe": "fast-splitter",
+      "stock": {
+        "x": 89.5,
+        "y": 95.5
+      },
+      "quotaInserter": {
+        "x": 88.5,
+        "y": 95.5
+      },
+      "pickup": true,
+      "pickupFloor": 0,
+      "maxCount": 1000,
+      "stackSize": 50,
+      "rate": 22.5
+    },
+    {
+      "key": "rail",
+      "item": "rail",
+      "machineCount": 2,
+      "recipe": "rail",
+      "stock": {
+        "x": 220.5,
+        "y": 43.5
+      },
+      "quotaInserter": {
+        "x": 219.5,
+        "y": 43.5
+      },
+      "pickup": true,
+      "pickupFloor": 0,
+      "maxCount": 2000,
+      "stackSize": 100,
+      "rate": 360
+    },
+    {
+      "key": "rail-signal",
+      "item": "rail-signal",
+      "machineCount": 1,
+      "recipe": "rail-signal",
+      "stock": {
+        "x": 215.5,
+        "y": 56.5
+      },
+      "quotaInserter": {
+        "x": 214.5,
+        "y": 56.5
+      },
+      "pickup": true,
+      "pickupFloor": 0,
+      "maxCount": 1000,
+      "stackSize": 50,
+      "rate": 90
+    },
+    {
+      "key": "rail-chain-signal",
+      "item": "rail-chain-signal",
+      "machineCount": 1,
+      "recipe": "rail-chain-signal",
+      "stock": {
+        "x": 215.5,
+        "y": 69.5
+      },
+      "quotaInserter": {
+        "x": 214.5,
+        "y": 69.5
+      },
+      "pickup": true,
+      "pickupFloor": 0,
+      "maxCount": 1000,
+      "stackSize": 50,
+      "rate": 90
+    },
+    {
+      "key": "inserter",
+      "item": "inserter",
+      "machineCount": 1,
+      "recipe": "inserter",
+      "stock": {
+        "x": 152.5,
+        "y": 30.5
+      },
+      "quotaInserter": {
+        "x": 151.5,
+        "y": 30.5
+      },
+      "pickup": true,
+      "pickupFloor": 30,
+      "maxCount": 300,
+      "stackSize": 50,
+      "rate": 90
+    },
+    {
+      "key": "long-handed-inserter",
+      "item": "long-handed-inserter",
+      "machineCount": 1,
+      "recipe": "long-handed-inserter",
+      "stock": {
+        "x": 152.5,
+        "y": 43.5
+      },
+      "quotaInserter": {
+        "x": 151.5,
+        "y": 43.5
+      },
+      "pickup": true,
+      "pickupFloor": 0,
+      "maxCount": 400,
+      "stackSize": 50,
+      "rate": 90
+    },
+    {
+      "key": "fast-inserter",
+      "item": "fast-inserter",
+      "machineCount": 1,
+      "recipe": "fast-inserter",
+      "stock": {
+        "x": 152.5,
+        "y": 56.5
+      },
+      "quotaInserter": {
+        "x": 151.5,
+        "y": 56.5
+      },
+      "pickup": true,
+      "pickupFloor": 40,
+      "maxCount": 500,
+      "stackSize": 50,
+      "rate": 90
+    },
+    {
+      "key": "bulk-inserter",
+      "item": "bulk-inserter",
+      "machineCount": 1,
+      "recipe": "bulk-inserter",
+      "stock": {
+        "x": 152.5,
+        "y": 69.5
+      },
+      "quotaInserter": {
+        "x": 151.5,
+        "y": 69.5
+      },
+      "pickup": true,
+      "pickupFloor": 0,
+      "maxCount": 500,
+      "stackSize": 50,
+      "rate": 90
+    },
+    {
+      "key": "assembling-machine-1",
+      "item": "assembling-machine-1",
+      "machineCount": 1,
+      "recipe": "assembling-machine-1",
+      "stock": {
+        "x": 152.5,
+        "y": 82.5
+      },
+      "quotaInserter": {
+        "x": 151.5,
+        "y": 82.5
+      },
+      "pickup": true,
+      "pickupFloor": 20,
+      "maxCount": 200,
+      "stackSize": 50,
+      "rate": 90
+    },
+    {
+      "key": "assembling-machine-2",
+      "item": "assembling-machine-2",
+      "machineCount": 1,
+      "recipe": "assembling-machine-2",
+      "stock": {
+        "x": 152.5,
+        "y": 95.5
+      },
+      "quotaInserter": {
+        "x": 151.5,
+        "y": 95.5
+      },
+      "pickup": true,
+      "pickupFloor": 0,
+      "maxCount": 500,
+      "stackSize": 50,
+      "rate": 90
+    },
+    {
+      "key": "electric-mining-drill",
+      "item": "electric-mining-drill",
+      "machineCount": 1,
+      "recipe": "electric-mining-drill",
+      "stock": {
+        "x": 152.5,
+        "y": 108.5
+      },
+      "quotaInserter": {
+        "x": 151.5,
+        "y": 108.5
+      },
+      "pickup": true,
+      "pickupFloor": 0,
+      "maxCount": 500,
+      "stackSize": 50,
+      "rate": 22.5
+    },
+    {
+      "key": "steel-furnace",
+      "item": "steel-furnace",
+      "machineCount": 1,
+      "recipe": "steel-furnace",
+      "stock": {
+        "x": 215.5,
+        "y": 82.5
+      },
+      "quotaInserter": {
+        "x": 214.5,
+        "y": 82.5
+      },
+      "pickup": true,
+      "pickupFloor": 0,
+      "maxCount": 500,
+      "stackSize": 50,
+      "rate": 15
+    },
+    {
+      "key": "stone-furnace",
+      "item": "stone-furnace",
+      "machineCount": 1,
+      "recipe": "stone-furnace",
+      "stock": {
+        "x": 215.5,
+        "y": 95.5
+      },
+      "quotaInserter": {
+        "x": 214.5,
+        "y": 95.5
+      },
+      "pickup": true,
+      "pickupFloor": 0,
+      "maxCount": 500,
+      "stackSize": 50,
+      "rate": 90
+    },
+    {
+      "key": "steel-chest",
+      "item": "steel-chest",
+      "machineCount": 1,
+      "recipe": "steel-chest",
+      "stock": {
+        "x": 215.5,
+        "y": 108.5
+      },
+      "quotaInserter": {
+        "x": 214.5,
+        "y": 108.5
+      },
+      "pickup": true,
+      "pickupFloor": 0,
+      "maxCount": 500,
+      "stackSize": 50,
+      "rate": 90
+    },
+    {
+      "key": "pipe",
+      "item": "pipe",
+      "machineCount": 2,
+      "recipe": "pipe",
+      "stock": {
+        "x": 220.5,
+        "y": 121.5
+      },
+      "quotaInserter": {
+        "x": 219.5,
+        "y": 121.5
+      },
+      "pickup": true,
+      "pickupFloor": 100,
+      "maxCount": 1200,
+      "stackSize": 100,
+      "rate": 180
+    },
+    {
+      "key": "pipe-to-ground",
+      "item": "pipe-to-ground",
+      "machineCount": 1,
+      "recipe": "pipe-to-ground",
+      "stock": {
+        "x": 215.5,
+        "y": 134.5
+      },
+      "quotaInserter": {
+        "x": 214.5,
+        "y": 134.5
+      },
+      "pickup": true,
+      "pickupFloor": 0,
+      "maxCount": 400,
+      "stackSize": 50,
+      "rate": 180
+    },
+    {
+      "key": "medium-electric-pole",
+      "item": "medium-electric-pole",
+      "machineCount": 1,
+      "recipe": "medium-electric-pole",
+      "stock": {
+        "x": 215.5,
+        "y": 147.5
+      },
+      "quotaInserter": {
+        "x": 214.5,
+        "y": 147.5
+      },
+      "pickup": true,
+      "pickupFloor": 0,
+      "maxCount": 500,
+      "stackSize": 50,
+      "rate": 90
+    },
+    {
+      "key": "big-electric-pole",
+      "item": "big-electric-pole",
+      "machineCount": 1,
+      "recipe": "big-electric-pole",
+      "stock": {
+        "x": 215.5,
+        "y": 160.5
+      },
+      "quotaInserter": {
+        "x": 214.5,
+        "y": 160.5
+      },
+      "pickup": true,
+      "pickupFloor": 0,
+      "maxCount": 500,
+      "stackSize": 50,
+      "rate": 90
+    },
+    {
+      "key": "stone-wall",
+      "item": "stone-wall",
+      "machineCount": 1,
+      "recipe": "stone-wall",
+      "stock": {
+        "x": 215.5,
+        "y": 173.5
+      },
+      "quotaInserter": {
+        "x": 214.5,
+        "y": 173.5
+      },
+      "pickup": true,
+      "pickupFloor": 0,
+      "maxCount": 1200,
+      "stackSize": 100,
+      "rate": 90
+    }
+  ],
+  "rawProviders": [
+    {
+      "item": "iron-plate",
+      "position": {
+        "x": 12.5,
+        "y": 84.5
+      },
+      "inlet": {
+        "x": 10.5,
+        "y": 84.5
+      },
+      "stacks": 20
+    },
+    {
+      "item": "copper-plate",
+      "position": {
+        "x": 21.5,
+        "y": 84.5
+      },
+      "inlet": {
+        "x": 19.5,
+        "y": 84.5
+      },
+      "stacks": 20
+    },
+    {
+      "item": "steel-plate",
+      "position": {
+        "x": 12.5,
+        "y": 87.5
+      },
+      "inlet": {
+        "x": 10.5,
+        "y": 87.5
+      },
+      "stacks": 20
+    },
+    {
+      "item": "stone",
+      "position": {
+        "x": 21.5,
+        "y": 87.5
+      },
+      "inlet": {
+        "x": 19.5,
+        "y": 87.5
+      },
+      "stacks": 20
+    },
+    {
+      "item": "electronic-circuit",
+      "position": {
+        "x": 12.5,
+        "y": 90.5
+      },
+      "inlet": {
+        "x": 10.5,
+        "y": 90.5
+      },
+      "stacks": 20
+    },
+    {
+      "item": "advanced-circuit",
+      "position": {
+        "x": 21.5,
+        "y": 90.5
+      },
+      "inlet": {
+        "x": 19.5,
+        "y": 90.5
+      },
+      "stacks": 20
+    },
+    {
+      "item": "stone-brick",
+      "position": {
+        "x": 12.5,
+        "y": 93.5
+      },
+      "inlet": {
+        "x": 10.5,
+        "y": 93.5
+      },
+      "stacks": 20
+    },
+    {
+      "item": "coal",
+      "position": {
+        "x": 21.5,
+        "y": 93.5
+      },
+      "inlet": {
+        "x": 19.5,
+        "y": 93.5
+      },
+      "stacks": 20
+    },
+    {
+      "item": "plastic-bar",
+      "position": {
+        "x": 12.5,
+        "y": 96.5
+      },
+      "inlet": {
+        "x": 10.5,
+        "y": 96.5
+      },
+      "stacks": 20
+    },
+    {
+      "item": "processing-unit",
+      "position": {
+        "x": 21.5,
+        "y": 96.5
+      },
+      "inlet": {
+        "x": 19.5,
+        "y": 96.5
+      },
+      "stacks": 20
+    },
+    {
+      "item": "wood",
+      "position": {
+        "x": 12.5,
+        "y": 99.5
+      },
+      "inlet": {
+        "x": 10.5,
+        "y": 99.5
+      },
+      "stacks": 20
+    },
+    {
+      "item": "iron-ore",
+      "position": {
+        "x": 21.5,
+        "y": 99.5
+      },
+      "inlet": {
+        "x": 19.5,
+        "y": 99.5
+      },
+      "stacks": 20
+    }
+  ],
+  "roboports": [
+    {
+      "x": 11,
+      "y": 14
+    },
+    {
+      "x": 46,
+      "y": 13
+    },
+    {
+      "x": 82,
+      "y": 15
+    },
+    {
+      "x": 119,
+      "y": 14
+    },
+    {
+      "x": 155,
+      "y": 15
+    },
+    {
+      "x": 191,
+      "y": 14
+    },
+    {
+      "x": 227,
+      "y": 14
+    },
+    {
+      "x": 11,
+      "y": 50
+    },
+    {
+      "x": 47,
+      "y": 50
+    },
+    {
+      "x": 87,
+      "y": 50
+    },
+    {
+      "x": 119,
+      "y": 50
+    },
+    {
+      "x": 155,
+      "y": 50
+    },
+    {
+      "x": 191,
+      "y": 50
+    },
+    {
+      "x": 227,
+      "y": 50
+    },
+    {
+      "x": 15,
+      "y": 81
+    },
+    {
+      "x": 47,
+      "y": 87
+    },
+    {
+      "x": 91,
+      "y": 93
+    },
+    {
+      "x": 119,
+      "y": 86
+    },
+    {
+      "x": 155,
+      "y": 86
+    },
+    {
+      "x": 191,
+      "y": 86
+    },
+    {
+      "x": 227,
+      "y": 86
+    },
+    {
+      "x": 11,
+      "y": 122
+    },
+    {
+      "x": 47,
+      "y": 122
+    },
+    {
+      "x": 83,
+      "y": 122
+    },
+    {
+      "x": 123,
+      "y": 122
+    },
+    {
+      "x": 155,
+      "y": 122
+    },
+    {
+      "x": 191,
+      "y": 122
+    },
+    {
+      "x": 227,
+      "y": 122
+    },
+    {
+      "x": 11,
+      "y": 158
+    },
+    {
+      "x": 47,
+      "y": 158
+    },
+    {
+      "x": 83,
+      "y": 165
+    },
+    {
+      "x": 119,
+      "y": 165
+    },
+    {
+      "x": 155,
+      "y": 158
+    },
+    {
+      "x": 191,
+      "y": 158
+    },
+    {
+      "x": 227,
+      "y": 158
+    },
+    {
+      "x": 11,
+      "y": 194
+    },
+    {
+      "x": 47,
+      "y": 194
+    },
+    {
+      "x": 83,
+      "y": 194
+    },
+    {
+      "x": 119,
+      "y": 194
+    },
+    {
+      "x": 155,
+      "y": 194
+    },
+    {
+      "x": 191,
+      "y": 194
+    },
+    {
+      "x": 227,
+      "y": 194
+    }
+  ],
+  "power": {
+    "x": 5,
+    "y": 8
+  },
+  "blueprintSha256": "2e01b7f18a2e02d56ea37b3d9259f0c1fc22901ce3bbb5311516a280d89ac23c",
+  "entityCount": 9978,
+  "wireCount": 337
+}
