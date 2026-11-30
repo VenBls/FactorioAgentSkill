@@ -6,7 +6,7 @@
 
 使用 Factorio 2.1.25 太空时代，加载四轨棋盘格的完整存档。铁路、超市、矿区和核电的单元也可以通过蓝图书单独使用。仓库附有生成与验证工具，以及面向 Codex 的设计规则。 [开局存档与设计说明](examples/robot-rail-start/commission/中期开局.md) · [模块设计技能](skills/factorio-module-design/SKILL.md)
 
-沿矿双轨方案先勘测矿藏和岸线，再布置线路与轨间输电塔。高频超市由双物料传送带总线供货，机器人承担取货和低频补货。示例附带可导入的超市蓝图、地形规划、开行脚本和原生测试。 [双轨与混合超市设计](examples/robot-rail-start/terrain-start/README.md)
+沿矿双轨方案先勘测矿藏和岸线，再布置线路与轨间输电塔。高频超市由双物料传送带总线供货，机器人承担取货和低频补货。示例附带可直接加载的太空时代开局存档、可导入蓝图书、地形规划、开行脚本和原生实测。 [双轨与混合超市设计](examples/robot-rail-start/terrain-start/README.md)
 
 ## 启动网页
 

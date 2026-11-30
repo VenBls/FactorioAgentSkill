@@ -73,7 +73,7 @@ local function setup(event)
   return {surface=surface, force=force, network=network, generators=generators, power=electric, terrain=terrain,
     starter=starter, start=event.tick, handoff=handoff, buses=buses, rows=rows, tracked=tracked, samples={}, machines=machines,
     logistics=logistic_zones(surface, spec.mall), contamination={}, contaminatedTrain={}, emptyDeliveries={},
-    transferBelts=transfers, transferContamination={}, strandedFuel={}, strandedTrains={}}
+    transferBelts=transfers, transferContamination={}, strandedFuel={}, strandedTrains={}, prolongedRailWaits={}}
 end
 
 local function measured_cargo(row)
@@ -124,8 +124,19 @@ local function sample_train(row, elapsed)
   if p.x ~= row.position.x or p.y ~= row.position.y then
     row.moved, row.position, row.lastMotion = true, p, elapsed
   end
-  if native_state ~= row.state then row.state, row.stateSince = native_state, elapsed end
-  if native_state == "wait_signal" then row.maxWaitSignal = math.max(row.maxWaitSignal, elapsed - row.stateSince) end
+  if native_state ~= row.state then
+    if row.prolongedWait then
+      row.prolongedWait.endedTick = elapsed
+      row.prolongedWait = nil
+    end
+    row.state, row.stateSince = native_state, elapsed
+  end
+  local wait = elapsed - row.stateSince
+  if native_state == "wait_signal" then row.maxWaitSignal = math.max(row.maxWaitSignal, wait) end
+  if (native_state == "wait_signal" or native_state == "no_path") and wait > 2 * ticks_per_minute and not row.prolongedWait then
+    row.prolongedWait = {group=row.plan.group,state=native_state,sinceTick=row.stateSince,position=p}
+    state.prolongedRailWaits[#state.prolongedRailWaits+1] = row.prolongedWait
+  end
   if (native_state == "on_the_path" or native_state == "no_fuel") and coal == 0 and train.speed == 0
     and fleet.locomotive(train).burner.remaining_burning_fuel == 0
     and elapsed - (row.lastMotion or 0) > ticks_per_minute and not state.strandedTrains[train.id] then
@@ -287,7 +298,7 @@ local function complete(elapsed)
   gate("cleanSingleCargo", #state.contamination == 0)
   gate("cleanSingleMaterialTransferBelts", #state.transferContamination == 0)
   gate("noEmptyDestinationArrival", #state.emptyDeliveries == 0)
-  gate("noPersistentSignalOrPathBlock", #freight.longBlocked == 0)
+  gate("noPersistentSignalOrPathBlock", #state.prolongedRailWaits == 0)
   gate("noFuelStrandedTrains", #state.strandedFuel == 0)
   gate("realMainlineDelivery", freight.deliveries > 0 and freight.moving > 0)
   for _, material in ipairs({"iron-ore","copper-ore","coal","stone","crude-oil","uranium-ore"}) do
@@ -315,7 +326,8 @@ local function complete(elapsed)
     method="Actual saved stock, automatic native freight, no new supply. Draw only from provider chests in the replay. Pickup output equals units drawn plus final stock minus initial stock.",
     power=state.power,terrain=state.terrain,starter=state.starter,logistics=logistics,shop=shop,
     summary=summary,freight=freight,trains=trains,samples=state.samples,contamination=state.contamination,emptyDeliveries=state.emptyDeliveries,
-    transferContamination=state.transferContamination, strandedFuel=state.strandedFuel, gates=checks}
+    transferContamination=state.transferContamination, strandedFuel=state.strandedFuel,
+    prolongedRailWaits=state.prolongedRailWaits, gates=checks}
   if not pass then report.error = table.concat(diagnostics, ", ") end
   emit(report)
   finished = true

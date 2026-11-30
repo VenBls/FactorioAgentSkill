@@ -13,9 +13,9 @@
       "ticks": 4100
     }
   ],
-  "signals": 307,
+  "signals": 308,
   "poles": 317,
-  "entities": 17298,
+  "entities": 17299,
   "powerNetworks": 1,
   "shortSignalApproaches": [
     {
@@ -78,13 +78,13 @@
   "expectedPaths": 3080,
   "pass": true,
   "engineVersion": "2.1.25",
-  "sourcePlanSha256": "415d412ae56ba5da08f1fd08c2f53bc5b3c66306ef4b07015d05744e144f649a",
+  "sourcePlanSha256": "3f53ef84ef2e6eaa305debc450ca2933b9f106eb15fb599e3cbd6d09295f8565",
   "planned": {
     "placementTerrain": "surveyed dry land",
     "tracks": 11011,
     "lanes": 2,
     "driving": "right",
-    "signals": 307,
+    "signals": 308,
     "turns": 43,
     "teeJunctions": 3,
     "levelCrossings": 1,
@@ -94,6 +94,9 @@
     "localTurnbacks": 2,
     "centralFuelBerths": 2,
     "waitingBerths": 1,
-    "minimumPostMergeHoldingLength": 72
+    "mineMergeQueueLengths": [
+      36,
+      36
+    ]
   }
 }

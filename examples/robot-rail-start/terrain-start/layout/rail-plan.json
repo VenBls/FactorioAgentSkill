@@ -29467,7 +29467,7 @@
       "entity_number": 3275
     },
     {
-      "name": "rail-signal",
+      "name": "rail-chain-signal",
       "position": {
         "x": -67.5,
         "y": 339.5
@@ -163646,6 +163646,15 @@
         "y": -32
       },
       "entity_number": 17304
+    },
+    {
+      "name": "rail-signal",
+      "position": {
+        "x": -165.5,
+        "y": 339.5
+      },
+      "direction": 4,
+      "entity_number": 17305
     }
   ],
   "wires": [
@@ -178082,7 +178091,7 @@
     "tracks": 11011,
     "lanes": 2,
     "driving": "right",
-    "signals": 307,
+    "signals": 308,
     "turns": 43,
     "teeJunctions": 3,
     "levelCrossings": 1,
@@ -178091,7 +178100,11 @@
     "maxMedianWireLength": 28.844410203711917,
     "localTurnbacks": 2,
     "centralFuelBerths": 2,
-    "waitingBerths": 1
+    "waitingBerths": 1,
+    "mineMergeQueueLengths": [
+      36,
+      36
+    ]
   },
   "shortSignalApproaches": [
     {

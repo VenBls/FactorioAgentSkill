@@ -46,6 +46,8 @@ const ironBudget = {
 // Serve the high-frequency work first when rail arrivals replenish the bus in bursts.
 // Each value estimates the simultaneous per-minute input that the branch should receive.
 const transportGearOrder = ['fast-transport-belt', 'transport-belt', 'fast-underground-belt', 'fast-splitter'];
+const machineryGearOrder = ['bulk-inserter', 'inserter', 'long-handed-inserter',
+  'assembling-machine-1', 'assembling-machine-2', 'electric-mining-drill'];
 const intermittentBudgets = {
   'steel-plate': { rail: 13, 'steel-chest': 8, 'steel-furnace': 6, 'big-electric-pole': 5,
     'medium-electric-pole': 2, 'assembling-machine-2': 2, '': 2 },
@@ -59,7 +61,7 @@ const intermittentFloors = { 'underground-belt': 4, splitter: 3, inserter: 8, 'f
   'assembling-machine-1': 2, pipe: 24 };
 const intermittentCatalogTargets = { 'electronic-circuit': 48, 'advanced-circuit': 8,
   'processing-unit': 20, 'steel-plate': 56, 'plastic-bar': 24 };
-const sharedUpgrades = new Set(['underground-belt', 'splitter', 'fast-inserter', 'assembling-machine-1']);
+const sharedUpgrades = new Set(['transport-belt', 'underground-belt', 'splitter', 'fast-inserter', 'assembling-machine-1']);
 
 const port = (item, position, direction) => ({ item, medium: 'belt', position, direction });
 
@@ -270,27 +272,86 @@ export function buildHybridMall({ intermittentSupply = false, splitUpgrades = fa
     if (!panels[id] || targets.length < 2) return fan(source, targets);
     const [x0, y0] = panels[id];
     const transportGears = intermittentSupply && id === 'gears-transport';
+    const machineryGears = splitUpgrades && id === 'gears-machines';
     const budget = intermittentSupply ? intermittentBudgets[id] : undefined;
     const weight = (target) => budget?.[target.requester] ?? target.weight;
     if (transportGears) {
       targets.sort((a, b) => transportGearOrder.indexOf(a.requester) - transportGearOrder.indexOf(b.requester));
     }
-    if (budget) targets.sort((a, b) => weight(b) - weight(a));
+    if (machineryGears) {
+      targets.sort((a, b) => machineryGearOrder.indexOf(a.requester) - machineryGearOrder.indexOf(b.requester));
+    } else if (budget) targets.sort((a, b) => weight(b) - weight(a));
     const special = id === 'iron-plate' || id === 'iron-plate-secondary';
     const maker = special ? targets.findIndex(target => target.requester.startsWith('gears-')) : -1;
     if (maker > 0) targets.unshift(...targets.splice(maker, 1));
     if (id === 'iron-plate-secondary') {
       targets.splice(1, targets.length - 1, ...targets.slice(1).toSorted((a, b) => b.weight - a.weight));
     }
+    // Two equal splits with the final quarter recirculated give the branches two thirds and one third.
+    function twoToOne(x, y) {
+      const entrance = loadPort(x - 1, y, source.item);
+      b.add('fast-splitter', x + 0.5, y + 1, { direction: east }, 1, 2);
+      b.belts(x + 1, y, x + 5, y, east);
+      const major = loadPort(x + 6, y, source.item);
+      b.belt(x + 1, y + 1, east);
+      b.add('fast-splitter', x + 2.5, y + 2, { direction: east }, 1, 2);
+      const minor = loadPort(x + 3, y + 1, source.item);
+      b.belts(x + 3, y + 2, x + 4, y + 2, east, south);
+      b.belts(x + 4, y + 3, x - 2, y + 3, west, north);
+      b.belt(x - 2, y + 2, north);
+      b.belts(x - 2, y + 1, x - 1, y + 1, east);
+      return { entrance, major, minor };
+    }
+
+    // Return the final eighth to the splitter input. The miner takes four shares and both signals share three.
+    function greenMinerRatio(x, first, last) {
+      const feedX = 57;
+      const y = 101;
+      const entrance = loadPort(feedX - 1, y, source.item);
+      for (let stage = 0; stage < 3; stage++) {
+        b.add('fast-splitter', feedX + stage * 2 + 0.5, y + stage + 1, { direction: east }, 1, 2);
+        if (stage < 2) b.belt(feedX + stage * 2 + 1, y + stage + 1, east);
+      }
+      b.belts(feedX + 1, y, feedX + 5, y, east);
+      const toMiner = loadPort(feedX + 6, y, source.item);
+      b.belts(feedX + 3, y + 1, feedX + 10, y + 1, east);
+      b.belts(feedX + 5, y + 2, feedX + 8, y + 2, east, north);
+      const toSignals = loadPort(feedX + 11, y + 1, source.item);
+      b.belts(feedX + 5, y + 3, feedX + 6, y + 3, east, south);
+      b.belts(feedX + 6, y + 4, feedX - 2, y + 4, west, north);
+      b.belts(feedX - 2, y + 3, feedX - 2, y + 1, north, east);
+      b.belt(feedX - 1, y + 1, east);
+      links.push({ source: toMiner, destination: targets[first].destination },
+        { source: toSignals, destination: partition(x + 4, first + 1, last) });
+      return entrance;
+    }
+
     function partition(x, first, last, root = false) {
+      if (splitUpgrades && id === 'electronic-circuit' && last - first === 2 &&
+          targets[first].requester === 'electric-mining-drill' &&
+          targets.slice(first + 1, last + 1).every(target => target.requester.startsWith('rail-'))) {
+        return greenMinerRatio(x, first, last);
+      }
+      if (splitUpgrades && root && id === 'iron-plate') {
+        const { entrance, major, minor } = twoToOne(x, y0 + first * 3 + 1);
+        links.push({ source: major, destination: targets[first].destination },
+          { source: minor, destination: partition(x + 10, first + 1, last) });
+        return entrance;
+      }
+      if (splitUpgrades && transportGears && first === 2 && last === 3) {
+        const { entrance, major, minor } = twoToOne(x, y0 + first * 3 + 1);
+        links.push({ source: major, destination: targets[first].destination },
+          { source: minor, destination: targets[last].destination });
+        return entrance;
+      }
       if (first === last) {
         const output = loadPort(x, y0 + first * 3, source.item);
         links.push({ source: output, destination: targets[first].destination });
         return output;
       }
       const isolateFirst = (root && special) || (transportGears && (root || first === 1));
-      let middle = isolateFirst ? first : (first + last) >> 1;
-      if (budget || (!root && id === 'iron-plate-secondary')) {
+      let middle = machineryGears ? first + (root ? 2 : 0) : isolateFirst ? first : (first + last) >> 1;
+      if (!machineryGears && (budget || (!root && id === 'iron-plate-secondary'))) {
         const total = targets.slice(first, last + 1).reduce((sum, target) => sum + weight(target), 0);
         let bestError = Infinity;
         let side = 0;

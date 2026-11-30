@@ -62,6 +62,10 @@ node examples/robot-rail-start/terrain-start/mall/verify.mjs
 node examples/robot-rail-start/terrain-start/mall/build.mjs --intermittent-supply
 ```
 
+开局档采用 `--intermittent-supply --split-upgrades`。黄带箱首次补足 200 件时，电路打开升级支路。之后分流器同时向取货和升级供料，持续大量取货时黄带箱库存会低于 200。运输齿轮的铁板支路和高速地下带的齿轮支路都用回流分流，分别向目标工段分配当前输入的约三分之二。设备齿轮为组装机 Ⅰ、Ⅱ 分出各自的份额，采矿机与两类信号共用的绿板按 4∶3 分配。整档版仍为 229×194 格。 [原生截图](terrain-native.png) · [截图与蓝图哈希](terrain-native.json) · [整档实测](../runtime/world-native.json)
+
+同一版独立蓝图从空箱持续供料时，也实测到黄带先达 200 件且 24 种常用品均有补产。高速地下带每分钟 2.4、高速分流器 2.3，低于独立连续供料测试各自每分钟 3 件的门槛。开局存档使用列车间歇供料下的整档实测。 [独立连续供料报告](terrain-continuous-native.json)
+
 使用整档原生报告比较两种配置时，把报告路径赋给 `$Replay`。复测依据原生回放开始后的到站时间和已完成卸货量，按批将原料送入单独模块的入口带。取货箱与内部带路从空库存开始，保留原报告的预热和取货时间窗口。整档在保存前形成的库存会在整档重放中体现。
 
 ```powershell

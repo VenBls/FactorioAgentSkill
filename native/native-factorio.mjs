@@ -28,6 +28,7 @@ const help = [
   "  --pixels-per-tile N     Requested render scale subject to the 4096 px limit (default: 24)",
   "  --padding N             Render padding outside entity and tile bounds (default: 4)",
   "  --no-alt                Hide recipe and entity overlay icons in the screenshot",
+  "  --force-opengl          Use the client's OpenGL renderer for screenshots",
   "  --overwrite             Replace this command's existing named output files",
   "  --help                  Print this help",
   "",
@@ -59,6 +60,7 @@ function options(args) {
       "pixels-per-tile": { type: "string" },
       padding: { type: "string" },
       "no-alt": { type: "boolean" },
+      "force-opengl": { type: "boolean" },
       overwrite: { type: "boolean" },
       help: { type: "boolean", short: "h" },
     },
@@ -85,6 +87,7 @@ function options(args) {
     pixelsPerTile: numberOption(parsed.values["pixels-per-tile"], 24, "pixels-per-tile", 1, 128),
     padding: numberOption(parsed.values.padding, 4, "padding", 2),
     altMode: !parsed.values["no-alt"],
+    forceOpenGL: Boolean(parsed.values["force-opengl"]),
     overwrite: Boolean(parsed.values.overwrite),
   };
 }
@@ -355,7 +358,8 @@ async function main(args) {
     await scratchFiles(scratch, data, blueprint, settings, build);
     const configArgs = ["--config", join(scratch, "config.ini"), "--mod-directory", join(scratch, "mods")];
     const scenarioArgs = settings.render
-      ? ["--load-scenario", "codex-blueprint", "--disable-audio", "--fullscreen=false", "--window-size", "640x480"]
+      ? ["--load-scenario", "codex-blueprint", "--disable-audio", "--fullscreen=false", "--window-size", "640x480",
+        ...(settings.forceOpenGL ? ["--force-opengl"] : [])]
       : ["--test-scenario", "codex-blueprint", "--test-ticks", "240"];
     processState = run(executable, [...configArgs, ...scenarioArgs], scratch);
     const { report, screenshot } = await waitForResult(processState, scratch, settings);

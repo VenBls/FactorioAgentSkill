@@ -14,7 +14,7 @@ const startupBatches = Object.freeze({
   circuits: { "sulfuric-acid": 600, "iron-plate": 1100, "plastic-bar": 100 },
   chemistry: { "crude-oil": 6500 },
   services: { coal: 600 },
-  "mall-bulk": { "iron-ore": 120, "iron-plate": 4800, "copper-plate": 1000, "steel-plate": 500,
+  "mall-bulk": { "iron-ore": 120, "iron-plate": 5250, "copper-plate": 1000, "steel-plate": 500,
     "electronic-circuit": 350, "advanced-circuit": 24, "processing-unit": 20, "plastic-bar": 120,
     stone: 600, "stone-brick": 600, coal: 520 },
 });
@@ -64,7 +64,7 @@ function servicePolicy(stop, material, contested, batch) {
   }
   if (district === "mall-bulk" && (material === "iron-plate" || material === "steel-plate")) {
     const iron = material === "iron-plate";
-    return { maxLoadTicks: iron ? 14400 : 12600, minTimedLoad: iron ? 1750 : 160,
+    return { maxLoadTicks: iron ? 10800 : 12600, minTimedLoad: iron ? 1200 : 160,
       unloadDwellTicks: 2700, departurePriority: 70 };
   }
   if (district === "mall-bulk" && material === "electronic-circuit") {
