@@ -43,9 +43,26 @@ const ironBudget = {
   'pipe-to-ground': 34, inserter: 28, 'fast-inserter': 28, 'long-handed-inserter': 18, 'iron-stick': 110,
 };
 
+// Serve the high-frequency work first when rail arrivals replenish the bus in bursts.
+// Each value estimates the simultaneous per-minute input that the branch should receive.
+const transportGearOrder = ['fast-transport-belt', 'transport-belt', 'fast-underground-belt', 'fast-splitter'];
+const intermittentBudgets = {
+  'steel-plate': { rail: 13, 'steel-chest': 8, 'steel-furnace': 6, 'big-electric-pole': 5,
+    'medium-electric-pole': 2, 'assembling-machine-2': 2, '': 2 },
+  'electronic-circuit': { 'bulk-inserter': 15, 'fast-splitter': 10, splitter: 10, inserter: 12,
+    'fast-inserter': 4, 'assembling-machine-1': 6, 'assembling-machine-2': 3, 'electric-mining-drill': 3,
+    'rail-signal': 1, 'rail-chain-signal': 1, '': 6 },
+  'gears-machines': { 'bulk-inserter': 15, inserter: 12, 'assembling-machine-1': 10,
+    'assembling-machine-2': 5, 'electric-mining-drill': 12, 'long-handed-inserter': 1 },
+};
+const intermittentFloors = { 'underground-belt': 4, splitter: 3, inserter: 8, 'fast-inserter': 4,
+  'assembling-machine-1': 2, pipe: 24 };
+const intermittentCatalogTargets = { 'electronic-circuit': 48, 'advanced-circuit': 8,
+  'processing-unit': 20, 'steel-plate': 56, 'plastic-bar': 24 };
+
 const port = (item, position, direction) => ({ item, medium: 'belt', position, direction });
 
-export function buildHybridMall() {
+export function buildHybridMall({ intermittentSupply = false } = {}) {
   const b = new Builder();
   const machines = [], records = [], buffers = [], solidInputs = [], busLanes = [];
   const consumers = new Map();
@@ -154,7 +171,7 @@ export function buildHybridMall() {
     inArm.control_behavior = { circuit_enabled: true, circuit_condition: { first_signal: { name: product },
       comparator: '<', constant: quantity } };
     wire(inArm, 1, chest);
-    const floor = row.floor ?? 0;
+    const floor = (intermittentSupply ? intermittentFloors[row.id] : undefined) ?? row.floor ?? 0;
     if (downstream.has(row.id)) {
       const outArm = arm(final + 3, y + 9, west, { control_behavior: {
         circuit_enabled: true, circuit_condition: { first_signal: { name: product }, comparator: '>', constant: floor },
@@ -180,9 +197,16 @@ export function buildHybridMall() {
 
   function provider(x, y, item) {
     const input = loadPort(x, y, item);
-    arm(x + 1, y, west);
+    const feeder = arm(x + 1, y, west);
     const chest = b.tile('passive-provider-chest', x + 2, y, { bar: 20 });
-    buffers.push({ item, position: chest.position, inlet: input.position, stacks: 20 });
+    const target = intermittentSupply ? intermittentCatalogTargets[item] : undefined;
+    if (target !== undefined) {
+      feeder.control_behavior = { circuit_enabled: true, circuit_condition: { first_signal: { name: item },
+        comparator: '<', constant: target } };
+      wire(feeder, 1, chest);
+    }
+    buffers.push({ item, position: chest.position, inlet: input.position, stacks: 20,
+      ...(target === undefined ? {} : { target }) });
     return input;
   }
   pairs.flat().forEach((item, i) => addConsumer(item === 'coal' || item === 'iron-plate' ? item + '-secondary' : item,
@@ -214,6 +238,13 @@ export function buildHybridMall() {
   function distribute(id, source, targets) {
     if (!panels[id] || targets.length < 2) return fan(source, targets);
     const [x0, y0] = panels[id];
+    const transportGears = intermittentSupply && id === 'gears-transport';
+    const budget = intermittentSupply ? intermittentBudgets[id] : undefined;
+    const weight = (target) => budget?.[target.requester] ?? target.weight;
+    if (transportGears) {
+      targets.sort((a, b) => transportGearOrder.indexOf(a.requester) - transportGearOrder.indexOf(b.requester));
+    }
+    if (budget) targets.sort((a, b) => weight(b) - weight(a));
     const special = id === 'iron-plate' || id === 'iron-plate-secondary';
     const maker = special ? targets.findIndex(target => target.requester.startsWith('gears-')) : -1;
     if (maker > 0) targets.unshift(...targets.splice(maker, 1));
@@ -226,15 +257,16 @@ export function buildHybridMall() {
         links.push({ source: output, destination: targets[first].destination });
         return output;
       }
-      let middle = root && special ? first : (first + last) >> 1;
-      if (!root && id === 'iron-plate-secondary') {
-        const total = targets.slice(first, last + 1).reduce((sum, target) => sum + target.weight, 0);
+      const isolateFirst = (root && special) || (transportGears && (root || first === 1));
+      let middle = isolateFirst ? first : (first + last) >> 1;
+      if (budget || (!root && id === 'iron-plate-secondary')) {
+        const total = targets.slice(first, last + 1).reduce((sum, target) => sum + weight(target), 0);
         let bestError = Infinity;
         let side = 0;
         for (let i = first; i < last; i++) {
-          side += targets[i].weight;
+          side += weight(targets[i]);
           const error = Math.abs(total - side * 2);
-          if (error >= bestError) break;
+          if (error > bestError || (!budget && error === bestError)) break;
           bestError = error;
           middle = i;
         }
@@ -242,16 +274,17 @@ export function buildHybridMall() {
       const y = y0 + middle * 3 + 1;
       const entrance = loadPort(x - 1, y, source.item);
       b.add('fast-splitter', x + 0.5, y + 1, { direction: east }, 1, 2);
+      const childX = x + (budget ? 4 : 6);
       for (const [section, from] of [
-        [partition(x + 6, first, middle), y],
-        [partition(x + 6, middle + 1, last), y + 1],
+        [partition(childX, first, middle), y],
+        [partition(childX, middle + 1, last), y + 1],
       ]) {
         const to = section.position.y - 0.5;
         const turn = to > from ? south : north;
         b.belt(x + 1, from, east);
         if (to === from) b.belt(x + 2, from, east);
         else b.belts(x + 2, from, x + 2, to, turn, east);
-        b.belts(x + 3, to, section.position.x - 1.5, to, east);
+        if (x + 3 <= section.position.x - 1.5) b.belts(x + 3, to, section.position.x - 1.5, to, east);
       }
       return entrance;
     }

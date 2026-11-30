@@ -39,7 +39,7 @@ local function setup(event)
   local terrain = audit.terrain(surface, force, spec)
   local starter = audit.starter(surface, force, spec)
   local roster = audit.roster(surface, force, spec)
-  local handoff, buses, rows, tracked, machines = {}, {}, {}, {}, {}
+  local handoff, buses, rows, tracked, machines, transfers = {}, {}, {}, {}, {}, {}
   for _, product in ipairs(spec.mall.products) do
     local chest = audit.find(surface, "passive-provider-chest", product.position)
     handoff[#handoff+1] = {
@@ -49,6 +49,12 @@ local function setup(event)
   end
   for _, bus in ipairs(spec.mall.buses) do
     buses[#buses+1] = {entity=audit.find(surface, "fast-transport-belt", bus.position), expected=bus.items, lanes={{},{}}}
+  end
+  for _, port in ipairs(spec.transferBelts or {}) do
+    local entity = surface.find_entities_filtered{position=port.position,radius=0.3,
+      type={"transport-belt","underground-belt"},force=force,limit=1}[1]
+    assert(entity, "Missing single-material belt port at " .. helpers.table_to_json(port.position))
+    transfers[#transfers+1] = {entity=entity, item=port.item, unexpected={}}
   end
   for _, row in ipairs(spec.mall.machines) do
     local entity = audit.find(surface, row.name, row.position)
@@ -66,7 +72,8 @@ local function setup(event)
   end
   return {surface=surface, force=force, network=network, generators=generators, power=electric, terrain=terrain,
     starter=starter, start=event.tick, handoff=handoff, buses=buses, rows=rows, tracked=tracked, samples={}, machines=machines,
-    logistics=logistic_zones(surface, spec.mall), contamination={}, contaminatedTrain={}, emptyDeliveries={}}
+    logistics=logistic_zones(surface, spec.mall), contamination={}, contaminatedTrain={}, emptyDeliveries={},
+    transferBelts=transfers, transferContamination={}, strandedFuel={}, strandedTrains={}}
 end
 
 local function measured_cargo(row)
@@ -109,7 +116,7 @@ local function sample_train(row, elapsed)
     row.station = {id=stop.unit_number, name=name, position=stop.position, role=role, arriveTick=elapsed,
       arriveCargo=cargo, arriveCoal=coal}
     row.events[#row.events+1] = row.station
-    if role == "destination" and cargo < 0.05 then
+    if elapsed > 0 and role == "destination" and cargo < 0.05 then
       state.emptyDeliveries[#state.emptyDeliveries+1] = {group=row.plan.group, station=name, tick=elapsed}
     end
   end
@@ -119,9 +126,27 @@ local function sample_train(row, elapsed)
   end
   if native_state ~= row.state then row.state, row.stateSince = native_state, elapsed end
   if native_state == "wait_signal" then row.maxWaitSignal = math.max(row.maxWaitSignal, elapsed - row.stateSince) end
+  if (native_state == "on_the_path" or native_state == "no_fuel") and coal == 0 and train.speed == 0
+    and fleet.locomotive(train).burner.remaining_burning_fuel == 0
+    and elapsed - (row.lastMotion or 0) > ticks_per_minute and not state.strandedTrains[train.id] then
+    state.strandedTrains[train.id] = true
+    state.strandedFuel[#state.strandedFuel+1] = {group=row.plan.group,position=p,tick=elapsed}
+  end
 end
 
 local function sample_mall(elapsed)
+  for _, port in ipairs(state.transferBelts) do
+    for lane = 1, 2 do
+      for _, item in pairs(port.entity.get_transport_line(lane).get_contents()) do
+        if item.name ~= port.item and not port.unexpected[item.name] then
+          port.unexpected[item.name] = true
+          state.transferContamination[#state.transferContamination+1] = {
+            position=port.entity.position, expected=port.item, unexpected=item.name, tick=elapsed,
+          }
+        end
+      end
+    end
+  end
   for _, bus in ipairs(state.buses) do
     for lane = 1, 2 do
       for _, item in pairs(bus.entity.get_transport_line(lane).get_contents()) do bus.lanes[lane][item.name] = true end
@@ -260,8 +285,10 @@ local function complete(elapsed)
   gate("continuousRailPower", #spec.median.connections > 0 and state.power.medianPoles == #spec.median.positions)
   gate("protectedTrackFootprints", #state.terrain.protectedFootprintOverlaps == 0)
   gate("cleanSingleCargo", #state.contamination == 0)
+  gate("cleanSingleMaterialTransferBelts", #state.transferContamination == 0)
   gate("noEmptyDestinationArrival", #state.emptyDeliveries == 0)
   gate("noPersistentSignalOrPathBlock", #freight.longBlocked == 0)
+  gate("noFuelStrandedTrains", #state.strandedFuel == 0)
   gate("realMainlineDelivery", freight.deliveries > 0 and freight.moving > 0)
   for _, material in ipairs({"iron-ore","copper-ore","coal","stone","crude-oil","uranium-ore"}) do
     local trace = freight.byMaterial[material]
@@ -288,7 +315,7 @@ local function complete(elapsed)
     method="Actual saved stock, automatic native freight, no new supply. Draw only from provider chests in the replay. Pickup output equals units drawn plus final stock minus initial stock.",
     power=state.power,terrain=state.terrain,starter=state.starter,logistics=logistics,shop=shop,
     summary=summary,freight=freight,trains=trains,samples=state.samples,contamination=state.contamination,emptyDeliveries=state.emptyDeliveries,
-    gates=checks}
+    transferContamination=state.transferContamination, strandedFuel=state.strandedFuel, gates=checks}
   if not pass then report.error = table.concat(diagnostics, ", ") end
   emit(report)
   finished = true

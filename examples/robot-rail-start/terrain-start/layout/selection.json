@@ -14,6 +14,10 @@
         "x": 267,
         "y": 40
       },
+      "fuelRelay": [
+        { "roboport": { "x": 289, "y": 174 }, "substation": { "x": 289, "y": 170 } },
+        { "roboport": { "x": 329, "y": 174 }, "substation": { "x": 329, "y": 170 } }
+      ],
       "yards": {
         "left": 275,
         "right": 387,

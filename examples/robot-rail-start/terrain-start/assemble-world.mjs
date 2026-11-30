@@ -21,6 +21,7 @@ const text = (path) => readFileSync(path, "utf8");
 const json = (path) => JSON.parse(text(path));
 const survey = json(surveyFile);
 const choices = json(selectionFile);
+const solvedRail = railFile ? json(railFile) : null;
 const prototypes = new Set(["electric-mining-drill", "pumpjack"]);
 const point = (placement, at) => translatePoint(at, placement.factoryOrigin, placement.turns);
 const mallDocument = decodeBlueprint(text(join(mallDir, "M03-hybrid-mall.txt"))).blueprint;
@@ -63,14 +64,16 @@ const { origin: serviceOrigin, turns: serviceTurns } = choices.service;
 const serviceLength = Math.abs(yard.exit.position.x - yard.entry.position.x) + Math.abs(yard.exit.position.y - yard.entry.position.y);
 trackSections.push({ id: "services", origin: serviceOrigin, turns: serviceTurns,
   layout: { ...yard, stations: yard.stops, length: serviceLength } });
-stations.push(...yard.stops.map((stop) => ({ ...stop, district: "services", districtLabel: "加油场", dispatchPerMinute: 90 })));
+const serviceKey = ({ id, station: { position, direction } }) => [id, position.x, position.y, direction].join("/");
+const serviceStops = new Map((solvedRail?.stations ?? []).filter(({ kind }) => kind).map((stop) => [serviceKey(stop), stop]));
+stations.push(...yard.stops.map((stop) => ({ ...stop, ...serviceStops.get(serviceKey(stop)),
+  district: "services", districtLabel: "加油场", dispatchPerMinute: 90 })));
 
 const bodyObstacles = workshops.map(({ placement }) => {
   const { left, top, right, bottom } = placement.pad;
   return [left, top, right, bottom];
 });
-const rail = railFile ? json(railFile)
-  : createTerrainRail({ survey, districts: trackSections, order: choices.order, obstacles: bodyObstacles });
+const rail = solvedRail ?? createTerrainRail({ survey, districts: trackSections, order: choices.order, obstacles: bodyObstacles });
 const stationKey = ({ station, label }) =>
   [station.position.x, station.position.y, station.direction, label].join("/");
 if (rail.audit.lanes !== 2 || rail.audit.protectedFootprintOverlaps !== 0) throw new Error("Mainline must have two dry, ore-preserving lanes");
@@ -105,6 +108,11 @@ const catalogPlacement = workshops.find(({ zone }) => zone.id === "mall-catalog"
 const catalogBridge = planCatalogBridge(shop.body, shop.low, bulkPlacement, catalogPlacement,
   components.flatMap(({ entities }) => entities), mask);
 components.push(catalogBridge);
+const fuelRoboports = (bulkPlacement.fuelRelay ?? []).map(({ roboport }) => roboport);
+if (fuelRoboports.length) components.push({ entities: bulkPlacement.fuelRelay.flatMap(({ roboport, substation }) => [
+  { name: "roboport", position: roboport, direction: 0 },
+  { name: "substation", position: substation, direction: 0 },
+]) });
 const materialPaths = [...material.measurements, ...shoreWater.measurements];
 const combined = combineLayouts(components);
 const anchor = rail.powerTaps[0].position;
@@ -198,5 +206,6 @@ saveJSON("demand-chain.json", fleet);
 saveJSON("world-plan.json", { blueprintSha256: createHash("sha256").update(geometry).digest("hex"),
   seed: survey.seed, stations, areas: choices.workshops, oreSites: sourceSites, rail: rail.audit, routes: rail.routes,
   poleTaps: rail.powerTaps, sourcePole: anchor, medianPower: { positions: rail.power, connections: rail.powerLinks },
-  materialLinks: materialPaths, catalogBridge: { roboports: catalogBridge.roboports, power: catalogBridge.power } });
+  materialLinks: materialPaths, fuelRoboports,
+  catalogBridge: { roboports: catalogBridge.roboports, power: catalogBridge.power } });
 console.log(JSON.stringify({ entities: power.entities.length, stations: stations.length, trains: fleet.trains.length, rail: rail.audit }));

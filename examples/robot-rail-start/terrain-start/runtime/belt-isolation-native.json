@@ -1,0 +1,187 @@
+{
+  "scope": "Native isolation of plastic coal intake and output, and green and blue freight outputs",
+  "pass": true,
+  "engineVersion": "2.1.25",
+  "earlierCoalCrossFeed": {
+    "from": {
+      "x": -180.5,
+      "y": -8.5
+    },
+    "to": {
+      "x": -180.5,
+      "y": -9.5
+    }
+  },
+  "earlierGreenCrossFeed": {
+    "from": {
+      "x": 16.5,
+      "y": -134.5
+    },
+    "to": {
+      "x": 16.5,
+      "y": -133.5
+    }
+  },
+  "before": {
+    "version": 26,
+    "saveSha256": "071ada88e9fc84642734e1da2f46d7bb6a883427908e3996143f07de122284b5",
+    "diagnosticSha256": "93a23eeafbc6a321998e95afd79137018a2d2a7963800a9cfa226b33ef78db3e",
+    "topologySha256": "052276a5f9489e486f1c28435682e26f0ac61486bb4e3f6ed1a1968b464e04c8",
+    "wholeWorldPass": false,
+    "nativeCoalInletToPlasticLoadBeltPath": true,
+    "nativeGreenOutputToBlueLoadBeltPath": true,
+    "strictFreightUnitsDelivered": {
+      "plastic-bar": 20,
+      "advanced-circuit": 0,
+      "processing-unit": 0
+    },
+    "samples": [
+      {
+        "minute": 6,
+        "coalInPlasticLoadingChests": 0,
+        "coalOnDistrictBelts": 267,
+        "coalInPlasticMachines": 0,
+        "plasticBatches": 0,
+        "plasticMachineStateSamples": {
+          "item_ingredient_shortage": 900
+        }
+      },
+      {
+        "minute": 8,
+        "coalInPlasticLoadingChests": 415,
+        "coalOnDistrictBelts": 0,
+        "coalInPlasticMachines": 15,
+        "plasticBatches": 5,
+        "plasticMachineStateSamples": {
+          "item_ingredient_shortage": 44,
+          "fluid_ingredient_shortage": 251,
+          "low_power": 5
+        }
+      },
+      {
+        "minute": 10,
+        "coalInPlasticLoadingChests": 415,
+        "coalOnDistrictBelts": 0,
+        "coalInPlasticMachines": 5,
+        "plasticBatches": 10,
+        "plasticMachineStateSamples": {
+          "fluid_ingredient_shortage": 290,
+          "low_power": 10
+        }
+      },
+      {
+        "minute": 12,
+        "coalInPlasticLoadingChests": 415,
+        "coalOnDistrictBelts": 0,
+        "coalInPlasticMachines": 0,
+        "plasticBatches": 5,
+        "plasticMachineStateSamples": {
+          "fluid_ingredient_shortage": 280,
+          "low_power": 5,
+          "item_ingredient_shortage": 15
+        }
+      },
+      {
+        "minute": 15,
+        "coalInPlasticLoadingChests": 415,
+        "coalOnDistrictBelts": 0,
+        "coalInPlasticMachines": 0,
+        "plasticBatches": 0,
+        "plasticMachineStateSamples": {
+          "item_ingredient_shortage": 450
+        }
+      },
+      {
+        "minute": 20,
+        "coalInPlasticLoadingChests": 415,
+        "coalOnDistrictBelts": 0,
+        "coalInPlasticMachines": 0,
+        "plasticBatches": 0,
+        "plasticMachineStateSamples": {
+          "item_ingredient_shortage": 750
+        }
+      }
+    ]
+  },
+  "after": {
+    "version": 28,
+    "saveSha256": "d43d5345ef0fc580c63fa2baecfc927aa36028da83d9fe82f8d825a9c356c42b",
+    "diagnosticSha256": "a1d864a2aba1d42ed686126f250732221170372b734e18bf569e2cfddc96236e",
+    "topologySha256": "2d2d03f324a836d17d9dbc3496a94e7cc1e87270b486425ebbee5d4f1ddc769c",
+    "wholeWorldPass": false,
+    "nativeCoalInletToPlasticLoadBeltPath": false,
+    "nativeGreenOutputToBlueLoadBeltPath": false,
+    "strictFreightUnitsDelivered": {
+      "plastic-bar": 282,
+      "advanced-circuit": 42,
+      "processing-unit": 7
+    },
+    "samples": [
+      {
+        "minute": 6,
+        "coalInPlasticLoadingChests": 0,
+        "coalOnDistrictBelts": 285,
+        "coalInPlasticMachines": 0,
+        "plasticBatches": 0,
+        "plasticMachineStateSamples": {
+          "item_ingredient_shortage": 900
+        }
+      },
+      {
+        "minute": 8,
+        "coalInPlasticLoadingChests": 0,
+        "coalOnDistrictBelts": 415,
+        "coalInPlasticMachines": 15,
+        "plasticBatches": 5,
+        "plasticMachineStateSamples": {
+          "item_ingredient_shortage": 42,
+          "fluid_ingredient_shortage": 253,
+          "low_power": 5
+        }
+      },
+      {
+        "minute": 10,
+        "coalInPlasticLoadingChests": 0,
+        "coalOnDistrictBelts": 415,
+        "coalInPlasticMachines": 15,
+        "plasticBatches": 0,
+        "plasticMachineStateSamples": {
+          "fluid_ingredient_shortage": 300
+        }
+      },
+      {
+        "minute": 12,
+        "coalInPlasticLoadingChests": 0,
+        "coalOnDistrictBelts": 395,
+        "coalInPlasticMachines": 20,
+        "plasticBatches": 14,
+        "plasticMachineStateSamples": {
+          "fluid_ingredient_shortage": 289,
+          "low_power": 11
+        }
+      },
+      {
+        "minute": 15,
+        "coalInPlasticLoadingChests": 0,
+        "coalOnDistrictBelts": 385,
+        "coalInPlasticMachines": 20,
+        "plasticBatches": 11,
+        "plasticMachineStateSamples": {
+          "fluid_ingredient_shortage": 441,
+          "low_power": 9
+        }
+      },
+      {
+        "minute": 20,
+        "coalInPlasticLoadingChests": 0,
+        "coalOnDistrictBelts": 365,
+        "coalInPlasticMachines": 15,
+        "plasticBatches": 25,
+        "plasticMachineStateSamples": {
+          "fluid_ingredient_shortage": 738,
+          "working": 12
+        }
+      }
+    ]
+  }
+}

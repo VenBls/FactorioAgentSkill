@@ -23,7 +23,8 @@ local function wave_priority(route)
   if district == "services" or (district == "power" and (item == "water" or item == "coal")) then return 0 end
   if district == "smelters" and raw[item] then return 1 end
   if district == "mall-bulk" and mall_core[item] then return 2 end
-  if item == "crude-oil" or (item == "sulfuric-acid" and route.destination == "铀矿|硫酸|输入") then return 3 end
+  if item == "crude-oil" or (district == "circuits" and item == "plastic-bar")
+    or (item == "sulfuric-acid" and route.destination == "铀矿|硫酸|输入") then return 3 end
   if district == "mall-bulk" then return 4 end
   return 5
 end

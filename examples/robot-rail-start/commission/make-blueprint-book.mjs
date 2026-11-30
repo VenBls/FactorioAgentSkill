@@ -38,19 +38,19 @@ end)`;
 const read = (file) => readFileSync(file, "utf8");
 const here = (file) => fileURLToPath(new URL(file, import.meta.url));
 const { values, positionals } = parseArgs({ allowPositionals: true, options: {
-  output: { type: "string" }, audit: { type: "string" }, factorio: { type: "string" },
+  output: { type: "string" }, audit: { type: "string" }, factorio: { type: "string" }, terrain: { type: "boolean" },
 } });
-if (!values.output || !values.audit || values.output === values.audit) {
-  throw new Error("Usage: node make-blueprint-book.mjs [ADDITIONAL-PAGE.txt ...] --output BOOK.txt --audit BOOK-AUDIT.json");
+if (!values.output || !values.audit || values.output === values.audit || (values.terrain && positionals.length === 0)) {
+  throw new Error("Usage: node make-blueprint-book.mjs [--terrain] [PAGE.txt ...] --output BOOK.txt --audit BOOK-AUDIT.json");
 }
 const extra = positionals.map((file) => decodeBlueprint(read(resolve(file))));
-const track = decodeBlueprint(designBlueprint({
+const track = values.terrain ? null : decodeBlueprint(designBlueprint({
   label: "四轨环岛 · 右侧行车",
   description: "每个方向两股道，外股道接站场。链式信号保护环岛入口。",
   gameVersion: "2.1.25",
   entities: createRoundabout().entities,
 }).blueprint);
-const mall = decodeBlueprint(read(here("../mall/M02-robot-mall.txt")));
+const mall = values.terrain ? null : decodeBlueprint(read(here("../mall/M02-robot-mall.txt")));
 const output = resolve(values.output);
 const auditFile = resolve(values.audit);
 if (existsSync(output) || existsSync(auditFile) || output === auditFile) throw new Error("Choose new book and report paths");
@@ -58,12 +58,15 @@ if (existsSync(output) || existsSync(auditFile) || output === auditFile) throw n
 withNativeWorkspace({ factorio: values.factorio }, ({ scratch, proofs, run }) => {
   const industry = resolve(scratch, "industry");
   nativeProcess(process.execPath, [here("../industries/build.mjs"), industry], scratch, "Industry blueprint book");
-  const sections = [track, mall, decodeBlueprint(read(resolve(industry, "industry-book.txt"))), ...extra];
+  const industryBook = decodeBlueprint(read(resolve(industry, "industry-book.txt")));
+  const sections = values.terrain ? [...extra, industryBook] : [track, mall, industryBook, ...extra];
   const pagesIn = ({ blueprint_book: book }) => book ? book.blueprints.reduce((sum, item) => sum + pagesIn(item), 0) : 1;
   const version = 2 * 2 ** 48 + 1 * 2 ** 32 + 25 * 2 ** 16;
   const exchange = encodeBlueprint({ blueprint_book: {
-    item: "blueprint-book", label: "铁路棋盘格 · 中期开局蓝图库", version, active_index: 0,
-    description: "四轨环岛、机器人超市、可并排扩展的铁路工场和中期新增模块。",
+    item: "blueprint-book", label: values.terrain ? "沿矿双轨 · 中期开局蓝图库" : "铁路棋盘格 · 中期开局蓝图库",
+    version, active_index: 0,
+    description: values.terrain ? "沿矿双轨、半带总线超市、采掘站以及可独立扩建的生产单元。" :
+      "四轨环岛、机器人超市、可并排扩展的铁路工场和中期新增模块。",
     blueprints: sections.map((entry, index) => ({ index, ...entry })),
   } });
   const scenario = resolve(scratch, "scenarios/blueprint-book-audit");

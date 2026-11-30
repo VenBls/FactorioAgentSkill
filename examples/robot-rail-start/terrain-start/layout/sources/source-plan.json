@@ -4972,5 +4972,950 @@
     "ratings": {
       "productPerMinute": 1244.304
     }
+  },
+  {
+    "id": "iron-ore--137_312",
+    "item": "iron-ore",
+    "blueprintOrigin": {
+      "x": 48,
+      "y": 340
+    },
+    "blueprintSha256": "607285534fbcc9f882442de67db6b1fd14c2e1fc9ed8b6f0d8152de939a79320",
+    "blueprintFileSha256": "445f7d2229b1447d86e93f961f90f8a08cae207a5c4aeabebacde33988f41ec8",
+    "entityCount": 507,
+    "bounds": {
+      "minX": -149.5,
+      "maxX": 50.5,
+      "minY": 293.5,
+      "maxY": 341
+    },
+    "drills": [
+      {
+        "position": {
+          "x": -148.5,
+          "y": 295.5
+        },
+        "direction": 8,
+        "miningResource": "iron-ore"
+      },
+      {
+        "position": {
+          "x": -148.5,
+          "y": 299.5
+        },
+        "direction": 0,
+        "miningResource": "iron-ore"
+      },
+      {
+        "position": {
+          "x": -145.5,
+          "y": 295.5
+        },
+        "direction": 8,
+        "miningResource": "iron-ore"
+      },
+      {
+        "position": {
+          "x": -145.5,
+          "y": 299.5
+        },
+        "direction": 0,
+        "miningResource": "iron-ore"
+      },
+      {
+        "position": {
+          "x": -142.5,
+          "y": 295.5
+        },
+        "direction": 8,
+        "miningResource": "iron-ore"
+      },
+      {
+        "position": {
+          "x": -142.5,
+          "y": 299.5
+        },
+        "direction": 0,
+        "miningResource": "iron-ore"
+      },
+      {
+        "position": {
+          "x": -139.5,
+          "y": 295.5
+        },
+        "direction": 8,
+        "miningResource": "iron-ore"
+      },
+      {
+        "position": {
+          "x": -139.5,
+          "y": 299.5
+        },
+        "direction": 0,
+        "miningResource": "iron-ore"
+      },
+      {
+        "position": {
+          "x": -136.5,
+          "y": 295.5
+        },
+        "direction": 8,
+        "miningResource": "iron-ore"
+      },
+      {
+        "position": {
+          "x": -136.5,
+          "y": 299.5
+        },
+        "direction": 0,
+        "miningResource": "iron-ore"
+      },
+      {
+        "position": {
+          "x": -133.5,
+          "y": 295.5
+        },
+        "direction": 8,
+        "miningResource": "iron-ore"
+      },
+      {
+        "position": {
+          "x": -133.5,
+          "y": 299.5
+        },
+        "direction": 0,
+        "miningResource": "iron-ore"
+      },
+      {
+        "position": {
+          "x": -130.5,
+          "y": 295.5
+        },
+        "direction": 8,
+        "miningResource": "iron-ore"
+      },
+      {
+        "position": {
+          "x": -130.5,
+          "y": 299.5
+        },
+        "direction": 0,
+        "miningResource": "iron-ore"
+      },
+      {
+        "position": {
+          "x": -127.5,
+          "y": 295.5
+        },
+        "direction": 8,
+        "miningResource": "iron-ore"
+      },
+      {
+        "position": {
+          "x": -127.5,
+          "y": 299.5
+        },
+        "direction": 0,
+        "miningResource": "iron-ore"
+      },
+      {
+        "position": {
+          "x": -148.5,
+          "y": 306.5
+        },
+        "direction": 8,
+        "miningResource": "iron-ore"
+      },
+      {
+        "position": {
+          "x": -148.5,
+          "y": 310.5
+        },
+        "direction": 0,
+        "miningResource": "iron-ore"
+      },
+      {
+        "position": {
+          "x": -145.5,
+          "y": 306.5
+        },
+        "direction": 8,
+        "miningResource": "iron-ore"
+      },
+      {
+        "position": {
+          "x": -145.5,
+          "y": 310.5
+        },
+        "direction": 0,
+        "miningResource": "iron-ore"
+      },
+      {
+        "position": {
+          "x": -142.5,
+          "y": 306.5
+        },
+        "direction": 8,
+        "miningResource": "iron-ore"
+      },
+      {
+        "position": {
+          "x": -142.5,
+          "y": 310.5
+        },
+        "direction": 0,
+        "miningResource": "iron-ore"
+      },
+      {
+        "position": {
+          "x": -139.5,
+          "y": 306.5
+        },
+        "direction": 8,
+        "miningResource": "iron-ore"
+      },
+      {
+        "position": {
+          "x": -139.5,
+          "y": 310.5
+        },
+        "direction": 0,
+        "miningResource": "iron-ore"
+      },
+      {
+        "position": {
+          "x": -136.5,
+          "y": 306.5
+        },
+        "direction": 8,
+        "miningResource": "iron-ore"
+      },
+      {
+        "position": {
+          "x": -136.5,
+          "y": 310.5
+        },
+        "direction": 0,
+        "miningResource": "iron-ore"
+      },
+      {
+        "position": {
+          "x": -133.5,
+          "y": 306.5
+        },
+        "direction": 8,
+        "miningResource": "iron-ore"
+      },
+      {
+        "position": {
+          "x": -133.5,
+          "y": 310.5
+        },
+        "direction": 0,
+        "miningResource": "iron-ore"
+      },
+      {
+        "position": {
+          "x": -130.5,
+          "y": 306.5
+        },
+        "direction": 8,
+        "miningResource": "iron-ore"
+      },
+      {
+        "position": {
+          "x": -130.5,
+          "y": 310.5
+        },
+        "direction": 0,
+        "miningResource": "iron-ore"
+      },
+      {
+        "position": {
+          "x": -127.5,
+          "y": 306.5
+        },
+        "direction": 8,
+        "miningResource": "iron-ore"
+      },
+      {
+        "position": {
+          "x": -127.5,
+          "y": 310.5
+        },
+        "direction": 0,
+        "miningResource": "iron-ore"
+      },
+      {
+        "position": {
+          "x": -148.5,
+          "y": 317.5
+        },
+        "direction": 8,
+        "miningResource": "iron-ore"
+      },
+      {
+        "position": {
+          "x": -148.5,
+          "y": 321.5
+        },
+        "direction": 0,
+        "miningResource": "iron-ore"
+      },
+      {
+        "position": {
+          "x": -145.5,
+          "y": 317.5
+        },
+        "direction": 8,
+        "miningResource": "iron-ore"
+      },
+      {
+        "position": {
+          "x": -145.5,
+          "y": 321.5
+        },
+        "direction": 0,
+        "miningResource": "iron-ore"
+      },
+      {
+        "position": {
+          "x": -142.5,
+          "y": 317.5
+        },
+        "direction": 8,
+        "miningResource": "iron-ore"
+      },
+      {
+        "position": {
+          "x": -142.5,
+          "y": 321.5
+        },
+        "direction": 0,
+        "miningResource": "iron-ore"
+      },
+      {
+        "position": {
+          "x": -139.5,
+          "y": 317.5
+        },
+        "direction": 8,
+        "miningResource": "iron-ore"
+      },
+      {
+        "position": {
+          "x": -139.5,
+          "y": 321.5
+        },
+        "direction": 0,
+        "miningResource": "iron-ore"
+      },
+      {
+        "position": {
+          "x": -136.5,
+          "y": 317.5
+        },
+        "direction": 8,
+        "miningResource": "iron-ore"
+      },
+      {
+        "position": {
+          "x": -136.5,
+          "y": 321.5
+        },
+        "direction": 0,
+        "miningResource": "iron-ore"
+      },
+      {
+        "position": {
+          "x": -133.5,
+          "y": 317.5
+        },
+        "direction": 8,
+        "miningResource": "iron-ore"
+      },
+      {
+        "position": {
+          "x": -133.5,
+          "y": 321.5
+        },
+        "direction": 0,
+        "miningResource": "iron-ore"
+      },
+      {
+        "position": {
+          "x": -130.5,
+          "y": 317.5
+        },
+        "direction": 8,
+        "miningResource": "iron-ore"
+      },
+      {
+        "position": {
+          "x": -130.5,
+          "y": 321.5
+        },
+        "direction": 0,
+        "miningResource": "iron-ore"
+      },
+      {
+        "position": {
+          "x": -127.5,
+          "y": 317.5
+        },
+        "direction": 8,
+        "miningResource": "iron-ore"
+      },
+      {
+        "position": {
+          "x": -127.5,
+          "y": 321.5
+        },
+        "direction": 0,
+        "miningResource": "iron-ore"
+      }
+    ],
+    "station": {
+      "item": "iron-ore",
+      "label": "铁矿|输出",
+      "mode": "load",
+      "district": "iron-ore--137_312",
+      "station": {
+        "position": {
+          "x": -57,
+          "y": 319
+        },
+        "direction": 12
+      },
+      "railCenter": {
+        "position": {
+          "x": -54,
+          "y": 321
+        },
+        "direction": 12
+      },
+      "port": {
+        "medium": "belt",
+        "item": "iron-ore",
+        "position": {
+          "x": -17.5,
+          "y": 315.5
+        },
+        "direction": 12
+      },
+      "buffers": [
+        {
+          "x": -44.5,
+          "y": 318.5
+        },
+        {
+          "x": -45.5,
+          "y": 318.5
+        },
+        {
+          "x": -46.5,
+          "y": 318.5
+        },
+        {
+          "x": -47.5,
+          "y": 318.5
+        },
+        {
+          "x": -48.5,
+          "y": 318.5
+        },
+        {
+          "x": -49.5,
+          "y": 318.5
+        },
+        {
+          "x": -37.5,
+          "y": 318.5
+        },
+        {
+          "x": -38.5,
+          "y": 318.5
+        },
+        {
+          "x": -39.5,
+          "y": 318.5
+        },
+        {
+          "x": -40.5,
+          "y": 318.5
+        },
+        {
+          "x": -41.5,
+          "y": 318.5
+        },
+        {
+          "x": -42.5,
+          "y": 318.5
+        },
+        {
+          "x": -30.5,
+          "y": 318.5
+        },
+        {
+          "x": -31.5,
+          "y": 318.5
+        },
+        {
+          "x": -32.5,
+          "y": 318.5
+        },
+        {
+          "x": -33.5,
+          "y": 318.5
+        },
+        {
+          "x": -34.5,
+          "y": 318.5
+        },
+        {
+          "x": -35.5,
+          "y": 318.5
+        },
+        {
+          "x": -23.5,
+          "y": 318.5
+        },
+        {
+          "x": -24.5,
+          "y": 318.5
+        },
+        {
+          "x": -25.5,
+          "y": 318.5
+        },
+        {
+          "x": -26.5,
+          "y": 318.5
+        },
+        {
+          "x": -27.5,
+          "y": 318.5
+        },
+        {
+          "x": -28.5,
+          "y": 318.5
+        }
+      ],
+      "powerPoints": [
+        {
+          "x": -22.5,
+          "y": 318.5
+        },
+        {
+          "x": -29.5,
+          "y": 318.5
+        },
+        {
+          "x": -36.5,
+          "y": 318.5
+        },
+        {
+          "x": -43.5,
+          "y": 318.5
+        },
+        {
+          "x": -50.5,
+          "y": 318.5
+        }
+      ],
+      "waitingLength": 36,
+      "wagons": 4,
+      "trainLimit": 2,
+      "rate": 1440
+    },
+    "reference": {
+      "name": "train-stop",
+      "position": {
+        "x": -57,
+        "y": 319
+      },
+      "stationLabel": "铁矿|输出"
+    },
+    "receiver": "铁矿|输入",
+    "attachment": {
+      "mainline": [
+        {
+          "x": 49,
+          "y": 341
+        },
+        {
+          "x": -127,
+          "y": 341
+        }
+      ],
+      "direction": 12,
+      "spurRailCentersLength": 176
+    },
+    "power": {
+      "connectors": [
+        {
+          "x": -22.5,
+          "y": 318.5
+        },
+        {
+          "x": -29.5,
+          "y": 318.5
+        },
+        {
+          "x": -36.5,
+          "y": 318.5
+        },
+        {
+          "x": -43.5,
+          "y": 318.5
+        },
+        {
+          "x": -50.5,
+          "y": 318.5
+        }
+      ],
+      "existingAnchor": null,
+      "expectedNetwork": null,
+      "externalWires": [],
+      "newRelays": [
+        {
+          "name": "big-electric-pole",
+          "position": {
+            "x": -124,
+            "y": 312
+          }
+        },
+        {
+          "name": "big-electric-pole",
+          "position": {
+            "x": -92,
+            "y": 312
+          }
+        },
+        {
+          "name": "big-electric-pole",
+          "position": {
+            "x": -60,
+            "y": 312
+          }
+        },
+        {
+          "name": "big-electric-pole",
+          "position": {
+            "x": -48,
+            "y": 312
+          }
+        }
+      ],
+      "addedRelayPoles": 4
+    },
+    "collector": {
+      "length": 122,
+      "from": {
+        "role": "output",
+        "key": "iron-ore",
+        "medium": "belt",
+        "item": "iron-ore",
+        "position": {
+          "x": -121.5,
+          "y": 323.5
+        },
+        "direction": 8,
+        "rate": 1440
+      },
+      "to": {
+        "medium": "belt",
+        "item": "iron-ore",
+        "position": {
+          "x": -17.5,
+          "y": 315.5
+        },
+        "direction": 12
+      },
+      "beltEntityCount": 109
+    },
+    "naturalCandidates": [],
+    "ratings": {
+      "drills": 48,
+      "productPerMinute": 1440,
+      "powerMW": 4.32,
+      "context": "Normal electric miners without productivity. Each drill must cover the named natural resource."
+    },
+    "deposit": {
+      "bounds": {
+        "minX": -153.5,
+        "maxX": -120.5,
+        "minY": 292.5,
+        "maxY": 331.5
+      },
+      "center": {
+        "x": -137,
+        "y": 312
+      },
+      "tiles": 889,
+      "amount": 4363805,
+      "existingDrills": 0
+    },
+    "material": "iron-ore",
+    "bay": {
+      "id": "iron-ore--137_312",
+      "origin": {
+        "x": 49,
+        "y": 341
+      },
+      "turns": 2,
+      "from": {
+        "x": 49,
+        "y": 341
+      },
+      "to": {
+        "x": -127,
+        "y": 341
+      },
+      "travel": 12,
+      "stops": [
+        {
+          "item": "iron-ore",
+          "label": "铁矿|输出",
+          "mode": "load",
+          "rate": 1440
+        }
+      ],
+      "runwayLength": 30
+    },
+    "file": "iron-ore--137_312.txt",
+    "poles": [
+      {
+        "name": "medium-electric-pole",
+        "position": {
+          "x": -148.5,
+          "y": 293.5
+        }
+      },
+      {
+        "name": "medium-electric-pole",
+        "position": {
+          "x": -148.5,
+          "y": 301.5
+        }
+      },
+      {
+        "name": "medium-electric-pole",
+        "position": {
+          "x": -142.5,
+          "y": 293.5
+        }
+      },
+      {
+        "name": "medium-electric-pole",
+        "position": {
+          "x": -142.5,
+          "y": 301.5
+        }
+      },
+      {
+        "name": "medium-electric-pole",
+        "position": {
+          "x": -136.5,
+          "y": 293.5
+        }
+      },
+      {
+        "name": "medium-electric-pole",
+        "position": {
+          "x": -136.5,
+          "y": 301.5
+        }
+      },
+      {
+        "name": "medium-electric-pole",
+        "position": {
+          "x": -130.5,
+          "y": 293.5
+        }
+      },
+      {
+        "name": "medium-electric-pole",
+        "position": {
+          "x": -130.5,
+          "y": 301.5
+        }
+      },
+      {
+        "name": "medium-electric-pole",
+        "position": {
+          "x": -148.5,
+          "y": 304.5
+        }
+      },
+      {
+        "name": "medium-electric-pole",
+        "position": {
+          "x": -148.5,
+          "y": 312.5
+        }
+      },
+      {
+        "name": "medium-electric-pole",
+        "position": {
+          "x": -142.5,
+          "y": 304.5
+        }
+      },
+      {
+        "name": "medium-electric-pole",
+        "position": {
+          "x": -142.5,
+          "y": 312.5
+        }
+      },
+      {
+        "name": "medium-electric-pole",
+        "position": {
+          "x": -136.5,
+          "y": 304.5
+        }
+      },
+      {
+        "name": "medium-electric-pole",
+        "position": {
+          "x": -136.5,
+          "y": 312.5
+        }
+      },
+      {
+        "name": "medium-electric-pole",
+        "position": {
+          "x": -130.5,
+          "y": 304.5
+        }
+      },
+      {
+        "name": "medium-electric-pole",
+        "position": {
+          "x": -130.5,
+          "y": 312.5
+        }
+      },
+      {
+        "name": "medium-electric-pole",
+        "position": {
+          "x": -148.5,
+          "y": 315.5
+        }
+      },
+      {
+        "name": "medium-electric-pole",
+        "position": {
+          "x": -148.5,
+          "y": 323.5
+        }
+      },
+      {
+        "name": "medium-electric-pole",
+        "position": {
+          "x": -142.5,
+          "y": 315.5
+        }
+      },
+      {
+        "name": "medium-electric-pole",
+        "position": {
+          "x": -142.5,
+          "y": 323.5
+        }
+      },
+      {
+        "name": "medium-electric-pole",
+        "position": {
+          "x": -136.5,
+          "y": 315.5
+        }
+      },
+      {
+        "name": "medium-electric-pole",
+        "position": {
+          "x": -136.5,
+          "y": 323.5
+        }
+      },
+      {
+        "name": "medium-electric-pole",
+        "position": {
+          "x": -130.5,
+          "y": 315.5
+        }
+      },
+      {
+        "name": "medium-electric-pole",
+        "position": {
+          "x": -130.5,
+          "y": 323.5
+        }
+      },
+      {
+        "name": "medium-electric-pole",
+        "position": {
+          "x": -22.5,
+          "y": 318.5
+        }
+      },
+      {
+        "name": "medium-electric-pole",
+        "position": {
+          "x": -29.5,
+          "y": 318.5
+        }
+      },
+      {
+        "name": "medium-electric-pole",
+        "position": {
+          "x": -36.5,
+          "y": 318.5
+        }
+      },
+      {
+        "name": "medium-electric-pole",
+        "position": {
+          "x": -43.5,
+          "y": 318.5
+        }
+      },
+      {
+        "name": "medium-electric-pole",
+        "position": {
+          "x": -50.5,
+          "y": 318.5
+        }
+      },
+      {
+        "name": "big-electric-pole",
+        "position": {
+          "x": -124,
+          "y": 312
+        }
+      },
+      {
+        "name": "big-electric-pole",
+        "position": {
+          "x": -92,
+          "y": 312
+        }
+      },
+      {
+        "name": "big-electric-pole",
+        "position": {
+          "x": -60,
+          "y": 312
+        }
+      },
+      {
+        "name": "big-electric-pole",
+        "position": {
+          "x": -48,
+          "y": 312
+        }
+      }
+    ]
   }
 ]

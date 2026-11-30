@@ -82,17 +82,34 @@ class Queue {
   }
 }
 
-export function createRouter(existing, { isAvailable } = {}) {
+export function createRouter(existing, { isAvailable, isolateBelts = false } = {}) {
   const occupied = new Set();
   const pipeConnections = new Map();
+  const beltInputs = new Map();
   const tunnels = new Set();
   const reservedEntrances = new Map();
   const entities = [];
   const boosterPoles = [];
+  function beltCanReceive(position, ...allowedSources) {
+    const arrivals = beltInputs.get(tileKey(point(position)));
+    return !arrivals || arrivals.every((cell) => allowedSources.includes(cell));
+  }
   function reserve(entity) {
     const { x, y, width, height } = boxesFor(entity);
     for (let xx = x; xx < x + width; xx++) for (let yy = y; yy < y + height; yy++) occupied.add(tileKey({ x: xx, y: yy }));
     const center = tileKey(point(entity.position));
+    const beltOutput = entity.name.endsWith('transport-belt') || entity.name.endsWith('splitter') ||
+      (entity.name.endsWith('underground-belt') && entity.type === 'output');
+    if (isolateBelts && beltOutput) {
+      const direction = stepBy(entity.direction ?? 0);
+      for (let dx = 0; dx < width; dx++) for (let dy = 0; dy < height; dy++) {
+        const cell = { x: x + dx, y: y + dy };
+        const ingress = tileKey(shifted(cell, direction));
+        const arrivals = beltInputs.get(ingress) ?? [];
+        arrivals.push(tileKey(cell));
+        beltInputs.set(ingress, arrivals);
+      }
+    }
     if (entity.name === 'pipe') pipeConnections.set(center, [0, 4, 8, 12]);
     if (entity.name === 'pipe-to-ground') pipeConnections.set(center, [entity.direction]);
     if (entity.name === 'pipe-to-ground' || entity.name.includes('underground-belt')) {
@@ -137,7 +154,7 @@ export function createRouter(existing, { isAvailable } = {}) {
       const k = tileKey(p);
       const allowed = reservedEntrances.get(k);
       if (isAvailable?.(p) === false || occupied.has(k) || (allowed && !allowed.has(sourceKey) && !allowed.has(targetKey))) return false;
-      if (belt) return true;
+      if (belt) return beltCanReceive(p, sourceKey);
       return steps.every((d) => {
         if (outward != null && d.direction !== outward) return true;
         const neighbor = tileKey(shifted(p, d));
@@ -276,5 +293,5 @@ export function createRouter(existing, { isAvailable } = {}) {
     return { distance: Math.abs(sourcePoint.x - targetPoint.x) + Math.abs(sourcePoint.y - targetPoint.y),
       stages: path.length, boosters: boosters.size };
   }
-  return { entities, route, occupied, reserve, protectEndpoints, boosterPoles };
+  return { entities, route, occupied, reserve, protectEndpoints, boosterPoles, beltCanReceive };
 }

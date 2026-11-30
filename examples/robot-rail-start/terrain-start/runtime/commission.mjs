@@ -9,10 +9,11 @@ const { positionals, values } = parseArgs({ allowPositionals: true, options: {
   output: { type: 'string' }, report: { type: 'string' }, factorio: { type: 'string' },
   'observe-only': { type: 'boolean' }, 'prepare-only': { type: 'boolean' }, 'keep-workdir': { type: 'boolean' },
   'warmup-minutes': { type: 'string', default: '10' }, 'measured-minutes': { type: 'string', default: '30' },
+  'settle-minutes': { type: 'string' },
 } });
-const usage = 'Usage: node commission.mjs SOURCE.zip WORLD-DIR M03-hybrid-mall.json --output SAVE.zip --report REPORT.json [--observe-only|--prepare-only]';
+const usage = 'Usage: node commission.mjs SOURCE.zip WORLD-DIR M03-hybrid-mall.json --output SAVE.zip --report REPORT.json [--observe-only|--prepare-only] [--settle-minutes MINUTES]';
 if (positionals.length !== 3 || !values.report || (!values['observe-only'] && !values.output) ||
-    (values['observe-only'] && (values.output || values['prepare-only']))) throw new Error(usage);
+    (values['observe-only'] && (values.output || values['prepare-only'] || values['settle-minutes']))) throw new Error(usage);
 const [source, directory, mallManifest] = positionals.map((path) => resolve(path));
 const output = values.output ? resolve(values.output) : null;
 const reportPath = resolve(values.report);
@@ -22,8 +23,12 @@ if (source === output || source === reportPath || output === reportPath ||
 }
 const warmupMinutes = Number(values['warmup-minutes']);
 const measuredMinutes = Number(values['measured-minutes']);
+const settleMinutes = Number(values['settle-minutes'] ?? 0);
 if (![warmupMinutes, measuredMinutes].every(Number.isSafeInteger) || warmupMinutes < 0 || measuredMinutes < 1 ||
     warmupMinutes + measuredMinutes > 90) throw new Error('Use a whole-minute test window of between 1 and 90 game minutes.');
+if (!Number.isSafeInteger(settleMinutes) || settleMinutes < 0 || settleMinutes > 45) {
+  throw new Error('Use a whole-minute commissioning window of between 0 and 45 game minutes.');
+}
 
 const read = (file) => readFileSync(file, 'utf8');
 const json = (file) => JSON.parse(read(file));
@@ -43,7 +48,7 @@ if (!bulkSite || !lowSite || !demand.trains.length || !world.stations.length ||
 for (const route of demand.trains) {
   const whole = (value, min, max) => value === undefined || (Number.isSafeInteger(value) && value >= min && value <= max);
   if (!whole(route.maxLoadTicks, 1, 0xffffffff) || !whole(route.unloadDwellTicks, 1, 0xffffffff) ||
-      !whole(route.departurePriority, 0, 255) ||
+      !whole(route.departurePriority, 0, 255) || !whole(route.fuelMinimumCoal, 1, demand.startingCoal) ||
       !whole(route.minTimedLoad, 1, route.batch) || (route.minTimedLoad !== undefined && !route.maxLoadTicks) ||
       (route.useHoldingInterrupt !== undefined && typeof route.useHoldingInterrupt !== 'boolean')) {
     throw new Error('Invalid dispatch timing or priority for ' + route.group);
@@ -70,16 +75,26 @@ const mall = {
   bulkPower: { name: 'substation', position: map(bulkSite, bulk.power) },
   buses: bulk.busLanes.map(({ items, sample }) => ({ items, position: map(bulkSite, sample) })),
   machines: bulk.machines.map(({ key, name, recipe, position }) => ({ key, name, recipe, position: map(bulkSite, position) })),
-  bulkRoboports: bulk.roboports.map((position) => map(bulkSite, position)),
+  bulkRoboports: [...bulk.roboports.map((position) => map(bulkSite, position)), ...(world.fuelRoboports ?? [])],
   catalogRoboports: low.roboports.map((position) => map(lowSite, position)),
 };
 const inputSha256 = hash(source);
 const median = world.medianPower ?? { positions: world.poleTaps.map(({ position }) => position), connections: [] };
+const belts = new Map();
+for (const { source: from, destination: to } of world.materialLinks) {
+  for (const { medium, item, position } of [from, to]) {
+    if (medium !== 'belt') continue;
+    const key = [position.x, position.y].join(',');
+    const previous = belts.get(key);
+    if (previous && previous.item !== item) throw new Error('Conflicting single-material belt port at ' + key);
+    belts.set(key, { item, position });
+  }
+}
 const native = {
   stationSpecs: world.stations, oreSites: world.oreSites, median, networkAnchor: world.sourcePole,
   seed: world.seed, mapBlueprintSha256: world.blueprintSha256, mallBlueprintSha256: bulk.blueprintSha256,
   armor: fixture.armor, research: fixture.researched, spawn: fixture.spawn,
-  demand, mall, batchSize: 4, batchSpacing: 180, quietTicks: 180,
+  demand, mall, transferBelts: [...belts.values()], batchSize: 4, batchSpacing: 180, quietTicks: 180,
   warmupTicks: warmupMinutes * 3600, sampleTicks: measuredMinutes * 3600,
 };
 
@@ -118,9 +133,12 @@ withNativeWorkspace({ factorio: values.factorio, keepWorkdir: values['keep-workd
       proof('terrain-activation-inspect'), 'Native world before activation');
     if (!initial.pass) throw new Error(initial.error ?? 'Native world is not ready for activation.');
     const endTick = initial.tick + (Math.ceil(demand.trains.length / native.batchSize) - 1) * native.batchSpacing + native.quietTicks;
-    build = readProof(run, ['--load-game', archive, '--until-tick', String(endTick + 1)], proof('terrain-activation'),
+    const saveTick = endTick + settleMinutes * 3600 + 1;
+    build = readProof(run, ['--load-game', archive, '--until-tick', String(saveTick)], proof('terrain-activation'),
       'Native grouped freight activation');
     if (!build.pass || build.savedTick !== endTick) throw new Error(build.error ?? 'Native save ended before the full fleet was activated.');
+    build.settledGameMinutes = settleMinutes;
+    build.saveTick = saveTick;
     patchArchive(archive, 'Restore', original, scratch);
     run(['--benchmark', archive, '--benchmark-ticks', '1'], 'Stock scenario reopen');
   }

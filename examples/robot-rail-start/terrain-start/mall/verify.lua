@@ -73,7 +73,8 @@ local function start()
       direction=defines.direction.east, force=force})
     local target = at("fast-transport-belt", row.position)
     assert(ext.belt_neighbours.outputs[1] == target, "Wrong external port for " .. row.item)
-    inputs[#inputs+1] = {entity=ext, item=row.item, count=0}
+    inputs[#inputs+1] = {entity=ext, item=row.item, count=0,
+      batches=setup.arrivals and (setup.arrivals[row.item] or {}), nextBatch=1, available=0}
   end
   for _, pair in ipairs(spec.busLanes) do
     buses[#buses+1] = {entity=at("fast-transport-belt", pair.sample), wanted=pair.items, received={{}, {}}}
@@ -130,7 +131,7 @@ local function finish(test, tick)
     local one, two = next(bus.received[1]), next(bus.received[2])
     local correct = one and two and one ~= two and not next(bus.received[1], one) and not next(bus.received[2], two)
       and (one == bus.wanted[1] and two == bus.wanted[2] or one == bus.wanted[2] and two == bus.wanted[1])
-    all_buses = all_buses and correct
+    all_buses = all_buses and correct == true
     bus_read[#bus_read+1] = {expected=bus.wanted, nativeLanes={bus.received[1], bus.received[2]}, correct=correct == true}
   end
   for _, input in ipairs(test.inputs) do supplied[input.item] = input.count end
@@ -160,7 +161,11 @@ local function finish(test, tick)
   local network = test.logistics[1].logistic_network
   local logistics = network ~= nil
   for _, roboport in ipairs(test.logistics) do logistics = logistics and roboport.logistic_network == network end
-  report{pass=all_buses and all_pickups and priority and test.sameNetwork and adequate and logistics, method="12 attached red belts, standard researched inserters, no logistic robots. Capped chest makeup is extracted plus final inventory minus initial inventory.",
+  local method = setup.arrivals
+    and "Completed railway unloads replayed at observed arrival times into standalone inlet belts. Native checkout uses drawn plus final inventory minus initial inventory."
+    or "12 attached red belts, standard researched inserters, no logistic robots. Capped chest makeup is extracted plus final inventory minus initial inventory."
+  report{pass=all_buses and all_pickups and priority == true and test.sameNetwork and adequate and logistics, method=method,
+    arrivals=setup.arrivals,
     warmupGameMinutes=setup.warmup, measuredGameMinutes=setup.minutes, finalTick=tick, placed=spec.entityCount,
     allPickupProducts=all_pickups, singlePowerNetwork=test.sameNetwork, singleLogisticsNetwork=logistics, priorityBeforeUpgrade=priority == true,
     dataInputs=supplied, buses=bus_read, checks=checks, outputs=outputs}
@@ -175,8 +180,19 @@ script.on_nth_tick(4, function(event)
   local test = storage.test
   if not test then return end
   for _, feed in ipairs(test.inputs) do
+    if feed.batches then
+      local batch = feed.batches[feed.nextBatch]
+      while batch and batch[1] <= event.tick do
+        feed.available = feed.available + batch[2]
+        feed.nextBatch = feed.nextBatch + 1
+        batch = feed.batches[feed.nextBatch]
+      end
+    end
     for lane=1,2 do
-      if feed.entity.get_transport_line(lane).insert_at_back{name=feed.item,count=1} then feed.count = feed.count + 1 end
+      if (not feed.batches or feed.available > 0) and feed.entity.get_transport_line(lane).insert_at_back{name=feed.item,count=1} then
+        feed.count = feed.count + 1
+        if feed.batches then feed.available = feed.available - 1 end
+      end
     end
   end
   if event.tick % 60 == 0 then

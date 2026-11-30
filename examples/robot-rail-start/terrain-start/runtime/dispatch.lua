@@ -19,6 +19,7 @@ function dispatch.interrupts(plan, route)
   local interrupts = construction.schedule_interrupts(plan)
   local fuel = interrupts[1]
   fuel.name = fuel.name .. " · " .. route.group
+  fuel.conditions[1].condition.constant = route.fuelMinimumCoal or 50
   fuel.conditions[2] = {type="empty",compare_type="and"}
   fuel.targets[2] = {station=route.destination,wait_conditions={{type="time",ticks=60}}}
   if not route.useHoldingInterrupt then interrupts[2] = nil end

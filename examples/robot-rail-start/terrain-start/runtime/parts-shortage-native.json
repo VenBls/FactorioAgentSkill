@@ -1,0 +1,202 @@
+{
+  "engine": "2.1.25",
+  "sameReplay": true,
+  "wholeWorldPass": false,
+  "saveSha256": "2b6c3a628bf56be8f660b6452348da28afe9ec7e1625f0c277c6401fb28fe10d",
+  "mallBlueprintSha256": "4679f3b54671897ec36f1d2e6878bc011df2b357fc46132e909df441f0d61883",
+  "traceSha256": "718cf7e1517c0cd25dca50cdb75588e26ab10342448706b639d69f321951f0d1",
+  "warmupMinutes": 10,
+  "measuredMinutes": 30,
+  "sampledEveryTicks": 60,
+  "machines": [
+    {
+      "recipe": "bulk-inserter",
+      "printedInputsPerCraft": {
+        "iron-gear-wheel": 15,
+        "electronic-circuit": 15,
+        "advanced-circuit": 1,
+        "fast-inserter": 1
+      },
+      "stateSeconds": {
+        "item_ingredient_shortage": 1800
+      },
+      "missingIngredientSeconds": {
+        "iron-gear-wheel": 189,
+        "fast-inserter": 1800
+      },
+      "peakMinuteSampledInput": {
+        "iron-gear-wheel": 45,
+        "electronic-circuit": 45,
+        "advanced-circuit": 6
+      },
+      "newCrafts": 0
+    },
+    {
+      "recipe": "fast-inserter",
+      "printedInputsPerCraft": {
+        "iron-plate": 2,
+        "electronic-circuit": 2,
+        "inserter": 1
+      },
+      "stateSeconds": {
+        "item_ingredient_shortage": 1743,
+        "working": 57
+      },
+      "missingIngredientSeconds": {
+        "inserter": 1743
+      },
+      "peakMinuteSampledInput": {
+        "iron-plate": 11,
+        "electronic-circuit": 10
+      },
+      "newCrafts": 85
+    },
+    {
+      "recipe": "inserter",
+      "printedInputsPerCraft": {
+        "iron-plate": 1,
+        "iron-gear-wheel": 1,
+        "electronic-circuit": 1
+      },
+      "stateSeconds": {
+        "item_ingredient_shortage": 1616,
+        "working": 184
+      },
+      "missingIngredientSeconds": {
+        "iron-plate": 1616
+      },
+      "peakMinuteSampledInput": {
+        "iron-gear-wheel": 6,
+        "electronic-circuit": 8
+      },
+      "newCrafts": 286
+    },
+    {
+      "recipe": "fast-splitter",
+      "printedInputsPerCraft": {
+        "iron-gear-wheel": 10,
+        "electronic-circuit": 10,
+        "splitter": 1
+      },
+      "stateSeconds": {
+        "item_ingredient_shortage": 1772,
+        "working": 28
+      },
+      "missingIngredientSeconds": {
+        "iron-gear-wheel": 73,
+        "splitter": 1713
+      },
+      "peakMinuteSampledInput": {
+        "splitter": 1,
+        "iron-gear-wheel": 24,
+        "electronic-circuit": 24
+      },
+      "newCrafts": 11
+    },
+    {
+      "recipe": "splitter",
+      "printedInputsPerCraft": {
+        "iron-plate": 5,
+        "electronic-circuit": 5,
+        "transport-belt": 4
+      },
+      "stateSeconds": {
+        "item_ingredient_shortage": 1744,
+        "working": 56
+      },
+      "missingIngredientSeconds": {
+        "transport-belt": 1744
+      },
+      "peakMinuteSampledInput": {
+        "iron-plate": 15,
+        "electronic-circuit": 15,
+        "transport-belt": 3
+      },
+      "newCrafts": 42
+    },
+    {
+      "recipe": "fast-underground-belt",
+      "printedInputsPerCraft": {
+        "iron-gear-wheel": 40,
+        "underground-belt": 2
+      },
+      "stateSeconds": {
+        "item_ingredient_shortage": 1779,
+        "working": 21
+      },
+      "missingIngredientSeconds": {
+        "iron-gear-wheel": 631,
+        "underground-belt": 1658
+      },
+      "peakMinuteSampledInput": {
+        "underground-belt": 2,
+        "iron-gear-wheel": 80
+      },
+      "newCrafts": 8
+    },
+    {
+      "recipe": "underground-belt",
+      "printedInputsPerCraft": {
+        "iron-plate": 10,
+        "transport-belt": 5
+      },
+      "stateSeconds": {
+        "item_ingredient_shortage": 1759,
+        "working": 41
+      },
+      "missingIngredientSeconds": {
+        "transport-belt": 1759
+      },
+      "peakMinuteSampledInput": {
+        "iron-plate": 20,
+        "transport-belt": 4
+      },
+      "newCrafts": 33
+    },
+    {
+      "recipe": "assembling-machine-2",
+      "printedInputsPerCraft": {
+        "steel-plate": 2,
+        "iron-gear-wheel": 5,
+        "electronic-circuit": 3,
+        "assembling-machine-1": 1
+      },
+      "stateSeconds": {
+        "item_ingredient_shortage": 1797,
+        "working": 3
+      },
+      "missingIngredientSeconds": {
+        "iron-gear-wheel": 276,
+        "assembling-machine-1": 1543
+      },
+      "peakMinuteSampledInput": {
+        "assembling-machine-1": 4,
+        "steel-plate": 10,
+        "iron-gear-wheel": 17,
+        "electronic-circuit": 14
+      },
+      "newCrafts": 6
+    },
+    {
+      "recipe": "assembling-machine-1",
+      "printedInputsPerCraft": {
+        "iron-plate": 9,
+        "iron-gear-wheel": 5,
+        "electronic-circuit": 3
+      },
+      "stateSeconds": {
+        "item_ingredient_shortage": 1768,
+        "working": 32
+      },
+      "missingIngredientSeconds": {
+        "iron-gear-wheel": 1768
+      },
+      "peakMinuteSampledInput": {
+        "iron-plate": 30,
+        "iron-gear-wheel": 4,
+        "electronic-circuit": 12
+      },
+      "newCrafts": 58
+    }
+  ]
+}

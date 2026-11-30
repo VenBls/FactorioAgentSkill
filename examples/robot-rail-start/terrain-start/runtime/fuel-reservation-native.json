@@ -1,0 +1,125 @@
+{
+  "scope": "Native v29 centralized coal stop reservation backlog",
+  "engineVersion": "2.1.25",
+  "saveSha256": "3c865f2b40ae5652ae8d50649c38f99ae57a8dbae19e4988f142692015ce09f8",
+  "traceSha256": "eb115528d1f58c0f6aa51f6c6f97118318f3a64c4d092696c57eecd3c935e077",
+  "sameFreightEventsAndMallSummary": true,
+  "wholeWorldPass": false,
+  "sampleCadenceTicks": 60,
+  "preservedOnChangedReservationOrQueueAndWholeMinute": true,
+  "pending": [
+    {
+      "group": "石砖 · mall-bulk",
+      "receivingStop": "超市|石砖|输入",
+      "receivingPriority": 50,
+      "firstWaitingTick": 21300,
+      "lastWaitingTick": 144000,
+      "waitedGameMinutes": 34.083333333333336,
+      "allSampledWaitingTicksReserved": true,
+      "receivedFuelReservation": false,
+      "coalInLocomotiveAtEnd": 42,
+      "minimumBayCoalWhileWaiting": 3513
+    },
+    {
+      "group": "绿板 · mall-bulk",
+      "receivingStop": "超市|绿板|输入",
+      "receivingPriority": 50,
+      "firstWaitingTick": 65100,
+      "lastWaitingTick": 144000,
+      "waitedGameMinutes": 21.916666666666668,
+      "allSampledWaitingTicksReserved": true,
+      "receivedFuelReservation": false,
+      "coalInLocomotiveAtEnd": 31,
+      "minimumBayCoalWhileWaiting": 4265
+    }
+  ],
+  "holds": [
+    {
+      "group": "硫酸 · circuits",
+      "departurePriority": 65,
+      "startTick": 16860,
+      "endTick": 32760
+    },
+    {
+      "group": "石矿 · smelters",
+      "departurePriority": 65,
+      "startTick": 33480,
+      "endTick": 39600
+    },
+    {
+      "group": "铁矿 · mall-bulk",
+      "departurePriority": 65,
+      "startTick": 39840,
+      "endTick": 54720
+    },
+    {
+      "group": "铜板 · circuits",
+      "departurePriority": 65,
+      "startTick": 55020,
+      "endTick": 66540
+    },
+    {
+      "group": "铜板 · mall-bulk",
+      "departurePriority": 65,
+      "startTick": 66840,
+      "endTick": 79080
+    },
+    {
+      "group": "煤炭 · mall-bulk",
+      "departurePriority": 65,
+      "startTick": 79800,
+      "endTick": 91800
+    },
+    {
+      "group": "煤炭 · smelters",
+      "departurePriority": 65,
+      "startTick": 93180,
+      "endTick": 100020
+    },
+    {
+      "group": "塑料 · mall-bulk",
+      "departurePriority": 65,
+      "startTick": 100980,
+      "endTick": 111000
+    },
+    {
+      "group": "煤炭 · 加油场",
+      "departurePriority": 65,
+      "startTick": 111240,
+      "endTick": 118380
+    },
+    {
+      "group": "铁板 · circuits",
+      "departurePriority": 65,
+      "startTick": 118620,
+      "endTick": 126660
+    },
+    {
+      "group": "石矿 · smelters",
+      "departurePriority": 65,
+      "startTick": 128040,
+      "endTick": 134160
+    },
+    {
+      "group": "铁矿 · smelters",
+      "departurePriority": 65,
+      "startTick": 134460,
+      "endTick": 138960
+    },
+    {
+      "group": "铁矿 · mall-bulk",
+      "departurePriority": 65,
+      "startTick": 139260,
+      "endTick": 144000
+    }
+  ],
+  "final": {
+    "stoppedTrain": null,
+    "activeReservations": 1,
+    "limit": 1,
+    "incomingTrain": "铁矿 · mall-bulk",
+    "coalInBay": 4800,
+    "queuedRoutes": 12
+  },
+  "minimumCoalInBay": 3021
+}

@@ -11,11 +11,12 @@ const nativeNames = Object.freeze({
 const startupBatches = Object.freeze({
   smelters: { "iron-ore": 7800, "copper-ore": 3200, coal: 1500, stone: 1800 },
   power: { coal: 1600, "uranium-ore": 1200 },
-  circuits: { "sulfuric-acid": 600 },
+  circuits: { "sulfuric-acid": 600, "iron-plate": 1100, "plastic-bar": 100 },
+  chemistry: { "crude-oil": 6500 },
   services: { coal: 600 },
-  "mall-bulk": { "iron-ore": 120, "iron-plate": 3600, "copper-plate": 1000, "steel-plate": 450,
-    "electronic-circuit": 200, "advanced-circuit": 40, "processing-unit": 30, "plastic-bar": 120,
-    stone: 600, "stone-brick": 600, coal: 300 },
+  "mall-bulk": { "iron-ore": 120, "iron-plate": 4800, "copper-plate": 1000, "steel-plate": 500,
+    "electronic-circuit": 350, "advanced-circuit": 24, "processing-unit": 20, "plastic-bar": 120,
+    stone: 600, "stone-brick": 600, coal: 520 },
 });
 
 export function dockFor(port, district) {
@@ -56,18 +57,36 @@ function servicePolicy(stop, material, contested, batch) {
   const { district } = stop;
   const minTimedLoad = Math.ceil(batch * (stop.fluid ? 0.5 : 0.35));
   if (district === "smelters" && material === "iron-ore") {
-    return { maxLoadTicks: 14400, minTimedLoad: 3200, unloadDwellTicks: 3600, departurePriority: 65 };
+    return { maxLoadTicks: 14400, minTimedLoad: 3200, unloadDwellTicks: 900, departurePriority: 65 };
   }
   if (district === "smelters" && material === "coal") {
     return { maxLoadTicks: 10800, minTimedLoad: 700, unloadDwellTicks: 3600, departurePriority: 65 };
   }
   if (district === "mall-bulk" && (material === "iron-plate" || material === "steel-plate")) {
     const iron = material === "iron-plate";
-    return { maxLoadTicks: iron ? 14400 : 12600, minTimedLoad: iron ? 1450 : 160,
-      unloadDwellTicks: 3600, departurePriority: 70 };
+    return { maxLoadTicks: iron ? 14400 : 12600, minTimedLoad: iron ? 1750 : 160,
+      unloadDwellTicks: 2700, departurePriority: 70 };
   }
   if (district === "mall-bulk" && material === "electronic-circuit") {
-    return { maxLoadTicks: 7200, minTimedLoad: 65 };
+    return { maxLoadTicks: 7200, minTimedLoad: 120, unloadDwellTicks: 2400, departurePriority: 80 };
+  }
+  if (district === "mall-bulk" && material === "stone-brick") {
+    return { maxLoadTicks: 7200, minTimedLoad, unloadDwellTicks: 2400, departurePriority: 80 };
+  }
+  if (district === "mall-bulk" && (material === "advanced-circuit" || material === "processing-unit")) {
+    return { maxLoadTicks: 5400, minTimedLoad, unloadDwellTicks: 1800 };
+  }
+  if (district === "mall-bulk" && material === "iron-ore") {
+    return { maxLoadTicks: 7200, minTimedLoad, unloadDwellTicks: 3600, departurePriority: 45 };
+  }
+  if (district === "mall-bulk" && material === "plastic-bar") {
+    return { maxLoadTicks: 5400, minTimedLoad: 24, unloadDwellTicks: 21600, departurePriority: 45 };
+  }
+  if (district === "circuits" && material === "plastic-bar") {
+    return { maxLoadTicks: 5400, minTimedLoad: 20, unloadDwellTicks: 7200, departurePriority: 80 };
+  }
+  if (district === "chemistry" && material === "crude-oil") {
+    return { maxLoadTicks: 10800, minTimedLoad: 2600 };
   }
   const maxLoadTicks = district === "smelters" || district === "power" || district === "services" ? 7200 : 5400;
   if (!contested) return { maxLoadTicks, minTimedLoad };
@@ -119,6 +138,7 @@ export function planFreight(stops, { startingCoal = 150 } = {}) {
         group: nativeNames[material] + " · " + (stop.districtLabel ?? stop.district),
         material, source, destination: stop.label,
         wagon: stop.fluid ? "fluid-wagon" : "cargo-wagon", wagonCount, capacity, batch,
+        fuelMinimumCoal: stop.district === "mall-bulk" ? 90 : 70,
         ...servicePolicy(stop, material, destinations.length > 1, batch),
         loading: dispatchCondition(stop, batch), berth: stop,
       });

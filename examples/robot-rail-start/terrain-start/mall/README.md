@@ -53,3 +53,21 @@ node examples/robot-rail-start/terrain-start/mall/verify.mjs
 选址先核对两区指令平台的物流覆盖。覆盖分开时，工具在铁路、工厂和输送带的可用空位中选跨接平台，避开矿面、水和悬崖。种子 1846241027 的验证组合在 `(37, 81)` 放一座平台，`(37, 77)` 放变电站。新平台到两区相邻指令平台各 36 格。
 
 按该组合的实际朝向和相对位置进行原生联测，六座低频货架平台的 360 台机器人与高频区处于同一物流网络。在同样的 24 品种并发领取中，每项继续补产至少 1 件/分钟。由空箱启动后，在第 27.7 个游戏分钟已观测到低频区完成 51 个齿轮、104 根管、33 个发动机、5 个车站及 1 台机车。试验从两区边界入料，铁路行车与装卸见整档验收。 [原生联测报告](M03-catalog-bridge-native.json)
+
+## 列车间歇供料
+
+车站按批卸货时，可生成间歇供料配置。运输件齿轮优先划出一路给红带，其余按需求分给黄带、地下带和分流器。钢材、绿板及设备齿轮按各生产行同期消耗量划分。稀缺原料给低频区的箱子限量补货。黄带仍先保有 200 件，其它带升级链的基础库存随间歇供料调整。占地、站台来料坐标、供货箱位置和接电点可沿用。
+
+```powershell
+node examples/robot-rail-start/terrain-start/mall/build.mjs --intermittent-supply
+```
+
+使用整档原生报告比较两种配置时，把报告路径赋给 `$Replay`。复测依据原生列车到站时间和已完成卸货量，按批将原料送入单独模块的入口带。若报告记录的卸货早于采样起点，先按原有时间间隔跑过这一段。取货箱从空箱开始，按同样的需求扣除取货并统计净补产量。
+
+```powershell
+node examples/robot-rail-start/terrain-start/mall/build.mjs
+node examples/robot-rail-start/terrain-start/mall/verify.mjs --replay $Replay
+node examples/robot-rail-start/terrain-start/mall/verify.mjs --dir out/robot-rail-start/terrain-start/mall-intermittent --replay $Replay
+```
+
+可在各输出目录查看 `M03-hybrid-mall-replay.json`。以同一组 40 游戏分钟的卸货记录复测，间歇配置的红带从 4.10 增至 5.33 件/分钟，铁轨从 11.67 增至 23.27，加长机械臂和地下管从零增至 1.23 和 1.33。该组供料缺少红板，集装机械臂仍无交付。持续供满入口的选型依据见上面的默认配置实测。

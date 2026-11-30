@@ -31,11 +31,20 @@ function itemFor(link) {
   return link.item ?? link.fluid;
 }
 
-function district(id, label, components, { exports = [], imports = [], extraPorts = [] } = {}) {
+function district(id, label, components, {
+  exports = [], imports = [], extraPorts = [], favoredBranches = {}, dedicatedSupply = [],
+} = {}) {
   const ports = [...components.flatMap((module) => module.ports.map((row) => ({ ...row, module: module.id }))), ...extraPorts];
+  const dedicatedLinks = dedicatedSupply.map(({ fluid, from, to }) => {
+    const source = ports.find((row) => row.role === "output" && row.fluid === fluid && row.module === from);
+    const destination = ports.find((row) => row.role === "input" && row.fluid === fluid && row.module === to);
+    if (!source || !destination) throw new Error("Missing dedicated fluid ports for " + fluid + " in " + label);
+    return { source, destinations: [destination] };
+  });
+  const dedicatedPorts = new Set(dedicatedLinks.flatMap(({ source, destinations }) => [source, ...destinations]));
   const materials = new Map();
   for (const row of ports) {
-    if (row.role === "power") continue;
+    if (row.role === "power" || dedicatedPorts.has(row)) continue;
     const item = itemFor(row);
     if (!materials.has(item)) materials.set(item, { input: [], output: [] });
     materials.get(item)[row.role].push(row);
@@ -57,7 +66,7 @@ function district(id, label, components, { exports = [], imports = [], extraPort
   const xs = entities.map(({ position }) => position.x), ys = entities.map(({ position }) => position.y);
   const bounds = { left: Math.floor(Math.min(...xs)) - 2, right: Math.ceil(Math.max(...xs)) + 2,
     top: Math.floor(Math.min(...ys)) - 2, bottom: Math.ceil(Math.max(...ys)) + 2 };
-  return { id, label, components, docks, ports, materials, entities, wires, bounds };
+  return { id, label, components, docks, ports, materials, entities, wires, bounds, favoredBranches, dedicatedLinks };
 }
 
 function hybridShop(layout) {
@@ -84,18 +93,21 @@ export function workshopDistricts(hybrid) {
       district("smelters", "精炼区", [
         moduleAt("iron-plate", 14, 0), moduleAt("copper-plate", 118, 0),
         moduleAt("steel-plate", 14, 27), moduleAt("stone-brick", 118, 27),
-      ], { exports: ["iron-plate", "copper-plate", "steel-plate", "stone-brick"] }),
+      ], { exports: ["iron-plate", "copper-plate", "steel-plate", "stone-brick"], favoredBranches: { "iron-ore": "iron-plate" } }),
       district("circuits", "电路区", [
         moduleAt("electronic-circuit", 12, 0),
-        moduleAt("advanced-circuit", 84, 2, { groups: 3 }),
-        moduleAt("processing-unit", 84, 30, { machines: 6 }),
-      ], { exports: ["electronic-circuit", "advanced-circuit", "processing-unit"] }),
+        moduleAt("advanced-circuit", 84, 2, { groups: 1 }),
+        moduleAt("processing-unit", 84, 30, { machines: 2 }),
+      ], { exports: ["electronic-circuit", "advanced-circuit", "processing-unit"],
+        favoredBranches: { "electronic-circuit": "export", "advanced-circuit": "export" } }),
       district("chemistry", "化工区", [
         moduleAt("oil-refining", 12, 0, { refineries: 8 }),
+        { ...moduleAt("oil-refining", 82, 0, { refineries: 2, advanced: false }), id: "plastic-feed-refineries" },
         moduleAt("plastic-bar", 104, 0, { machines: 5 }),
         moduleAt("sulfur", 12, 34, { machines: 3 }),
         moduleAt("sulfuric-acid", 84, 34, { machines: 2 }),
-      ], { exports: ["plastic-bar", "sulfuric-acid", "petroleum-gas", "heavy-oil", "light-oil"] }),
+      ], { exports: ["plastic-bar", "sulfuric-acid", "petroleum-gas", "heavy-oil", "light-oil"],
+        dedicatedSupply: [{ fluid: "petroleum-gas", from: "plastic-feed-refineries", to: "plastic-bar" }] }),
       district("power", "供电区", [steam, fuelCell, nuke]),
       district("mall-bulk", "超市", [shop.body]),
       district("mall-catalog", "超市补货", [shop.low]),
@@ -127,9 +139,33 @@ export function localSupply(zone, stops) {
     const destinations = [...legs.input];
     if (outlet) destinations.push(outlet);
     if (destinations.length && !source) throw new Error("Missing local supply " + item + " in " + zone.id);
-    if (source && destinations.length) routes.set(item, { source, destinations });
+    const favoredBranch = zone.favoredBranches[item];
+    const favored = favoredBranch === "export" ? outlet : legs.input.find(({ module }) => module === favoredBranch);
+    if (favoredBranch && !favored) throw new Error("Missing favored input for " + item + " in " + zone.id);
+    if (source && destinations.length) routes.set(item, { source, destinations, favored });
   }
   return routes;
+}
+
+const mallFuelReceivers = new Set(["iron-plate", "steel-plate"]);
+const mallLogisticFuelReceivers = new Set(["coal", "stone-brick", "electronic-circuit", "advanced-circuit", "processing-unit"]);
+
+function dockFuelFeed(stop, turns, logistic = false) {
+  const positionAt = (x, y) => translatePoint({ x, y }, stop.station.position, turns);
+  const direction = (4 + 4 * turns) % 16;
+  const belt = positionAt(-3.5, 0.5);
+  const supply = logistic ? {
+    name: "requester-chest", position: belt,
+    request_filters: { sections: [{ index: 1, filters: [{ index: 1, name: "coal", quality: "normal", comparator: "=", count: 100 }] }] },
+  } : { name: "fast-transport-belt", position: belt, direction };
+  return {
+    entities: [
+      supply,
+      { name: "fast-inserter", position: positionAt(-3.5, -0.5), direction: (direction + 4) % 16,
+        use_filters: true, filters: [{ index: 1, name: "coal", quality: "normal", comparator: "=" }] },
+    ],
+    inlet: { medium: "belt", item: "coal", position: belt, direction },
+  };
 }
 
 export function placeDistrict(zone, placement) {
@@ -140,8 +176,18 @@ export function placeDistrict(zone, placement) {
   const placedPort = (port) => stationPorts.has(port) ? port : {
     ...port, position: translatePoint(port.position, factoryOrigin, turns), direction: (port.direction + 4 * turns) % 16,
   };
-  const dispatch = [...localSupply(zone, dock.stations).values()].map(({ source, destinations }) => ({
-    source: placedPort(source), destinations: destinations.map(placedPort),
-  }));
-  return { zone, placement, factory, dock, dispatch };
+  const dispatch = [...localSupply(zone, dock.stations).values(), ...zone.dedicatedLinks].map(({ source, destinations, favored }) => {
+    const endpoints = destinations.map(placedPort);
+    return { source: placedPort(source), destinations: endpoints, favored: endpoints[destinations.indexOf(favored)] };
+  });
+  if (zone.id !== "mall-bulk") return { zone, placement, factory, dock, dispatch };
+  const fuel = dock.stations.filter((stop) => stop.mode === "unload" && mallFuelReceivers.has(stop.item))
+    .map((stop) => dockFuelFeed(stop, turns));
+  const localFuel = placement.fuelRelay ? dock.stations
+    .filter((stop) => stop.mode === "unload" && mallLogisticFuelReceivers.has(stop.item))
+    .map((stop) => dockFuelFeed(stop, turns, true)) : [];
+  const coal = dispatch.find(({ source }) => source.item === "coal");
+  if (!coal) throw new Error("Missing coal supply for locomotive fuel at " + zone.label);
+  coal.destinations.push(...fuel.map(({ inlet }) => inlet));
+  return { zone, placement, factory: { ...factory, ...combineLayouts([factory, ...fuel, ...localFuel]) }, dock, dispatch };
 }

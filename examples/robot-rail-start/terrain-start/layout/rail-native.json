@@ -1,34 +1,23 @@
 {
-  "nativePaths": 2970,
+  "nativePaths": 3080,
   "missingPaths": {},
   "driven": [
     {
       "from": "铁矿|输出",
-      "to": "煤炭|加油",
-      "ticks": 5735
+      "to": "铁矿|输出",
+      "ticks": 3850
     },
     {
-      "from": "煤炭|加油",
+      "from": "铁矿|输出",
       "to": "铁矿|输出",
-      "ticks": 4255
+      "ticks": 4100
     }
   ],
-  "signals": 300,
+  "signals": 307,
   "poles": 317,
-  "entities": 17025,
+  "entities": 17298,
   "powerNetworks": 1,
   "shortSignalApproaches": [
-    {
-      "signal": {
-        "x": -24.5,
-        "y": -306.5
-      },
-      "next": {
-        "x": -24.5,
-        "y": -280.5
-      },
-      "length": 26
-    },
     {
       "signal": {
         "x": 254.5,
@@ -61,24 +50,50 @@
         "y": 23.5
       },
       "length": 10
+    },
+    {
+      "signal": {
+        "x": 78.5,
+        "y": 339.5
+      },
+      "next": {
+        "x": 50.5,
+        "y": 339.5
+      },
+      "length": 28
+    },
+    {
+      "signal": {
+        "x": -9.5,
+        "y": -261.5
+      },
+      "next": {
+        "x": -9.5,
+        "y": -281.5
+      },
+      "length": 20
     }
   ],
-  "stations": 55,
-  "expectedPaths": 2970,
+  "stations": 56,
+  "expectedPaths": 3080,
   "pass": true,
   "engineVersion": "2.1.25",
-  "sourcePlanSha256": "36442c1dc15712bf487fd38722e5134cde430099e561441301c4b55924f168dc",
+  "sourcePlanSha256": "415d412ae56ba5da08f1fd08c2f53bc5b3c66306ef4b07015d05744e144f649a",
   "planned": {
     "placementTerrain": "surveyed dry land",
-    "tracks": 10898,
+    "tracks": 11011,
     "lanes": 2,
     "driving": "right",
-    "signals": 300,
+    "signals": 307,
     "turns": 43,
     "teeJunctions": 3,
     "levelCrossings": 1,
     "medianPoles": 317,
     "protectedFootprintOverlaps": 0,
-    "maxMedianWireLength": 28.844410203711917
+    "maxMedianWireLength": 28.844410203711917,
+    "localTurnbacks": 2,
+    "centralFuelBerths": 2,
+    "waitingBerths": 1,
+    "minimumPostMergeHoldingLength": 72
   }
 }
