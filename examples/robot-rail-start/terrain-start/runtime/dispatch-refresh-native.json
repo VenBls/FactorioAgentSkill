@@ -1,0 +1,142 @@
+{
+  "pass": true,
+  "inputSha256": "169c0a5eceeb22a86925c46227f059f802c406c1df78a4cf16f4c63d124123ea",
+  "saveSha256": "085a6b553dce8451c55c6229683eb04a96b8a232259fc411d8d64d7834d48f79",
+  "nativeFreeplay": true,
+  "build": {
+    "pass": true,
+    "savedTick": 145627,
+    "updatedTrains": 33,
+    "removedLegacyReturns": 7,
+    "engineVersion": "2.1.25",
+    "settledGameMinutes": 3,
+    "saveTick": 156428
+  },
+  "observedUnmodifiedSave": false,
+  "observation": {
+    "pass": true,
+    "initialTick": 156428,
+    "engineVersion": "2.1.25",
+    "summary": {
+      "automatic": 33,
+      "stations": 56
+    },
+    "power": {
+      "id": 833,
+      "medianPoles": 317,
+      "medianWires": 316,
+      "maxWireLength": 28.844410203711913,
+      "poweredStationPoles": 251,
+      "electricallyAttachedDocks": 55,
+      "producers": 47
+    },
+    "terrain": {
+      "railEntities": 11011,
+      "connectedSignals": 308,
+      "stations": 56,
+      "protectedFootprintOverlaps": {},
+      "naturalSources": {
+        "iron-ore": 96,
+        "uranium-ore": 48,
+        "stone": 28,
+        "coal": 48,
+        "water": 1,
+        "copper-ore": 48,
+        "crude-oil": 2
+      }
+    },
+    "starter": {
+      "researchCount": 156,
+      "spawn": {
+        "y": 34.5,
+        "x": 274.5
+      },
+      "armor": {
+        "count": 1,
+        "quality": "legendary",
+        "equipment": 47
+      },
+      "legendaryConstructionRobots": 248,
+      "surfaces": 1,
+      "peaceful": true
+    },
+    "logistics": {
+      "roboports": 50,
+      "sharedNetwork": true,
+      "logisticRobots": 360,
+      "constructionRobots": 72
+    },
+    "sharedInterrupts": [
+      {
+        "name": "煤炭不足｜补给",
+        "conditions": [
+          {
+            "type": "fuel_item_count_any",
+            "compare_type": "and",
+            "condition": {
+              "first_signal": {
+                "name": "coal"
+              },
+              "constant": 70,
+              "comparator": "<"
+            }
+          }
+        ],
+        "targets": [
+          {
+            "station": "煤炭|加油",
+            "wait_conditions": [
+              {
+                "type": "fuel_full",
+                "compare_type": "and"
+              }
+            ],
+            "temporary": false,
+            "created_by_interrupt": false,
+            "allows_unloading": true
+          }
+        ],
+        "inside_interrupt": false
+      },
+      {
+        "name": "目的地满载或无法到达｜候车",
+        "conditions": [
+          {
+            "type": "destination_full_or_no_path",
+            "compare_type": "and"
+          },
+          {
+            "type": "specific_destination_not_full",
+            "compare_type": "and",
+            "station": "候车|等待"
+          },
+          {
+            "type": "destination_full_or_no_path",
+            "compare_type": "or"
+          },
+          {
+            "type": "at_station",
+            "compare_type": "and",
+            "station": "候车|等待"
+          }
+        ],
+        "targets": [
+          {
+            "station": "候车|等待",
+            "wait_conditions": [
+              {
+                "type": "time",
+                "compare_type": "and",
+                "ticks": 300
+              }
+            ],
+            "temporary": false,
+            "created_by_interrupt": false,
+            "allows_unloading": true
+          }
+        ],
+        "inside_interrupt": false
+      }
+    ]
+  }
+}

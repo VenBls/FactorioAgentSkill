@@ -1,0 +1,95 @@
+{
+  "sha256": "085a6b553dce8451c55c6229683eb04a96b8a232259fc411d8d64d7834d48f79",
+  "engineVersion": "2.1.25",
+  "tick": 156428,
+  "trains": 33,
+  "automatic": 33,
+  "legacyReturnTemporaries": {},
+  "activeTemporary": {
+    "候车|等待": 1,
+    "煤炭|加油": 10
+  },
+  "sharedInterruptVariants": [
+    {
+      "names": [
+        "煤炭不足｜补给",
+        "目的地满载或无法到达｜候车"
+      ],
+      "trains": 33
+    }
+  ],
+  "sharedDefinitions": [
+    [
+      {
+        "name": "煤炭不足｜补给",
+        "conditions": [
+          {
+            "type": "fuel_item_count_any",
+            "compare_type": "and",
+            "condition": {
+              "first_signal": {
+                "name": "coal"
+              },
+              "constant": 70,
+              "comparator": "<"
+            }
+          }
+        ],
+        "targets": [
+          {
+            "station": "煤炭|加油",
+            "wait_conditions": [
+              {
+                "type": "fuel_full",
+                "compare_type": "and"
+              }
+            ],
+            "temporary": false,
+            "created_by_interrupt": false,
+            "allows_unloading": true
+          }
+        ],
+        "inside_interrupt": false
+      },
+      {
+        "name": "目的地满载或无法到达｜候车",
+        "conditions": [
+          {
+            "type": "destination_full_or_no_path",
+            "compare_type": "and"
+          },
+          {
+            "type": "specific_destination_not_full",
+            "compare_type": "and",
+            "station": "候车|等待"
+          },
+          {
+            "type": "destination_full_or_no_path",
+            "compare_type": "or"
+          },
+          {
+            "type": "at_station",
+            "compare_type": "and",
+            "station": "候车|等待"
+          }
+        ],
+        "targets": [
+          {
+            "station": "候车|等待",
+            "wait_conditions": [
+              {
+                "type": "time",
+                "compare_type": "and",
+                "ticks": 300
+              }
+            ],
+            "temporary": false,
+            "created_by_interrupt": false,
+            "allows_unloading": true
+          }
+        ],
+        "inside_interrupt": false
+      }
+    ]
+  ]
+}

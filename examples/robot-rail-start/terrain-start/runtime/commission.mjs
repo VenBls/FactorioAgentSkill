@@ -7,13 +7,14 @@ import { translatePoint } from '../../site-plan.mjs';
 
 const { positionals, values } = parseArgs({ allowPositionals: true, options: {
   output: { type: 'string' }, report: { type: 'string' }, factorio: { type: 'string' },
-  'observe-only': { type: 'boolean' }, 'prepare-only': { type: 'boolean' }, 'keep-workdir': { type: 'boolean' },
+  'observe-only': { type: 'boolean' }, 'prepare-only': { type: 'boolean' }, 'refresh-interrupts': { type: 'boolean' },
+  'keep-workdir': { type: 'boolean' },
   'warmup-minutes': { type: 'string', default: '10' }, 'measured-minutes': { type: 'string', default: '30' },
   'settle-minutes': { type: 'string' },
 } });
-const usage = 'Usage: node commission.mjs SOURCE.zip WORLD-DIR M03-hybrid-mall.json --output SAVE.zip --report REPORT.json [--observe-only|--prepare-only] [--settle-minutes MINUTES]';
+const usage = 'Usage: node commission.mjs SOURCE.zip WORLD-DIR M03-hybrid-mall.json --output SAVE.zip --report REPORT.json [--observe-only|--prepare-only] [--refresh-interrupts] [--settle-minutes MINUTES]';
 if (positionals.length !== 3 || !values.report || (!values['observe-only'] && !values.output) ||
-    (values['observe-only'] && (values.output || values['prepare-only'] || values['settle-minutes']))) throw new Error(usage);
+    (values['observe-only'] && (values.output || values['prepare-only'] || values['settle-minutes'] || values['refresh-interrupts']))) throw new Error(usage);
 const [source, directory, mallManifest] = positionals.map((path) => resolve(path));
 const output = values.output ? resolve(values.output) : null;
 const reportPath = resolve(values.report);
@@ -45,12 +46,14 @@ if (!bulkSite || !lowSite || !demand.trains.length || !world.stations.length ||
     new Set(demand.trains.map(({ group }) => group)).size !== demand.trains.length) {
   throw new Error('Expected both shop areas, native docks, and uniquely named freight groups.');
 }
+const whole = (value, min, max) => value === undefined || (Number.isSafeInteger(value) && value >= min && value <= max);
+if (demand.fuelMinimumCoal === undefined || !whole(demand.fuelMinimumCoal, 1, demand.startingCoal)) {
+  throw new Error('Expected one fleet-wide fuel reserve within the starting inventory.');
+}
 for (const route of demand.trains) {
-  const whole = (value, min, max) => value === undefined || (Number.isSafeInteger(value) && value >= min && value <= max);
   if (!whole(route.maxLoadTicks, 1, 0xffffffff) || !whole(route.unloadDwellTicks, 1, 0xffffffff) ||
-      !whole(route.departurePriority, 0, 255) || !whole(route.fuelMinimumCoal, 1, demand.startingCoal) ||
-      !whole(route.minTimedLoad, 1, route.batch) || (route.minTimedLoad !== undefined && !route.maxLoadTicks) ||
-      (route.useHoldingInterrupt !== undefined && typeof route.useHoldingInterrupt !== 'boolean')) {
+      !whole(route.departurePriority, 0, 255) || !whole(route.minTimedLoad, 1, route.batch) ||
+      (route.minTimedLoad !== undefined && !route.maxLoadTicks)) {
     throw new Error('Invalid dispatch timing or priority for ' + route.group);
   }
 }
@@ -121,7 +124,9 @@ withNativeWorkspace({ factorio: values.factorio, keepWorkdir: values['keep-workd
   const proof = (name) => join(proofs, name + '.json');
   const moduleBase = module('construction', '../../native/build-world.lua') +
     module('fleet', '../../commission/fleet-launch.lua') + module('dispatch', './dispatch.lua') + module('audit', './audit.lua');
-  const activation = moduleBase + module('loading', '../../commission/fleet-loading.lua') + read(here('./commission.lua'));
+  const refreshing = values['refresh-interrupts'];
+  const activation = moduleBase + (refreshing ? read(here('./refresh-interrupts.lua')) :
+    module('loading', '../../commission/fleet-loading.lua') + read(here('./commission.lua')));
   const observation = moduleBase + read(here('./observe.lua'));
   copyFileSync(source, archive);
   if (hash(archive) !== inputSha256 || hash(source) !== inputSha256) throw new Error('The source save changed during copying.');
@@ -132,7 +137,8 @@ withNativeWorkspace({ factorio: values.factorio, keepWorkdir: values['keep-workd
     const initial = readProof(run, ['--test-save', archive, '--test-arg', 'inspect', '--test-ticks', '60'],
       proof('terrain-activation-inspect'), 'Native world before activation');
     if (!initial.pass) throw new Error(initial.error ?? 'Native world is not ready for activation.');
-    const endTick = initial.tick + (Math.ceil(demand.trains.length / native.batchSize) - 1) * native.batchSpacing + native.quietTicks;
+    const endTick = refreshing ? initial.tick :
+      initial.tick + (Math.ceil(demand.trains.length / native.batchSize) - 1) * native.batchSpacing + native.quietTicks;
     const saveTick = endTick + settleMinutes * 3600 + 1;
     build = readProof(run, ['--load-game', archive, '--until-tick', String(saveTick)], proof('terrain-activation'),
       'Native grouped freight activation');

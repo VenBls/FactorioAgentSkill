@@ -1,9 +1,16 @@
 {
   "pass": true,
-  "sha256": "169c0a5eceeb22a86925c46227f059f802c406c1df78a4cf16f4c63d124123ea",
-  "bytes": 3232721,
-  "engineVersion": "2.1.25",
-  "stockOfficialSpaceAge": true,
+  "sha256": "085a6b553dce8451c55c6229683eb04a96b8a232259fc411d8d64d7834d48f79",
+  "bytes": 3244378,
   "benchmarkTicks": 10,
-  "portableRenamedCopy": true
+  "stockOfficialSpaceAge": true,
+  "portableRenamedCopy": true,
+  "archive": {
+    "entries": 63,
+    "roots": [
+      "activated"
+    ],
+    "helpers": [],
+    "control": "require('__base__/script/freeplay/control.lua')"
+  }
 }

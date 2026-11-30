@@ -120,9 +120,26 @@ function audit.starter(surface, force, spec)
     surfaces=#game.surfaces, peaceful=surface.peaceful_mode}
 end
 
-function audit.roster(surface, force, spec)
+local function check_interrupts(schedule, wanted)
+  local interruptions = schedule.get_interrupts()
+  assert(#interruptions == #wanted, "Missing freight interrupt")
+  for index, entry in ipairs(wanted) do
+    local actual = interruptions[index]
+    assert(actual.name == entry.name and #actual.targets == #entry.targets
+      and (actual.inside_interrupt or false) == (entry.inside_interrupt or false), "Incorrect native train interrupt " .. entry.name)
+    dispatch.assert_conditions(actual.conditions,entry.conditions,entry.name .. " trigger")
+    for target_index, target in ipairs(entry.targets) do
+      local native_target = actual.targets[target_index]
+      assert(native_target.station == target.station, "Incorrect native interrupt target for " .. entry.name)
+      dispatch.assert_conditions(native_target.wait_conditions,target.wait_conditions,entry.name .. " at " .. target.station)
+    end
+  end
+end
+
+function audit.roster(surface, force, spec, verify_interrupts)
   local train_by_group = {}
   local trains = fleet.find(surface, force)
+  local wanted_interrupts = verify_interrupts ~= false and dispatch.interrupts(spec.demand)
   assert(#trains == #spec.demand.trains, "Save freight count differs from demand plan")
   for _, train in ipairs(trains) do
     assert(not train.manual_mode, "Expected automatic startup trains")
@@ -150,19 +167,7 @@ function audit.roster(surface, force, spec)
       "Incorrect native consist length for " .. row.group)
     assert((row.wagon == "fluid-wagon" and #train.fluid_wagons == row.wagonCount) or
       (row.wagon == "cargo-wagon" and #train.cargo_wagons == row.wagonCount), "Incorrect native wagon type")
-    local interruptions = schedule.get_interrupts()
-    local wanted_interrupts = dispatch.interrupts(spec.demand, row)
-    assert(#interruptions == #wanted_interrupts, "Missing freight interrupt")
-    for index, entry in ipairs(wanted_interrupts) do
-      local actual = interruptions[index]
-      assert(actual.name == entry.name and #actual.targets == #entry.targets,"Incorrect native train interrupt " .. entry.name)
-      dispatch.assert_conditions(actual.conditions,entry.conditions,entry.name .. " trigger")
-      for target_index, target in ipairs(entry.targets) do
-        local native_target = actual.targets[target_index]
-        assert(native_target.station == target.station, "Incorrect native interrupt target for " .. entry.name)
-        dispatch.assert_conditions(native_target.wait_conditions,target.wait_conditions,entry.name .. " at " .. target.station)
-      end
-    end
+    if wanted_interrupts then check_interrupts(schedule, wanted_interrupts) end
     results[#results+1] = {train=train, planned=row}
   end
   return results

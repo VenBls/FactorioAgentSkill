@@ -31,6 +31,7 @@ end
 
 local function place_trains(surface, force)
   local stations, occupied, launch = {}, {}, {}
+  local interrupts = dispatch.interrupts(spec.demand)
   for _, stop in ipairs(surface.find_entities_filtered{name="train-stop",force=force}) do
     local group = stations[stop.backer_name] or {}
     group[#group+1] = stop
@@ -49,7 +50,7 @@ local function place_trains(surface, force)
     local schedule = train.get_schedule()
     schedule.group = route.group
     schedule.set_records(dispatch.records(route))
-    schedule.set_interrupts(dispatch.interrupts(spec.demand, route))
+    schedule.set_interrupts(interrupts)
     local sources = assert(stations[route.source], "Missing native source " .. route.source)
     local reach = game.train_manager.request_train_path{type="all-goals-accessible",train=train,goals=sources}
     local accessible = false

@@ -138,7 +138,6 @@ export function planFreight(stops, { startingCoal = 150 } = {}) {
         group: nativeNames[material] + " · " + (stop.districtLabel ?? stop.district),
         material, source, destination: stop.label,
         wagon: stop.fluid ? "fluid-wagon" : "cargo-wagon", wagonCount, capacity, batch,
-        fuelMinimumCoal: stop.district === "mall-bulk" ? 90 : 70,
         ...servicePolicy(stop, material, destinations.length > 1, batch),
         loading: dispatchCondition(stop, batch), berth: stop,
       });
@@ -148,5 +147,6 @@ export function planFreight(stops, { startingCoal = 150 } = {}) {
       ratedSupplyPerMinute, ratedDemandPerMinute,
       simultaneousRatedShortfall: Math.max(0, ratedDemandPerMinute - ratedSupplyPerMinute) });
   }
-  return { trains, supply, startingCoal, waitingLabel: serviceStationNames.waiting, fuelLabel: serviceStationNames.fueling };
+  return { trains, supply, startingCoal, fuelMinimumCoal: 70,
+    waitingLabel: serviceStationNames.waiting, fuelLabel: serviceStationNames.fueling };
 }

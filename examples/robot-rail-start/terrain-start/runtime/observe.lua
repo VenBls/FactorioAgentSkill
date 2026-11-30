@@ -72,6 +72,7 @@ local function setup(event)
   end
   return {surface=surface, force=force, network=network, generators=generators, power=electric, terrain=terrain,
     starter=starter, start=event.tick, handoff=handoff, buses=buses, rows=rows, tracked=tracked, samples={}, machines=machines,
+    sharedInterrupts=rows[1].train.get_schedule().get_interrupts(),
     logistics=logistic_zones(surface, spec.mall), contamination={}, contaminatedTrain={}, emptyDeliveries={},
     transferBelts=transfers, transferContamination={}, strandedFuel={}, strandedTrains={}, prolongedRailWaits={}}
 end
@@ -107,10 +108,7 @@ local function sample_train(row, elapsed)
   if row.station and (not stop or row.station.id ~= stop.unit_number) then close_stop(row, elapsed, cargo, coal) end
   if stop and not row.station then
     local name = stop.backer_name
-    local schedule = train.get_schedule()
-    local entry = schedule.get_records()[schedule.current]
-    local is_return = name == row.plan.destination and entry and entry.created_by_interrupt
-    local role = is_return and "return" or name == row.plan.source and "source" or name == row.plan.destination and "destination"
+    local role = name == row.plan.source and "source" or name == row.plan.destination and "destination"
       or name == spec.demand.fuelLabel and "fuel" or name == spec.demand.waitingLabel and "waiting" or "other"
     row.arrivals[role] = (row.arrivals[role] or 0) + 1
     row.station = {id=stop.unit_number, name=name, position=stop.position, role=role, arriveTick=elapsed,
@@ -324,7 +322,7 @@ local function complete(elapsed)
     mapBlueprintSha256=spec.mapBlueprintSha256,mallBlueprintSha256=spec.mallBlueprintSha256,
     warmupGameMinutes=spec.warmupTicks/ticks_per_minute,measuredGameMinutes=spec.sampleTicks/ticks_per_minute,
     method="Actual saved stock, automatic native freight, no new supply. Draw only from provider chests in the replay. Pickup output equals units drawn plus final stock minus initial stock.",
-    power=state.power,terrain=state.terrain,starter=state.starter,logistics=logistics,shop=shop,
+    power=state.power,terrain=state.terrain,starter=state.starter,logistics=logistics,shop=shop,sharedInterrupts=state.sharedInterrupts,
     summary=summary,freight=freight,trains=trains,samples=state.samples,contamination=state.contamination,emptyDeliveries=state.emptyDeliveries,
     transferContamination=state.transferContamination, strandedFuel=state.strandedFuel,
     prolongedRailWaits=state.prolongedRailWaits, gates=checks}
@@ -340,7 +338,7 @@ local function tick(event)
     if script.test_arg == "inspect" then
       emit{pass=true,initialTick=state.start,engineVersion=script.active_mods.base,
         summary={automatic=#state.rows,stations=state.terrain.stations},power=state.power,terrain=state.terrain,
-        starter=state.starter,logistics=state.logistics}
+        starter=state.starter,logistics=state.logistics,sharedInterrupts=state.sharedInterrupts}
       finished = true
       script.finish_test(true)
       return

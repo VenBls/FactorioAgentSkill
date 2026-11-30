@@ -1,0 +1,1283 @@
+{
+  "pass": true,
+  "cases": [
+    {
+      "name": "destination-full",
+      "engineVersion": "2.1.25",
+      "events": [
+        {
+          "tick": 0,
+          "state": "arrive_station",
+          "current": 1,
+          "record": "Source",
+          "interrupted": false,
+          "goal": "Source",
+          "coal": 150,
+          "cargo": 7
+        },
+        {
+          "tick": 1,
+          "state": "wait_station",
+          "current": 1,
+          "record": "Source",
+          "interrupted": false,
+          "station": "Source",
+          "coal": 150,
+          "cargo": 7
+        },
+        {
+          "tick": 2,
+          "state": "destination_full",
+          "current": 2,
+          "record": "Target",
+          "interrupted": false,
+          "station": "Source",
+          "coal": 150,
+          "cargo": 7
+        },
+        {
+          "tick": 11,
+          "state": "on_the_path",
+          "current": 2,
+          "record": "候车|等待",
+          "interrupted": true,
+          "goal": "候车|等待",
+          "coal": 150,
+          "cargo": 7
+        },
+        {
+          "tick": 449,
+          "state": "arrive_station",
+          "current": 2,
+          "record": "候车|等待",
+          "interrupted": true,
+          "goal": "候车|等待",
+          "coal": 148,
+          "cargo": 7
+        },
+        {
+          "tick": 561,
+          "state": "wait_station",
+          "current": 2,
+          "record": "候车|等待",
+          "interrupted": true,
+          "station": "候车|等待",
+          "coal": 148,
+          "cargo": 7
+        },
+        {
+          "tick": 861,
+          "state": "destination_full",
+          "current": 2,
+          "record": "Target",
+          "interrupted": false,
+          "station": "候车|等待",
+          "coal": 148,
+          "cargo": 7
+        },
+        {
+          "tick": 907,
+          "state": "arrive_station",
+          "current": 2,
+          "record": "候车|等待",
+          "interrupted": true,
+          "goal": "候车|等待",
+          "coal": 148,
+          "cargo": 7
+        },
+        {
+          "tick": 908,
+          "state": "wait_station",
+          "current": 2,
+          "record": "候车|等待",
+          "interrupted": true,
+          "station": "候车|等待",
+          "coal": 148,
+          "cargo": 7
+        },
+        {
+          "tick": 1208,
+          "state": "destination_full",
+          "current": 2,
+          "record": "Target",
+          "interrupted": false,
+          "station": "候车|等待",
+          "coal": 148,
+          "cargo": 7
+        },
+        {
+          "tick": 1291,
+          "state": "arrive_station",
+          "current": 2,
+          "record": "候车|等待",
+          "interrupted": true,
+          "goal": "候车|等待",
+          "coal": 148,
+          "cargo": 7
+        },
+        {
+          "tick": 1292,
+          "state": "wait_station",
+          "current": 2,
+          "record": "候车|等待",
+          "interrupted": true,
+          "station": "候车|等待",
+          "coal": 148,
+          "cargo": 7
+        },
+        {
+          "tick": 1592,
+          "state": "on_the_path",
+          "current": 2,
+          "record": "Target",
+          "interrupted": false,
+          "goal": "Target",
+          "coal": 148,
+          "cargo": 7
+        },
+        {
+          "tick": 2029,
+          "state": "arrive_station",
+          "current": 2,
+          "record": "Target",
+          "interrupted": false,
+          "goal": "Target",
+          "coal": 147,
+          "cargo": 7
+        },
+        {
+          "tick": 2141,
+          "state": "wait_station",
+          "current": 2,
+          "record": "Target",
+          "interrupted": false,
+          "station": "Target",
+          "coal": 147,
+          "cargo": 7
+        }
+      ],
+      "retryChecks": [
+        {
+          "tick": 861,
+          "waitedTicks": 300,
+          "state": "destination_full"
+        },
+        {
+          "tick": 1208,
+          "waitedTicks": 300,
+          "state": "destination_full"
+        },
+        {
+          "tick": 1592,
+          "waitedTicks": 300,
+          "state": "on_the_path"
+        }
+      ],
+      "cargoMaterial": "stone",
+      "interrupts": [
+        {
+          "name": "煤炭不足｜补给",
+          "conditions": [
+            {
+              "type": "fuel_item_count_any",
+              "compare_type": "and",
+              "condition": {
+                "first_signal": {
+                  "name": "coal"
+                },
+                "constant": 70,
+                "comparator": "<"
+              }
+            }
+          ],
+          "targets": [
+            {
+              "station": "煤炭|加油",
+              "wait_conditions": [
+                {
+                  "type": "fuel_full",
+                  "compare_type": "and"
+                }
+              ],
+              "temporary": false,
+              "created_by_interrupt": false,
+              "allows_unloading": true
+            }
+          ],
+          "inside_interrupt": false
+        },
+        {
+          "name": "目的地满载或无法到达｜候车",
+          "conditions": [
+            {
+              "type": "destination_full_or_no_path",
+              "compare_type": "and"
+            },
+            {
+              "type": "specific_destination_not_full",
+              "compare_type": "and",
+              "station": "候车|等待"
+            },
+            {
+              "type": "destination_full_or_no_path",
+              "compare_type": "or"
+            },
+            {
+              "type": "at_station",
+              "compare_type": "and",
+              "station": "候车|等待"
+            }
+          ],
+          "targets": [
+            {
+              "station": "候车|等待",
+              "wait_conditions": [
+                {
+                  "type": "time",
+                  "compare_type": "and",
+                  "ticks": 300
+                }
+              ],
+              "temporary": false,
+              "created_by_interrupt": false,
+              "allows_unloading": true
+            }
+          ],
+          "inside_interrupt": false
+        }
+      ],
+      "waitingPosition": {
+        "y": 30,
+        "x": 65
+      },
+      "waitingArrival": 561,
+      "availabilityRestored": 1411,
+      "delivered": 7,
+      "deliveryTick": 2141,
+      "pass": true
+    },
+    {
+      "name": "no-path",
+      "engineVersion": "2.1.25",
+      "events": [
+        {
+          "tick": 0,
+          "state": "arrive_station",
+          "current": 1,
+          "record": "Source",
+          "interrupted": false,
+          "goal": "Source",
+          "coal": 150,
+          "cargo": 7
+        },
+        {
+          "tick": 1,
+          "state": "wait_station",
+          "current": 1,
+          "record": "Source",
+          "interrupted": false,
+          "station": "Source",
+          "coal": 150,
+          "cargo": 7
+        },
+        {
+          "tick": 2,
+          "state": "no_path",
+          "current": 2,
+          "record": "Target",
+          "interrupted": false,
+          "coal": 150,
+          "cargo": 7
+        },
+        {
+          "tick": 11,
+          "state": "on_the_path",
+          "current": 2,
+          "record": "候车|等待",
+          "interrupted": true,
+          "goal": "候车|等待",
+          "coal": 150,
+          "cargo": 7
+        },
+        {
+          "tick": 449,
+          "state": "arrive_station",
+          "current": 2,
+          "record": "候车|等待",
+          "interrupted": true,
+          "goal": "候车|等待",
+          "coal": 148,
+          "cargo": 7
+        },
+        {
+          "tick": 561,
+          "state": "wait_station",
+          "current": 2,
+          "record": "候车|等待",
+          "interrupted": true,
+          "station": "候车|等待",
+          "coal": 148,
+          "cargo": 7
+        },
+        {
+          "tick": 861,
+          "state": "no_path",
+          "current": 2,
+          "record": "Target",
+          "interrupted": false,
+          "coal": 148,
+          "cargo": 7
+        },
+        {
+          "tick": 1419,
+          "state": "on_the_path",
+          "current": 2,
+          "record": "Target",
+          "interrupted": false,
+          "goal": "Target",
+          "coal": 148,
+          "cargo": 7
+        },
+        {
+          "tick": 1856,
+          "state": "arrive_station",
+          "current": 2,
+          "record": "Target",
+          "interrupted": false,
+          "goal": "Target",
+          "coal": 147,
+          "cargo": 7
+        },
+        {
+          "tick": 1968,
+          "state": "wait_station",
+          "current": 2,
+          "record": "Target",
+          "interrupted": false,
+          "station": "Target",
+          "coal": 147,
+          "cargo": 7
+        }
+      ],
+      "retryChecks": [
+        {
+          "tick": 861,
+          "waitedTicks": 300,
+          "state": "no_path"
+        }
+      ],
+      "cargoMaterial": "stone",
+      "interrupts": [
+        {
+          "name": "煤炭不足｜补给",
+          "conditions": [
+            {
+              "type": "fuel_item_count_any",
+              "compare_type": "and",
+              "condition": {
+                "first_signal": {
+                  "name": "coal"
+                },
+                "constant": 70,
+                "comparator": "<"
+              }
+            }
+          ],
+          "targets": [
+            {
+              "station": "煤炭|加油",
+              "wait_conditions": [
+                {
+                  "type": "fuel_full",
+                  "compare_type": "and"
+                }
+              ],
+              "temporary": false,
+              "created_by_interrupt": false,
+              "allows_unloading": true
+            }
+          ],
+          "inside_interrupt": false
+        },
+        {
+          "name": "目的地满载或无法到达｜候车",
+          "conditions": [
+            {
+              "type": "destination_full_or_no_path",
+              "compare_type": "and"
+            },
+            {
+              "type": "specific_destination_not_full",
+              "compare_type": "and",
+              "station": "候车|等待"
+            },
+            {
+              "type": "destination_full_or_no_path",
+              "compare_type": "or"
+            },
+            {
+              "type": "at_station",
+              "compare_type": "and",
+              "station": "候车|等待"
+            }
+          ],
+          "targets": [
+            {
+              "station": "候车|等待",
+              "wait_conditions": [
+                {
+                  "type": "time",
+                  "compare_type": "and",
+                  "ticks": 300
+                }
+              ],
+              "temporary": false,
+              "created_by_interrupt": false,
+              "allows_unloading": true
+            }
+          ],
+          "inside_interrupt": false
+        }
+      ],
+      "waitingPosition": {
+        "y": 30,
+        "x": 65
+      },
+      "waitingArrival": 561,
+      "unregisteredAtTick": 861,
+      "availabilityRestored": 1411,
+      "resumeDelayTicks": 8,
+      "delivered": 7,
+      "deliveryTick": 1968,
+      "pass": true
+    },
+    {
+      "name": "waiting-full",
+      "engineVersion": "2.1.25",
+      "events": [
+        {
+          "tick": 0,
+          "state": "arrive_station",
+          "current": 1,
+          "record": "Source",
+          "interrupted": false,
+          "goal": "Source",
+          "coal": 150,
+          "cargo": 7
+        },
+        {
+          "tick": 1,
+          "state": "wait_station",
+          "current": 1,
+          "record": "Source",
+          "interrupted": false,
+          "station": "Source",
+          "coal": 150,
+          "cargo": 7
+        },
+        {
+          "tick": 2,
+          "state": "destination_full",
+          "current": 2,
+          "record": "Target",
+          "interrupted": false,
+          "station": "Source",
+          "coal": 150,
+          "cargo": 7
+        },
+        {
+          "tick": 853,
+          "state": "on_the_path",
+          "current": 2,
+          "record": "Target",
+          "interrupted": false,
+          "goal": "Target",
+          "coal": 149,
+          "cargo": 7
+        },
+        {
+          "tick": 1505,
+          "state": "arrive_station",
+          "current": 2,
+          "record": "Target",
+          "interrupted": false,
+          "goal": "Target",
+          "coal": 148,
+          "cargo": 7
+        },
+        {
+          "tick": 1651,
+          "state": "wait_station",
+          "current": 2,
+          "record": "Target",
+          "interrupted": false,
+          "station": "Target",
+          "coal": 148,
+          "cargo": 7
+        }
+      ],
+      "retryChecks": {},
+      "cargoMaterial": "stone",
+      "interrupts": [
+        {
+          "name": "煤炭不足｜补给",
+          "conditions": [
+            {
+              "type": "fuel_item_count_any",
+              "compare_type": "and",
+              "condition": {
+                "first_signal": {
+                  "name": "coal"
+                },
+                "constant": 70,
+                "comparator": "<"
+              }
+            }
+          ],
+          "targets": [
+            {
+              "station": "煤炭|加油",
+              "wait_conditions": [
+                {
+                  "type": "fuel_full",
+                  "compare_type": "and"
+                }
+              ],
+              "temporary": false,
+              "created_by_interrupt": false,
+              "allows_unloading": true
+            }
+          ],
+          "inside_interrupt": false
+        },
+        {
+          "name": "目的地满载或无法到达｜候车",
+          "conditions": [
+            {
+              "type": "destination_full_or_no_path",
+              "compare_type": "and"
+            },
+            {
+              "type": "specific_destination_not_full",
+              "compare_type": "and",
+              "station": "候车|等待"
+            },
+            {
+              "type": "destination_full_or_no_path",
+              "compare_type": "or"
+            },
+            {
+              "type": "at_station",
+              "compare_type": "and",
+              "station": "候车|等待"
+            }
+          ],
+          "targets": [
+            {
+              "station": "候车|等待",
+              "wait_conditions": [
+                {
+                  "type": "time",
+                  "compare_type": "and",
+                  "ticks": 300
+                }
+              ],
+              "temporary": false,
+              "created_by_interrupt": false,
+              "allows_unloading": true
+            }
+          ],
+          "inside_interrupt": false
+        }
+      ],
+      "availabilityRestored": 852,
+      "delivered": 7,
+      "deliveryTick": 1651,
+      "pass": true
+    },
+    {
+      "name": "fuel-coal",
+      "engineVersion": "2.1.25",
+      "events": [
+        {
+          "tick": 0,
+          "state": "arrive_station",
+          "current": 1,
+          "record": "Source",
+          "interrupted": false,
+          "goal": "Source",
+          "coal": 150,
+          "cargo": 7
+        },
+        {
+          "tick": 1,
+          "state": "wait_station",
+          "current": 1,
+          "record": "Source",
+          "interrupted": false,
+          "station": "Source",
+          "coal": 150,
+          "cargo": 7
+        },
+        {
+          "tick": 2,
+          "state": "on_the_path",
+          "current": 2,
+          "record": "煤炭|加油",
+          "interrupted": true,
+          "goal": "煤炭|加油",
+          "coal": 35,
+          "cargo": 7
+        },
+        {
+          "tick": 836,
+          "state": "arrive_station",
+          "current": 2,
+          "record": "煤炭|加油",
+          "interrupted": true,
+          "goal": "煤炭|加油",
+          "coal": 32,
+          "cargo": 7
+        },
+        {
+          "tick": 1003,
+          "state": "wait_station",
+          "current": 2,
+          "record": "煤炭|加油",
+          "interrupted": true,
+          "station": "煤炭|加油",
+          "coal": 32,
+          "cargo": 7
+        },
+        {
+          "tick": 2408,
+          "state": "on_the_path",
+          "current": 2,
+          "record": "Target",
+          "interrupted": false,
+          "goal": "Target",
+          "coal": 150,
+          "cargo": 7
+        },
+        {
+          "tick": 3241,
+          "state": "arrive_station",
+          "current": 2,
+          "record": "Target",
+          "interrupted": false,
+          "goal": "Target",
+          "coal": 148,
+          "cargo": 7
+        },
+        {
+          "tick": 3408,
+          "state": "wait_station",
+          "current": 2,
+          "record": "Target",
+          "interrupted": false,
+          "station": "Target",
+          "coal": 148,
+          "cargo": 7
+        }
+      ],
+      "retryChecks": {},
+      "cargoMaterial": "coal",
+      "interrupts": [
+        {
+          "name": "煤炭不足｜补给",
+          "conditions": [
+            {
+              "type": "fuel_item_count_any",
+              "compare_type": "and",
+              "condition": {
+                "first_signal": {
+                  "name": "coal"
+                },
+                "constant": 70,
+                "comparator": "<"
+              }
+            }
+          ],
+          "targets": [
+            {
+              "station": "煤炭|加油",
+              "wait_conditions": [
+                {
+                  "type": "fuel_full",
+                  "compare_type": "and"
+                }
+              ],
+              "temporary": false,
+              "created_by_interrupt": false,
+              "allows_unloading": true
+            }
+          ],
+          "inside_interrupt": false
+        },
+        {
+          "name": "目的地满载或无法到达｜候车",
+          "conditions": [
+            {
+              "type": "destination_full_or_no_path",
+              "compare_type": "and"
+            },
+            {
+              "type": "specific_destination_not_full",
+              "compare_type": "and",
+              "station": "候车|等待"
+            },
+            {
+              "type": "destination_full_or_no_path",
+              "compare_type": "or"
+            },
+            {
+              "type": "at_station",
+              "compare_type": "and",
+              "station": "候车|等待"
+            }
+          ],
+          "targets": [
+            {
+              "station": "候车|等待",
+              "wait_conditions": [
+                {
+                  "type": "time",
+                  "compare_type": "and",
+                  "ticks": 300
+                }
+              ],
+              "temporary": false,
+              "created_by_interrupt": false,
+              "allows_unloading": true
+            }
+          ],
+          "inside_interrupt": false
+        }
+      ],
+      "fuelBeforeTrigger": 35,
+      "fuelOnArrival": 32,
+      "fuelArrival": 1003,
+      "fuelOnDeparture": 150,
+      "delivered": 7,
+      "deliveryTick": 3408,
+      "pass": true
+    },
+    {
+      "name": "fuel-stone",
+      "engineVersion": "2.1.25",
+      "events": [
+        {
+          "tick": 0,
+          "state": "arrive_station",
+          "current": 1,
+          "record": "Source",
+          "interrupted": false,
+          "goal": "Source",
+          "coal": 150,
+          "cargo": 7
+        },
+        {
+          "tick": 1,
+          "state": "wait_station",
+          "current": 1,
+          "record": "Source",
+          "interrupted": false,
+          "station": "Source",
+          "coal": 150,
+          "cargo": 7
+        },
+        {
+          "tick": 2,
+          "state": "on_the_path",
+          "current": 2,
+          "record": "煤炭|加油",
+          "interrupted": true,
+          "goal": "煤炭|加油",
+          "coal": 35,
+          "cargo": 7
+        },
+        {
+          "tick": 836,
+          "state": "arrive_station",
+          "current": 2,
+          "record": "煤炭|加油",
+          "interrupted": true,
+          "goal": "煤炭|加油",
+          "coal": 32,
+          "cargo": 7
+        },
+        {
+          "tick": 1003,
+          "state": "wait_station",
+          "current": 2,
+          "record": "煤炭|加油",
+          "interrupted": true,
+          "station": "煤炭|加油",
+          "coal": 32,
+          "cargo": 7
+        },
+        {
+          "tick": 2408,
+          "state": "on_the_path",
+          "current": 2,
+          "record": "Target",
+          "interrupted": false,
+          "goal": "Target",
+          "coal": 150,
+          "cargo": 7
+        },
+        {
+          "tick": 3241,
+          "state": "arrive_station",
+          "current": 2,
+          "record": "Target",
+          "interrupted": false,
+          "goal": "Target",
+          "coal": 148,
+          "cargo": 7
+        },
+        {
+          "tick": 3408,
+          "state": "wait_station",
+          "current": 2,
+          "record": "Target",
+          "interrupted": false,
+          "station": "Target",
+          "coal": 148,
+          "cargo": 7
+        }
+      ],
+      "retryChecks": {},
+      "cargoMaterial": "stone",
+      "interrupts": [
+        {
+          "name": "煤炭不足｜补给",
+          "conditions": [
+            {
+              "type": "fuel_item_count_any",
+              "compare_type": "and",
+              "condition": {
+                "first_signal": {
+                  "name": "coal"
+                },
+                "constant": 70,
+                "comparator": "<"
+              }
+            }
+          ],
+          "targets": [
+            {
+              "station": "煤炭|加油",
+              "wait_conditions": [
+                {
+                  "type": "fuel_full",
+                  "compare_type": "and"
+                }
+              ],
+              "temporary": false,
+              "created_by_interrupt": false,
+              "allows_unloading": true
+            }
+          ],
+          "inside_interrupt": false
+        },
+        {
+          "name": "目的地满载或无法到达｜候车",
+          "conditions": [
+            {
+              "type": "destination_full_or_no_path",
+              "compare_type": "and"
+            },
+            {
+              "type": "specific_destination_not_full",
+              "compare_type": "and",
+              "station": "候车|等待"
+            },
+            {
+              "type": "destination_full_or_no_path",
+              "compare_type": "or"
+            },
+            {
+              "type": "at_station",
+              "compare_type": "and",
+              "station": "候车|等待"
+            }
+          ],
+          "targets": [
+            {
+              "station": "候车|等待",
+              "wait_conditions": [
+                {
+                  "type": "time",
+                  "compare_type": "and",
+                  "ticks": 300
+                }
+              ],
+              "temporary": false,
+              "created_by_interrupt": false,
+              "allows_unloading": true
+            }
+          ],
+          "inside_interrupt": false
+        }
+      ],
+      "fuelBeforeTrigger": 35,
+      "fuelOnArrival": 32,
+      "fuelArrival": 1003,
+      "fuelOnDeparture": 150,
+      "delivered": 7,
+      "deliveryTick": 3408,
+      "pass": true
+    },
+    {
+      "name": "fuel-oil",
+      "engineVersion": "2.1.25",
+      "events": [
+        {
+          "tick": 0,
+          "state": "arrive_station",
+          "current": 1,
+          "record": "Source",
+          "interrupted": false,
+          "goal": "Source",
+          "coal": 150,
+          "cargo": 500
+        },
+        {
+          "tick": 1,
+          "state": "wait_station",
+          "current": 1,
+          "record": "Source",
+          "interrupted": false,
+          "station": "Source",
+          "coal": 150,
+          "cargo": 500
+        },
+        {
+          "tick": 2,
+          "state": "on_the_path",
+          "current": 2,
+          "record": "煤炭|加油",
+          "interrupted": true,
+          "goal": "煤炭|加油",
+          "coal": 35,
+          "cargo": 500
+        },
+        {
+          "tick": 836,
+          "state": "arrive_station",
+          "current": 2,
+          "record": "煤炭|加油",
+          "interrupted": true,
+          "goal": "煤炭|加油",
+          "coal": 32,
+          "cargo": 500
+        },
+        {
+          "tick": 1003,
+          "state": "wait_station",
+          "current": 2,
+          "record": "煤炭|加油",
+          "interrupted": true,
+          "station": "煤炭|加油",
+          "coal": 32,
+          "cargo": 500
+        },
+        {
+          "tick": 2408,
+          "state": "on_the_path",
+          "current": 2,
+          "record": "Target",
+          "interrupted": false,
+          "goal": "Target",
+          "coal": 150,
+          "cargo": 500
+        },
+        {
+          "tick": 3241,
+          "state": "arrive_station",
+          "current": 2,
+          "record": "Target",
+          "interrupted": false,
+          "goal": "Target",
+          "coal": 148,
+          "cargo": 500
+        },
+        {
+          "tick": 3408,
+          "state": "wait_station",
+          "current": 2,
+          "record": "Target",
+          "interrupted": false,
+          "station": "Target",
+          "coal": 148,
+          "cargo": 500
+        }
+      ],
+      "retryChecks": {},
+      "cargoMaterial": "crude-oil",
+      "interrupts": [
+        {
+          "name": "煤炭不足｜补给",
+          "conditions": [
+            {
+              "type": "fuel_item_count_any",
+              "compare_type": "and",
+              "condition": {
+                "first_signal": {
+                  "name": "coal"
+                },
+                "constant": 70,
+                "comparator": "<"
+              }
+            }
+          ],
+          "targets": [
+            {
+              "station": "煤炭|加油",
+              "wait_conditions": [
+                {
+                  "type": "fuel_full",
+                  "compare_type": "and"
+                }
+              ],
+              "temporary": false,
+              "created_by_interrupt": false,
+              "allows_unloading": true
+            }
+          ],
+          "inside_interrupt": false
+        },
+        {
+          "name": "目的地满载或无法到达｜候车",
+          "conditions": [
+            {
+              "type": "destination_full_or_no_path",
+              "compare_type": "and"
+            },
+            {
+              "type": "specific_destination_not_full",
+              "compare_type": "and",
+              "station": "候车|等待"
+            },
+            {
+              "type": "destination_full_or_no_path",
+              "compare_type": "or"
+            },
+            {
+              "type": "at_station",
+              "compare_type": "and",
+              "station": "候车|等待"
+            }
+          ],
+          "targets": [
+            {
+              "station": "候车|等待",
+              "wait_conditions": [
+                {
+                  "type": "time",
+                  "compare_type": "and",
+                  "ticks": 300
+                }
+              ],
+              "temporary": false,
+              "created_by_interrupt": false,
+              "allows_unloading": true
+            }
+          ],
+          "inside_interrupt": false
+        }
+      ],
+      "fuelBeforeTrigger": 35,
+      "fuelOnArrival": 32,
+      "fuelArrival": 1003,
+      "fuelOnDeparture": 150,
+      "delivered": 500,
+      "deliveryTick": 3408,
+      "pass": true
+    },
+    {
+      "name": "fuel-bay-full",
+      "engineVersion": "2.1.25",
+      "events": [
+        {
+          "tick": 0,
+          "state": "arrive_station",
+          "current": 1,
+          "record": "Source",
+          "interrupted": false,
+          "goal": "Source",
+          "coal": 150,
+          "cargo": 7
+        },
+        {
+          "tick": 1,
+          "state": "wait_station",
+          "current": 1,
+          "record": "Source",
+          "interrupted": false,
+          "station": "Source",
+          "coal": 150,
+          "cargo": 7
+        },
+        {
+          "tick": 2,
+          "state": "destination_full",
+          "current": 2,
+          "record": "煤炭|加油",
+          "interrupted": true,
+          "station": "Source",
+          "coal": 35,
+          "cargo": 7
+        },
+        {
+          "tick": 303,
+          "state": "on_the_path",
+          "current": 2,
+          "record": "煤炭|加油",
+          "interrupted": true,
+          "goal": "煤炭|加油",
+          "coal": 34,
+          "cargo": 7
+        },
+        {
+          "tick": 1136,
+          "state": "arrive_station",
+          "current": 2,
+          "record": "煤炭|加油",
+          "interrupted": true,
+          "goal": "煤炭|加油",
+          "coal": 32,
+          "cargo": 7
+        },
+        {
+          "tick": 1303,
+          "state": "wait_station",
+          "current": 2,
+          "record": "煤炭|加油",
+          "interrupted": true,
+          "station": "煤炭|加油",
+          "coal": 32,
+          "cargo": 7
+        },
+        {
+          "tick": 2708,
+          "state": "on_the_path",
+          "current": 2,
+          "record": "Target",
+          "interrupted": false,
+          "goal": "Target",
+          "coal": 150,
+          "cargo": 7
+        },
+        {
+          "tick": 3541,
+          "state": "arrive_station",
+          "current": 2,
+          "record": "Target",
+          "interrupted": false,
+          "goal": "Target",
+          "coal": 148,
+          "cargo": 7
+        },
+        {
+          "tick": 3708,
+          "state": "wait_station",
+          "current": 2,
+          "record": "Target",
+          "interrupted": false,
+          "station": "Target",
+          "coal": 148,
+          "cargo": 7
+        }
+      ],
+      "retryChecks": {},
+      "fuelBayLimits": [
+        0,
+        0
+      ],
+      "cargoMaterial": "stone",
+      "interrupts": [
+        {
+          "name": "煤炭不足｜补给",
+          "conditions": [
+            {
+              "type": "fuel_item_count_any",
+              "compare_type": "and",
+              "condition": {
+                "first_signal": {
+                  "name": "coal"
+                },
+                "constant": 70,
+                "comparator": "<"
+              }
+            }
+          ],
+          "targets": [
+            {
+              "station": "煤炭|加油",
+              "wait_conditions": [
+                {
+                  "type": "fuel_full",
+                  "compare_type": "and"
+                }
+              ],
+              "temporary": false,
+              "created_by_interrupt": false,
+              "allows_unloading": true
+            }
+          ],
+          "inside_interrupt": false
+        },
+        {
+          "name": "目的地满载或无法到达｜候车",
+          "conditions": [
+            {
+              "type": "destination_full_or_no_path",
+              "compare_type": "and"
+            },
+            {
+              "type": "specific_destination_not_full",
+              "compare_type": "and",
+              "station": "候车|等待"
+            },
+            {
+              "type": "destination_full_or_no_path",
+              "compare_type": "or"
+            },
+            {
+              "type": "at_station",
+              "compare_type": "and",
+              "station": "候车|等待"
+            }
+          ],
+          "targets": [
+            {
+              "station": "候车|等待",
+              "wait_conditions": [
+                {
+                  "type": "time",
+                  "compare_type": "and",
+                  "ticks": 300
+                }
+              ],
+              "temporary": false,
+              "created_by_interrupt": false,
+              "allows_unloading": true
+            }
+          ],
+          "inside_interrupt": false
+        }
+      ],
+      "fuelBeforeTrigger": 35,
+      "fuelBlockedAt": 2,
+      "fuelBayOpened": 302,
+      "fuelOnArrival": 32,
+      "fuelArrival": 1303,
+      "fuelOnDeparture": 150,
+      "delivered": 7,
+      "deliveryTick": 3708,
+      "pass": true
+    }
+  ]
+}
