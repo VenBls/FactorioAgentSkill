@@ -1,0 +1,5217 @@
+{
+  "trains": [
+    {
+      "group": "硫酸 · uranium-ore-263_727",
+      "material": "sulfuric-acid",
+      "source": "硫酸|输出",
+      "destination": "铀矿|硫酸|输入",
+      "wagon": "fluid-wagon",
+      "wagonCount": 4,
+      "capacity": 200000,
+      "batch": 2000,
+      "maxLoadTicks": 5400,
+      "minTimedLoad": 1000,
+      "unloadDwellTicks": 5400,
+      "departurePriority": 50,
+      "loading": {
+        "type": "fluid_count",
+        "condition": {
+          "first_signal": {
+            "type": "fluid",
+            "name": "sulfuric-acid"
+          },
+          "comparator": "≥",
+          "constant": 2000
+        }
+      },
+      "berth": {
+        "fluid": "sulfuric-acid",
+        "label": "铀矿|硫酸|输入",
+        "mode": "unload",
+        "district": "uranium-ore-263_727",
+        "station": {
+          "position": {
+            "x": 297,
+            "y": 657
+          },
+          "direction": 4
+        },
+        "railCenter": {
+          "position": {
+            "x": 294,
+            "y": 655
+          },
+          "direction": 4
+        },
+        "port": {
+          "medium": "pipe",
+          "fluid": "sulfuric-acid",
+          "position": {
+            "x": 257.5,
+            "y": 661.5
+          },
+          "direction": 12
+        },
+        "buffers": [
+          {
+            "x": 285.5,
+            "y": 659.5
+          },
+          {
+            "x": 278.5,
+            "y": 659.5
+          },
+          {
+            "x": 271.5,
+            "y": 659.5
+          },
+          {
+            "x": 264.5,
+            "y": 659.5
+          }
+        ],
+        "powerPoints": [
+          {
+            "x": 287.5,
+            "y": 658.5
+          },
+          {
+            "x": 280.5,
+            "y": 658.5
+          },
+          {
+            "x": 273.5,
+            "y": 658.5
+          },
+          {
+            "x": 266.5,
+            "y": 658.5
+          }
+        ],
+        "waitingLength": 36,
+        "wagons": 4,
+        "trainLimit": 1,
+        "rate": 720
+      }
+    },
+    {
+      "group": "硫酸 · circuits",
+      "material": "sulfuric-acid",
+      "source": "硫酸|输出",
+      "destination": "电路区|硫酸|输入",
+      "wagon": "fluid-wagon",
+      "wagonCount": 4,
+      "capacity": 200000,
+      "batch": 600,
+      "maxLoadTicks": 5400,
+      "minTimedLoad": 300,
+      "unloadDwellTicks": 3600,
+      "departurePriority": 65,
+      "loading": {
+        "type": "fluid_count",
+        "condition": {
+          "first_signal": {
+            "type": "fluid",
+            "name": "sulfuric-acid"
+          },
+          "comparator": "≥",
+          "constant": 600
+        }
+      },
+      "berth": {
+        "fluid": "sulfuric-acid",
+        "mode": "unload",
+        "label": "电路区|硫酸|输入",
+        "rate": 45,
+        "district": "circuits",
+        "station": {
+          "position": {
+            "x": 83,
+            "y": -141
+          },
+          "direction": 8
+        },
+        "railCenter": {
+          "position": {
+            "x": 85,
+            "y": -144
+          },
+          "direction": 8
+        },
+        "port": {
+          "medium": "pipe",
+          "fluid": "sulfuric-acid",
+          "position": {
+            "x": 78.5,
+            "y": -180.5
+          },
+          "direction": 0
+        },
+        "buffers": [
+          {
+            "x": 80.5,
+            "y": -152.5
+          },
+          {
+            "x": 80.5,
+            "y": -159.5
+          },
+          {
+            "x": 80.5,
+            "y": -166.5
+          },
+          {
+            "x": 80.5,
+            "y": -173.5
+          }
+        ],
+        "powerPoints": [
+          {
+            "x": 81.5,
+            "y": -150.5
+          },
+          {
+            "x": 81.5,
+            "y": -157.5
+          },
+          {
+            "x": 81.5,
+            "y": -164.5
+          },
+          {
+            "x": 81.5,
+            "y": -171.5
+          }
+        ],
+        "waitingLength": 36,
+        "wagons": 4,
+        "trainLimit": 1
+      }
+    },
+    {
+      "group": "铁矿 · smelters",
+      "material": "iron-ore",
+      "source": "铁矿|输出",
+      "destination": "精炼区|铁矿|输入",
+      "wagon": "cargo-wagon",
+      "wagonCount": 4,
+      "capacity": 8000,
+      "batch": 7800,
+      "maxLoadTicks": 14400,
+      "minTimedLoad": 3200,
+      "unloadDwellTicks": 900,
+      "departurePriority": 65,
+      "loading": {
+        "type": "item_count",
+        "condition": {
+          "first_signal": {
+            "type": "item",
+            "name": "iron-ore",
+            "quality": "normal"
+          },
+          "comparator": "≥",
+          "constant": 7800
+        }
+      },
+      "berth": {
+        "item": "iron-ore",
+        "mode": "unload",
+        "label": "精炼区|铁矿|输入",
+        "rate": 3600,
+        "district": "smelters",
+        "station": {
+          "position": {
+            "x": -45,
+            "y": -145
+          },
+          "direction": 8
+        },
+        "railCenter": {
+          "position": {
+            "x": -43,
+            "y": -148
+          },
+          "direction": 8
+        },
+        "port": {
+          "medium": "belt",
+          "item": "iron-ore",
+          "position": {
+            "x": -48.5,
+            "y": -184.5
+          },
+          "direction": 0
+        },
+        "buffers": [
+          {
+            "x": -45.5,
+            "y": -157.5
+          },
+          {
+            "x": -45.5,
+            "y": -156.5
+          },
+          {
+            "x": -45.5,
+            "y": -155.5
+          },
+          {
+            "x": -45.5,
+            "y": -154.5
+          },
+          {
+            "x": -45.5,
+            "y": -153.5
+          },
+          {
+            "x": -45.5,
+            "y": -152.5
+          },
+          {
+            "x": -45.5,
+            "y": -164.5
+          },
+          {
+            "x": -45.5,
+            "y": -163.5
+          },
+          {
+            "x": -45.5,
+            "y": -162.5
+          },
+          {
+            "x": -45.5,
+            "y": -161.5
+          },
+          {
+            "x": -45.5,
+            "y": -160.5
+          },
+          {
+            "x": -45.5,
+            "y": -159.5
+          },
+          {
+            "x": -45.5,
+            "y": -171.5
+          },
+          {
+            "x": -45.5,
+            "y": -170.5
+          },
+          {
+            "x": -45.5,
+            "y": -169.5
+          },
+          {
+            "x": -45.5,
+            "y": -168.5
+          },
+          {
+            "x": -45.5,
+            "y": -167.5
+          },
+          {
+            "x": -45.5,
+            "y": -166.5
+          },
+          {
+            "x": -45.5,
+            "y": -178.5
+          },
+          {
+            "x": -45.5,
+            "y": -177.5
+          },
+          {
+            "x": -45.5,
+            "y": -176.5
+          },
+          {
+            "x": -45.5,
+            "y": -175.5
+          },
+          {
+            "x": -45.5,
+            "y": -174.5
+          },
+          {
+            "x": -45.5,
+            "y": -173.5
+          }
+        ],
+        "powerPoints": [
+          {
+            "x": -45.5,
+            "y": -179.5
+          },
+          {
+            "x": -45.5,
+            "y": -172.5
+          },
+          {
+            "x": -45.5,
+            "y": -165.5
+          },
+          {
+            "x": -45.5,
+            "y": -158.5
+          },
+          {
+            "x": -45.5,
+            "y": -151.5
+          }
+        ],
+        "waitingLength": 36,
+        "wagons": 4,
+        "trainLimit": 1
+      }
+    },
+    {
+      "group": "超市专供 · 大宗 · 铁矿",
+      "material": "iron-ore",
+      "source": "铁矿|输出",
+      "destination": "超市|铁矿|输入",
+      "wagon": "cargo-wagon",
+      "wagonCount": 4,
+      "capacity": 8000,
+      "batch": 120,
+      "maxLoadTicks": 7200,
+      "minTimedLoad": 42,
+      "unloadDwellTicks": 3600,
+      "departurePriority": 45,
+      "loading": {
+        "type": "item_count",
+        "condition": {
+          "first_signal": {
+            "type": "item",
+            "name": "iron-ore",
+            "quality": "normal"
+          },
+          "comparator": "≥",
+          "constant": 120
+        }
+      },
+      "berth": {
+        "item": "iron-ore",
+        "mode": "unload",
+        "label": "超市|铁矿|输入",
+        "rate": 900,
+        "district": "mall-bulk",
+        "station": {
+          "position": {
+            "x": 283,
+            "y": 171
+          },
+          "direction": 8
+        },
+        "railCenter": {
+          "position": {
+            "x": 285,
+            "y": 168
+          },
+          "direction": 8
+        },
+        "port": {
+          "medium": "belt",
+          "item": "iron-ore",
+          "position": {
+            "x": 279.5,
+            "y": 131.5
+          },
+          "direction": 0
+        },
+        "buffers": [
+          {
+            "x": 282.5,
+            "y": 158.5
+          },
+          {
+            "x": 282.5,
+            "y": 159.5
+          },
+          {
+            "x": 282.5,
+            "y": 160.5
+          },
+          {
+            "x": 282.5,
+            "y": 161.5
+          },
+          {
+            "x": 282.5,
+            "y": 162.5
+          },
+          {
+            "x": 282.5,
+            "y": 163.5
+          },
+          {
+            "x": 282.5,
+            "y": 151.5
+          },
+          {
+            "x": 282.5,
+            "y": 152.5
+          },
+          {
+            "x": 282.5,
+            "y": 153.5
+          },
+          {
+            "x": 282.5,
+            "y": 154.5
+          },
+          {
+            "x": 282.5,
+            "y": 155.5
+          },
+          {
+            "x": 282.5,
+            "y": 156.5
+          },
+          {
+            "x": 282.5,
+            "y": 144.5
+          },
+          {
+            "x": 282.5,
+            "y": 145.5
+          },
+          {
+            "x": 282.5,
+            "y": 146.5
+          },
+          {
+            "x": 282.5,
+            "y": 147.5
+          },
+          {
+            "x": 282.5,
+            "y": 148.5
+          },
+          {
+            "x": 282.5,
+            "y": 149.5
+          },
+          {
+            "x": 282.5,
+            "y": 137.5
+          },
+          {
+            "x": 282.5,
+            "y": 138.5
+          },
+          {
+            "x": 282.5,
+            "y": 139.5
+          },
+          {
+            "x": 282.5,
+            "y": 140.5
+          },
+          {
+            "x": 282.5,
+            "y": 141.5
+          },
+          {
+            "x": 282.5,
+            "y": 142.5
+          }
+        ],
+        "powerPoints": [
+          {
+            "x": 282.5,
+            "y": 136.5
+          },
+          {
+            "x": 282.5,
+            "y": 143.5
+          },
+          {
+            "x": 282.5,
+            "y": 150.5
+          },
+          {
+            "x": 282.5,
+            "y": 157.5
+          },
+          {
+            "x": 282.5,
+            "y": 164.5
+          }
+        ],
+        "waitingLength": 36,
+        "wagons": 4,
+        "trainLimit": 1
+      }
+    },
+    {
+      "group": "煤炭 · smelters",
+      "material": "coal",
+      "source": "煤炭|输出",
+      "destination": "精炼区|煤炭|输入",
+      "wagon": "cargo-wagon",
+      "wagonCount": 4,
+      "capacity": 8000,
+      "batch": 1500,
+      "maxLoadTicks": 10800,
+      "minTimedLoad": 700,
+      "unloadDwellTicks": 3600,
+      "departurePriority": 65,
+      "loading": {
+        "type": "item_count",
+        "condition": {
+          "first_signal": {
+            "type": "item",
+            "name": "coal",
+            "quality": "normal"
+          },
+          "comparator": "≥",
+          "constant": 1500
+        }
+      },
+      "berth": {
+        "item": "coal",
+        "mode": "unload",
+        "label": "精炼区|煤炭|输入",
+        "rate": 291.59999999999997,
+        "district": "smelters",
+        "station": {
+          "position": {
+            "x": -53,
+            "y": -145
+          },
+          "direction": 8
+        },
+        "railCenter": {
+          "position": {
+            "x": -51,
+            "y": -148
+          },
+          "direction": 8
+        },
+        "port": {
+          "medium": "belt",
+          "item": "coal",
+          "position": {
+            "x": -56.5,
+            "y": -184.5
+          },
+          "direction": 0
+        },
+        "buffers": [
+          {
+            "x": -53.5,
+            "y": -157.5
+          },
+          {
+            "x": -53.5,
+            "y": -156.5
+          },
+          {
+            "x": -53.5,
+            "y": -155.5
+          },
+          {
+            "x": -53.5,
+            "y": -154.5
+          },
+          {
+            "x": -53.5,
+            "y": -153.5
+          },
+          {
+            "x": -53.5,
+            "y": -152.5
+          },
+          {
+            "x": -53.5,
+            "y": -164.5
+          },
+          {
+            "x": -53.5,
+            "y": -163.5
+          },
+          {
+            "x": -53.5,
+            "y": -162.5
+          },
+          {
+            "x": -53.5,
+            "y": -161.5
+          },
+          {
+            "x": -53.5,
+            "y": -160.5
+          },
+          {
+            "x": -53.5,
+            "y": -159.5
+          },
+          {
+            "x": -53.5,
+            "y": -171.5
+          },
+          {
+            "x": -53.5,
+            "y": -170.5
+          },
+          {
+            "x": -53.5,
+            "y": -169.5
+          },
+          {
+            "x": -53.5,
+            "y": -168.5
+          },
+          {
+            "x": -53.5,
+            "y": -167.5
+          },
+          {
+            "x": -53.5,
+            "y": -166.5
+          },
+          {
+            "x": -53.5,
+            "y": -178.5
+          },
+          {
+            "x": -53.5,
+            "y": -177.5
+          },
+          {
+            "x": -53.5,
+            "y": -176.5
+          },
+          {
+            "x": -53.5,
+            "y": -175.5
+          },
+          {
+            "x": -53.5,
+            "y": -174.5
+          },
+          {
+            "x": -53.5,
+            "y": -173.5
+          }
+        ],
+        "powerPoints": [
+          {
+            "x": -53.5,
+            "y": -179.5
+          },
+          {
+            "x": -53.5,
+            "y": -172.5
+          },
+          {
+            "x": -53.5,
+            "y": -165.5
+          },
+          {
+            "x": -53.5,
+            "y": -158.5
+          },
+          {
+            "x": -53.5,
+            "y": -151.5
+          }
+        ],
+        "waitingLength": 36,
+        "wagons": 4,
+        "trainLimit": 1
+      }
+    },
+    {
+      "group": "煤炭 · chemistry",
+      "material": "coal",
+      "source": "煤炭|输出",
+      "destination": "化工区|煤炭|输入",
+      "wagon": "cargo-wagon",
+      "wagonCount": 4,
+      "capacity": 8000,
+      "batch": 432,
+      "maxLoadTicks": 5400,
+      "minTimedLoad": 152,
+      "unloadDwellTicks": 5400,
+      "departurePriority": 50,
+      "loading": {
+        "type": "item_count",
+        "condition": {
+          "first_signal": {
+            "type": "item",
+            "name": "coal",
+            "quality": "normal"
+          },
+          "comparator": "≥",
+          "constant": 432
+        }
+      },
+      "berth": {
+        "item": "coal",
+        "mode": "unload",
+        "label": "化工区|煤炭|输入",
+        "rate": 300,
+        "district": "chemistry",
+        "station": {
+          "position": {
+            "x": -233,
+            "y": 15
+          },
+          "direction": 0
+        },
+        "railCenter": {
+          "position": {
+            "x": -235,
+            "y": 18
+          },
+          "direction": 0
+        },
+        "port": {
+          "medium": "belt",
+          "item": "coal",
+          "position": {
+            "x": -229.5,
+            "y": 54.5
+          },
+          "direction": 8
+        },
+        "buffers": [
+          {
+            "x": -232.5,
+            "y": 27.5
+          },
+          {
+            "x": -232.5,
+            "y": 26.5
+          },
+          {
+            "x": -232.5,
+            "y": 25.5
+          },
+          {
+            "x": -232.5,
+            "y": 24.5
+          },
+          {
+            "x": -232.5,
+            "y": 23.5
+          },
+          {
+            "x": -232.5,
+            "y": 22.5
+          },
+          {
+            "x": -232.5,
+            "y": 34.5
+          },
+          {
+            "x": -232.5,
+            "y": 33.5
+          },
+          {
+            "x": -232.5,
+            "y": 32.5
+          },
+          {
+            "x": -232.5,
+            "y": 31.5
+          },
+          {
+            "x": -232.5,
+            "y": 30.5
+          },
+          {
+            "x": -232.5,
+            "y": 29.5
+          },
+          {
+            "x": -232.5,
+            "y": 41.5
+          },
+          {
+            "x": -232.5,
+            "y": 40.5
+          },
+          {
+            "x": -232.5,
+            "y": 39.5
+          },
+          {
+            "x": -232.5,
+            "y": 38.5
+          },
+          {
+            "x": -232.5,
+            "y": 37.5
+          },
+          {
+            "x": -232.5,
+            "y": 36.5
+          },
+          {
+            "x": -232.5,
+            "y": 48.5
+          },
+          {
+            "x": -232.5,
+            "y": 47.5
+          },
+          {
+            "x": -232.5,
+            "y": 46.5
+          },
+          {
+            "x": -232.5,
+            "y": 45.5
+          },
+          {
+            "x": -232.5,
+            "y": 44.5
+          },
+          {
+            "x": -232.5,
+            "y": 43.5
+          }
+        ],
+        "powerPoints": [
+          {
+            "x": -232.5,
+            "y": 49.5
+          },
+          {
+            "x": -232.5,
+            "y": 42.5
+          },
+          {
+            "x": -232.5,
+            "y": 35.5
+          },
+          {
+            "x": -232.5,
+            "y": 28.5
+          },
+          {
+            "x": -232.5,
+            "y": 21.5
+          }
+        ],
+        "waitingLength": 36,
+        "wagons": 4,
+        "trainLimit": 1
+      }
+    },
+    {
+      "group": "煤炭 · power",
+      "material": "coal",
+      "source": "煤炭|输出",
+      "destination": "供电区|煤炭|输入",
+      "wagon": "cargo-wagon",
+      "wagonCount": 4,
+      "capacity": 8000,
+      "batch": 1600,
+      "maxLoadTicks": 7200,
+      "minTimedLoad": 560,
+      "unloadDwellTicks": 5400,
+      "departurePriority": 50,
+      "loading": {
+        "type": "item_count",
+        "condition": {
+          "first_signal": {
+            "type": "item",
+            "name": "coal",
+            "quality": "normal"
+          },
+          "comparator": "≥",
+          "constant": 1600
+        }
+      },
+      "berth": {
+        "item": "coal",
+        "mode": "unload",
+        "label": "供电区|煤炭|输入",
+        "rate": 540,
+        "district": "power",
+        "station": {
+          "position": {
+            "x": -113,
+            "y": 383
+          },
+          "direction": 4
+        },
+        "railCenter": {
+          "position": {
+            "x": -116,
+            "y": 381
+          },
+          "direction": 4
+        },
+        "port": {
+          "medium": "belt",
+          "item": "coal",
+          "position": {
+            "x": -152.5,
+            "y": 386.5
+          },
+          "direction": 12
+        },
+        "buffers": [
+          {
+            "x": -125.5,
+            "y": 383.5
+          },
+          {
+            "x": -124.5,
+            "y": 383.5
+          },
+          {
+            "x": -123.5,
+            "y": 383.5
+          },
+          {
+            "x": -122.5,
+            "y": 383.5
+          },
+          {
+            "x": -121.5,
+            "y": 383.5
+          },
+          {
+            "x": -120.5,
+            "y": 383.5
+          },
+          {
+            "x": -132.5,
+            "y": 383.5
+          },
+          {
+            "x": -131.5,
+            "y": 383.5
+          },
+          {
+            "x": -130.5,
+            "y": 383.5
+          },
+          {
+            "x": -129.5,
+            "y": 383.5
+          },
+          {
+            "x": -128.5,
+            "y": 383.5
+          },
+          {
+            "x": -127.5,
+            "y": 383.5
+          },
+          {
+            "x": -139.5,
+            "y": 383.5
+          },
+          {
+            "x": -138.5,
+            "y": 383.5
+          },
+          {
+            "x": -137.5,
+            "y": 383.5
+          },
+          {
+            "x": -136.5,
+            "y": 383.5
+          },
+          {
+            "x": -135.5,
+            "y": 383.5
+          },
+          {
+            "x": -134.5,
+            "y": 383.5
+          },
+          {
+            "x": -146.5,
+            "y": 383.5
+          },
+          {
+            "x": -145.5,
+            "y": 383.5
+          },
+          {
+            "x": -144.5,
+            "y": 383.5
+          },
+          {
+            "x": -143.5,
+            "y": 383.5
+          },
+          {
+            "x": -142.5,
+            "y": 383.5
+          },
+          {
+            "x": -141.5,
+            "y": 383.5
+          }
+        ],
+        "powerPoints": [
+          {
+            "x": -147.5,
+            "y": 383.5
+          },
+          {
+            "x": -140.5,
+            "y": 383.5
+          },
+          {
+            "x": -133.5,
+            "y": 383.5
+          },
+          {
+            "x": -126.5,
+            "y": 383.5
+          },
+          {
+            "x": -119.5,
+            "y": 383.5
+          }
+        ],
+        "waitingLength": 36,
+        "wagons": 4,
+        "trainLimit": 1
+      }
+    },
+    {
+      "group": "超市专供 · 大宗 · 煤炭",
+      "material": "coal",
+      "source": "煤炭|输出",
+      "destination": "超市|煤炭|输入",
+      "wagon": "cargo-wagon",
+      "wagonCount": 4,
+      "capacity": 8000,
+      "batch": 520,
+      "maxLoadTicks": 5400,
+      "minTimedLoad": 182,
+      "unloadDwellTicks": 3600,
+      "departurePriority": 65,
+      "loading": {
+        "type": "item_count",
+        "condition": {
+          "first_signal": {
+            "type": "item",
+            "name": "coal",
+            "quality": "normal"
+          },
+          "comparator": "≥",
+          "constant": 520
+        }
+      },
+      "berth": {
+        "item": "coal",
+        "mode": "unload",
+        "label": "超市|煤炭|输入",
+        "rate": 900,
+        "district": "mall-bulk",
+        "station": {
+          "position": {
+            "x": 307,
+            "y": 171
+          },
+          "direction": 8
+        },
+        "railCenter": {
+          "position": {
+            "x": 309,
+            "y": 168
+          },
+          "direction": 8
+        },
+        "port": {
+          "medium": "belt",
+          "item": "coal",
+          "position": {
+            "x": 303.5,
+            "y": 131.5
+          },
+          "direction": 0
+        },
+        "buffers": [
+          {
+            "x": 306.5,
+            "y": 158.5
+          },
+          {
+            "x": 306.5,
+            "y": 159.5
+          },
+          {
+            "x": 306.5,
+            "y": 160.5
+          },
+          {
+            "x": 306.5,
+            "y": 161.5
+          },
+          {
+            "x": 306.5,
+            "y": 162.5
+          },
+          {
+            "x": 306.5,
+            "y": 163.5
+          },
+          {
+            "x": 306.5,
+            "y": 151.5
+          },
+          {
+            "x": 306.5,
+            "y": 152.5
+          },
+          {
+            "x": 306.5,
+            "y": 153.5
+          },
+          {
+            "x": 306.5,
+            "y": 154.5
+          },
+          {
+            "x": 306.5,
+            "y": 155.5
+          },
+          {
+            "x": 306.5,
+            "y": 156.5
+          },
+          {
+            "x": 306.5,
+            "y": 144.5
+          },
+          {
+            "x": 306.5,
+            "y": 145.5
+          },
+          {
+            "x": 306.5,
+            "y": 146.5
+          },
+          {
+            "x": 306.5,
+            "y": 147.5
+          },
+          {
+            "x": 306.5,
+            "y": 148.5
+          },
+          {
+            "x": 306.5,
+            "y": 149.5
+          },
+          {
+            "x": 306.5,
+            "y": 137.5
+          },
+          {
+            "x": 306.5,
+            "y": 138.5
+          },
+          {
+            "x": 306.5,
+            "y": 139.5
+          },
+          {
+            "x": 306.5,
+            "y": 140.5
+          },
+          {
+            "x": 306.5,
+            "y": 141.5
+          },
+          {
+            "x": 306.5,
+            "y": 142.5
+          }
+        ],
+        "powerPoints": [
+          {
+            "x": 306.5,
+            "y": 136.5
+          },
+          {
+            "x": 306.5,
+            "y": 143.5
+          },
+          {
+            "x": 306.5,
+            "y": 150.5
+          },
+          {
+            "x": 306.5,
+            "y": 157.5
+          },
+          {
+            "x": 306.5,
+            "y": 164.5
+          }
+        ],
+        "waitingLength": 36,
+        "wagons": 4,
+        "trainLimit": 1
+      }
+    },
+    {
+      "group": "煤炭 · 加油场",
+      "material": "coal",
+      "source": "煤炭|输出",
+      "destination": "加油场|煤炭|输入",
+      "wagon": "cargo-wagon",
+      "wagonCount": 4,
+      "capacity": 8000,
+      "batch": 600,
+      "maxLoadTicks": 7200,
+      "minTimedLoad": 210,
+      "unloadDwellTicks": 3600,
+      "departurePriority": 65,
+      "loading": {
+        "type": "item_count",
+        "condition": {
+          "first_signal": {
+            "type": "item",
+            "name": "coal",
+            "quality": "normal"
+          },
+          "comparator": "≥",
+          "constant": 600
+        }
+      },
+      "berth": {
+        "id": "service-1",
+        "group": "service",
+        "label": "加油场|煤炭|输入",
+        "kind": "coal",
+        "trainLimit": 1,
+        "wagons": 4,
+        "waitingLength": 43,
+        "station": {
+          "position": {
+            "x": -329,
+            "y": 99
+          },
+          "direction": 8
+        },
+        "railCenter": {
+          "position": {
+            "x": -327,
+            "y": 96
+          },
+          "direction": 8
+        },
+        "item": "coal",
+        "mode": "unload",
+        "buffers": [
+          {
+            "x": -329.5,
+            "y": 87.5
+          },
+          {
+            "x": -329.5,
+            "y": 90.5
+          },
+          {
+            "x": -329.5,
+            "y": 80.5
+          },
+          {
+            "x": -329.5,
+            "y": 83.5
+          },
+          {
+            "x": -329.5,
+            "y": 73.5
+          },
+          {
+            "x": -329.5,
+            "y": 76.5
+          },
+          {
+            "x": -329.5,
+            "y": 66.5
+          },
+          {
+            "x": -329.5,
+            "y": 69.5
+          }
+        ],
+        "powerPoints": [
+          {
+            "x": -329.5,
+            "y": 89.5
+          },
+          {
+            "x": -329.5,
+            "y": 82.5
+          },
+          {
+            "x": -329.5,
+            "y": 75.5
+          },
+          {
+            "x": -329.5,
+            "y": 68.5
+          }
+        ],
+        "district": "services",
+        "districtLabel": "加油场",
+        "dispatchPerMinute": 90
+      }
+    },
+    {
+      "group": "铜矿 · smelters",
+      "material": "copper-ore",
+      "source": "铜矿|输出",
+      "destination": "精炼区|铜矿|输入",
+      "wagon": "cargo-wagon",
+      "wagonCount": 4,
+      "capacity": 8000,
+      "batch": 3200,
+      "maxLoadTicks": 7200,
+      "minTimedLoad": 1120,
+      "loading": {
+        "type": "item_count",
+        "condition": {
+          "first_signal": {
+            "type": "item",
+            "name": "copper-ore",
+            "quality": "normal"
+          },
+          "comparator": "≥",
+          "constant": 3200
+        }
+      },
+      "berth": {
+        "item": "copper-ore",
+        "mode": "unload",
+        "label": "精炼区|铜矿|输入",
+        "rate": 1800,
+        "district": "smelters",
+        "station": {
+          "position": {
+            "x": -69,
+            "y": -145
+          },
+          "direction": 8
+        },
+        "railCenter": {
+          "position": {
+            "x": -67,
+            "y": -148
+          },
+          "direction": 8
+        },
+        "port": {
+          "medium": "belt",
+          "item": "copper-ore",
+          "position": {
+            "x": -72.5,
+            "y": -184.5
+          },
+          "direction": 0
+        },
+        "buffers": [
+          {
+            "x": -69.5,
+            "y": -157.5
+          },
+          {
+            "x": -69.5,
+            "y": -156.5
+          },
+          {
+            "x": -69.5,
+            "y": -155.5
+          },
+          {
+            "x": -69.5,
+            "y": -154.5
+          },
+          {
+            "x": -69.5,
+            "y": -153.5
+          },
+          {
+            "x": -69.5,
+            "y": -152.5
+          },
+          {
+            "x": -69.5,
+            "y": -164.5
+          },
+          {
+            "x": -69.5,
+            "y": -163.5
+          },
+          {
+            "x": -69.5,
+            "y": -162.5
+          },
+          {
+            "x": -69.5,
+            "y": -161.5
+          },
+          {
+            "x": -69.5,
+            "y": -160.5
+          },
+          {
+            "x": -69.5,
+            "y": -159.5
+          },
+          {
+            "x": -69.5,
+            "y": -171.5
+          },
+          {
+            "x": -69.5,
+            "y": -170.5
+          },
+          {
+            "x": -69.5,
+            "y": -169.5
+          },
+          {
+            "x": -69.5,
+            "y": -168.5
+          },
+          {
+            "x": -69.5,
+            "y": -167.5
+          },
+          {
+            "x": -69.5,
+            "y": -166.5
+          },
+          {
+            "x": -69.5,
+            "y": -178.5
+          },
+          {
+            "x": -69.5,
+            "y": -177.5
+          },
+          {
+            "x": -69.5,
+            "y": -176.5
+          },
+          {
+            "x": -69.5,
+            "y": -175.5
+          },
+          {
+            "x": -69.5,
+            "y": -174.5
+          },
+          {
+            "x": -69.5,
+            "y": -173.5
+          }
+        ],
+        "powerPoints": [
+          {
+            "x": -69.5,
+            "y": -179.5
+          },
+          {
+            "x": -69.5,
+            "y": -172.5
+          },
+          {
+            "x": -69.5,
+            "y": -165.5
+          },
+          {
+            "x": -69.5,
+            "y": -158.5
+          },
+          {
+            "x": -69.5,
+            "y": -151.5
+          }
+        ],
+        "waitingLength": 36,
+        "wagons": 4,
+        "trainLimit": 1
+      }
+    },
+    {
+      "group": "石矿 · smelters",
+      "material": "stone",
+      "source": "石矿|输出",
+      "destination": "精炼区|石矿|输入",
+      "wagon": "cargo-wagon",
+      "wagonCount": 4,
+      "capacity": 8000,
+      "batch": 1800,
+      "maxLoadTicks": 7200,
+      "minTimedLoad": 630,
+      "unloadDwellTicks": 3600,
+      "departurePriority": 65,
+      "loading": {
+        "type": "item_count",
+        "condition": {
+          "first_signal": {
+            "type": "item",
+            "name": "stone",
+            "quality": "normal"
+          },
+          "comparator": "≥",
+          "constant": 1800
+        }
+      },
+      "berth": {
+        "item": "stone",
+        "mode": "unload",
+        "label": "精炼区|石矿|输入",
+        "rate": 1800,
+        "district": "smelters",
+        "station": {
+          "position": {
+            "x": -93,
+            "y": -145
+          },
+          "direction": 8
+        },
+        "railCenter": {
+          "position": {
+            "x": -91,
+            "y": -148
+          },
+          "direction": 8
+        },
+        "port": {
+          "medium": "belt",
+          "item": "stone",
+          "position": {
+            "x": -96.5,
+            "y": -184.5
+          },
+          "direction": 0
+        },
+        "buffers": [
+          {
+            "x": -93.5,
+            "y": -157.5
+          },
+          {
+            "x": -93.5,
+            "y": -156.5
+          },
+          {
+            "x": -93.5,
+            "y": -155.5
+          },
+          {
+            "x": -93.5,
+            "y": -154.5
+          },
+          {
+            "x": -93.5,
+            "y": -153.5
+          },
+          {
+            "x": -93.5,
+            "y": -152.5
+          },
+          {
+            "x": -93.5,
+            "y": -164.5
+          },
+          {
+            "x": -93.5,
+            "y": -163.5
+          },
+          {
+            "x": -93.5,
+            "y": -162.5
+          },
+          {
+            "x": -93.5,
+            "y": -161.5
+          },
+          {
+            "x": -93.5,
+            "y": -160.5
+          },
+          {
+            "x": -93.5,
+            "y": -159.5
+          },
+          {
+            "x": -93.5,
+            "y": -171.5
+          },
+          {
+            "x": -93.5,
+            "y": -170.5
+          },
+          {
+            "x": -93.5,
+            "y": -169.5
+          },
+          {
+            "x": -93.5,
+            "y": -168.5
+          },
+          {
+            "x": -93.5,
+            "y": -167.5
+          },
+          {
+            "x": -93.5,
+            "y": -166.5
+          },
+          {
+            "x": -93.5,
+            "y": -178.5
+          },
+          {
+            "x": -93.5,
+            "y": -177.5
+          },
+          {
+            "x": -93.5,
+            "y": -176.5
+          },
+          {
+            "x": -93.5,
+            "y": -175.5
+          },
+          {
+            "x": -93.5,
+            "y": -174.5
+          },
+          {
+            "x": -93.5,
+            "y": -173.5
+          }
+        ],
+        "powerPoints": [
+          {
+            "x": -93.5,
+            "y": -179.5
+          },
+          {
+            "x": -93.5,
+            "y": -172.5
+          },
+          {
+            "x": -93.5,
+            "y": -165.5
+          },
+          {
+            "x": -93.5,
+            "y": -158.5
+          },
+          {
+            "x": -93.5,
+            "y": -151.5
+          }
+        ],
+        "waitingLength": 36,
+        "wagons": 4,
+        "trainLimit": 1
+      }
+    },
+    {
+      "group": "超市专供 · 大宗 · 石矿",
+      "material": "stone",
+      "source": "石矿|输出",
+      "destination": "超市|石矿|输入",
+      "wagon": "cargo-wagon",
+      "wagonCount": 4,
+      "capacity": 8000,
+      "batch": 600,
+      "maxLoadTicks": 5400,
+      "minTimedLoad": 210,
+      "unloadDwellTicks": 3600,
+      "departurePriority": 65,
+      "loading": {
+        "type": "item_count",
+        "condition": {
+          "first_signal": {
+            "type": "item",
+            "name": "stone",
+            "quality": "normal"
+          },
+          "comparator": "≥",
+          "constant": 600
+        }
+      },
+      "berth": {
+        "item": "stone",
+        "mode": "unload",
+        "label": "超市|石矿|输入",
+        "rate": 900,
+        "district": "mall-bulk",
+        "station": {
+          "position": {
+            "x": 339,
+            "y": 171
+          },
+          "direction": 8
+        },
+        "railCenter": {
+          "position": {
+            "x": 341,
+            "y": 168
+          },
+          "direction": 8
+        },
+        "port": {
+          "medium": "belt",
+          "item": "stone",
+          "position": {
+            "x": 335.5,
+            "y": 131.5
+          },
+          "direction": 0
+        },
+        "buffers": [
+          {
+            "x": 338.5,
+            "y": 158.5
+          },
+          {
+            "x": 338.5,
+            "y": 159.5
+          },
+          {
+            "x": 338.5,
+            "y": 160.5
+          },
+          {
+            "x": 338.5,
+            "y": 161.5
+          },
+          {
+            "x": 338.5,
+            "y": 162.5
+          },
+          {
+            "x": 338.5,
+            "y": 163.5
+          },
+          {
+            "x": 338.5,
+            "y": 151.5
+          },
+          {
+            "x": 338.5,
+            "y": 152.5
+          },
+          {
+            "x": 338.5,
+            "y": 153.5
+          },
+          {
+            "x": 338.5,
+            "y": 154.5
+          },
+          {
+            "x": 338.5,
+            "y": 155.5
+          },
+          {
+            "x": 338.5,
+            "y": 156.5
+          },
+          {
+            "x": 338.5,
+            "y": 144.5
+          },
+          {
+            "x": 338.5,
+            "y": 145.5
+          },
+          {
+            "x": 338.5,
+            "y": 146.5
+          },
+          {
+            "x": 338.5,
+            "y": 147.5
+          },
+          {
+            "x": 338.5,
+            "y": 148.5
+          },
+          {
+            "x": 338.5,
+            "y": 149.5
+          },
+          {
+            "x": 338.5,
+            "y": 137.5
+          },
+          {
+            "x": 338.5,
+            "y": 138.5
+          },
+          {
+            "x": 338.5,
+            "y": 139.5
+          },
+          {
+            "x": 338.5,
+            "y": 140.5
+          },
+          {
+            "x": 338.5,
+            "y": 141.5
+          },
+          {
+            "x": 338.5,
+            "y": 142.5
+          }
+        ],
+        "powerPoints": [
+          {
+            "x": 338.5,
+            "y": 136.5
+          },
+          {
+            "x": 338.5,
+            "y": 143.5
+          },
+          {
+            "x": 338.5,
+            "y": 150.5
+          },
+          {
+            "x": 338.5,
+            "y": 157.5
+          },
+          {
+            "x": 338.5,
+            "y": 164.5
+          }
+        ],
+        "waitingLength": 36,
+        "wagons": 4,
+        "trainLimit": 1
+      }
+    },
+    {
+      "group": "铜板 · circuits",
+      "material": "copper-plate",
+      "source": "铜板|输出",
+      "destination": "电路区|铜板|输入",
+      "wagon": "cargo-wagon",
+      "wagonCount": 4,
+      "capacity": 16000,
+      "batch": 1350,
+      "maxLoadTicks": 5400,
+      "minTimedLoad": 473,
+      "unloadDwellTicks": 3600,
+      "departurePriority": 65,
+      "loading": {
+        "type": "item_count",
+        "condition": {
+          "first_signal": {
+            "type": "item",
+            "name": "copper-plate",
+            "quality": "normal"
+          },
+          "comparator": "≥",
+          "constant": 1350
+        }
+      },
+      "berth": {
+        "item": "copper-plate",
+        "mode": "unload",
+        "label": "电路区|铜板|输入",
+        "rate": 1890,
+        "district": "circuits",
+        "station": {
+          "position": {
+            "x": 123,
+            "y": -141
+          },
+          "direction": 8
+        },
+        "railCenter": {
+          "position": {
+            "x": 125,
+            "y": -144
+          },
+          "direction": 8
+        },
+        "port": {
+          "medium": "belt",
+          "item": "copper-plate",
+          "position": {
+            "x": 119.5,
+            "y": -180.5
+          },
+          "direction": 0
+        },
+        "buffers": [
+          {
+            "x": 122.5,
+            "y": -153.5
+          },
+          {
+            "x": 122.5,
+            "y": -152.5
+          },
+          {
+            "x": 122.5,
+            "y": -151.5
+          },
+          {
+            "x": 122.5,
+            "y": -150.5
+          },
+          {
+            "x": 122.5,
+            "y": -149.5
+          },
+          {
+            "x": 122.5,
+            "y": -148.5
+          },
+          {
+            "x": 122.5,
+            "y": -160.5
+          },
+          {
+            "x": 122.5,
+            "y": -159.5
+          },
+          {
+            "x": 122.5,
+            "y": -158.5
+          },
+          {
+            "x": 122.5,
+            "y": -157.5
+          },
+          {
+            "x": 122.5,
+            "y": -156.5
+          },
+          {
+            "x": 122.5,
+            "y": -155.5
+          },
+          {
+            "x": 122.5,
+            "y": -167.5
+          },
+          {
+            "x": 122.5,
+            "y": -166.5
+          },
+          {
+            "x": 122.5,
+            "y": -165.5
+          },
+          {
+            "x": 122.5,
+            "y": -164.5
+          },
+          {
+            "x": 122.5,
+            "y": -163.5
+          },
+          {
+            "x": 122.5,
+            "y": -162.5
+          },
+          {
+            "x": 122.5,
+            "y": -174.5
+          },
+          {
+            "x": 122.5,
+            "y": -173.5
+          },
+          {
+            "x": 122.5,
+            "y": -172.5
+          },
+          {
+            "x": 122.5,
+            "y": -171.5
+          },
+          {
+            "x": 122.5,
+            "y": -170.5
+          },
+          {
+            "x": 122.5,
+            "y": -169.5
+          }
+        ],
+        "powerPoints": [
+          {
+            "x": 122.5,
+            "y": -175.5
+          },
+          {
+            "x": 122.5,
+            "y": -168.5
+          },
+          {
+            "x": 122.5,
+            "y": -161.5
+          },
+          {
+            "x": 122.5,
+            "y": -154.5
+          },
+          {
+            "x": 122.5,
+            "y": -147.5
+          }
+        ],
+        "waitingLength": 36,
+        "wagons": 4,
+        "trainLimit": 1
+      }
+    },
+    {
+      "group": "超市专供 · 大宗 · 铜板",
+      "material": "copper-plate",
+      "source": "铜板|输出",
+      "destination": "超市|铜板|输入",
+      "wagon": "cargo-wagon",
+      "wagonCount": 4,
+      "capacity": 16000,
+      "batch": 1000,
+      "maxLoadTicks": 5400,
+      "minTimedLoad": 350,
+      "unloadDwellTicks": 3600,
+      "departurePriority": 65,
+      "loading": {
+        "type": "item_count",
+        "condition": {
+          "first_signal": {
+            "type": "item",
+            "name": "copper-plate",
+            "quality": "normal"
+          },
+          "comparator": "≥",
+          "constant": 1000
+        }
+      },
+      "berth": {
+        "item": "copper-plate",
+        "mode": "unload",
+        "label": "超市|铜板|输入",
+        "rate": 900,
+        "district": "mall-bulk",
+        "station": {
+          "position": {
+            "x": 355,
+            "y": 171
+          },
+          "direction": 8
+        },
+        "railCenter": {
+          "position": {
+            "x": 357,
+            "y": 168
+          },
+          "direction": 8
+        },
+        "port": {
+          "medium": "belt",
+          "item": "copper-plate",
+          "position": {
+            "x": 351.5,
+            "y": 131.5
+          },
+          "direction": 0
+        },
+        "buffers": [
+          {
+            "x": 354.5,
+            "y": 158.5
+          },
+          {
+            "x": 354.5,
+            "y": 159.5
+          },
+          {
+            "x": 354.5,
+            "y": 160.5
+          },
+          {
+            "x": 354.5,
+            "y": 161.5
+          },
+          {
+            "x": 354.5,
+            "y": 162.5
+          },
+          {
+            "x": 354.5,
+            "y": 163.5
+          },
+          {
+            "x": 354.5,
+            "y": 151.5
+          },
+          {
+            "x": 354.5,
+            "y": 152.5
+          },
+          {
+            "x": 354.5,
+            "y": 153.5
+          },
+          {
+            "x": 354.5,
+            "y": 154.5
+          },
+          {
+            "x": 354.5,
+            "y": 155.5
+          },
+          {
+            "x": 354.5,
+            "y": 156.5
+          },
+          {
+            "x": 354.5,
+            "y": 144.5
+          },
+          {
+            "x": 354.5,
+            "y": 145.5
+          },
+          {
+            "x": 354.5,
+            "y": 146.5
+          },
+          {
+            "x": 354.5,
+            "y": 147.5
+          },
+          {
+            "x": 354.5,
+            "y": 148.5
+          },
+          {
+            "x": 354.5,
+            "y": 149.5
+          },
+          {
+            "x": 354.5,
+            "y": 137.5
+          },
+          {
+            "x": 354.5,
+            "y": 138.5
+          },
+          {
+            "x": 354.5,
+            "y": 139.5
+          },
+          {
+            "x": 354.5,
+            "y": 140.5
+          },
+          {
+            "x": 354.5,
+            "y": 141.5
+          },
+          {
+            "x": 354.5,
+            "y": 142.5
+          }
+        ],
+        "powerPoints": [
+          {
+            "x": 354.5,
+            "y": 136.5
+          },
+          {
+            "x": 354.5,
+            "y": 143.5
+          },
+          {
+            "x": 354.5,
+            "y": 150.5
+          },
+          {
+            "x": 354.5,
+            "y": 157.5
+          },
+          {
+            "x": 354.5,
+            "y": 164.5
+          }
+        ],
+        "waitingLength": 36,
+        "wagons": 4,
+        "trainLimit": 1
+      }
+    },
+    {
+      "group": "铁板 · circuits",
+      "material": "iron-plate",
+      "source": "铁板|输出",
+      "destination": "电路区|铁板|输入",
+      "wagon": "cargo-wagon",
+      "wagonCount": 4,
+      "capacity": 16000,
+      "batch": 1100,
+      "maxLoadTicks": 5400,
+      "minTimedLoad": 385,
+      "unloadDwellTicks": 3600,
+      "departurePriority": 65,
+      "loading": {
+        "type": "item_count",
+        "condition": {
+          "first_signal": {
+            "type": "item",
+            "name": "iron-plate",
+            "quality": "normal"
+          },
+          "comparator": "≥",
+          "constant": 1100
+        }
+      },
+      "berth": {
+        "item": "iron-plate",
+        "mode": "unload",
+        "label": "电路区|铁板|输入",
+        "rate": 1200,
+        "district": "circuits",
+        "station": {
+          "position": {
+            "x": 115,
+            "y": -141
+          },
+          "direction": 8
+        },
+        "railCenter": {
+          "position": {
+            "x": 117,
+            "y": -144
+          },
+          "direction": 8
+        },
+        "port": {
+          "medium": "belt",
+          "item": "iron-plate",
+          "position": {
+            "x": 111.5,
+            "y": -180.5
+          },
+          "direction": 0
+        },
+        "buffers": [
+          {
+            "x": 114.5,
+            "y": -153.5
+          },
+          {
+            "x": 114.5,
+            "y": -152.5
+          },
+          {
+            "x": 114.5,
+            "y": -151.5
+          },
+          {
+            "x": 114.5,
+            "y": -150.5
+          },
+          {
+            "x": 114.5,
+            "y": -149.5
+          },
+          {
+            "x": 114.5,
+            "y": -148.5
+          },
+          {
+            "x": 114.5,
+            "y": -160.5
+          },
+          {
+            "x": 114.5,
+            "y": -159.5
+          },
+          {
+            "x": 114.5,
+            "y": -158.5
+          },
+          {
+            "x": 114.5,
+            "y": -157.5
+          },
+          {
+            "x": 114.5,
+            "y": -156.5
+          },
+          {
+            "x": 114.5,
+            "y": -155.5
+          },
+          {
+            "x": 114.5,
+            "y": -167.5
+          },
+          {
+            "x": 114.5,
+            "y": -166.5
+          },
+          {
+            "x": 114.5,
+            "y": -165.5
+          },
+          {
+            "x": 114.5,
+            "y": -164.5
+          },
+          {
+            "x": 114.5,
+            "y": -163.5
+          },
+          {
+            "x": 114.5,
+            "y": -162.5
+          },
+          {
+            "x": 114.5,
+            "y": -174.5
+          },
+          {
+            "x": 114.5,
+            "y": -173.5
+          },
+          {
+            "x": 114.5,
+            "y": -172.5
+          },
+          {
+            "x": 114.5,
+            "y": -171.5
+          },
+          {
+            "x": 114.5,
+            "y": -170.5
+          },
+          {
+            "x": 114.5,
+            "y": -169.5
+          }
+        ],
+        "powerPoints": [
+          {
+            "x": 114.5,
+            "y": -175.5
+          },
+          {
+            "x": 114.5,
+            "y": -168.5
+          },
+          {
+            "x": 114.5,
+            "y": -161.5
+          },
+          {
+            "x": 114.5,
+            "y": -154.5
+          },
+          {
+            "x": 114.5,
+            "y": -147.5
+          }
+        ],
+        "waitingLength": 36,
+        "wagons": 4,
+        "trainLimit": 1
+      }
+    },
+    {
+      "group": "铁板 · chemistry",
+      "material": "iron-plate",
+      "source": "铁板|输出",
+      "destination": "化工区|铁板|输入",
+      "wagon": "cargo-wagon",
+      "wagonCount": 4,
+      "capacity": 16000,
+      "batch": 180,
+      "maxLoadTicks": 5400,
+      "minTimedLoad": 63,
+      "unloadDwellTicks": 5400,
+      "departurePriority": 50,
+      "loading": {
+        "type": "item_count",
+        "condition": {
+          "first_signal": {
+            "type": "item",
+            "name": "iron-plate",
+            "quality": "normal"
+          },
+          "comparator": "≥",
+          "constant": 180
+        }
+      },
+      "berth": {
+        "item": "iron-plate",
+        "mode": "unload",
+        "label": "化工区|铁板|输入",
+        "rate": 120,
+        "district": "chemistry",
+        "station": {
+          "position": {
+            "x": -217,
+            "y": 15
+          },
+          "direction": 0
+        },
+        "railCenter": {
+          "position": {
+            "x": -219,
+            "y": 18
+          },
+          "direction": 0
+        },
+        "port": {
+          "medium": "belt",
+          "item": "iron-plate",
+          "position": {
+            "x": -213.5,
+            "y": 54.5
+          },
+          "direction": 8
+        },
+        "buffers": [
+          {
+            "x": -216.5,
+            "y": 27.5
+          },
+          {
+            "x": -216.5,
+            "y": 26.5
+          },
+          {
+            "x": -216.5,
+            "y": 25.5
+          },
+          {
+            "x": -216.5,
+            "y": 24.5
+          },
+          {
+            "x": -216.5,
+            "y": 23.5
+          },
+          {
+            "x": -216.5,
+            "y": 22.5
+          },
+          {
+            "x": -216.5,
+            "y": 34.5
+          },
+          {
+            "x": -216.5,
+            "y": 33.5
+          },
+          {
+            "x": -216.5,
+            "y": 32.5
+          },
+          {
+            "x": -216.5,
+            "y": 31.5
+          },
+          {
+            "x": -216.5,
+            "y": 30.5
+          },
+          {
+            "x": -216.5,
+            "y": 29.5
+          },
+          {
+            "x": -216.5,
+            "y": 41.5
+          },
+          {
+            "x": -216.5,
+            "y": 40.5
+          },
+          {
+            "x": -216.5,
+            "y": 39.5
+          },
+          {
+            "x": -216.5,
+            "y": 38.5
+          },
+          {
+            "x": -216.5,
+            "y": 37.5
+          },
+          {
+            "x": -216.5,
+            "y": 36.5
+          },
+          {
+            "x": -216.5,
+            "y": 48.5
+          },
+          {
+            "x": -216.5,
+            "y": 47.5
+          },
+          {
+            "x": -216.5,
+            "y": 46.5
+          },
+          {
+            "x": -216.5,
+            "y": 45.5
+          },
+          {
+            "x": -216.5,
+            "y": 44.5
+          },
+          {
+            "x": -216.5,
+            "y": 43.5
+          }
+        ],
+        "powerPoints": [
+          {
+            "x": -216.5,
+            "y": 49.5
+          },
+          {
+            "x": -216.5,
+            "y": 42.5
+          },
+          {
+            "x": -216.5,
+            "y": 35.5
+          },
+          {
+            "x": -216.5,
+            "y": 28.5
+          },
+          {
+            "x": -216.5,
+            "y": 21.5
+          }
+        ],
+        "waitingLength": 36,
+        "wagons": 4,
+        "trainLimit": 1
+      }
+    },
+    {
+      "group": "铁板 · power",
+      "material": "iron-plate",
+      "source": "铁板|输出",
+      "destination": "供电区|铁板|输入",
+      "wagon": "cargo-wagon",
+      "wagonCount": 4,
+      "capacity": 16000,
+      "batch": 30,
+      "maxLoadTicks": 7200,
+      "minTimedLoad": 11,
+      "unloadDwellTicks": 14400,
+      "departurePriority": 35,
+      "loading": {
+        "type": "item_count",
+        "condition": {
+          "first_signal": {
+            "type": "item",
+            "name": "iron-plate",
+            "quality": "normal"
+          },
+          "comparator": "≥",
+          "constant": 30
+        }
+      },
+      "berth": {
+        "item": "iron-plate",
+        "mode": "unload",
+        "label": "供电区|铁板|输入",
+        "rate": 10,
+        "district": "power",
+        "station": {
+          "position": {
+            "x": -113,
+            "y": 399
+          },
+          "direction": 4
+        },
+        "railCenter": {
+          "position": {
+            "x": -116,
+            "y": 397
+          },
+          "direction": 4
+        },
+        "port": {
+          "medium": "belt",
+          "item": "iron-plate",
+          "position": {
+            "x": -152.5,
+            "y": 402.5
+          },
+          "direction": 12
+        },
+        "buffers": [
+          {
+            "x": -125.5,
+            "y": 399.5
+          },
+          {
+            "x": -124.5,
+            "y": 399.5
+          },
+          {
+            "x": -123.5,
+            "y": 399.5
+          },
+          {
+            "x": -122.5,
+            "y": 399.5
+          },
+          {
+            "x": -121.5,
+            "y": 399.5
+          },
+          {
+            "x": -120.5,
+            "y": 399.5
+          },
+          {
+            "x": -132.5,
+            "y": 399.5
+          },
+          {
+            "x": -131.5,
+            "y": 399.5
+          },
+          {
+            "x": -130.5,
+            "y": 399.5
+          },
+          {
+            "x": -129.5,
+            "y": 399.5
+          },
+          {
+            "x": -128.5,
+            "y": 399.5
+          },
+          {
+            "x": -127.5,
+            "y": 399.5
+          },
+          {
+            "x": -139.5,
+            "y": 399.5
+          },
+          {
+            "x": -138.5,
+            "y": 399.5
+          },
+          {
+            "x": -137.5,
+            "y": 399.5
+          },
+          {
+            "x": -136.5,
+            "y": 399.5
+          },
+          {
+            "x": -135.5,
+            "y": 399.5
+          },
+          {
+            "x": -134.5,
+            "y": 399.5
+          },
+          {
+            "x": -146.5,
+            "y": 399.5
+          },
+          {
+            "x": -145.5,
+            "y": 399.5
+          },
+          {
+            "x": -144.5,
+            "y": 399.5
+          },
+          {
+            "x": -143.5,
+            "y": 399.5
+          },
+          {
+            "x": -142.5,
+            "y": 399.5
+          },
+          {
+            "x": -141.5,
+            "y": 399.5
+          }
+        ],
+        "powerPoints": [
+          {
+            "x": -147.5,
+            "y": 399.5
+          },
+          {
+            "x": -140.5,
+            "y": 399.5
+          },
+          {
+            "x": -133.5,
+            "y": 399.5
+          },
+          {
+            "x": -126.5,
+            "y": 399.5
+          },
+          {
+            "x": -119.5,
+            "y": 399.5
+          }
+        ],
+        "waitingLength": 36,
+        "wagons": 4,
+        "trainLimit": 1
+      }
+    },
+    {
+      "group": "超市专供 · 大宗 · 铁板",
+      "material": "iron-plate",
+      "source": "铁板|输出",
+      "destination": "超市|铁板|输入",
+      "wagon": "cargo-wagon",
+      "wagonCount": 4,
+      "capacity": 16000,
+      "batch": 6000,
+      "maxLoadTicks": 10800,
+      "minTimedLoad": 1200,
+      "unloadDwellTicks": 2700,
+      "departurePriority": 70,
+      "loading": {
+        "type": "item_count",
+        "condition": {
+          "first_signal": {
+            "type": "item",
+            "name": "iron-plate",
+            "quality": "normal"
+          },
+          "comparator": "≥",
+          "constant": 6000
+        }
+      },
+      "berth": {
+        "item": "iron-plate",
+        "mode": "unload",
+        "label": "超市|铁板|输入",
+        "rate": 1800,
+        "district": "mall-bulk",
+        "station": {
+          "position": {
+            "x": 363,
+            "y": 171
+          },
+          "direction": 8
+        },
+        "railCenter": {
+          "position": {
+            "x": 365,
+            "y": 168
+          },
+          "direction": 8
+        },
+        "port": {
+          "medium": "belt",
+          "item": "iron-plate",
+          "position": {
+            "x": 359.5,
+            "y": 131.5
+          },
+          "direction": 0
+        },
+        "buffers": [
+          {
+            "x": 362.5,
+            "y": 158.5
+          },
+          {
+            "x": 362.5,
+            "y": 159.5
+          },
+          {
+            "x": 362.5,
+            "y": 160.5
+          },
+          {
+            "x": 362.5,
+            "y": 161.5
+          },
+          {
+            "x": 362.5,
+            "y": 162.5
+          },
+          {
+            "x": 362.5,
+            "y": 163.5
+          },
+          {
+            "x": 362.5,
+            "y": 151.5
+          },
+          {
+            "x": 362.5,
+            "y": 152.5
+          },
+          {
+            "x": 362.5,
+            "y": 153.5
+          },
+          {
+            "x": 362.5,
+            "y": 154.5
+          },
+          {
+            "x": 362.5,
+            "y": 155.5
+          },
+          {
+            "x": 362.5,
+            "y": 156.5
+          },
+          {
+            "x": 362.5,
+            "y": 144.5
+          },
+          {
+            "x": 362.5,
+            "y": 145.5
+          },
+          {
+            "x": 362.5,
+            "y": 146.5
+          },
+          {
+            "x": 362.5,
+            "y": 147.5
+          },
+          {
+            "x": 362.5,
+            "y": 148.5
+          },
+          {
+            "x": 362.5,
+            "y": 149.5
+          },
+          {
+            "x": 362.5,
+            "y": 137.5
+          },
+          {
+            "x": 362.5,
+            "y": 138.5
+          },
+          {
+            "x": 362.5,
+            "y": 139.5
+          },
+          {
+            "x": 362.5,
+            "y": 140.5
+          },
+          {
+            "x": 362.5,
+            "y": 141.5
+          },
+          {
+            "x": 362.5,
+            "y": 142.5
+          }
+        ],
+        "powerPoints": [
+          {
+            "x": 362.5,
+            "y": 136.5
+          },
+          {
+            "x": 362.5,
+            "y": 143.5
+          },
+          {
+            "x": 362.5,
+            "y": 150.5
+          },
+          {
+            "x": 362.5,
+            "y": 157.5
+          },
+          {
+            "x": 362.5,
+            "y": 164.5
+          }
+        ],
+        "waitingLength": 36,
+        "wagons": 4,
+        "trainLimit": 1
+      }
+    },
+    {
+      "group": "塑料 · circuits",
+      "material": "plastic-bar",
+      "source": "塑料|输出",
+      "destination": "电路区|塑料|输入",
+      "wagon": "cargo-wagon",
+      "wagonCount": 4,
+      "capacity": 16000,
+      "batch": 100,
+      "maxLoadTicks": 5400,
+      "minTimedLoad": 20,
+      "unloadDwellTicks": 7200,
+      "departurePriority": 80,
+      "loading": {
+        "type": "item_count",
+        "condition": {
+          "first_signal": {
+            "type": "item",
+            "name": "plastic-bar",
+            "quality": "normal"
+          },
+          "comparator": "≥",
+          "constant": 100
+        }
+      },
+      "berth": {
+        "item": "plastic-bar",
+        "mode": "unload",
+        "label": "电路区|塑料|输入",
+        "rate": 90,
+        "district": "circuits",
+        "station": {
+          "position": {
+            "x": 99,
+            "y": -141
+          },
+          "direction": 8
+        },
+        "railCenter": {
+          "position": {
+            "x": 101,
+            "y": -144
+          },
+          "direction": 8
+        },
+        "port": {
+          "medium": "belt",
+          "item": "plastic-bar",
+          "position": {
+            "x": 95.5,
+            "y": -180.5
+          },
+          "direction": 0
+        },
+        "buffers": [
+          {
+            "x": 98.5,
+            "y": -153.5
+          },
+          {
+            "x": 98.5,
+            "y": -152.5
+          },
+          {
+            "x": 98.5,
+            "y": -151.5
+          },
+          {
+            "x": 98.5,
+            "y": -150.5
+          },
+          {
+            "x": 98.5,
+            "y": -149.5
+          },
+          {
+            "x": 98.5,
+            "y": -148.5
+          },
+          {
+            "x": 98.5,
+            "y": -160.5
+          },
+          {
+            "x": 98.5,
+            "y": -159.5
+          },
+          {
+            "x": 98.5,
+            "y": -158.5
+          },
+          {
+            "x": 98.5,
+            "y": -157.5
+          },
+          {
+            "x": 98.5,
+            "y": -156.5
+          },
+          {
+            "x": 98.5,
+            "y": -155.5
+          },
+          {
+            "x": 98.5,
+            "y": -167.5
+          },
+          {
+            "x": 98.5,
+            "y": -166.5
+          },
+          {
+            "x": 98.5,
+            "y": -165.5
+          },
+          {
+            "x": 98.5,
+            "y": -164.5
+          },
+          {
+            "x": 98.5,
+            "y": -163.5
+          },
+          {
+            "x": 98.5,
+            "y": -162.5
+          },
+          {
+            "x": 98.5,
+            "y": -174.5
+          },
+          {
+            "x": 98.5,
+            "y": -173.5
+          },
+          {
+            "x": 98.5,
+            "y": -172.5
+          },
+          {
+            "x": 98.5,
+            "y": -171.5
+          },
+          {
+            "x": 98.5,
+            "y": -170.5
+          },
+          {
+            "x": 98.5,
+            "y": -169.5
+          }
+        ],
+        "powerPoints": [
+          {
+            "x": 98.5,
+            "y": -175.5
+          },
+          {
+            "x": 98.5,
+            "y": -168.5
+          },
+          {
+            "x": 98.5,
+            "y": -161.5
+          },
+          {
+            "x": 98.5,
+            "y": -154.5
+          },
+          {
+            "x": 98.5,
+            "y": -147.5
+          }
+        ],
+        "waitingLength": 36,
+        "wagons": 4,
+        "trainLimit": 1
+      }
+    },
+    {
+      "group": "超市专供 · 大宗 · 塑料",
+      "material": "plastic-bar",
+      "source": "塑料|输出",
+      "destination": "超市|塑料|输入",
+      "wagon": "cargo-wagon",
+      "wagonCount": 4,
+      "capacity": 16000,
+      "batch": 120,
+      "maxLoadTicks": 5400,
+      "minTimedLoad": 24,
+      "unloadDwellTicks": 21600,
+      "departurePriority": 45,
+      "loading": {
+        "type": "item_count",
+        "condition": {
+          "first_signal": {
+            "type": "item",
+            "name": "plastic-bar",
+            "quality": "normal"
+          },
+          "comparator": "≥",
+          "constant": 120
+        }
+      },
+      "berth": {
+        "item": "plastic-bar",
+        "mode": "unload",
+        "label": "超市|塑料|输入",
+        "rate": 900,
+        "district": "mall-bulk",
+        "station": {
+          "position": {
+            "x": 299,
+            "y": 171
+          },
+          "direction": 8
+        },
+        "railCenter": {
+          "position": {
+            "x": 301,
+            "y": 168
+          },
+          "direction": 8
+        },
+        "port": {
+          "medium": "belt",
+          "item": "plastic-bar",
+          "position": {
+            "x": 295.5,
+            "y": 131.5
+          },
+          "direction": 0
+        },
+        "buffers": [
+          {
+            "x": 298.5,
+            "y": 158.5
+          },
+          {
+            "x": 298.5,
+            "y": 159.5
+          },
+          {
+            "x": 298.5,
+            "y": 160.5
+          },
+          {
+            "x": 298.5,
+            "y": 161.5
+          },
+          {
+            "x": 298.5,
+            "y": 162.5
+          },
+          {
+            "x": 298.5,
+            "y": 163.5
+          },
+          {
+            "x": 298.5,
+            "y": 151.5
+          },
+          {
+            "x": 298.5,
+            "y": 152.5
+          },
+          {
+            "x": 298.5,
+            "y": 153.5
+          },
+          {
+            "x": 298.5,
+            "y": 154.5
+          },
+          {
+            "x": 298.5,
+            "y": 155.5
+          },
+          {
+            "x": 298.5,
+            "y": 156.5
+          },
+          {
+            "x": 298.5,
+            "y": 144.5
+          },
+          {
+            "x": 298.5,
+            "y": 145.5
+          },
+          {
+            "x": 298.5,
+            "y": 146.5
+          },
+          {
+            "x": 298.5,
+            "y": 147.5
+          },
+          {
+            "x": 298.5,
+            "y": 148.5
+          },
+          {
+            "x": 298.5,
+            "y": 149.5
+          },
+          {
+            "x": 298.5,
+            "y": 137.5
+          },
+          {
+            "x": 298.5,
+            "y": 138.5
+          },
+          {
+            "x": 298.5,
+            "y": 139.5
+          },
+          {
+            "x": 298.5,
+            "y": 140.5
+          },
+          {
+            "x": 298.5,
+            "y": 141.5
+          },
+          {
+            "x": 298.5,
+            "y": 142.5
+          }
+        ],
+        "powerPoints": [
+          {
+            "x": 298.5,
+            "y": 136.5
+          },
+          {
+            "x": 298.5,
+            "y": 143.5
+          },
+          {
+            "x": 298.5,
+            "y": 150.5
+          },
+          {
+            "x": 298.5,
+            "y": 157.5
+          },
+          {
+            "x": 298.5,
+            "y": 164.5
+          }
+        ],
+        "waitingLength": 36,
+        "wagons": 4,
+        "trainLimit": 1
+      }
+    },
+    {
+      "group": "原油 · chemistry",
+      "material": "crude-oil",
+      "source": "原油|输出",
+      "destination": "化工区|原油|输入",
+      "wagon": "fluid-wagon",
+      "wagonCount": 4,
+      "capacity": 200000,
+      "batch": 6500,
+      "maxLoadTicks": 10800,
+      "minTimedLoad": 2600,
+      "loading": {
+        "type": "fluid_count",
+        "condition": {
+          "first_signal": {
+            "type": "fluid",
+            "name": "crude-oil"
+          },
+          "comparator": "≥",
+          "constant": 6500
+        }
+      },
+      "berth": {
+        "fluid": "crude-oil",
+        "mode": "unload",
+        "label": "化工区|原油|输入",
+        "rate": 12000,
+        "district": "chemistry",
+        "station": {
+          "position": {
+            "x": -273,
+            "y": 15
+          },
+          "direction": 0
+        },
+        "railCenter": {
+          "position": {
+            "x": -275,
+            "y": 18
+          },
+          "direction": 0
+        },
+        "port": {
+          "medium": "pipe",
+          "fluid": "crude-oil",
+          "position": {
+            "x": -268.5,
+            "y": 54.5
+          },
+          "direction": 8
+        },
+        "buffers": [
+          {
+            "x": -270.5,
+            "y": 26.5
+          },
+          {
+            "x": -270.5,
+            "y": 33.5
+          },
+          {
+            "x": -270.5,
+            "y": 40.5
+          },
+          {
+            "x": -270.5,
+            "y": 47.5
+          }
+        ],
+        "powerPoints": [
+          {
+            "x": -271.5,
+            "y": 24.5
+          },
+          {
+            "x": -271.5,
+            "y": 31.5
+          },
+          {
+            "x": -271.5,
+            "y": 38.5
+          },
+          {
+            "x": -271.5,
+            "y": 45.5
+          }
+        ],
+        "waitingLength": 36,
+        "wagons": 4,
+        "trainLimit": 1
+      }
+    },
+    {
+      "group": "水 · chemistry",
+      "material": "water",
+      "source": "水|输出",
+      "destination": "化工区|水|输入",
+      "wagon": "fluid-wagon",
+      "wagonCount": 4,
+      "capacity": 200000,
+      "batch": 25000,
+      "maxLoadTicks": 5400,
+      "minTimedLoad": 12500,
+      "unloadDwellTicks": 5400,
+      "departurePriority": 50,
+      "loading": {
+        "type": "fluid_count",
+        "condition": {
+          "first_signal": {
+            "type": "fluid",
+            "name": "water"
+          },
+          "comparator": "≥",
+          "constant": 25000
+        }
+      },
+      "berth": {
+        "fluid": "water",
+        "mode": "unload",
+        "label": "化工区|水|输入",
+        "rate": 22200,
+        "district": "chemistry",
+        "station": {
+          "position": {
+            "x": -265,
+            "y": 15
+          },
+          "direction": 0
+        },
+        "railCenter": {
+          "position": {
+            "x": -267,
+            "y": 18
+          },
+          "direction": 0
+        },
+        "port": {
+          "medium": "pipe",
+          "fluid": "water",
+          "position": {
+            "x": -260.5,
+            "y": 54.5
+          },
+          "direction": 8
+        },
+        "buffers": [
+          {
+            "x": -262.5,
+            "y": 26.5
+          },
+          {
+            "x": -262.5,
+            "y": 33.5
+          },
+          {
+            "x": -262.5,
+            "y": 40.5
+          },
+          {
+            "x": -262.5,
+            "y": 47.5
+          }
+        ],
+        "powerPoints": [
+          {
+            "x": -263.5,
+            "y": 24.5
+          },
+          {
+            "x": -263.5,
+            "y": 31.5
+          },
+          {
+            "x": -263.5,
+            "y": 38.5
+          },
+          {
+            "x": -263.5,
+            "y": 45.5
+          }
+        ],
+        "waitingLength": 36,
+        "wagons": 4,
+        "trainLimit": 1
+      }
+    },
+    {
+      "group": "水 · power",
+      "material": "water",
+      "source": "水|输出",
+      "destination": "供电区|水|输入",
+      "wagon": "fluid-wagon",
+      "wagonCount": 4,
+      "capacity": 200000,
+      "batch": 25000,
+      "maxLoadTicks": 7200,
+      "minTimedLoad": 12500,
+      "unloadDwellTicks": 14400,
+      "departurePriority": 35,
+      "loading": {
+        "type": "fluid_count",
+        "condition": {
+          "first_signal": {
+            "type": "fluid",
+            "name": "water"
+          },
+          "comparator": "≥",
+          "constant": 25000
+        }
+      },
+      "berth": {
+        "fluid": "water",
+        "mode": "unload",
+        "label": "供电区|水|输入",
+        "rate": 96742.26804123711,
+        "district": "power",
+        "station": {
+          "position": {
+            "x": -113,
+            "y": 375
+          },
+          "direction": 4
+        },
+        "railCenter": {
+          "position": {
+            "x": -116,
+            "y": 373
+          },
+          "direction": 4
+        },
+        "port": {
+          "medium": "pipe",
+          "fluid": "water",
+          "position": {
+            "x": -152.5,
+            "y": 379.5
+          },
+          "direction": 12
+        },
+        "buffers": [
+          {
+            "x": -124.5,
+            "y": 377.5
+          },
+          {
+            "x": -131.5,
+            "y": 377.5
+          },
+          {
+            "x": -138.5,
+            "y": 377.5
+          },
+          {
+            "x": -145.5,
+            "y": 377.5
+          }
+        ],
+        "powerPoints": [
+          {
+            "x": -122.5,
+            "y": 376.5
+          },
+          {
+            "x": -129.5,
+            "y": 376.5
+          },
+          {
+            "x": -136.5,
+            "y": 376.5
+          },
+          {
+            "x": -143.5,
+            "y": 376.5
+          }
+        ],
+        "waitingLength": 36,
+        "wagons": 4,
+        "trainLimit": 1
+      }
+    },
+    {
+      "group": "超市专供 · 补货 · 水",
+      "material": "water",
+      "source": "水|输出",
+      "destination": "超市补货|水|输入",
+      "wagon": "fluid-wagon",
+      "wagonCount": 4,
+      "capacity": 200000,
+      "batch": 11200,
+      "maxLoadTicks": 5400,
+      "minTimedLoad": 5600,
+      "unloadDwellTicks": 14400,
+      "departurePriority": 35,
+      "loading": {
+        "type": "fluid_count",
+        "condition": {
+          "first_signal": {
+            "type": "fluid",
+            "name": "water"
+          },
+          "comparator": "≥",
+          "constant": 11200
+        }
+      },
+      "berth": {
+        "fluid": "water",
+        "mode": "unload",
+        "label": "超市补货|水|输入",
+        "rate": 0,
+        "district": "mall-catalog",
+        "station": {
+          "position": {
+            "x": -69,
+            "y": 251
+          },
+          "direction": 12
+        },
+        "railCenter": {
+          "position": {
+            "x": -66,
+            "y": 253
+          },
+          "direction": 12
+        },
+        "port": {
+          "medium": "pipe",
+          "fluid": "water",
+          "position": {
+            "x": -29.5,
+            "y": 246.5
+          },
+          "direction": 4
+        },
+        "buffers": [
+          {
+            "x": -57.5,
+            "y": 248.5
+          },
+          {
+            "x": -50.5,
+            "y": 248.5
+          },
+          {
+            "x": -43.5,
+            "y": 248.5
+          },
+          {
+            "x": -36.5,
+            "y": 248.5
+          }
+        ],
+        "powerPoints": [
+          {
+            "x": -59.5,
+            "y": 249.5
+          },
+          {
+            "x": -52.5,
+            "y": 249.5
+          },
+          {
+            "x": -45.5,
+            "y": 249.5
+          },
+          {
+            "x": -38.5,
+            "y": 249.5
+          }
+        ],
+        "waitingLength": 36,
+        "wagons": 4,
+        "trainLimit": 1
+      }
+    },
+    {
+      "group": "铀矿 · power",
+      "material": "uranium-ore",
+      "source": "铀矿|输出",
+      "destination": "供电区|铀矿|输入",
+      "wagon": "cargo-wagon",
+      "wagonCount": 4,
+      "capacity": 8000,
+      "batch": 1200,
+      "maxLoadTicks": 7200,
+      "minTimedLoad": 420,
+      "loading": {
+        "type": "item_count",
+        "condition": {
+          "first_signal": {
+            "type": "item",
+            "name": "uranium-ore",
+            "quality": "normal"
+          },
+          "comparator": "≥",
+          "constant": 1200
+        }
+      },
+      "berth": {
+        "item": "uranium-ore",
+        "mode": "unload",
+        "label": "供电区|铀矿|输入",
+        "rate": 600,
+        "district": "power",
+        "station": {
+          "position": {
+            "x": -113,
+            "y": 391
+          },
+          "direction": 4
+        },
+        "railCenter": {
+          "position": {
+            "x": -116,
+            "y": 389
+          },
+          "direction": 4
+        },
+        "port": {
+          "medium": "belt",
+          "item": "uranium-ore",
+          "position": {
+            "x": -152.5,
+            "y": 394.5
+          },
+          "direction": 12
+        },
+        "buffers": [
+          {
+            "x": -125.5,
+            "y": 391.5
+          },
+          {
+            "x": -124.5,
+            "y": 391.5
+          },
+          {
+            "x": -123.5,
+            "y": 391.5
+          },
+          {
+            "x": -122.5,
+            "y": 391.5
+          },
+          {
+            "x": -121.5,
+            "y": 391.5
+          },
+          {
+            "x": -120.5,
+            "y": 391.5
+          },
+          {
+            "x": -132.5,
+            "y": 391.5
+          },
+          {
+            "x": -131.5,
+            "y": 391.5
+          },
+          {
+            "x": -130.5,
+            "y": 391.5
+          },
+          {
+            "x": -129.5,
+            "y": 391.5
+          },
+          {
+            "x": -128.5,
+            "y": 391.5
+          },
+          {
+            "x": -127.5,
+            "y": 391.5
+          },
+          {
+            "x": -139.5,
+            "y": 391.5
+          },
+          {
+            "x": -138.5,
+            "y": 391.5
+          },
+          {
+            "x": -137.5,
+            "y": 391.5
+          },
+          {
+            "x": -136.5,
+            "y": 391.5
+          },
+          {
+            "x": -135.5,
+            "y": 391.5
+          },
+          {
+            "x": -134.5,
+            "y": 391.5
+          },
+          {
+            "x": -146.5,
+            "y": 391.5
+          },
+          {
+            "x": -145.5,
+            "y": 391.5
+          },
+          {
+            "x": -144.5,
+            "y": 391.5
+          },
+          {
+            "x": -143.5,
+            "y": 391.5
+          },
+          {
+            "x": -142.5,
+            "y": 391.5
+          },
+          {
+            "x": -141.5,
+            "y": 391.5
+          }
+        ],
+        "powerPoints": [
+          {
+            "x": -147.5,
+            "y": 391.5
+          },
+          {
+            "x": -140.5,
+            "y": 391.5
+          },
+          {
+            "x": -133.5,
+            "y": 391.5
+          },
+          {
+            "x": -126.5,
+            "y": 391.5
+          },
+          {
+            "x": -119.5,
+            "y": 391.5
+          }
+        ],
+        "waitingLength": 36,
+        "wagons": 4,
+        "trainLimit": 1
+      }
+    },
+    {
+      "group": "超市专供 · 大宗 · 钢材",
+      "material": "steel-plate",
+      "source": "钢材|输出",
+      "destination": "超市|钢材|输入",
+      "wagon": "cargo-wagon",
+      "wagonCount": 4,
+      "capacity": 16000,
+      "batch": 500,
+      "maxLoadTicks": 12600,
+      "minTimedLoad": 160,
+      "unloadDwellTicks": 2700,
+      "departurePriority": 70,
+      "loading": {
+        "type": "item_count",
+        "condition": {
+          "first_signal": {
+            "type": "item",
+            "name": "steel-plate",
+            "quality": "normal"
+          },
+          "comparator": "≥",
+          "constant": 500
+        }
+      },
+      "berth": {
+        "item": "steel-plate",
+        "mode": "unload",
+        "label": "超市|钢材|输入",
+        "rate": 900,
+        "district": "mall-bulk",
+        "station": {
+          "position": {
+            "x": 347,
+            "y": 171
+          },
+          "direction": 8
+        },
+        "railCenter": {
+          "position": {
+            "x": 349,
+            "y": 168
+          },
+          "direction": 8
+        },
+        "port": {
+          "medium": "belt",
+          "item": "steel-plate",
+          "position": {
+            "x": 343.5,
+            "y": 131.5
+          },
+          "direction": 0
+        },
+        "buffers": [
+          {
+            "x": 346.5,
+            "y": 158.5
+          },
+          {
+            "x": 346.5,
+            "y": 159.5
+          },
+          {
+            "x": 346.5,
+            "y": 160.5
+          },
+          {
+            "x": 346.5,
+            "y": 161.5
+          },
+          {
+            "x": 346.5,
+            "y": 162.5
+          },
+          {
+            "x": 346.5,
+            "y": 163.5
+          },
+          {
+            "x": 346.5,
+            "y": 151.5
+          },
+          {
+            "x": 346.5,
+            "y": 152.5
+          },
+          {
+            "x": 346.5,
+            "y": 153.5
+          },
+          {
+            "x": 346.5,
+            "y": 154.5
+          },
+          {
+            "x": 346.5,
+            "y": 155.5
+          },
+          {
+            "x": 346.5,
+            "y": 156.5
+          },
+          {
+            "x": 346.5,
+            "y": 144.5
+          },
+          {
+            "x": 346.5,
+            "y": 145.5
+          },
+          {
+            "x": 346.5,
+            "y": 146.5
+          },
+          {
+            "x": 346.5,
+            "y": 147.5
+          },
+          {
+            "x": 346.5,
+            "y": 148.5
+          },
+          {
+            "x": 346.5,
+            "y": 149.5
+          },
+          {
+            "x": 346.5,
+            "y": 137.5
+          },
+          {
+            "x": 346.5,
+            "y": 138.5
+          },
+          {
+            "x": 346.5,
+            "y": 139.5
+          },
+          {
+            "x": 346.5,
+            "y": 140.5
+          },
+          {
+            "x": 346.5,
+            "y": 141.5
+          },
+          {
+            "x": 346.5,
+            "y": 142.5
+          }
+        ],
+        "powerPoints": [
+          {
+            "x": 346.5,
+            "y": 136.5
+          },
+          {
+            "x": 346.5,
+            "y": 143.5
+          },
+          {
+            "x": 346.5,
+            "y": 150.5
+          },
+          {
+            "x": 346.5,
+            "y": 157.5
+          },
+          {
+            "x": 346.5,
+            "y": 164.5
+          }
+        ],
+        "waitingLength": 36,
+        "wagons": 4,
+        "trainLimit": 1
+      }
+    },
+    {
+      "group": "超市专供 · 大宗 · 绿板",
+      "material": "electronic-circuit",
+      "source": "绿板|输出",
+      "destination": "超市|绿板|输入",
+      "wagon": "cargo-wagon",
+      "wagonCount": 4,
+      "capacity": 32000,
+      "batch": 450,
+      "maxLoadTicks": 7200,
+      "minTimedLoad": 120,
+      "unloadDwellTicks": 2400,
+      "departurePriority": 80,
+      "loading": {
+        "type": "item_count",
+        "condition": {
+          "first_signal": {
+            "type": "item",
+            "name": "electronic-circuit",
+            "quality": "normal"
+          },
+          "comparator": "≥",
+          "constant": 450
+        }
+      },
+      "berth": {
+        "item": "electronic-circuit",
+        "mode": "unload",
+        "label": "超市|绿板|输入",
+        "rate": 900,
+        "district": "mall-bulk",
+        "station": {
+          "position": {
+            "x": 331,
+            "y": 171
+          },
+          "direction": 8
+        },
+        "railCenter": {
+          "position": {
+            "x": 333,
+            "y": 168
+          },
+          "direction": 8
+        },
+        "port": {
+          "medium": "belt",
+          "item": "electronic-circuit",
+          "position": {
+            "x": 327.5,
+            "y": 131.5
+          },
+          "direction": 0
+        },
+        "buffers": [
+          {
+            "x": 330.5,
+            "y": 158.5
+          },
+          {
+            "x": 330.5,
+            "y": 159.5
+          },
+          {
+            "x": 330.5,
+            "y": 160.5
+          },
+          {
+            "x": 330.5,
+            "y": 161.5
+          },
+          {
+            "x": 330.5,
+            "y": 162.5
+          },
+          {
+            "x": 330.5,
+            "y": 163.5
+          },
+          {
+            "x": 330.5,
+            "y": 151.5
+          },
+          {
+            "x": 330.5,
+            "y": 152.5
+          },
+          {
+            "x": 330.5,
+            "y": 153.5
+          },
+          {
+            "x": 330.5,
+            "y": 154.5
+          },
+          {
+            "x": 330.5,
+            "y": 155.5
+          },
+          {
+            "x": 330.5,
+            "y": 156.5
+          },
+          {
+            "x": 330.5,
+            "y": 144.5
+          },
+          {
+            "x": 330.5,
+            "y": 145.5
+          },
+          {
+            "x": 330.5,
+            "y": 146.5
+          },
+          {
+            "x": 330.5,
+            "y": 147.5
+          },
+          {
+            "x": 330.5,
+            "y": 148.5
+          },
+          {
+            "x": 330.5,
+            "y": 149.5
+          },
+          {
+            "x": 330.5,
+            "y": 137.5
+          },
+          {
+            "x": 330.5,
+            "y": 138.5
+          },
+          {
+            "x": 330.5,
+            "y": 139.5
+          },
+          {
+            "x": 330.5,
+            "y": 140.5
+          },
+          {
+            "x": 330.5,
+            "y": 141.5
+          },
+          {
+            "x": 330.5,
+            "y": 142.5
+          }
+        ],
+        "powerPoints": [
+          {
+            "x": 330.5,
+            "y": 136.5
+          },
+          {
+            "x": 330.5,
+            "y": 143.5
+          },
+          {
+            "x": 330.5,
+            "y": 150.5
+          },
+          {
+            "x": 330.5,
+            "y": 157.5
+          },
+          {
+            "x": 330.5,
+            "y": 164.5
+          }
+        ],
+        "waitingLength": 36,
+        "wagons": 4,
+        "trainLimit": 1
+      }
+    },
+    {
+      "group": "超市专供 · 大宗 · 红板",
+      "material": "advanced-circuit",
+      "source": "红板|输出",
+      "destination": "超市|红板|输入",
+      "wagon": "cargo-wagon",
+      "wagonCount": 4,
+      "capacity": 32000,
+      "batch": 24,
+      "maxLoadTicks": 5400,
+      "minTimedLoad": 9,
+      "unloadDwellTicks": 1800,
+      "loading": {
+        "type": "item_count",
+        "condition": {
+          "first_signal": {
+            "type": "item",
+            "name": "advanced-circuit",
+            "quality": "normal"
+          },
+          "comparator": "≥",
+          "constant": 24
+        }
+      },
+      "berth": {
+        "item": "advanced-circuit",
+        "mode": "unload",
+        "label": "超市|红板|输入",
+        "rate": 900,
+        "district": "mall-bulk",
+        "station": {
+          "position": {
+            "x": 323,
+            "y": 171
+          },
+          "direction": 8
+        },
+        "railCenter": {
+          "position": {
+            "x": 325,
+            "y": 168
+          },
+          "direction": 8
+        },
+        "port": {
+          "medium": "belt",
+          "item": "advanced-circuit",
+          "position": {
+            "x": 319.5,
+            "y": 131.5
+          },
+          "direction": 0
+        },
+        "buffers": [
+          {
+            "x": 322.5,
+            "y": 158.5
+          },
+          {
+            "x": 322.5,
+            "y": 159.5
+          },
+          {
+            "x": 322.5,
+            "y": 160.5
+          },
+          {
+            "x": 322.5,
+            "y": 161.5
+          },
+          {
+            "x": 322.5,
+            "y": 162.5
+          },
+          {
+            "x": 322.5,
+            "y": 163.5
+          },
+          {
+            "x": 322.5,
+            "y": 151.5
+          },
+          {
+            "x": 322.5,
+            "y": 152.5
+          },
+          {
+            "x": 322.5,
+            "y": 153.5
+          },
+          {
+            "x": 322.5,
+            "y": 154.5
+          },
+          {
+            "x": 322.5,
+            "y": 155.5
+          },
+          {
+            "x": 322.5,
+            "y": 156.5
+          },
+          {
+            "x": 322.5,
+            "y": 144.5
+          },
+          {
+            "x": 322.5,
+            "y": 145.5
+          },
+          {
+            "x": 322.5,
+            "y": 146.5
+          },
+          {
+            "x": 322.5,
+            "y": 147.5
+          },
+          {
+            "x": 322.5,
+            "y": 148.5
+          },
+          {
+            "x": 322.5,
+            "y": 149.5
+          },
+          {
+            "x": 322.5,
+            "y": 137.5
+          },
+          {
+            "x": 322.5,
+            "y": 138.5
+          },
+          {
+            "x": 322.5,
+            "y": 139.5
+          },
+          {
+            "x": 322.5,
+            "y": 140.5
+          },
+          {
+            "x": 322.5,
+            "y": 141.5
+          },
+          {
+            "x": 322.5,
+            "y": 142.5
+          }
+        ],
+        "powerPoints": [
+          {
+            "x": 322.5,
+            "y": 136.5
+          },
+          {
+            "x": 322.5,
+            "y": 143.5
+          },
+          {
+            "x": 322.5,
+            "y": 150.5
+          },
+          {
+            "x": 322.5,
+            "y": 157.5
+          },
+          {
+            "x": 322.5,
+            "y": 164.5
+          }
+        ],
+        "waitingLength": 36,
+        "wagons": 4,
+        "trainLimit": 1
+      }
+    },
+    {
+      "group": "超市专供 · 大宗 · 石砖",
+      "material": "stone-brick",
+      "source": "石砖|输出",
+      "destination": "超市|石砖|输入",
+      "wagon": "cargo-wagon",
+      "wagonCount": 4,
+      "capacity": 16000,
+      "batch": 600,
+      "maxLoadTicks": 7200,
+      "minTimedLoad": 210,
+      "unloadDwellTicks": 2400,
+      "departurePriority": 80,
+      "loading": {
+        "type": "item_count",
+        "condition": {
+          "first_signal": {
+            "type": "item",
+            "name": "stone-brick",
+            "quality": "normal"
+          },
+          "comparator": "≥",
+          "constant": 600
+        }
+      },
+      "berth": {
+        "item": "stone-brick",
+        "mode": "unload",
+        "label": "超市|石砖|输入",
+        "rate": 900,
+        "district": "mall-bulk",
+        "station": {
+          "position": {
+            "x": 315,
+            "y": 171
+          },
+          "direction": 8
+        },
+        "railCenter": {
+          "position": {
+            "x": 317,
+            "y": 168
+          },
+          "direction": 8
+        },
+        "port": {
+          "medium": "belt",
+          "item": "stone-brick",
+          "position": {
+            "x": 311.5,
+            "y": 131.5
+          },
+          "direction": 0
+        },
+        "buffers": [
+          {
+            "x": 314.5,
+            "y": 158.5
+          },
+          {
+            "x": 314.5,
+            "y": 159.5
+          },
+          {
+            "x": 314.5,
+            "y": 160.5
+          },
+          {
+            "x": 314.5,
+            "y": 161.5
+          },
+          {
+            "x": 314.5,
+            "y": 162.5
+          },
+          {
+            "x": 314.5,
+            "y": 163.5
+          },
+          {
+            "x": 314.5,
+            "y": 151.5
+          },
+          {
+            "x": 314.5,
+            "y": 152.5
+          },
+          {
+            "x": 314.5,
+            "y": 153.5
+          },
+          {
+            "x": 314.5,
+            "y": 154.5
+          },
+          {
+            "x": 314.5,
+            "y": 155.5
+          },
+          {
+            "x": 314.5,
+            "y": 156.5
+          },
+          {
+            "x": 314.5,
+            "y": 144.5
+          },
+          {
+            "x": 314.5,
+            "y": 145.5
+          },
+          {
+            "x": 314.5,
+            "y": 146.5
+          },
+          {
+            "x": 314.5,
+            "y": 147.5
+          },
+          {
+            "x": 314.5,
+            "y": 148.5
+          },
+          {
+            "x": 314.5,
+            "y": 149.5
+          },
+          {
+            "x": 314.5,
+            "y": 137.5
+          },
+          {
+            "x": 314.5,
+            "y": 138.5
+          },
+          {
+            "x": 314.5,
+            "y": 139.5
+          },
+          {
+            "x": 314.5,
+            "y": 140.5
+          },
+          {
+            "x": 314.5,
+            "y": 141.5
+          },
+          {
+            "x": 314.5,
+            "y": 142.5
+          }
+        ],
+        "powerPoints": [
+          {
+            "x": 314.5,
+            "y": 136.5
+          },
+          {
+            "x": 314.5,
+            "y": 143.5
+          },
+          {
+            "x": 314.5,
+            "y": 150.5
+          },
+          {
+            "x": 314.5,
+            "y": 157.5
+          },
+          {
+            "x": 314.5,
+            "y": 164.5
+          }
+        ],
+        "waitingLength": 36,
+        "wagons": 4,
+        "trainLimit": 1
+      }
+    },
+    {
+      "group": "超市专供 · 大宗 · 蓝板",
+      "material": "processing-unit",
+      "source": "蓝板|输出",
+      "destination": "超市|蓝板|输入",
+      "wagon": "cargo-wagon",
+      "wagonCount": 4,
+      "capacity": 16000,
+      "batch": 20,
+      "maxLoadTicks": 5400,
+      "minTimedLoad": 7,
+      "unloadDwellTicks": 1800,
+      "loading": {
+        "type": "item_count",
+        "condition": {
+          "first_signal": {
+            "type": "item",
+            "name": "processing-unit",
+            "quality": "normal"
+          },
+          "comparator": "≥",
+          "constant": 20
+        }
+      },
+      "berth": {
+        "item": "processing-unit",
+        "mode": "unload",
+        "label": "超市|蓝板|输入",
+        "rate": 900,
+        "district": "mall-bulk",
+        "station": {
+          "position": {
+            "x": 291,
+            "y": 171
+          },
+          "direction": 8
+        },
+        "railCenter": {
+          "position": {
+            "x": 293,
+            "y": 168
+          },
+          "direction": 8
+        },
+        "port": {
+          "medium": "belt",
+          "item": "processing-unit",
+          "position": {
+            "x": 287.5,
+            "y": 131.5
+          },
+          "direction": 0
+        },
+        "buffers": [
+          {
+            "x": 290.5,
+            "y": 158.5
+          },
+          {
+            "x": 290.5,
+            "y": 159.5
+          },
+          {
+            "x": 290.5,
+            "y": 160.5
+          },
+          {
+            "x": 290.5,
+            "y": 161.5
+          },
+          {
+            "x": 290.5,
+            "y": 162.5
+          },
+          {
+            "x": 290.5,
+            "y": 163.5
+          },
+          {
+            "x": 290.5,
+            "y": 151.5
+          },
+          {
+            "x": 290.5,
+            "y": 152.5
+          },
+          {
+            "x": 290.5,
+            "y": 153.5
+          },
+          {
+            "x": 290.5,
+            "y": 154.5
+          },
+          {
+            "x": 290.5,
+            "y": 155.5
+          },
+          {
+            "x": 290.5,
+            "y": 156.5
+          },
+          {
+            "x": 290.5,
+            "y": 144.5
+          },
+          {
+            "x": 290.5,
+            "y": 145.5
+          },
+          {
+            "x": 290.5,
+            "y": 146.5
+          },
+          {
+            "x": 290.5,
+            "y": 147.5
+          },
+          {
+            "x": 290.5,
+            "y": 148.5
+          },
+          {
+            "x": 290.5,
+            "y": 149.5
+          },
+          {
+            "x": 290.5,
+            "y": 137.5
+          },
+          {
+            "x": 290.5,
+            "y": 138.5
+          },
+          {
+            "x": 290.5,
+            "y": 139.5
+          },
+          {
+            "x": 290.5,
+            "y": 140.5
+          },
+          {
+            "x": 290.5,
+            "y": 141.5
+          },
+          {
+            "x": 290.5,
+            "y": 142.5
+          }
+        ],
+        "powerPoints": [
+          {
+            "x": 290.5,
+            "y": 136.5
+          },
+          {
+            "x": 290.5,
+            "y": 143.5
+          },
+          {
+            "x": 290.5,
+            "y": 150.5
+          },
+          {
+            "x": 290.5,
+            "y": 157.5
+          },
+          {
+            "x": 290.5,
+            "y": 164.5
+          }
+        ],
+        "waitingLength": 36,
+        "wagons": 4,
+        "trainLimit": 1
+      }
+    },
+    {
+      "group": "超市专供 · 补货 · 石油气",
+      "material": "petroleum-gas",
+      "source": "石油气|输出",
+      "destination": "超市补货|石油气|输入",
+      "wagon": "fluid-wagon",
+      "wagonCount": 4,
+      "capacity": 200000,
+      "batch": 2800,
+      "maxLoadTicks": 5400,
+      "minTimedLoad": 1400,
+      "loading": {
+        "type": "fluid_count",
+        "condition": {
+          "first_signal": {
+            "type": "fluid",
+            "name": "petroleum-gas"
+          },
+          "comparator": "≥",
+          "constant": 2800
+        }
+      },
+      "berth": {
+        "fluid": "petroleum-gas",
+        "mode": "unload",
+        "label": "超市补货|石油气|输入",
+        "rate": 0,
+        "district": "mall-catalog",
+        "station": {
+          "position": {
+            "x": -69,
+            "y": 243
+          },
+          "direction": 12
+        },
+        "railCenter": {
+          "position": {
+            "x": -66,
+            "y": 245
+          },
+          "direction": 12
+        },
+        "port": {
+          "medium": "pipe",
+          "fluid": "petroleum-gas",
+          "position": {
+            "x": -29.5,
+            "y": 238.5
+          },
+          "direction": 4
+        },
+        "buffers": [
+          {
+            "x": -57.5,
+            "y": 240.5
+          },
+          {
+            "x": -50.5,
+            "y": 240.5
+          },
+          {
+            "x": -43.5,
+            "y": 240.5
+          },
+          {
+            "x": -36.5,
+            "y": 240.5
+          }
+        ],
+        "powerPoints": [
+          {
+            "x": -59.5,
+            "y": 241.5
+          },
+          {
+            "x": -52.5,
+            "y": 241.5
+          },
+          {
+            "x": -45.5,
+            "y": 241.5
+          },
+          {
+            "x": -38.5,
+            "y": 241.5
+          }
+        ],
+        "waitingLength": 36,
+        "wagons": 4,
+        "trainLimit": 1
+      }
+    },
+    {
+      "group": "超市专供 · 补货 · 重油",
+      "material": "heavy-oil",
+      "source": "重油|输出",
+      "destination": "超市补货|重油|输入",
+      "wagon": "fluid-wagon",
+      "wagonCount": 4,
+      "capacity": 200000,
+      "batch": 2800,
+      "maxLoadTicks": 5400,
+      "minTimedLoad": 1400,
+      "loading": {
+        "type": "fluid_count",
+        "condition": {
+          "first_signal": {
+            "type": "fluid",
+            "name": "heavy-oil"
+          },
+          "comparator": "≥",
+          "constant": 2800
+        }
+      },
+      "berth": {
+        "fluid": "heavy-oil",
+        "mode": "unload",
+        "label": "超市补货|重油|输入",
+        "rate": 0,
+        "district": "mall-catalog",
+        "station": {
+          "position": {
+            "x": -69,
+            "y": 235
+          },
+          "direction": 12
+        },
+        "railCenter": {
+          "position": {
+            "x": -66,
+            "y": 237
+          },
+          "direction": 12
+        },
+        "port": {
+          "medium": "pipe",
+          "fluid": "heavy-oil",
+          "position": {
+            "x": -29.5,
+            "y": 230.5
+          },
+          "direction": 4
+        },
+        "buffers": [
+          {
+            "x": -57.5,
+            "y": 232.5
+          },
+          {
+            "x": -50.5,
+            "y": 232.5
+          },
+          {
+            "x": -43.5,
+            "y": 232.5
+          },
+          {
+            "x": -36.5,
+            "y": 232.5
+          }
+        ],
+        "powerPoints": [
+          {
+            "x": -59.5,
+            "y": 233.5
+          },
+          {
+            "x": -52.5,
+            "y": 233.5
+          },
+          {
+            "x": -45.5,
+            "y": 233.5
+          },
+          {
+            "x": -38.5,
+            "y": 233.5
+          }
+        ],
+        "waitingLength": 36,
+        "wagons": 4,
+        "trainLimit": 1
+      }
+    },
+    {
+      "group": "超市专供 · 补货 · 轻油",
+      "material": "light-oil",
+      "source": "轻油|输出",
+      "destination": "超市补货|轻油|输入",
+      "wagon": "fluid-wagon",
+      "wagonCount": 4,
+      "capacity": 200000,
+      "batch": 2800,
+      "maxLoadTicks": 5400,
+      "minTimedLoad": 1400,
+      "loading": {
+        "type": "fluid_count",
+        "condition": {
+          "first_signal": {
+            "type": "fluid",
+            "name": "light-oil"
+          },
+          "comparator": "≥",
+          "constant": 2800
+        }
+      },
+      "berth": {
+        "fluid": "light-oil",
+        "mode": "unload",
+        "label": "超市补货|轻油|输入",
+        "rate": 0,
+        "district": "mall-catalog",
+        "station": {
+          "position": {
+            "x": -69,
+            "y": 227
+          },
+          "direction": 12
+        },
+        "railCenter": {
+          "position": {
+            "x": -66,
+            "y": 229
+          },
+          "direction": 12
+        },
+        "port": {
+          "medium": "pipe",
+          "fluid": "light-oil",
+          "position": {
+            "x": -29.5,
+            "y": 222.5
+          },
+          "direction": 4
+        },
+        "buffers": [
+          {
+            "x": -57.5,
+            "y": 224.5
+          },
+          {
+            "x": -50.5,
+            "y": 224.5
+          },
+          {
+            "x": -43.5,
+            "y": 224.5
+          },
+          {
+            "x": -36.5,
+            "y": 224.5
+          }
+        ],
+        "powerPoints": [
+          {
+            "x": -59.5,
+            "y": 225.5
+          },
+          {
+            "x": -52.5,
+            "y": 225.5
+          },
+          {
+            "x": -45.5,
+            "y": 225.5
+          },
+          {
+            "x": -38.5,
+            "y": 225.5
+          }
+        ],
+        "waitingLength": 36,
+        "wagons": 4,
+        "trainLimit": 1
+      }
+    }
+  ],
+  "supply": [
+    {
+      "material": "sulfuric-acid",
+      "sourceCount": 1,
+      "destinationCount": 2,
+      "ratedSupplyPerMinute": 6000,
+      "ratedDemandPerMinute": 765,
+      "simultaneousRatedShortfall": 0
+    },
+    {
+      "material": "iron-ore",
+      "sourceCount": 2,
+      "destinationCount": 2,
+      "ratedSupplyPerMinute": 2880,
+      "ratedDemandPerMinute": 4500,
+      "simultaneousRatedShortfall": 1620
+    },
+    {
+      "material": "coal",
+      "sourceCount": 1,
+      "destinationCount": 5,
+      "ratedSupplyPerMinute": 1440,
+      "ratedDemandPerMinute": 2031.6,
+      "simultaneousRatedShortfall": 591.5999999999999
+    },
+    {
+      "material": "copper-ore",
+      "sourceCount": 1,
+      "destinationCount": 1,
+      "ratedSupplyPerMinute": 1440,
+      "ratedDemandPerMinute": 1800,
+      "simultaneousRatedShortfall": 360
+    },
+    {
+      "material": "stone",
+      "sourceCount": 1,
+      "destinationCount": 2,
+      "ratedSupplyPerMinute": 840,
+      "ratedDemandPerMinute": 2700,
+      "simultaneousRatedShortfall": 1860
+    },
+    {
+      "material": "copper-plate",
+      "sourceCount": 1,
+      "destinationCount": 2,
+      "ratedSupplyPerMinute": 1800,
+      "ratedDemandPerMinute": 2790,
+      "simultaneousRatedShortfall": 990
+    },
+    {
+      "material": "iron-plate",
+      "sourceCount": 1,
+      "destinationCount": 4,
+      "ratedSupplyPerMinute": 1800,
+      "ratedDemandPerMinute": 3130,
+      "simultaneousRatedShortfall": 1330
+    },
+    {
+      "material": "plastic-bar",
+      "sourceCount": 1,
+      "destinationCount": 2,
+      "ratedSupplyPerMinute": 600,
+      "ratedDemandPerMinute": 990,
+      "simultaneousRatedShortfall": 390
+    },
+    {
+      "material": "crude-oil",
+      "sourceCount": 1,
+      "destinationCount": 1,
+      "ratedSupplyPerMinute": 1244.304,
+      "ratedDemandPerMinute": 12000,
+      "simultaneousRatedShortfall": 10755.696
+    },
+    {
+      "material": "water",
+      "sourceCount": 1,
+      "destinationCount": 3,
+      "ratedSupplyPerMinute": 72000,
+      "ratedDemandPerMinute": 118942.26804123711,
+      "simultaneousRatedShortfall": 46942.26804123711
+    },
+    {
+      "material": "uranium-ore",
+      "sourceCount": 1,
+      "destinationCount": 1,
+      "ratedSupplyPerMinute": 720,
+      "ratedDemandPerMinute": 600,
+      "simultaneousRatedShortfall": 0
+    },
+    {
+      "material": "steel-plate",
+      "sourceCount": 1,
+      "destinationCount": 1,
+      "ratedSupplyPerMinute": 360,
+      "ratedDemandPerMinute": 900,
+      "simultaneousRatedShortfall": 540
+    },
+    {
+      "material": "electronic-circuit",
+      "sourceCount": 1,
+      "destinationCount": 1,
+      "ratedSupplyPerMinute": 1200,
+      "ratedDemandPerMinute": 900,
+      "simultaneousRatedShortfall": 0
+    },
+    {
+      "material": "advanced-circuit",
+      "sourceCount": 1,
+      "destinationCount": 1,
+      "ratedSupplyPerMinute": 45,
+      "ratedDemandPerMinute": 900,
+      "simultaneousRatedShortfall": 855
+    },
+    {
+      "material": "stone-brick",
+      "sourceCount": 1,
+      "destinationCount": 1,
+      "ratedSupplyPerMinute": 900,
+      "ratedDemandPerMinute": 900,
+      "simultaneousRatedShortfall": 0
+    },
+    {
+      "material": "processing-unit",
+      "sourceCount": 1,
+      "destinationCount": 1,
+      "ratedSupplyPerMinute": 9,
+      "ratedDemandPerMinute": 900,
+      "simultaneousRatedShortfall": 891
+    },
+    {
+      "material": "petroleum-gas",
+      "sourceCount": 1,
+      "destinationCount": 1,
+      "ratedSupplyPerMinute": 5280,
+      "ratedDemandPerMinute": 0,
+      "simultaneousRatedShortfall": 0
+    },
+    {
+      "material": "heavy-oil",
+      "sourceCount": 1,
+      "destinationCount": 1,
+      "ratedSupplyPerMinute": 2400,
+      "ratedDemandPerMinute": 0,
+      "simultaneousRatedShortfall": 0
+    },
+    {
+      "material": "light-oil",
+      "sourceCount": 1,
+      "destinationCount": 1,
+      "ratedSupplyPerMinute": 4320,
+      "ratedDemandPerMinute": 0,
+      "simultaneousRatedShortfall": 0
+    }
+  ],
+  "startingCoal": 150,
+  "fuelMinimumCoal": 70,
+  "waitingLabel": "候车|等待",
+  "fuelLabel": "煤炭|加油"
+}

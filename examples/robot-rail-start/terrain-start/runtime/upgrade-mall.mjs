@@ -7,10 +7,10 @@ import { patchArchive, withNativeWorkspace, writeFixture } from '../../commissio
 
 const { positionals, values } = parseArgs({ allowPositionals: true, options: {
   output: { type: 'string' }, report: { type: 'string' }, factorio: { type: 'string' },
-  'settle-minutes': { type: 'string', default: '4' },
+  'settle-minutes': { type: 'string', default: '4' }, 'layout-only': { type: 'boolean' },
 } });
 if (positionals.length !== 3 || !values.output?.endsWith('.zip') || !values.report) {
-  throw Error('Usage: node upgrade-mall.mjs SOURCE.zip OLD-WORLD NEW-WORLD --output SAVE.zip --report REPORT.json [--settle-minutes N]');
+  throw Error('Usage: node upgrade-mall.mjs SOURCE.zip OLD-WORLD NEW-WORLD --output SAVE.zip --report REPORT.json [--layout-only] [--settle-minutes N]');
 }
 const [input, previous, next] = positionals;
 const source = resolve(input);
@@ -34,7 +34,7 @@ const serviceAreas = plan.areas.filter(row => row.id === 'mall-bulk' || row.id =
 if (!area || oldPlan.seed !== plan.seed || JSON.stringify(oldPlan.areas) !== JSON.stringify(plan.areas)) {
   throw Error('Expected both layout plans for the same surveyed starter and workshop boundaries.');
 }
-const allowed = new Set(['fast-transport-belt','fast-underground-belt','fast-splitter','assembling-machine-2','electric-furnace',
+const allowed = new Set(['fast-transport-belt','fast-underground-belt','fast-splitter','assembling-machine-1','assembling-machine-2','electric-furnace',
   'assembling-machine-3','fast-inserter','long-handed-inserter','bulk-inserter','steel-chest','requester-chest',
   'passive-provider-chest','substation','decider-combinator','roboport']);
 const key = row => `${row.name}@${row.position.x},${row.position.y}`;
@@ -80,7 +80,8 @@ withNativeWorkspace({ factorio: values.factorio }, ({ scratch, saves, proofs, ru
   copyFileSync(source, archive);
   if (hash(archive) !== initialHash) throw Error('The starter changed during copying.');
   patchArchive(archive, 'Attach', original, scratch, writeFixture(scratch, 'upgrade', { asset, remove: remove.map(point), add: add.map(point),
-    cutWires, connectWires, bulkPad: area.pad, recovery: { x: anchor.x + 2, y: anchor.y - 6 }, demand }));
+    cutWires, connectWires, bulkPad: area.pad, recovery: { x: anchor.x + 2, y: anchor.y - 6 }, demand,
+    layoutOnly: values['layout-only'] }));
   run(['--test-save', archive, '--test-arg', 'inspect', '--test-ticks', '60'], 'Read start tick and verify existing mall');
   const initial = json(join(proofs, 'mall-upgrade-inspect.json'));
   run(['--load-game', archive, '--until-tick', String(initial.tick + settle * 3600 + 1)], 'Apply mall layout and dedicated freight');

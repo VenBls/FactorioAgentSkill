@@ -2,9 +2,13 @@
 
 本例使用 Factorio 2.1.25、太空时代和新地星种子 `1846241027`。先勘测矿面、岸线、悬崖和空地，再确定车站、工场与主线走向。站场保留独立卸货和装车缓冲，工场按原料、成品和接电接口接入。
 
-[开局存档](RobotRailStart-TerrainBus.zip) · [38 页蓝图书](RobotRailStart-TerrainBus.blueprints.txt) · [超市原生预览](mall/terrain-native.png)
+[超市扩产开局](RobotRailStart-SteadyMall.zip) · [满载货运版开局](RobotRailStart-SteadyMall-FullCargo.zip) · [38 页蓝图书](RobotRailStart-SteadyMall.blueprints.txt) · [超市原生预览](mall/steady-native.png)
 
-开局 ZIP 是官方太空时代的自由模式。在上一版使用通用中断的存档副本中改造超市、更新专供组，再运行 7 个游戏分钟保存。直接将 ZIP 放入 Factorio 的存档目录即可加载。原传送带和改造实体中的物料收入地图标记「超市改造 · 回收箱」。蓝图书可导入游戏，也可在仓库工作台选取其中一页预览。 [原生重开报告](runtime/save-reopen-native.json) · [改造回执](runtime/mall-upgrade-native.json)
+两个 ZIP 都可作为官方太空时代自由模式载入。超市扩产开局在上一版副本中改造 M03，沿用原有批次运输，运行 7 个游戏分钟后保存。满载货运版在同一布局上切换到原生满载出站、卸空返程。两个版本每个实体车站都限 1 列，超市专供车组保留原有分工，全车队共用补煤和候车中断。满载流体列车一趟是 200,000，现有低流量源站和卸货罐会让等车时间变长。原传送带和改造实体中的物料收入地图标记「超市改造 · 回收箱」。 [超市改造回执](runtime/steady-mall-upgrade-native.json) · [满载版读回](runtime/steady-full-cargo-native.json) · [上一版开局](RobotRailStart-TerrainBus.zip)
+
+M03 原生持续供料的 45 分钟并发试验中，20 项常用品均达到每游戏分钟至少 6 件。红分流器 6.20、红地下带 6.00、红带 27.00、铁轨 59.91。 [逐项产量与供料条件](mall/README.md#常用品持续供料版) · [独立模块](mall/M03-steady-logistics.txt)
+
+用整档供料重放时，批次运输版的 20 项都有补货，最低 1.18 件/分钟，红带 10.89、铁轨 23.60，有一列铁矿车等信号约 131 秒后恢复。满载版重放的铁轨为 3.80 件/分钟，绿臂该窗口没有净补货，铀矿车尚未完成交货。两次重放都未达到全部整档验收门槛。 [批次版 45 分钟回放](runtime/steady-batch-replay-native.json) · [满载版 30 分钟回放](runtime/steady-full-cargo-replay-native.json)
 
 ## 布局与物料
 
@@ -14,6 +18,8 @@
 - 超市有 12 路固体入料，主带两侧各跑一种物料。20 种公开高频品每种一台组装机，用实体带路进供货箱。黄带、黄地下带、黄分流器、普通机械臂进内部钢箱，供给红带系列、蓝臂、绿臂和长臂。齿轮按运输件和设备分两组，保留七台组装机。实验室有本地黄带供给，普通引擎用独立限量的小型炼钢支路。 [M03 混合布局、接口与逐项产量](mall/README.md)
 
 ## 原生验收
+
+以下记录为上一版开局的原生测量。新布局的连续满供试验见 M03 说明。
 
 | 范围 | 已验证结果 |
 | --- | --- |
@@ -42,24 +48,25 @@
 
 ## 用仓库内的布局重建
 
-在仓库根目录运行。需要 Node.js 22 或以上和 Factorio 2.1.25 太空时代。为所有输出选新的目录。设置 `FACTORIO_EXE` 可指定本机引擎。`$previous` 指向提交 `6ce7d84` 中的上一版开局 ZIP。
+在仓库根目录运行。需要 Node.js 22 或以上和 Factorio 2.1.25 太空时代。为所有输出选新的目录。设置 `FACTORIO_EXE` 可指定本机引擎。`$previous` 指向本目录的上一版开局 ZIP。
 
 ```powershell
 $start = 'examples/robot-rail-start/terrain-start'
 $work = 'out/terrain-start-rebuild'
-$previous = 'PreviousStart.zip'
+$previous = "$start/RobotRailStart-TerrainBus.zip"
 node "$start/sites/survey.mjs" --seed 1846241027 --area=-1280,-960,1280,1088 --output "$work/nauvis.json"
-node "$start/mall/build.mjs" "$work/old-mall" --intermittent-supply --split-upgrades
+node "$start/mall/build.mjs" "$work/old-mall" --tier2-logistics
 node "$start/assemble-world.mjs" "$work/nauvis.json" "$start/layout/sources" "$work/old-mall" "$start/layout/selection.json" "$work/old-world" "$start/layout/rail-plan.json"
-node "$start/mall/build.mjs" "$work/mall" --tier2-logistics
+node "$start/mall/build.mjs" "$work/mall" --steady-logistics
+node "$start/mall/verify.mjs" --dir "$work/mall" --steady
 node "$start/assemble-world.mjs" "$work/nauvis.json" "$start/layout/sources" "$work/mall" "$start/layout/selection.json" "$work/world" "$start/layout/rail-plan.json"
-node "$start/runtime/upgrade-mall.mjs" $previous "$work/old-world" "$work/world" --settle-minutes 7 --output "$work/RobotRailStart-TerrainBus.zip" --report "$work/upgrade.json"
-node "$start/runtime/commission.mjs" "$work/RobotRailStart-TerrainBus.zip" "$work/world" "$work/mall/M03-hybrid-mall.json" --observe-only --measured-minutes 45 --report "$work/replay.json"
+node "$start/runtime/upgrade-mall.mjs" $previous "$work/old-world" "$work/world" --layout-only --settle-minutes 7 --output "$work/RobotRailStart-SteadyMall.zip" --report "$work/upgrade.json"
+node "$start/runtime/commission.mjs" "$work/RobotRailStart-SteadyMall.zip" "$work/world" "$work/mall/M03-hybrid-mall.json" --refresh-interrupts --full-cargo --previous-demand "$start/runtime/batch-demand.json" --prepare-only --output "$work/RobotRailStart-SteadyMall-FullCargo.zip" --report "$work/full-cargo.json"
 ```
 
-布局编译输出旧、新两份同地形方案。升级工具在开局副本里重做超市差异，回收旧带路中的物料，并核对现有车组后更新专供组。验收在另一份副本运行，默认预热 10 个游戏分钟。回放报告给出实际吞吐、全程信号等待以及供料与库存分项。 [开行和原生回放说明](runtime/README.md)
+`--layout-only` 在开局副本里重做超市差异并回收旧带路中的物料。满载迁移另跑一份副本，使用历史需求清单验证原车组。整档回放默认预热 10 个游戏分钟，读回实际吞吐、运行状态、供料和库存。要复测批次版本，在临时世界目录使用新世界的 `fixture.json`、`world-plan.json` 和 [历史需求清单](runtime/batch-demand.json)，将历史清单命名为 `demand-chain.json`，再执行 `--observe-only`。 [开行和原生回放说明](runtime/README.md)
 
-本例蓝图书包含当前的世界布局、独立超市、矿站和可复用生产单元。铀循环与核电各带单份、东西双份和南北双份。38 页均已通过原生导入读回。 [蓝图书](RobotRailStart-TerrainBus.blueprints.txt) · [导入报告](runtime/blueprint-book-native.json) · [铀增殖与后处理](../commission/uranium/README.md) · [核电与乏燃料接口](../commission/nuclear/README.md)
+本例蓝图书包含当前的世界布局、独立超市、矿站和可复用生产单元。铀循环与核电各带单份、东西双份和南北双份。38 页均已通过原生导入读回。 [蓝图书](RobotRailStart-SteadyMall.blueprints.txt) · [导入报告](runtime/steady-blueprint-book-native.json) · [铀增殖与后处理](../commission/uranium/README.md) · [核电与乏燃料接口](../commission/nuclear/README.md)
 
 蓝图书可从同一次构建的世界布局、独立超市和矿站重新导出。
 

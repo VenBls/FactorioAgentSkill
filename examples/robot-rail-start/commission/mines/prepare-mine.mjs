@@ -143,7 +143,7 @@ function candidateMines({ item, points, otherResourcePoints, station, acidStatio
 }
 
 export function prepareMineExpansion({ site, approach = site.approaches[0], existing = [], blockedTiles = [], natural = [],
-  otherResourcePoints = [], maximumCollector = 65, poweredAnchor = site.nearestPower[0], stationLabel } = {}) {
+  otherResourcePoints = [], maximumCollector = 65, poweredAnchor = site.nearestPower[0], stationLabel, trainLimit = 2 } = {}) {
   const item = site.material;
   if (!materials[item] || !site.points?.length || site.coveredTiles !== 0 || !cardinals.has(approach.travel)) {
     throw new Error('Select one surveyed, previously undeveloped patch of solid ore and its cardinal mainline approach');
@@ -153,7 +153,7 @@ export function prepareMineExpansion({ site, approach = site.approaches[0], exis
   const turns = (approach.travel + 12) % 16 / 4;
   const stopSpecs = [{ item, label, mode: 'load' }];
   if (item === 'uranium-ore') stopSpecs.push({ fluid: 'sulfuric-acid', label: '铀矿|硫酸|输入', mode: 'unload' });
-  const bay = buildRailBay({ origin, turns, id: site.id, stops: stopSpecs, trainLimit: 2 });
+  const bay = buildRailBay({ origin, turns, id: site.id, stops: stopSpecs, trainLimit });
   const [station, acidStation] = bay.stations;
   const end = at(origin, direction[approach.travel], bay.length);
   if (approach.mainLineEnd && distance(approach.mainLineEnd, origin) < bay.length + 6) {

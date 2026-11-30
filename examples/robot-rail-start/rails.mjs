@@ -110,7 +110,7 @@ function fluidDock(add, trainStopX, railY, unload, fluid) {
   return { x: portX, y: pipeY, direction: unload ? 12 : east, medium: 'pipe', fluid, buffers, powerPoints };
 }
 
-export function buildRailBay({ origin, turns, id, stops, trainLimit = 2, trackPitch = defaultTrackPitch }) {
+export function buildRailBay({ origin, turns, id, stops, trainLimit = 1, trackPitch = defaultTrackPitch }) {
   const entities = [];
   const marks = new Set();
   function add(name, x, y, direction, extra = {}) {
@@ -229,7 +229,7 @@ export function createRailGrid(rectangle, districts, shortcuts = []) {
       { x: district.x, y: bottom }, { x: left, y: district.y },
     ][turns];
     const bay = buildRailBay({ origin, turns, id: district.id, stops: district.stops,
-      trainLimit: district.trainLimit ?? 2, trackPitch: district.trackPitch });
+      trainLimit: district.trainLimit ?? 1, trackPitch: district.trackPitch });
     for (const { name, position, direction, ...extra } of bay.entities) {
       put(name, position, direction, extra);
     }

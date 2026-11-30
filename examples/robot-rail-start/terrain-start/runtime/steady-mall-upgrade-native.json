@@ -1,0 +1,132 @@
+{
+  "pass": true,
+  "tick": 181629,
+  "removed": 3463,
+  "placed": 3741,
+  "recovered": {
+    "iron-ore/normal": {
+      "name": "iron-ore",
+      "quality": "normal",
+      "count": 843
+    },
+    "processing-unit/normal": {
+      "name": "processing-unit",
+      "quality": "normal",
+      "count": 986
+    },
+    "plastic-bar/normal": {
+      "name": "plastic-bar",
+      "quality": "normal",
+      "count": 1068
+    },
+    "stone-brick/normal": {
+      "name": "stone-brick",
+      "quality": "normal",
+      "count": 777
+    },
+    "steel-plate/normal": {
+      "name": "steel-plate",
+      "quality": "normal",
+      "count": 269
+    },
+    "copper-plate/normal": {
+      "name": "copper-plate",
+      "quality": "normal",
+      "count": 856
+    },
+    "iron-plate/normal": {
+      "name": "iron-plate",
+      "quality": "normal",
+      "count": 1129
+    },
+    "iron-gear-wheel/normal": {
+      "name": "iron-gear-wheel",
+      "quality": "normal",
+      "count": 608
+    },
+    "electronic-circuit/normal": {
+      "name": "electronic-circuit",
+      "quality": "normal",
+      "count": 306
+    },
+    "underground-belt/normal": {
+      "name": "underground-belt",
+      "quality": "normal",
+      "count": 10
+    },
+    "transport-belt/normal": {
+      "name": "transport-belt",
+      "quality": "normal",
+      "count": 53
+    },
+    "advanced-circuit/normal": {
+      "name": "advanced-circuit",
+      "quality": "normal",
+      "count": 71
+    },
+    "assembling-machine-1/normal": {
+      "name": "assembling-machine-1",
+      "quality": "normal",
+      "count": 1
+    },
+    "inserter/normal": {
+      "name": "inserter",
+      "quality": "normal",
+      "count": 1
+    },
+    "copper-cable/normal": {
+      "name": "copper-cable",
+      "quality": "normal",
+      "count": 1443
+    },
+    "iron-stick/normal": {
+      "name": "iron-stick",
+      "quality": "normal",
+      "count": 156
+    },
+    "pipe/normal": {
+      "name": "pipe",
+      "quality": "normal",
+      "count": 12
+    },
+    "steel-chest/normal": {
+      "name": "steel-chest",
+      "quality": "normal",
+      "count": 1
+    },
+    "stone-furnace/normal": {
+      "name": "stone-furnace",
+      "quality": "normal",
+      "count": 9
+    },
+    "steel-furnace/normal": {
+      "name": "steel-furnace",
+      "quality": "normal",
+      "count": 1
+    }
+  },
+  "recoveryChests": [
+    {
+      "y": 36.5,
+      "x": 267.5
+    },
+    {
+      "y": 32.5,
+      "x": 271.5
+    },
+    {
+      "y": 32.5,
+      "x": 269.5
+    }
+  ],
+  "traffic": {
+    "trains": 33,
+    "layoutOnly": true,
+    "renamed": 0,
+    "batchConditionsChanged": 0
+  },
+  "inputSha256": "0ad7b8f8ae0cc7a06a8a23d0b9ebdc7303abf57135e105bdfb17c6a812def3c5",
+  "saveSha256": "14ca89f1e13f2164826377f8fbaf5fe3948bf9e63eca6d4c1cc951ea36f11111",
+  "mapBlueprintSha256": "86b62ce0bb955ed8532f6c98c031c0fbf521cd782f35363decbc95c80185936e",
+  "settledGameMinutes": 7
+}

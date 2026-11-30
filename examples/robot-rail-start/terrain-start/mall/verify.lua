@@ -2,6 +2,7 @@ local setup = helpers.json_to_table(require("fixture"))
 local spec = setup.spec
 local minute = 3600
 local demand = require("verify-demand")
+local steadyDemand = { ["fast-transport-belt"]=24, rail=60, pipe=12, ["stone-wall"]=12 }
 local force = nil
 local status = {}
 for name, value in pairs(defines.entity_status) do status[value] = name end
@@ -84,7 +85,7 @@ local function start()
     at("fast-inserter", row.quotaInserter)
     local inv = chest.get_inventory(defines.inventory.chest)
     outputs[row.key] = {item=row.item, inv=inv, floor=row.pickupFloor, cap=row.maxCount, peak=0,
-      start=0, drawn=0, pickup=row.pickup}
+      start=0, drawn=0, pickup=row.pickup, requestPerMinute=setup.steady and (steadyDemand[row.item] or 10) or (demand[row.item] or 5)}
   end
   for _, row in ipairs(spec.machines) do
     local entity = at(row.name, row.position)
@@ -116,7 +117,7 @@ local function sample(test, tick)
     if tick == setup.warmup * minute then
       row.start = count
     elseif row.pickup and tick > setup.warmup * minute and tick % 300 == 0 then
-      local rate = demand[row.item] or 5
+      local rate = row.requestPerMinute
       local sequence = tick / 300
       local wanted = math.floor(sequence * rate / 12) - math.floor((sequence - 1) * rate / 12)
       if wanted > 0 then row.drawn = row.drawn + row.inv.remove{name=row.item, count=wanted} end
@@ -146,11 +147,15 @@ local function finish(test, tick)
     local row = test.outputs[config.key]
     local stock = row.inv.get_item_count(row.item)
     local normalized = (row.drawn + stock - row.start) / setup.minutes
-    if row.pickup then all_pickups = all_pickups and row.peak > 0 and normalized >= 1 end
+    if row.pickup then
+      local minimum = setup.steady and 6 or 1
+      all_pickups = all_pickups and row.peak > 0 and normalized >= minimum
+        and (not setup.steady or row.drawn >= minimum * setup.minutes)
+    end
     checks[row.item] = row.pickup and normalized or nil
     outputs[#outputs+1] = {key=config.key, item=row.item, delivered=row.drawn, startStock=row.start, endStock=stock,
       perMinute=normalized, peak=row.peak, firstTick=row.first, floorReachedTick=row.floorReached,
-      machines=by_key[config.key]}
+      requestedPerMinute=row.pickup and row.requestPerMinute or nil, machines=by_key[config.key]}
   end
   local lower = test.outputs["transport-belt"]
   local upper = test.outputs["fast-transport-belt"]
@@ -164,6 +169,7 @@ local function finish(test, tick)
   local method = setup.arrivals
     and "Completed railway unloads replayed at observed arrival times into standalone inlet belts. Native checkout uses drawn plus final inventory minus initial inventory."
     or "12 attached red belts, standard researched inserters, no logistic robots. Capped chest makeup is extracted plus final inventory minus initial inventory."
+  if setup.steady then method = method .. " All public products are requested simultaneously and must sustain at least 6 items per minute." end
   report{pass=all_buses and all_pickups and priority == true and test.sameNetwork and adequate and logistics, method=method,
     arrivals=setup.arrivals,
     warmupGameMinutes=setup.warmup, measuredGameMinutes=setup.minutes, finalTick=tick, placed=spec.entityCount,

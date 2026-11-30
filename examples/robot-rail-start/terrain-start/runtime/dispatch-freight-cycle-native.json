@@ -1,0 +1,376 @@
+{
+  "pass": true,
+  "cases": [
+    {
+      "name": "cargo",
+      "engineVersion": "2.1.25",
+      "events": [
+        {
+          "tick": 1,
+          "kind": "partial",
+          "cargo": 4000,
+          "state": "wait_station"
+        },
+        {
+          "tick": 181,
+          "kind": "loaded",
+          "cargo": 8000,
+          "state": "wait_station"
+        },
+        {
+          "tick": 981,
+          "kind": "delivery",
+          "cargo": 8000,
+          "state": "wait_station"
+        },
+        {
+          "tick": 1161,
+          "kind": "return",
+          "cargo": 0,
+          "state": "wait_station"
+        },
+        {
+          "tick": 1960,
+          "kind": "empty-source",
+          "cargo": 0,
+          "state": "wait_station"
+        }
+      ],
+      "regular": [
+        {
+          "station": "Source",
+          "wait_conditions": [
+            {
+              "type": "full",
+              "compare_type": "and"
+            }
+          ],
+          "temporary": false,
+          "created_by_interrupt": false,
+          "allows_unloading": true
+        },
+        {
+          "station": "Target",
+          "wait_conditions": [
+            {
+              "type": "empty",
+              "compare_type": "and"
+            }
+          ],
+          "temporary": false,
+          "created_by_interrupt": false,
+          "allows_unloading": true
+        }
+      ],
+      "perWagon": [
+        2000,
+        2000,
+        2000,
+        2000
+      ],
+      "capacity": 8000,
+      "remainingBeforeFull": 4000,
+      "sourceTick": 1,
+      "filledTick": 181,
+      "targetTick": 981,
+      "emptiedTick": 1161,
+      "pass": true
+    },
+    {
+      "name": "fluid",
+      "engineVersion": "2.1.25",
+      "events": [
+        {
+          "tick": 1,
+          "kind": "partial",
+          "cargo": 100000,
+          "state": "wait_station"
+        },
+        {
+          "tick": 181,
+          "kind": "loaded",
+          "cargo": 200000,
+          "state": "wait_station"
+        },
+        {
+          "tick": 981,
+          "kind": "delivery",
+          "cargo": 200000,
+          "state": "wait_station"
+        },
+        {
+          "tick": 1161,
+          "kind": "return",
+          "cargo": 0,
+          "state": "wait_station"
+        },
+        {
+          "tick": 1960,
+          "kind": "empty-source",
+          "cargo": 0,
+          "state": "wait_station"
+        }
+      ],
+      "regular": [
+        {
+          "station": "Source",
+          "wait_conditions": [
+            {
+              "type": "full",
+              "compare_type": "and"
+            }
+          ],
+          "temporary": false,
+          "created_by_interrupt": false,
+          "allows_unloading": true
+        },
+        {
+          "station": "Target",
+          "wait_conditions": [
+            {
+              "type": "empty",
+              "compare_type": "and"
+            }
+          ],
+          "temporary": false,
+          "created_by_interrupt": false,
+          "allows_unloading": true
+        }
+      ],
+      "perWagon": [
+        50000,
+        50000,
+        50000,
+        50000
+      ],
+      "capacity": 200000,
+      "remainingBeforeFull": 100000,
+      "sourceTick": 1,
+      "filledTick": 181,
+      "targetTick": 981,
+      "emptiedTick": 1161,
+      "pass": true
+    },
+    {
+      "name": "cargo-restricted",
+      "engineVersion": "2.1.25",
+      "events": [
+        {
+          "tick": 1,
+          "kind": "partial",
+          "cargo": 125,
+          "state": "wait_station"
+        },
+        {
+          "tick": 181,
+          "kind": "loaded",
+          "cargo": 250,
+          "state": "wait_station"
+        },
+        {
+          "tick": 981,
+          "kind": "delivery",
+          "cargo": 250,
+          "state": "wait_station"
+        },
+        {
+          "tick": 1161,
+          "kind": "return",
+          "cargo": 0,
+          "state": "wait_station"
+        },
+        {
+          "tick": 1960,
+          "kind": "empty-source",
+          "cargo": 0,
+          "state": "wait_station"
+        }
+      ],
+      "regular": [
+        {
+          "station": "Source",
+          "wait_conditions": [
+            {
+              "type": "full",
+              "compare_type": "and"
+            }
+          ],
+          "temporary": false,
+          "created_by_interrupt": false,
+          "allows_unloading": true
+        },
+        {
+          "station": "Target",
+          "wait_conditions": [
+            {
+              "type": "empty",
+              "compare_type": "and"
+            }
+          ],
+          "temporary": false,
+          "created_by_interrupt": false,
+          "allows_unloading": true
+        }
+      ],
+      "perWagon": [
+        100,
+        50,
+        50,
+        50
+      ],
+      "capacity": 250,
+      "remainingBeforeFull": 125,
+      "sourceTick": 1,
+      "filledTick": 181,
+      "targetTick": 981,
+      "emptiedTick": 1161,
+      "pass": true
+    },
+    {
+      "name": "reservation",
+      "engineVersion": "2.1.25",
+      "events": [
+        {
+          "tick": 0,
+          "kind": "approaching-source",
+          "cargo": 0,
+          "state": "on_the_path"
+        },
+        {
+          "tick": 20,
+          "kind": "rerouted-to-waiting",
+          "cargo": 0,
+          "state": "on_the_path"
+        },
+        {
+          "tick": 148,
+          "kind": "parked-source",
+          "cargo": 0,
+          "state": "wait_station"
+        },
+        {
+          "tick": 1307,
+          "kind": "first-delivery",
+          "cargo": 8000,
+          "state": "wait_station"
+        },
+        {
+          "tick": 1548,
+          "kind": "waiting-station",
+          "cargo": 0,
+          "state": "wait_station"
+        },
+        {
+          "tick": 1848,
+          "kind": "retry-source",
+          "cargo": 0,
+          "state": "on_the_path"
+        },
+        {
+          "tick": 2848,
+          "kind": "second-source",
+          "cargo": 0,
+          "state": "wait_station"
+        }
+      ],
+      "regular": [
+        {
+          "station": "Source",
+          "wait_conditions": [
+            {
+              "type": "full",
+              "compare_type": "and"
+            }
+          ],
+          "temporary": false,
+          "created_by_interrupt": false,
+          "allows_unloading": true
+        },
+        {
+          "station": "Target",
+          "wait_conditions": [
+            {
+              "type": "empty",
+              "compare_type": "and"
+            }
+          ],
+          "temporary": false,
+          "created_by_interrupt": false,
+          "allows_unloading": true
+        }
+      ],
+      "maxReservations": 1,
+      "approachTick": 0,
+      "approachReservations": 1,
+      "secondWaitingTick": 20,
+      "parkedTick": 148,
+      "parkedReservations": 1,
+      "firstDeliveryTick": 1307,
+      "secondArrivedWaitingTick": 1548,
+      "secondRetryTick": 1848,
+      "secondSourceTick": 2848,
+      "pass": true
+    },
+    {
+      "name": "same-name-stops",
+      "engineVersion": "2.1.25",
+      "events": [
+        {
+          "tick": 0,
+          "kind": "approaching-source",
+          "cargo": 0,
+          "state": "on_the_path"
+        },
+        {
+          "tick": 0,
+          "kind": "approaching-second-source",
+          "cargo": 0,
+          "state": "on_the_path"
+        }
+      ],
+      "sourcePositions": [
+        {
+          "y": -61,
+          "x": 33
+        },
+        {
+          "y": 63,
+          "x": 25
+        }
+      ],
+      "regular": [
+        {
+          "station": "Source",
+          "wait_conditions": [
+            {
+              "type": "full",
+              "compare_type": "and"
+            }
+          ],
+          "temporary": false,
+          "created_by_interrupt": false,
+          "allows_unloading": true
+        },
+        {
+          "station": "Target",
+          "wait_conditions": [
+            {
+              "type": "empty",
+              "compare_type": "and"
+            }
+          ],
+          "temporary": false,
+          "created_by_interrupt": false,
+          "allows_unloading": true
+        }
+      ],
+      "approachTick": 0,
+      "approachReservations": 1,
+      "simultaneousReservations": [
+        1,
+        1
+      ],
+      "pass": true
+    }
+  ]
+}

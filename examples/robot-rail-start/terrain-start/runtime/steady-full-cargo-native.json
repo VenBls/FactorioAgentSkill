@@ -1,0 +1,191 @@
+{
+  "pass": true,
+  "inputSha256": "14ca89f1e13f2164826377f8fbaf5fe3948bf9e63eca6d4c1cc951ea36f11111",
+  "saveSha256": "092e773e545c71ac887a44c0762fbad208d6f9bc199ee280ed4715e58dc74644",
+  "nativeFreeplay": true,
+  "build": {
+    "pass": true,
+    "savedTick": 206830,
+    "updatedTrains": 33,
+    "renamedGroups": 0,
+    "removedLegacyReturns": 0,
+    "stationLimits": {
+      "count": 56,
+      "changed": 0,
+      "limit": 1,
+      "maxActiveReservations": 1
+    },
+    "cargoCapacities": {
+      "硫酸 · uranium-ore-263_727": 200000,
+      "硫酸 · circuits": 200000,
+      "铁矿 · smelters": 7800,
+      "超市专供 · 大宗 · 铁矿": 150,
+      "煤炭 · smelters": 1500,
+      "煤炭 · chemistry": 450,
+      "煤炭 · power": 1600,
+      "超市专供 · 大宗 · 煤炭": 550,
+      "煤炭 · 加油场": 600,
+      "铜矿 · smelters": 3200,
+      "石矿 · smelters": 1800,
+      "超市专供 · 大宗 · 石矿": 600,
+      "铜板 · circuits": 1400,
+      "超市专供 · 大宗 · 铜板": 1000,
+      "铁板 · circuits": 1100,
+      "铁板 · chemistry": 200,
+      "铁板 · power": 100,
+      "超市专供 · 大宗 · 铁板": 6000,
+      "塑料 · circuits": 100,
+      "超市专供 · 大宗 · 塑料": 200,
+      "原油 · chemistry": 200000,
+      "水 · chemistry": 200000,
+      "水 · power": 200000,
+      "超市专供 · 补货 · 水": 200000,
+      "铀矿 · power": 1200,
+      "超市专供 · 大宗 · 钢材": 500,
+      "超市专供 · 大宗 · 绿板": 600,
+      "超市专供 · 大宗 · 红板": 200,
+      "超市专供 · 大宗 · 石砖": 600,
+      "超市专供 · 大宗 · 蓝板": 100,
+      "超市专供 · 补货 · 石油气": 200000,
+      "超市专供 · 补货 · 重油": 200000,
+      "超市专供 · 补货 · 轻油": 200000
+    },
+    "preservedTemporaryStops": 8,
+    "engineVersion": "2.1.25",
+    "settledGameMinutes": 0,
+    "saveTick": 206831
+  },
+  "observedUnmodifiedSave": false,
+  "observation": {
+    "pass": true,
+    "initialTick": 206831,
+    "engineVersion": "2.1.25",
+    "summary": {
+      "automatic": 33,
+      "stations": 56
+    },
+    "power": {
+      "id": 833,
+      "medianPoles": 317,
+      "medianWires": 316,
+      "maxWireLength": 28.844410203711913,
+      "poweredStationPoles": 251,
+      "electricallyAttachedDocks": 55,
+      "producers": 47
+    },
+    "terrain": {
+      "railEntities": 11011,
+      "connectedSignals": 308,
+      "stations": 56,
+      "stationLimits": {
+        "count": 56,
+        "changed": 0,
+        "limit": 1,
+        "maxActiveReservations": 1
+      },
+      "protectedFootprintOverlaps": {},
+      "naturalSources": {
+        "iron-ore": 96,
+        "uranium-ore": 48,
+        "stone": 28,
+        "coal": 48,
+        "water": 1,
+        "copper-ore": 48,
+        "crude-oil": 2
+      }
+    },
+    "starter": {
+      "researchCount": 156,
+      "spawn": {
+        "y": 34.5,
+        "x": 274.5
+      },
+      "armor": {
+        "count": 1,
+        "quality": "legendary",
+        "equipment": 47
+      },
+      "legendaryConstructionRobots": 248,
+      "surfaces": 1,
+      "peaceful": true
+    },
+    "logistics": {
+      "roboports": 50,
+      "sharedNetwork": true,
+      "logisticRobots": 360,
+      "constructionRobots": 72
+    },
+    "sharedInterrupts": [
+      {
+        "name": "煤炭不足｜补给",
+        "conditions": [
+          {
+            "type": "fuel_item_count_any",
+            "compare_type": "and",
+            "condition": {
+              "first_signal": {
+                "name": "coal"
+              },
+              "constant": 70,
+              "comparator": "<"
+            }
+          }
+        ],
+        "targets": [
+          {
+            "station": "煤炭|加油",
+            "wait_conditions": [
+              {
+                "type": "fuel_full",
+                "compare_type": "and"
+              }
+            ],
+            "temporary": false,
+            "created_by_interrupt": false,
+            "allows_unloading": true
+          }
+        ],
+        "inside_interrupt": false
+      },
+      {
+        "name": "目的地满载或无法到达｜候车",
+        "conditions": [
+          {
+            "type": "destination_full_or_no_path",
+            "compare_type": "and"
+          },
+          {
+            "type": "specific_destination_not_full",
+            "compare_type": "and",
+            "station": "候车|等待"
+          },
+          {
+            "type": "destination_full_or_no_path",
+            "compare_type": "or"
+          },
+          {
+            "type": "at_station",
+            "compare_type": "and",
+            "station": "候车|等待"
+          }
+        ],
+        "targets": [
+          {
+            "station": "候车|等待",
+            "wait_conditions": [
+              {
+                "type": "time",
+                "compare_type": "and",
+                "ticks": 300
+              }
+            ],
+            "temporary": false,
+            "created_by_interrupt": false,
+            "allows_unloading": true
+          }
+        ],
+        "inside_interrupt": false
+      }
+    ]
+  }
+}

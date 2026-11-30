@@ -41,6 +41,7 @@ local function refresh_trains(surface, force)
   for _, route in ipairs(spec.demand.trains) do routes[route.destination] = route end
   local trains, renamed, batches = fleet.find(surface,force), 0, 0
   assert(#trains == #spec.demand.trains, "Freight roster differs")
+  if spec.layoutOnly then return {trains=#trains,layoutOnly=true,renamed=0,batchConditionsChanged=0} end
   for _, train in ipairs(trains) do
     local schedule, originals = train.get_schedule(), fleet.records(train)
     local route = assert(routes[originals[2].station])

@@ -38,7 +38,7 @@ function solidAsset(survey, site, rail, protection, existing, maximumCollector) 
     points.filter(([x, y]) => x >= area.left && x < area.right && y >= area.top && y < area.bottom));
   const patch = prepareMineExpansion({
     site, approach: { anchor: rail.origin, travel: rail.travel }, maximumCollector, existing,
-    blockedTiles: naturalObstacles, otherResourcePoints: other, stationLabel: rail.stops[0].label,
+    blockedTiles: naturalObstacles, otherResourcePoints: other, stationLabel: rail.stops[0].label, trainLimit: 1,
   });
   const { manifest, entities, wires, blueprint } = patch;
   const station = { ...manifest.station, rate: manifest.ratings.productPerMinute };

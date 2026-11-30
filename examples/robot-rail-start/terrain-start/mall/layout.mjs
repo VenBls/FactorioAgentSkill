@@ -42,6 +42,11 @@ const ironBudget = {
   'assembling-machine-1': 112, 'electric-mining-drill': 80, pipe: 50, 'rail-signal': 50, 'rail-chain-signal': 40,
   'pipe-to-ground': 34, inserter: 28, 'fast-inserter': 28, 'long-handed-inserter': 18, 'iron-stick': 110,
 };
+const steadyIronBudget = {
+  'assembling-machine-1': 126, 'electric-mining-drill': 70, pipe: 54, 'rail-signal': 36, 'rail-chain-signal': 36,
+  'pipe-to-ground': 24, inserter: 28, 'fast-inserter': 32, 'long-handed-inserter': 12, 'iron-stick': 70,
+};
+const steadyStock = { pipe: 4, rail: 8 };
 
 // Serve the high-frequency work first when rail arrivals replenish the bus in bursts.
 // Each value estimates the simultaneous per-minute input that the branch should receive.
@@ -66,10 +71,11 @@ const sharedUpgrades = new Set(['transport-belt', 'underground-belt', 'splitter'
 
 const port = (item, position, direction) => ({ item, medium: 'belt', position, direction });
 
-export function buildHybridMall({ tier2Logistics = false, intermittentSupply = tier2Logistics,
+export function buildHybridMall({ steadyLogistics = false, tier2Logistics = steadyLogistics, intermittentSupply = tier2Logistics,
   splitUpgrades = tier2Logistics } = {}) {
   if (splitUpgrades && !intermittentSupply) throw Error('Shared upgrades require the intermittent supply layout');
   if (tier2Logistics && !splitUpgrades) throw Error('Tier 2 logistics requires shared upgrades');
+  if (steadyLogistics && !tier2Logistics) throw Error('Steady logistics requires tier 2 logistics');
   const b = new Builder();
   const machines = [], records = [], buffers = [], solidInputs = [], busLanes = [];
   const consumers = new Map();
@@ -99,13 +105,31 @@ export function buildHybridMall({ tier2Logistics = false, intermittentSupply = t
       const offset = index === 0 ? -2 : 2;
       b.belts(x, y + offset, x + 5, y + offset, east, index === 0 ? south : north);
       b.belt(x + 5, y + offset / 2, index === 0 ? south : north);
-      const expected = ingredient.id === 'iron-plate-secondary' ? ironBudget[requester] ?? ingredient.amount : ingredient.amount;
+      const budget = steadyLogistics ? steadyIronBudget : ironBudget;
+      const expected = ingredient.id === 'iron-plate-secondary' ? budget[requester] ?? ingredient.amount : ingredient.amount;
       addConsumer(ingredient.id, port(ingredient.name, { x: x + 0.5, y: y + offset + 0.5 }, east), expected, requester);
     }
     b.belts(x + 5, y, x + 6, y, east);
   }
   const links = [];
-  let extraIron;
+  let extraIron, smelterPlates;
+  function fourToThree(x, y, item) {
+    const entrance = loadPort(x - 1, y, item);
+    for (let stage = 0; stage < 3; stage++) {
+      b.add('fast-splitter', x + stage * 2 + 0.5, y + stage + 1, { direction: east }, 1, 2);
+      if (stage < 2) b.belt(x + stage * 2 + 1, y + stage + 1, east);
+    }
+    b.belts(x + 1, y, x + 5, y, east);
+    const major = loadPort(x + 6, y, item);
+    b.belts(x + 3, y + 1, x + 10, y + 1, east);
+    b.belts(x + 5, y + 2, x + 8, y + 2, east, north);
+    const minor = loadPort(x + 11, y + 1, item);
+    b.belts(x + 5, y + 3, x + 6, y + 3, east, south);
+    b.belts(x + 6, y + 4, x - 2, y + 4, west, north);
+    b.belts(x - 2, y + 3, x - 2, y + 1, north, east);
+    b.belt(x - 1, y + 1, east);
+    return { entrance, major, minor };
+  }
   function mixedInput(index, itemA, itemB, initial = true) {
     const y = initial ? 4 + index * 12 : 114;
     const x = initial ? 0 : 10;
@@ -125,12 +149,26 @@ export function buildHybridMall({ tier2Logistics = false, intermittentSupply = t
       b.belt(x + 5, y + Math.sign(dy), direction);
       if (initial) solidInputs.push({ item, position: entry, direction: east, entryFrom: west,
         capacityPerSecond: item === 'iron-plate' ? 30 : 15, bus: index + 1 });
-      else if (slot === 0) links.push({ source: extraIron, destination: port(item, entry, east) });
+      else if (slot === 0) {
+        if (!steadyLogistics) links.push({ source: extraIron, destination: port(item, entry, east) });
+        else {
+          const plateSplit = fourToThree(8, 119, item);
+          sources.set('iron-plate-machinery', plateSplit.major);
+          links.push({ source: extraIron, destination: plateSplit.entrance },
+            { source: plateSplit.minor, destination: port(item, entry, east) });
+        }
+      }
       else addConsumer(item, port(item, entry, east));
     }
     b.belts(x + 5, y, x + 26, y, east);
     const filter = b.add('fast-splitter', x + 27.5, y + 1, { direction: east, output_priority: 'right', filter: itemB }, 1, 2);
-    const outA = loadPort(x + 28, y, itemA);
+    let outA = loadPort(x + 28, y, itemA);
+    if (steadyLogistics && !initial) {
+      // The coal outlet needs its first exit tile. Add local plates on the other lane of the iron belt.
+      b.belts(x + 29, y, x + 30, y, east);
+      smelterPlates = port('iron-plate', b.belt(x + 30, y + 1, north).position, north);
+      outA = loadPort(x + 31, y, itemA);
+    }
     const outB = loadPort(x + 28, y + 1, itemB);
     const suffix = initial ? '' : '-secondary';
     sources.set(itemA + suffix, outA);
@@ -140,6 +178,22 @@ export function buildHybridMall({ tier2Logistics = false, intermittentSupply = t
   }
   pairs.forEach(([a, b], index) => mixedInput(index, a, b));
   mixedInput(pairs.length, 'iron-plate', 'coal', false);
+
+  if (steadyLogistics) {
+    const startY = 136;
+    const lastY = startY + 15;
+    b.belts(25, startY - 2, 25, lastY, south);
+    b.belts(31, lastY, 31, startY - 2, north);
+    for (let y = startY; y <= lastY; y += 5) {
+      arm(26, y, west);
+      b.add('electric-furnace', 28.5, y + 0.5, {}, 3, 3);
+      arm(30, y, west);
+    }
+    const ore = port('iron-ore', { x: 25.5, y: startY - 1.5 }, south);
+    const plates = port('iron-plate', { x: 31.5, y: startY - 1.5 }, north);
+    addConsumer('iron-ore', ore, 150, 'supplemental-iron-plate');
+    links.push({ source: plates, destination: smelterPlates });
+  }
 
   function upgradeHandoff(final, y, product, floor, chest) {
     const started = { type: 'virtual', name: 'signal-L' };
@@ -164,9 +218,10 @@ export function buildHybridMall({ tier2Logistics = false, intermittentSupply = t
   function productionRow(row, x, y) {
     const product = row.item ?? row.id;
     const details = plan.get(product);
+    const ironSource = steadyLogistics && row.id === 'gears-machines' ? 'iron-plate-machinery' : 'iron-plate-secondary';
     const ingredients = details.ingredients.map(ingredient => ({
       ...ingredient, id: ingredient.name === 'iron-gear-wheel' ? row.gear ?? 'gears-machines'
-        : ingredient.name === 'iron-plate' && !transport.has(row.id) ? 'iron-plate-secondary' : ingredient.name,
+        : ingredient.name === 'iron-plate' && !transport.has(row.id) ? ironSource : ingredient.name,
     }));
     if (ingredients.length > 4 || ingredients.some(entry => entry.type !== 'item')) throw Error('Only four solid inputs fit ' + row.id);
     const top = ingredients.slice(0, 2);
@@ -174,14 +229,18 @@ export function buildHybridMall({ tier2Logistics = false, intermittentSupply = t
     const count = tier2Logistics && reserves.has(product) ? 1 : row.count;
     // Preserve chest and belt endpoint grid positions when reducing finished-product machines.
     const final = x + 15 + (row.count - 1) * 5;
+    let craftingSpeedPerMinute = 0;
     sideFeed(y, x, top, row.id);
     sideFeed(y + 6, x, bottom, row.id);
     if (top.length) b.belts(x + 7, y, final, y, east);
     if (bottom.length) b.belts(x + 7, y + 6, final, y + 6, east);
     for (let n = 0; n < count; n++) {
       const a = x + 9 + 5 * n;
-      const entity = b.add(details.machine, a + 0.5, y + 3.5, { recipe: details.recipe }, 3, 3);
-      machines.push({ item: product, key: row.id, recipe: details.recipe, name: details.machine, position: entity.position });
+      // This gear group caps at 240/min, leaving the rest of the iron for finished products.
+      const machine = steadyLogistics && row.id === 'gears-machines' && n === 2 ? 'assembling-machine-1' : details.machine;
+      const entity = b.add(machine, a + 0.5, y + 3.5, { recipe: details.recipe }, 3, 3);
+      machines.push({ item: product, key: row.id, recipe: details.recipe, name: machine, position: entity.position });
+      craftingSpeedPerMinute += machine === 'assembling-machine-1' ? 30 : 45;
       for (const offset of [-1, 0, 1]) {
         if (top.length) arm(a + offset, y + 1, north);
         if (bottom.length) arm(a + offset, y + 5, south);
@@ -194,14 +253,17 @@ export function buildHybridMall({ tier2Logistics = false, intermittentSupply = t
     }
     const privateFloor = tier2Logistics ? intermediateLogisticsFloors[row.id] : undefined;
     const pickup = reserves.has(product) && privateFloor === undefined;
-    const sharing = splitUpgrades && pickup && sharedUpgrades.has(row.id);
-    b.belts(x + 12, y + 9, sharing ? final - 2 : final, y + 9, east);
-    if (sharing) {
+    const sharing = splitUpgrades && pickup && (sharedUpgrades.has(row.id) || (steadyLogistics && row.id === 'pipe'));
+    // One blue arm cannot export all four gear assemblers' output through the buffer.
+    const gearBypass = steadyLogistics && row.id === 'gears-transport';
+    b.belts(x + 12, y + 9, sharing || gearBypass ? final - 2 : final, y + 9, east);
+    if (sharing || gearBypass) {
       b.add('fast-splitter', final - 0.5, y + 10, { direction: east }, 1, 2);
       b.belt(final, y + 9, east);
     }
+    if (gearBypass) b.belts(final, y + 10, final + 4, y + 10, east, north);
     const inArm = arm(final + 1, y + 9, west);
-    const stacks = reserves.get(product) ?? 8;
+    const stacks = (steadyLogistics ? steadyStock[product] : undefined) ?? reserves.get(product) ?? 8;
     const quantity = stacks * items[product].stackSize;
     const chest = b.tile(pickup ? 'passive-provider-chest' : 'steel-chest', final + 2, y + 9);
     inArm.control_behavior = { circuit_enabled: true, circuit_condition: { first_signal: { name: product },
@@ -222,7 +284,7 @@ export function buildHybridMall({ tier2Logistics = false, intermittentSupply = t
     records.push({ key: row.id, item: product, machineCount: count, recipe: details.recipe,
       stock: chest.position, quotaInserter: inArm.position, pickup, ...(privateFloor !== undefined && { internalOnly: true }), pickupFloor: floor,
       maxCount: quantity, stackSize: items[product].stackSize, ...(handoff && { handoff }),
-      rate: (details.amount ?? recipes[details.recipe].products[0].amount) * count * 45 /
+      rate: (details.amount ?? recipes[details.recipe].products[0].amount) * craftingSpeedPerMinute /
         (recipes[details.recipe].seconds ?? 0.5) });
   }
   // Keep the transport and machinery trees concentrated in separate columns. Rows may be extended independently.
@@ -239,7 +301,8 @@ export function buildHybridMall({ tier2Logistics = false, intermittentSupply = t
     const input = loadPort(x, y, item);
     const feeder = arm(x + 1, y, west);
     const chest = b.tile('passive-provider-chest', x + 2, y, { bar: 20 });
-    const target = intermittentSupply ? intermittentCatalogTargets[item] : undefined;
+    const target = steadyLogistics && item === 'iron-plate' ? 80
+      : intermittentSupply ? intermittentCatalogTargets[item] : undefined;
     if (target !== undefined) {
       feeder.control_behavior = { circuit_enabled: true, circuit_condition: { first_signal: { name: item },
         comparator: '<', constant: target } };
@@ -274,6 +337,7 @@ export function buildHybridMall({ tier2Logistics = false, intermittentSupply = t
     'iron-plate': [40, 8], 'iron-plate-secondary': [42, 128],
     'gears-transport': [41, 34], 'gears-machines': [42, 168],
     'electronic-circuit': [41, 66], 'steel-plate': [101, 113],
+    ...(steadyLogistics && { 'iron-stick': [168, 137], inserter: [142, 127] }),
   };
   function distribute(id, source, targets) {
     if (!panels[id] || targets.length < 2) return fan(source, targets);
@@ -288,11 +352,12 @@ export function buildHybridMall({ tier2Logistics = false, intermittentSupply = t
     if (machineryGears) {
       targets.sort((a, b) => machineryGearOrder.indexOf(a.requester) - machineryGearOrder.indexOf(b.requester));
     } else if (budget) targets.sort((a, b) => weight(b) - weight(a));
-    const special = id === 'iron-plate' || id === 'iron-plate-secondary';
+    const special = id === 'iron-plate' || (id === 'iron-plate-secondary' && !steadyLogistics);
     const maker = special ? targets.findIndex(target => target.requester.startsWith('gears-')) : -1;
     if (maker > 0) targets.unshift(...targets.splice(maker, 1));
     if (id === 'iron-plate-secondary') {
-      targets.splice(1, targets.length - 1, ...targets.slice(1).toSorted((a, b) => b.weight - a.weight));
+      const start = steadyLogistics ? 0 : 1;
+      targets.splice(start, targets.length - start, ...targets.slice(start).toSorted((a, b) => b.weight - a.weight));
     }
     // Two equal splits with the final quarter recirculated give the branches two thirds and one third.
     function twoToOne(x, y) {
@@ -312,24 +377,9 @@ export function buildHybridMall({ tier2Logistics = false, intermittentSupply = t
 
     // Return the final eighth to the splitter input. The miner takes four shares and both signals share three.
     function greenMinerRatio(x, first, last) {
-      const feedX = 57;
-      const y = 101;
-      const entrance = loadPort(feedX - 1, y, source.item);
-      for (let stage = 0; stage < 3; stage++) {
-        b.add('fast-splitter', feedX + stage * 2 + 0.5, y + stage + 1, { direction: east }, 1, 2);
-        if (stage < 2) b.belt(feedX + stage * 2 + 1, y + stage + 1, east);
-      }
-      b.belts(feedX + 1, y, feedX + 5, y, east);
-      const toMiner = loadPort(feedX + 6, y, source.item);
-      b.belts(feedX + 3, y + 1, feedX + 10, y + 1, east);
-      b.belts(feedX + 5, y + 2, feedX + 8, y + 2, east, north);
-      const toSignals = loadPort(feedX + 11, y + 1, source.item);
-      b.belts(feedX + 5, y + 3, feedX + 6, y + 3, east, south);
-      b.belts(feedX + 6, y + 4, feedX - 2, y + 4, west, north);
-      b.belts(feedX - 2, y + 3, feedX - 2, y + 1, north, east);
-      b.belt(feedX - 1, y + 1, east);
-      links.push({ source: toMiner, destination: targets[first].destination },
-        { source: toSignals, destination: partition(x + 4, first + 1, last) });
+      const { entrance, major, minor } = fourToThree(57, 101, source.item);
+      links.push({ source: major, destination: targets[first].destination },
+        { source: minor, destination: partition(x + 4, first + 1, last) });
       return entrance;
     }
 
@@ -353,8 +403,16 @@ export function buildHybridMall({ tier2Logistics = false, intermittentSupply = t
         return greenMinerRatio(x, first, last);
       }
       if (splitUpgrades && root && id === 'iron-plate') {
-        const splitIron = tier2Logistics ? threeToOne : twoToOne;
-        const { entrance, major, minor } = splitIron(x, y0 + first * 3 + 1);
+        const y = y0 + first * 3 + 1;
+        let ironSplit;
+        if (steadyLogistics) {
+          const entrance = loadPort(x - 1, y, source.item);
+          b.add('fast-splitter', x + 0.5, y + 1, { direction: east, output_priority: 'left' }, 1, 2);
+          const major = loadPort(x + 1, y, source.item);
+          const minor = loadPort(x + 1, y + 1, source.item);
+          ironSplit = { entrance, major, minor };
+        } else ironSplit = (tier2Logistics ? threeToOne : twoToOne)(x, y);
+        const { entrance, major, minor } = ironSplit;
         links.push({ source: major, destination: targets[first].destination },
           { source: minor, destination: partition(x + 10, first + 1, last) });
         return entrance;
@@ -371,8 +429,8 @@ export function buildHybridMall({ tier2Logistics = false, intermittentSupply = t
         return output;
       }
       const isolateFirst = (root && special) || (transportGears && (root || first === 1));
-      let middle = machineryGears ? first + (root ? 2 : 0) : isolateFirst ? first : (first + last) >> 1;
-      if (!machineryGears && (budget || (!root && id === 'iron-plate-secondary'))) {
+      let middle = machineryGears ? first + (root && !steadyLogistics ? 2 : 0) : isolateFirst ? first : (first + last) >> 1;
+      if (!machineryGears && (budget || ((!root || steadyLogistics) && id === 'iron-plate-secondary'))) {
         const total = targets.slice(first, last + 1).reduce((sum, target) => sum + weight(target), 0);
         let bestError = Infinity;
         let side = 0;
@@ -401,20 +459,56 @@ export function buildHybridMall({ tier2Logistics = false, intermittentSupply = t
       }
       return entrance;
     }
-    if (tier2Logistics && transportGears) {
+    if (id === 'inserter') {
+      const arms = twoToOne(x0, y0);
+      links.push({ source, destination: arms.entrance },
+        { source: arms.major, destination: targets.find(({ requester }) => requester === 'fast-inserter').destination },
+        { source: arms.minor, destination: targets.find(({ requester }) => requester === 'long-handed-inserter').destination });
+    } else if (id === 'iron-stick') {
+      const polesFeed = twoToOne(x0, y0);
+      const poles = twoToOne(x0 + 12, y0);
+      links.push({ source, destination: polesFeed.entrance },
+        { source: polesFeed.major, destination: poles.entrance },
+        { source: polesFeed.minor, destination: targets.find(({ requester }) => requester === 'rail').destination },
+        { source: poles.major, destination: targets.find(({ requester }) => requester === 'big-electric-pole').destination },
+        { source: poles.minor, destination: targets.find(({ requester }) => requester === 'medium-electric-pole').destination });
+    } else if (steadyLogistics && machineryGears) {
+      const y = y0 + 1;
+      const entrance = loadPort(x0 - 1, y, source.item);
+      b.add('fast-splitter', x0 + 0.5, y + 1, { direction: east }, 1, 2);
+      const armGears = loadPort(x0 + 1, y, source.item);
+      const machineGears = loadPort(x0 + 1, y + 1, source.item);
+      const inserters = threeToOne(x0 + 8, y);
+      const basicArms = twoToOne(x0 + 19, y);
+      links.push({ source, destination: entrance },
+        { source: armGears, destination: inserters.entrance },
+        { source: inserters.major, destination: targets[0].destination },
+        { source: inserters.minor, destination: basicArms.entrance },
+        { source: basicArms.major, destination: targets[1].destination },
+        { source: basicArms.minor, destination: targets[2].destination },
+        { source: machineGears, destination: partition(x0 + 8, 3, 5) });
+    } else if (tier2Logistics && transportGears) {
       const top = y0 + 1;
       const entrance = loadPort(x0 - 1, top, source.item);
       b.add('fast-splitter', x0 + 0.5, top + 1, { direction: east }, 1, 2);
-      const redBelts = loadPort(x0 + 1, top, source.item);
+      const beltsBranch = loadPort(x0 + 1, top, source.item);
       const remainder = loadPort(x0 + 1, top + 1, source.item);
-      const upgrades = twoToOne(x0 + 8, y0 + 7);
+      const belts = steadyLogistics ? threeToOne(x0 + 8, y0 + 1) : twoToOne(x0 + 8, y0 + 7);
       const fittings = twoToOne(x0 + 19, y0 + 7);
-      // Keep half for red belts. Private yellow belts use less of the remaining gear allocation.
-      links.push({ source, destination: entrance },
-        { source: redBelts, destination: targets[0].destination },
-        { source: remainder, destination: upgrades.entrance },
-        { source: upgrades.minor, destination: targets[1].destination },
-        { source: upgrades.major, destination: fittings.entrance },
+      links.push({ source, destination: entrance });
+      if (steadyLogistics) {
+        // Half of 360 gears/min feeds the fittings: 120 for underground belts and 60 for splitters.
+        links.push({ source: beltsBranch, destination: belts.entrance },
+          { source: remainder, destination: fittings.entrance },
+          { source: belts.major, destination: targets[0].destination },
+          { source: belts.minor, destination: targets[1].destination });
+      } else {
+        links.push({ source: beltsBranch, destination: targets[0].destination },
+          { source: remainder, destination: belts.entrance },
+          { source: belts.minor, destination: targets[1].destination },
+          { source: belts.major, destination: fittings.entrance });
+      }
+      links.push(
         { source: fittings.major, destination: targets[2].destination },
         { source: fittings.minor, destination: targets[3].destination });
     } else links.push({ source, destination: partition(x0, 0, targets.length - 1, true) });

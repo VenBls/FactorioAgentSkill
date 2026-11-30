@@ -4,16 +4,19 @@ import { basename, dirname, join, resolve } from 'node:path';
 import { parseArgs } from 'node:util';
 import { patchArchive, withNativeWorkspace, writeFixture } from '../../commission/commission-save.mjs';
 import { translatePoint } from '../../site-plan.mjs';
+import { fullCargoRoute } from '../freight.mjs';
 
 const { positionals, values } = parseArgs({ allowPositionals: true, options: {
   output: { type: 'string' }, report: { type: 'string' }, factorio: { type: 'string' },
   'observe-only': { type: 'boolean' }, 'prepare-only': { type: 'boolean' }, 'refresh-interrupts': { type: 'boolean' },
+  'full-cargo': { type: 'boolean' }, 'previous-demand': { type: 'string' },
   'keep-workdir': { type: 'boolean' },
   'warmup-minutes': { type: 'string', default: '10' }, 'measured-minutes': { type: 'string', default: '30' },
   'settle-minutes': { type: 'string' },
 } });
-const usage = 'Usage: node commission.mjs SOURCE.zip WORLD-DIR M03-hybrid-mall.json --output SAVE.zip --report REPORT.json [--observe-only|--prepare-only] [--refresh-interrupts] [--settle-minutes MINUTES]';
+const usage = 'Usage: node commission.mjs SOURCE.zip WORLD-DIR M03-hybrid-mall.json --output SAVE.zip --report REPORT.json [--observe-only|--prepare-only] [--refresh-interrupts] [--full-cargo] [--previous-demand PATH] [--settle-minutes MINUTES]';
 if (positionals.length !== 3 || !values.report || (!values['observe-only'] && !values.output) ||
+    (values['previous-demand'] && !(values['full-cargo'] && values['refresh-interrupts'])) ||
     (values['observe-only'] && (values.output || values['prepare-only'] || values['settle-minutes'] || values['refresh-interrupts']))) throw new Error(usage);
 const [source, directory, mallManifest] = positionals.map((path) => resolve(path));
 const output = values.output ? resolve(values.output) : null;
@@ -37,7 +40,11 @@ const here = (path) => new URL(path, import.meta.url);
 const hash = (file) => createHash('sha256').update(readFileSync(file)).digest('hex');
 const world = json(join(directory, 'world-plan.json'));
 const fixture = json(join(directory, 'fixture.json'));
-const demand = json(join(directory, 'demand-chain.json'));
+const sourceDemand = json(join(directory, 'demand-chain.json'));
+const demand = values['full-cargo'] ? { ...sourceDemand, trains: sourceDemand.trains.map(fullCargoRoute) } : sourceDemand;
+const previousDemand = values['full-cargo'] && values['refresh-interrupts']
+  ? (values['previous-demand'] ? json(resolve(values['previous-demand'])) : sourceDemand)
+  : undefined;
 const bulk = json(mallManifest);
 const low = json(here('../../mall/M02-robot-mall.json'));
 const bulkSite = world.areas.find(({ id }) => id === 'mall-bulk');
@@ -50,11 +57,36 @@ const whole = (value, min, max) => value === undefined || (Number.isSafeInteger(
 if (demand.fuelMinimumCoal === undefined || !whole(demand.fuelMinimumCoal, 1, demand.startingCoal)) {
   throw new Error('Expected one fleet-wide fuel reserve within the starting inventory.');
 }
-for (const route of demand.trains) {
+for (const route of (previousDemand ?? sourceDemand).trains) {
   if (!whole(route.maxLoadTicks, 1, 0xffffffff) || !whole(route.unloadDwellTicks, 1, 0xffffffff) ||
       !whole(route.departurePriority, 0, 255) || !whole(route.minTimedLoad, 1, route.batch) ||
       (route.minTimedLoad !== undefined && !route.maxLoadTicks)) {
     throw new Error('Invalid dispatch timing or priority for ' + route.group);
+  }
+}
+const fullCargo = demand.trains[0].loading.type === 'full';
+for (const route of demand.trains) {
+  if ((route.loading.type === 'full') !== fullCargo) throw new Error('Mixed dispatch modes in one fleet.');
+  if (!fullCargo) continue;
+  const slots = route.cargoSlots;
+  const validCapacity = [route.capacity, route.batch].every(Number.isSafeInteger) &&
+    route.batch > 0 && route.batch <= route.capacity;
+  const validWagon = route.wagon === 'fluid-wagon' ? route.batch === route.capacity :
+    route.wagon === 'cargo-wagon' && Array.isArray(slots) && slots.length === route.wagonCount &&
+      slots.every((slot) => Number.isSafeInteger(slot) && slot >= 0 && slot <= 40) && slots.some((slot) => slot > 0);
+  if (!validCapacity || !validWagon) {
+    throw new Error('Invalid cargo capacity for ' + route.group);
+  }
+}
+if (previousDemand) {
+  const targets = new Map(demand.trains.map((route) => [route.destination, route]));
+  const ports = new Set(previousDemand.trains.map((route) => route.destination));
+  if (targets.size !== demand.trains.length || ports.size !== previousDemand.trains.length || ports.size !== targets.size ||
+      previousDemand.trains.some((route) => {
+        const target = targets.get(route.destination);
+        return !target || target.source !== route.source || target.wagon !== route.wagon || target.wagonCount !== route.wagonCount;
+      })) {
+    throw new Error('The previous demand plan must have the same regular rail routes.');
   }
 }
 const highThroughput = {
@@ -108,7 +140,8 @@ const native = {
   stationSpecs: world.stations, oreSites: world.oreSites, median, networkAnchor: world.sourcePole,
   seed: world.seed, mapBlueprintSha256: world.blueprintSha256, mallBlueprintSha256: bulk.blueprintSha256,
   armor: fixture.armor, research: fixture.researched, spawn: fixture.spawn,
-  demand, mall, transferBelts: [...belts.values()], batchSize: 4, batchSpacing: 180, quietTicks: 180,
+  demand, previousDemand,
+  mall, transferBelts: [...belts.values()], batchSize: 4, batchSpacing: 180, quietTicks: 180,
   warmupTicks: warmupMinutes * 3600, sampleTicks: measuredMinutes * 3600,
 };
 

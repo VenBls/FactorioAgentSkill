@@ -11,8 +11,7 @@ const nativeNames = Object.freeze({
 const startupBatches = Object.freeze({
   smelters: { "iron-ore": 7800, "copper-ore": 3200, coal: 1500, stone: 1800 },
   power: { coal: 1600, "uranium-ore": 1200 },
-  circuits: { "sulfuric-acid": 600, "iron-plate": 1100, "plastic-bar": 100 },
-  chemistry: { "crude-oil": 6500 },
+  circuits: { "iron-plate": 1100, "plastic-bar": 100 },
   services: { coal: 600 },
   "mall-bulk": { "iron-ore": 120, "iron-plate": 6000, "copper-plate": 1000, "steel-plate": 500,
     "electronic-circuit": 450, "advanced-circuit": 24, "processing-unit": 20, "plastic-bar": 120,
@@ -32,70 +31,42 @@ export function dockFor(port, district) {
   };
 }
 
-function batchFor(stop, capacity, share) {
-  const starter = startupBatches[stop.district]?.[stop.fluid ?? stop.item];
+function solidBatchFor(stop, capacity, share) {
+  const starter = startupBatches[stop.district]?.[stop.item];
   if (starter) return Math.min(capacity, starter);
   const demand = stop.dispatchPerMinute ?? stop.rate ?? share;
   const target = share ? Math.min(demand, share) : demand;
-  if (stop.fluid) {
-    const floor = stop.fluid === "water" ? 8_000 : 2_000;
-    return Math.min(25_000, Math.floor(capacity / 4), Math.max(floor, Math.ceil((target || floor) * 1.4)));
-  }
   const stack = items[stop.item].stackSize;
   const minimum = Math.max(1, Math.min(target < 180 ? 30 : 150, stack * 2));
   return Math.min(Math.floor(capacity / 2), Math.max(minimum, Math.ceil((target || minimum) * 1.5)));
 }
 
-function dispatchCondition(stop, batch) {
-  const isFluid = Boolean(stop.fluid);
-  const signal = isFluid ? { type: "fluid", name: stop.fluid } : { type: "item", name: stop.item, quality: "normal" };
-  return { type: isFluid ? "fluid_count" : "item_count",
-    condition: { first_signal: signal, comparator: "≥", constant: batch } };
+function departurePriority(stop, material, contested) {
+  const { district } = stop;
+  if (district === "smelters" && ["iron-ore", "coal"].includes(material)) return 65;
+  if (district === "mall-bulk") {
+    if (["iron-plate", "steel-plate"].includes(material)) return 70;
+    if (["electronic-circuit", "stone-brick"].includes(material)) return 80;
+    if (["iron-ore", "plastic-bar"].includes(material)) return 45;
+    if (["advanced-circuit", "processing-unit"].includes(material)) return undefined;
+  }
+  if (district === "circuits" && material === "plastic-bar") return 80;
+  if (!contested || (district === "chemistry" && material === "crude-oil")) return undefined;
+  if (["mall-bulk", "circuits", "smelters", "services"].includes(district)) return 65;
+  return (district === "power" && material !== "coal") || district === "mall-catalog" ? 35 : 50;
 }
 
-function servicePolicy(stop, material, contested, batch) {
-  const { district } = stop;
-  const minTimedLoad = Math.ceil(batch * (stop.fluid ? 0.5 : 0.35));
-  if (district === "smelters" && material === "iron-ore") {
-    return { maxLoadTicks: 14400, minTimedLoad: 3200, unloadDwellTicks: 900, departurePriority: 65 };
-  }
-  if (district === "smelters" && material === "coal") {
-    return { maxLoadTicks: 10800, minTimedLoad: 700, unloadDwellTicks: 3600, departurePriority: 65 };
-  }
-  if (district === "mall-bulk" && (material === "iron-plate" || material === "steel-plate")) {
-    const iron = material === "iron-plate";
-    return { maxLoadTicks: iron ? 10800 : 12600, minTimedLoad: iron ? 1200 : 160,
-      unloadDwellTicks: 2700, departurePriority: 70 };
-  }
-  if (district === "mall-bulk" && material === "electronic-circuit") {
-    return { maxLoadTicks: 7200, minTimedLoad: 120, unloadDwellTicks: 2400, departurePriority: 80 };
-  }
-  if (district === "mall-bulk" && material === "stone-brick") {
-    return { maxLoadTicks: 7200, minTimedLoad, unloadDwellTicks: 2400, departurePriority: 80 };
-  }
-  if (district === "mall-bulk" && (material === "advanced-circuit" || material === "processing-unit")) {
-    return { maxLoadTicks: 5400, minTimedLoad, unloadDwellTicks: 1800 };
-  }
-  if (district === "mall-bulk" && material === "iron-ore") {
-    return { maxLoadTicks: 7200, minTimedLoad, unloadDwellTicks: 3600, departurePriority: 45 };
-  }
-  if (district === "mall-bulk" && material === "plastic-bar") {
-    return { maxLoadTicks: 5400, minTimedLoad: 24, unloadDwellTicks: 21600, departurePriority: 45 };
-  }
-  if (district === "circuits" && material === "plastic-bar") {
-    return { maxLoadTicks: 5400, minTimedLoad: 20, unloadDwellTicks: 7200, departurePriority: 80 };
-  }
-  if (district === "chemistry" && material === "crude-oil") {
-    return { maxLoadTicks: 10800, minTimedLoad: 2600 };
-  }
-  const maxLoadTicks = district === "smelters" || district === "power" || district === "services" ? 7200 : 5400;
-  if (!contested) return { maxLoadTicks, minTimedLoad };
-  if (district === "mall-bulk" || district === "circuits" || district === "smelters" || district === "services") {
-    return { maxLoadTicks, minTimedLoad, unloadDwellTicks: 3600, departurePriority: 65 };
-  }
-  const slowConsumer = (district === "power" && material !== "coal") || district === "mall-catalog";
-  return { maxLoadTicks, minTimedLoad, unloadDwellTicks: slowConsumer ? 14400 : 5400,
-    departurePriority: slowConsumer ? 35 : 50 };
+export function fullCargoRoute(route) {
+  if (route.loading?.type === "full") return route;
+  const { maxLoadTicks, minTimedLoad, unloadDwellTicks, ...freight } = route;
+  const loading = { type: "full" };
+  if (route.wagon === "fluid-wagon") return { ...freight, batch: route.capacity, loading };
+  const stackSize = items[route.material].stackSize;
+  const stacks = Math.min(route.capacity / stackSize, Math.ceil(route.batch / stackSize));
+  const whole = Math.floor(stacks / route.wagonCount);
+  const extra = stacks % route.wagonCount;
+  const cargoSlots = Array.from({ length: route.wagonCount }, (_, index) => whole + Number(index < extra));
+  return { ...freight, batch: stacks * stackSize, loading, cargoSlots };
 }
 
 export function planFreight(stops, { startingCoal = 150 } = {}) {
@@ -132,16 +103,15 @@ export function planFreight(stops, { startingCoal = 150 } = {}) {
       const slots = items[material]?.stackSize;
       const capacity = wagonCount * (stop.fluid ? 50_000 : 40 * slots);
       if (!Number.isSafeInteger(capacity)) throw new Error("Unknown wagon capacity for " + material);
-      const batch = batchFor(stop, capacity, averageShare);
+      const batch = stop.fluid ? capacity : solidBatchFor(stop, capacity, averageShare);
       if (batch <= 0) throw new Error("Bad freight quantity for " + stop.label);
       const area = stop.district === "mall-bulk" ? "大宗" : stop.district === "mall-catalog" ? "补货" : null;
-      trains.push({
+      trains.push(fullCargoRoute({
         group: area ? `超市专供 · ${area} · ${nativeNames[material]}` : nativeNames[material] + " · " + (stop.districtLabel ?? stop.district),
         material, source, destination: stop.label,
         wagon: stop.fluid ? "fluid-wagon" : "cargo-wagon", wagonCount, capacity, batch,
-        ...servicePolicy(stop, material, destinations.length > 1, batch),
-        loading: dispatchCondition(stop, batch), berth: stop,
-      });
+        departurePriority: departurePriority(stop, material, destinations.length > 1), berth: stop,
+      }));
     }
     const ratedDemandPerMinute = destinations.reduce((sum, row) => sum + (row.rate ?? 0), 0);
     supply.push({ material, sourceCount: sources.length, destinationCount: destinations.length,

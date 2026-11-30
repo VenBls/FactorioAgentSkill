@@ -1,0 +1,1008 @@
+{
+  "pass": true,
+  "method": "12 attached red belts, standard researched inserters, no logistic robots. Capped chest makeup is extracted plus final inventory minus initial inventory. All public products are requested simultaneously and must sustain at least 6 items per minute.",
+  "warmupGameMinutes": 15,
+  "measuredGameMinutes": 45,
+  "finalTick": 216000,
+  "placed": 10222,
+  "allPickupProducts": true,
+  "singlePowerNetwork": true,
+  "singleLogisticsNetwork": true,
+  "priorityBeforeUpgrade": true,
+  "dataInputs": {
+    "iron-plate": 108002,
+    "copper-plate": 6648,
+    "steel-plate": 24830,
+    "stone": 10133,
+    "electronic-circuit": 25650,
+    "advanced-circuit": 1472,
+    "stone-brick": 22336,
+    "coal": 1894,
+    "plastic-bar": 498,
+    "processing-unit": 471,
+    "wood": 2463,
+    "iron-ore": 10676
+  },
+  "buses": [
+    {
+      "expected": [
+        "iron-plate",
+        "copper-plate"
+      ],
+      "nativeLanes": [
+        {
+          "iron-plate": true
+        },
+        {
+          "copper-plate": true
+        }
+      ],
+      "correct": true
+    },
+    {
+      "expected": [
+        "steel-plate",
+        "stone"
+      ],
+      "nativeLanes": [
+        {
+          "steel-plate": true
+        },
+        {
+          "stone": true
+        }
+      ],
+      "correct": true
+    },
+    {
+      "expected": [
+        "electronic-circuit",
+        "advanced-circuit"
+      ],
+      "nativeLanes": [
+        {
+          "electronic-circuit": true
+        },
+        {
+          "advanced-circuit": true
+        }
+      ],
+      "correct": true
+    },
+    {
+      "expected": [
+        "stone-brick",
+        "coal"
+      ],
+      "nativeLanes": [
+        {
+          "stone-brick": true
+        },
+        {
+          "coal": true
+        }
+      ],
+      "correct": true
+    },
+    {
+      "expected": [
+        "plastic-bar",
+        "processing-unit"
+      ],
+      "nativeLanes": [
+        {
+          "plastic-bar": true
+        },
+        {
+          "processing-unit": true
+        }
+      ],
+      "correct": true
+    },
+    {
+      "expected": [
+        "wood",
+        "iron-ore"
+      ],
+      "nativeLanes": [
+        {
+          "wood": true
+        },
+        {
+          "iron-ore": true
+        }
+      ],
+      "correct": true
+    },
+    {
+      "expected": [
+        "iron-plate",
+        "coal"
+      ],
+      "nativeLanes": [
+        {
+          "iron-plate": true
+        },
+        {
+          "coal": true
+        }
+      ],
+      "correct": true
+    }
+  ],
+  "checks": {
+    "fast-transport-belt": 27,
+    "fast-underground-belt": 6,
+    "fast-splitter": 6.2,
+    "rail": 59.91111111111111,
+    "rail-signal": 7.688888888888889,
+    "rail-chain-signal": 7.666666666666667,
+    "long-handed-inserter": 6.666666666666667,
+    "fast-inserter": 6.666666666666667,
+    "bulk-inserter": 6.088888888888889,
+    "assembling-machine-1": 6,
+    "assembling-machine-2": 6,
+    "electric-mining-drill": 6,
+    "steel-furnace": 15,
+    "stone-furnace": 10,
+    "steel-chest": 10,
+    "pipe": 12,
+    "pipe-to-ground": 12.933333333333334,
+    "medium-electric-pole": 11.244444444444444,
+    "big-electric-pole": 11.222222222222221,
+    "stone-wall": 15.044444444444444
+  },
+  "outputs": [
+    {
+      "key": "gears-transport",
+      "item": "iron-gear-wheel",
+      "delivered": 0,
+      "startStock": 0,
+      "endStock": 0,
+      "perMinute": 0,
+      "peak": 0,
+      "machines": [
+        {
+          "crafts": 5363,
+          "status": "working",
+          "input": [
+            {
+              "name": "iron-plate",
+              "quality": "normal",
+              "count": 6
+            }
+          ]
+        },
+        {
+          "crafts": 5360,
+          "status": "working",
+          "input": [
+            {
+              "name": "iron-plate",
+              "quality": "normal",
+              "count": 6
+            }
+          ]
+        },
+        {
+          "crafts": 5356,
+          "status": "working",
+          "input": [
+            {
+              "name": "iron-plate",
+              "quality": "normal",
+              "count": 9
+            }
+          ]
+        },
+        {
+          "crafts": 5352,
+          "status": "working",
+          "input": [
+            {
+              "name": "iron-plate",
+              "quality": "normal",
+              "count": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "gears-machines",
+      "item": "iron-gear-wheel",
+      "delivered": 0,
+      "startStock": 0,
+      "endStock": 0,
+      "perMinute": 0,
+      "peak": 1,
+      "firstTick": 6360,
+      "machines": [
+        {
+          "crafts": 5249,
+          "status": "working",
+          "input": [
+            {
+              "name": "iron-plate",
+              "quality": "normal",
+              "count": 6
+            }
+          ]
+        },
+        {
+          "crafts": 5244,
+          "status": "working",
+          "input": [
+            {
+              "name": "iron-plate",
+              "quality": "normal",
+              "count": 7
+            }
+          ]
+        },
+        {
+          "crafts": 3491,
+          "status": "working",
+          "input": [
+            {
+              "name": "iron-plate",
+              "quality": "normal",
+              "count": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "copper-cable",
+      "item": "copper-cable",
+      "delivered": 0,
+      "startStock": 522,
+      "endStock": 1600,
+      "perMinute": 23.955555555555556,
+      "peak": 1600,
+      "firstTick": 40260,
+      "machines": [
+        {
+          "crafts": 3344,
+          "status": "full_output",
+          "input": {}
+        }
+      ]
+    },
+    {
+      "key": "iron-stick",
+      "item": "iron-stick",
+      "delivered": 0,
+      "startStock": 2,
+      "endStock": 0,
+      "perMinute": -0.044444444444444446,
+      "peak": 2,
+      "firstTick": 9360,
+      "machines": [
+        {
+          "crafts": 4847,
+          "status": "working",
+          "input": [
+            {
+              "name": "iron-plate",
+              "quality": "normal",
+              "count": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "transport-belt",
+      "item": "transport-belt",
+      "delivered": 0,
+      "startStock": 16,
+      "endStock": 16,
+      "perMinute": 0,
+      "peak": 16,
+      "firstTick": 4620,
+      "floorReachedTick": 5220,
+      "machines": [
+        {
+          "crafts": 2646,
+          "status": "item_ingredient_shortage",
+          "input": [
+            {
+              "name": "iron-plate",
+              "quality": "normal",
+              "count": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "fast-transport-belt",
+      "item": "fast-transport-belt",
+      "delivered": 1080,
+      "startStock": 363,
+      "endStock": 498,
+      "perMinute": 27,
+      "peak": 500,
+      "firstTick": 6900,
+      "requestedPerMinute": 24,
+      "machines": [
+        {
+          "crafts": 1580,
+          "status": "item_ingredient_shortage",
+          "input": [
+            {
+              "name": "transport-belt",
+              "quality": "normal",
+              "count": 6
+            },
+            {
+              "name": "iron-gear-wheel",
+              "quality": "normal",
+              "count": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "underground-belt",
+      "item": "underground-belt",
+      "delivered": 0,
+      "startStock": 4,
+      "endStock": 122,
+      "perMinute": 2.6222222222222222,
+      "peak": 122,
+      "firstTick": 7440,
+      "floorReachedTick": 8220,
+      "machines": [
+        {
+          "crafts": 330,
+          "status": "item_ingredient_shortage",
+          "input": [
+            {
+              "name": "transport-belt",
+              "quality": "normal",
+              "count": 4
+            },
+            {
+              "name": "iron-plate",
+              "quality": "normal",
+              "count": 22
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "fast-underground-belt",
+      "item": "fast-underground-belt",
+      "delivered": 350,
+      "startStock": 80,
+      "endStock": 0,
+      "perMinute": 6,
+      "peak": 81,
+      "firstTick": 9960,
+      "requestedPerMinute": 10,
+      "machines": [
+        {
+          "crafts": 175,
+          "status": "item_ingredient_shortage",
+          "input": [
+            {
+              "name": "underground-belt",
+              "quality": "normal",
+              "count": 4
+            },
+            {
+              "name": "iron-gear-wheel",
+              "quality": "normal",
+              "count": 29
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "splitter",
+      "item": "splitter",
+      "delivered": 0,
+      "startStock": 1,
+      "endStock": 2,
+      "perMinute": 0.022222222222222223,
+      "peak": 3,
+      "firstTick": 7620,
+      "floorReachedTick": 8280,
+      "machines": [
+        {
+          "crafts": 412,
+          "status": "item_ingredient_shortage",
+          "input": [
+            {
+              "name": "transport-belt",
+              "quality": "normal",
+              "count": 2
+            },
+            {
+              "name": "iron-plate",
+              "quality": "normal",
+              "count": 14
+            },
+            {
+              "name": "electronic-circuit",
+              "quality": "normal",
+              "count": 14
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "fast-splitter",
+      "item": "fast-splitter",
+      "delivered": 349,
+      "startStock": 70,
+      "endStock": 0,
+      "perMinute": 6.2,
+      "peak": 71,
+      "firstTick": 9900,
+      "requestedPerMinute": 10,
+      "machines": [
+        {
+          "crafts": 349,
+          "status": "item_ingredient_shortage",
+          "input": [
+            {
+              "name": "splitter",
+              "quality": "normal",
+              "count": 6
+            },
+            {
+              "name": "iron-gear-wheel",
+              "quality": "normal",
+              "count": 8
+            },
+            {
+              "name": "electronic-circuit",
+              "quality": "normal",
+              "count": 25
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "rail",
+      "item": "rail",
+      "delivered": 2700,
+      "startStock": 800,
+      "endStock": 796,
+      "perMinute": 59.91111111111111,
+      "peak": 801,
+      "firstTick": 13140,
+      "requestedPerMinute": 60,
+      "machines": [
+        {
+          "crafts": 1786,
+          "status": "full_output",
+          "input": [
+            {
+              "name": "stone",
+              "quality": "normal",
+              "count": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "rail-signal",
+      "item": "rail-signal",
+      "delivered": 431,
+      "startStock": 85,
+      "endStock": 0,
+      "perMinute": 7.688888888888889,
+      "peak": 86,
+      "firstTick": 8460,
+      "requestedPerMinute": 10,
+      "machines": [
+        {
+          "crafts": 431,
+          "status": "item_ingredient_shortage",
+          "input": [
+            {
+              "name": "iron-plate",
+              "quality": "normal",
+              "count": 4
+            },
+            {
+              "name": "electronic-circuit",
+              "quality": "normal",
+              "count": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "rail-chain-signal",
+      "item": "rail-chain-signal",
+      "delivered": 431,
+      "startStock": 86,
+      "endStock": 0,
+      "perMinute": 7.666666666666667,
+      "peak": 87,
+      "firstTick": 8280,
+      "requestedPerMinute": 10,
+      "machines": [
+        {
+          "crafts": 432,
+          "status": "item_ingredient_shortage",
+          "input": [
+            {
+              "name": "iron-plate",
+              "quality": "normal",
+              "count": 1
+            },
+            {
+              "name": "electronic-circuit",
+              "quality": "normal",
+              "count": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "inserter",
+      "item": "inserter",
+      "delivered": 0,
+      "startStock": 4,
+      "endStock": 4,
+      "perMinute": 0,
+      "peak": 4,
+      "firstTick": 15600,
+      "floorReachedTick": 16140,
+      "machines": [
+        {
+          "crafts": 1115,
+          "status": "item_ingredient_shortage",
+          "input": [
+            {
+              "name": "iron-plate",
+              "quality": "normal",
+              "count": 3
+            },
+            {
+              "name": "electronic-circuit",
+              "quality": "normal",
+              "count": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "long-handed-inserter",
+      "item": "long-handed-inserter",
+      "delivered": 362,
+      "startStock": 62,
+      "endStock": 0,
+      "perMinute": 6.666666666666667,
+      "peak": 64,
+      "firstTick": 20580,
+      "requestedPerMinute": 10,
+      "machines": [
+        {
+          "crafts": 363,
+          "status": "item_ingredient_shortage",
+          "input": [
+            {
+              "name": "iron-plate",
+              "quality": "normal",
+              "count": 4
+            },
+            {
+              "name": "iron-gear-wheel",
+              "quality": "normal",
+              "count": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "fast-inserter",
+      "item": "fast-inserter",
+      "delivered": 363,
+      "startStock": 63,
+      "endStock": 0,
+      "perMinute": 6.666666666666667,
+      "peak": 65,
+      "firstTick": 20580,
+      "floorReachedTick": 21660,
+      "requestedPerMinute": 10,
+      "machines": [
+        {
+          "crafts": 726,
+          "status": "item_ingredient_shortage",
+          "input": [
+            {
+              "name": "iron-plate",
+              "quality": "normal",
+              "count": 6
+            },
+            {
+              "name": "electronic-circuit",
+              "quality": "normal",
+              "count": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "bulk-inserter",
+      "item": "bulk-inserter",
+      "delivered": 334,
+      "startStock": 60,
+      "endStock": 0,
+      "perMinute": 6.088888888888889,
+      "peak": 61,
+      "firstTick": 22740,
+      "requestedPerMinute": 10,
+      "machines": [
+        {
+          "crafts": 334,
+          "status": "item_ingredient_shortage",
+          "input": [
+            {
+              "name": "fast-inserter",
+              "quality": "normal",
+              "count": 4
+            },
+            {
+              "name": "iron-gear-wheel",
+              "quality": "normal",
+              "count": 10
+            },
+            {
+              "name": "electronic-circuit",
+              "quality": "normal",
+              "count": 47
+            },
+            {
+              "name": "advanced-circuit",
+              "quality": "normal",
+              "count": 7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "assembling-machine-1",
+      "item": "assembling-machine-1",
+      "delivered": 335,
+      "startStock": 65,
+      "endStock": 0,
+      "perMinute": 6,
+      "peak": 66,
+      "firstTick": 15360,
+      "floorReachedTick": 15960,
+      "requestedPerMinute": 10,
+      "machines": [
+        {
+          "crafts": 671,
+          "status": "item_ingredient_shortage",
+          "input": [
+            {
+              "name": "iron-plate",
+              "quality": "normal",
+              "count": 29
+            },
+            {
+              "name": "iron-gear-wheel",
+              "quality": "normal",
+              "count": 3
+            },
+            {
+              "name": "electronic-circuit",
+              "quality": "normal",
+              "count": 12
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "assembling-machine-2",
+      "item": "assembling-machine-2",
+      "delivered": 334,
+      "startStock": 64,
+      "endStock": 0,
+      "perMinute": 6,
+      "peak": 65,
+      "firstTick": 17040,
+      "requestedPerMinute": 10,
+      "machines": [
+        {
+          "crafts": 334,
+          "status": "item_ingredient_shortage",
+          "input": [
+            {
+              "name": "steel-plate",
+              "quality": "normal",
+              "count": 8
+            },
+            {
+              "name": "iron-gear-wheel",
+              "quality": "normal",
+              "count": 5
+            },
+            {
+              "name": "electronic-circuit",
+              "quality": "normal",
+              "count": 12
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "electric-mining-drill",
+      "item": "electric-mining-drill",
+      "delivered": 335,
+      "startStock": 65,
+      "endStock": 0,
+      "perMinute": 6,
+      "peak": 66,
+      "firstTick": 15180,
+      "requestedPerMinute": 10,
+      "machines": [
+        {
+          "crafts": 335,
+          "status": "working",
+          "input": [
+            {
+              "name": "iron-plate",
+              "quality": "normal",
+              "count": 20
+            },
+            {
+              "name": "iron-gear-wheel",
+              "quality": "normal",
+              "count": 1
+            },
+            {
+              "name": "electronic-circuit",
+              "quality": "normal",
+              "count": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "steel-furnace",
+      "item": "steel-furnace",
+      "delivered": 450,
+      "startStock": 199,
+      "endStock": 424,
+      "perMinute": 15,
+      "peak": 425,
+      "firstTick": 6480,
+      "requestedPerMinute": 10,
+      "machines": [
+        {
+          "crafts": 874,
+          "status": "working",
+          "input": [
+            {
+              "name": "stone-brick",
+              "quality": "normal",
+              "count": 23
+            },
+            {
+              "name": "steel-plate",
+              "quality": "normal",
+              "count": 15
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "stone-furnace",
+      "item": "stone-furnace",
+      "delivered": 450,
+      "startStock": 500,
+      "endStock": 500,
+      "perMinute": 10,
+      "peak": 501,
+      "firstTick": 4740,
+      "requestedPerMinute": 10,
+      "machines": [
+        {
+          "crafts": 997,
+          "status": "full_output",
+          "input": [
+            {
+              "name": "stone",
+              "quality": "normal",
+              "count": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "steel-chest",
+      "item": "steel-chest",
+      "delivered": 450,
+      "startStock": 500,
+      "endStock": 500,
+      "perMinute": 10,
+      "peak": 501,
+      "firstTick": 5700,
+      "requestedPerMinute": 10,
+      "machines": [
+        {
+          "crafts": 999,
+          "status": "full_output",
+          "input": [
+            {
+              "name": "steel-plate",
+              "quality": "normal",
+              "count": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "pipe",
+      "item": "pipe",
+      "delivered": 540,
+      "startStock": 400,
+      "endStock": 400,
+      "perMinute": 12,
+      "peak": 401,
+      "firstTick": 7020,
+      "floorReachedTick": 8400,
+      "requestedPerMinute": 12,
+      "machines": [
+        {
+          "crafts": 4342,
+          "status": "working",
+          "input": [
+            {
+              "name": "iron-plate",
+              "quality": "normal",
+              "count": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "pipe-to-ground",
+      "item": "pipe-to-ground",
+      "delivered": 450,
+      "startStock": 90,
+      "endStock": 222,
+      "perMinute": 12.933333333333334,
+      "peak": 224,
+      "firstTick": 10140,
+      "requestedPerMinute": 10,
+      "machines": [
+        {
+          "crafts": 337,
+          "status": "item_ingredient_shortage",
+          "input": [
+            {
+              "name": "pipe",
+              "quality": "normal",
+              "count": 1
+            },
+            {
+              "name": "iron-plate",
+              "quality": "normal",
+              "count": 19
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "medium-electric-pole",
+      "item": "medium-electric-pole",
+      "delivered": 450,
+      "startStock": 87,
+      "endStock": 143,
+      "perMinute": 11.244444444444444,
+      "peak": 144,
+      "firstTick": 12240,
+      "requestedPerMinute": 10,
+      "machines": [
+        {
+          "crafts": 593,
+          "status": "working",
+          "input": [
+            {
+              "name": "steel-plate",
+              "quality": "normal",
+              "count": 8
+            },
+            {
+              "name": "copper-cable",
+              "quality": "normal",
+              "count": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "big-electric-pole",
+      "item": "big-electric-pole",
+      "delivered": 450,
+      "startStock": 86,
+      "endStock": 141,
+      "perMinute": 11.222222222222221,
+      "peak": 142,
+      "firstTick": 12480,
+      "requestedPerMinute": 10,
+      "machines": [
+        {
+          "crafts": 592,
+          "status": "item_ingredient_shortage",
+          "input": [
+            {
+              "name": "steel-plate",
+              "quality": "normal",
+              "count": 19
+            },
+            {
+              "name": "iron-stick",
+              "quality": "normal",
+              "count": 5
+            },
+            {
+              "name": "copper-cable",
+              "quality": "normal",
+              "count": 14
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "stone-wall",
+      "item": "stone-wall",
+      "delivered": 540,
+      "startStock": 1063,
+      "endStock": 1200,
+      "perMinute": 15.044444444444444,
+      "peak": 1201,
+      "firstTick": 5580,
+      "requestedPerMinute": 12,
+      "machines": [
+        {
+          "crafts": 1789,
+          "status": "full_output",
+          "input": [
+            {
+              "name": "stone-brick",
+              "quality": "normal",
+              "count": 4
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "engineVersion": "2.1.25",
+  "blueprintSha256": "13ab358db272a1e8ee3b8eb8960e413819fc431e7e33788ed3586e09ad5019c9"
+}

@@ -45,6 +45,7 @@ local function place_trains(surface, force)
     if route.departurePriority then receiving.train_stop_priority = route.departurePriority end
     local stock = {}
     local train = construction.spawn_consist(surface, force, route.berth.railCenter, route.wagon, route.wagonCount, stock)
+    dispatch.cargo_capacity(train, route, true)
     assert(stock[1].get_fuel_inventory().insert{name="coal",count=spec.demand.startingCoal} == spec.demand.startingCoal)
     train.manual_mode = true
     local schedule = train.get_schedule()
@@ -68,6 +69,7 @@ local function activate(event)
   if not state then
     local surface, force = assert(game.surfaces.nauvis), game.forces.player
     assert(#fleet.find(surface, force) == 0, "Fresh activation may only add trains to an empty roster")
+    if spec.demand.trains[1].loading.type == "full" then audit.station_limits(surface, force, true) end
     local caps = loading.prepare(surface, spec.stationSpecs, {loadingStacks=2})
     local trains = place_trains(surface, force)
     state = {surface=surface, force=force, trains=trains, nextWave=event.tick, firstTick=event.tick, released=0, releases={}, loading=caps}

@@ -50,6 +50,21 @@ function audit.power(surface, force, spec)
     maxWireLength=max_wire, poweredStationPoles=working_poles, electricallyAttachedDocks=linked_stops, producers=#producers}
 end
 
+function audit.station_limits(surface, force, apply)
+  local count, changed, reservations = 0, 0, 0
+  for _, stop in ipairs(surface.find_entities_filtered{type="train-stop",force=force}) do
+    if stop.trains_limit ~= 1 then
+      assert(apply, "Native train stop limit differs from one at " .. stop.backer_name)
+      stop.trains_limit = 1
+      changed = changed + 1
+    end
+    count = count + 1
+    reservations = math.max(reservations, stop.trains_count)
+  end
+  assert(apply or reservations <= 1, "A native train stop still has more than one active reservation")
+  return {count=count, changed=changed, limit=1, maxActiveReservations=reservations}
+end
+
 function audit.terrain(surface, force, spec)
   assert(surface.map_gen_settings.seed == spec.seed, "Save uses the wrong terrain seed")
   local track_count, connected_signals = 0, 0
@@ -68,10 +83,12 @@ function audit.terrain(surface, force, spec)
     assert(#signal.get_connected_rails() > 0, "Unattached signal at " .. point_key(signal.position))
     connected_signals = connected_signals + 1
   end
+  local full_cargo = spec.demand.trains[1].loading.type == "full"
+  local station_limits = full_cargo and audit.station_limits(surface, force) or nil
   for _, row in ipairs(spec.stationSpecs) do
     local stop = construction.at_train_stop(surface, row)
     assert(stop.connected_rail and stop.backer_name == row.label, "Detached or renamed native dock " .. row.label)
-    assert(stop.trains_limit == row.trainLimit, "Wrong queue limit at " .. row.label)
+    if not full_cargo then assert(stop.trains_limit == row.trainLimit, "Wrong queue limit at " .. row.label) end
   end
   local sources = {}
   for _, row in ipairs(spec.oreSites) do
@@ -94,7 +111,7 @@ function audit.terrain(surface, force, spec)
   end
   return {
     railEntities=track_count, connectedSignals=connected_signals,
-    stations=#spec.stationSpecs, protectedFootprintOverlaps=protected, naturalSources=sources,
+    stations=#spec.stationSpecs, stationLimits=station_limits, protectedFootprintOverlaps=protected, naturalSources=sources,
   }
 end
 
@@ -158,8 +175,10 @@ function audit.roster(surface, force, spec, verify_interrupts)
     local schedule = train.get_schedule()
     assert(records[1].station == row.source and records[2].station == row.destination,
       "Incorrect regular route for " .. row.group)
-    assert(row.loading.condition.comparator == "≥" and row.loading.condition.constant == row.batch
-      and row.loading.condition.first_signal.name == row.material, "Incorrect planned load quantity for " .. row.group)
+    if row.loading.type ~= "full" then
+      assert(row.loading.condition.comparator == "≥" and row.loading.condition.constant == row.batch
+        and row.loading.condition.first_signal.name == row.material, "Incorrect planned load quantity for " .. row.group)
+    end
     local wanted = dispatch.records(row)
     dispatch.assert_conditions(records[1].wait_conditions,wanted[1].wait_conditions,row.group .. " loading")
     dispatch.assert_conditions(records[2].wait_conditions,wanted[2].wait_conditions,row.group .. " unloading")
@@ -171,6 +190,7 @@ function audit.roster(surface, force, spec, verify_interrupts)
       "Incorrect native consist length for " .. row.group)
     assert((row.wagon == "fluid-wagon" and #train.fluid_wagons == row.wagonCount) or
       (row.wagon == "cargo-wagon" and #train.cargo_wagons == row.wagonCount), "Incorrect native wagon type")
+    dispatch.cargo_capacity(train, row)
     if wanted_interrupts then check_interrupts(schedule, wanted_interrupts) end
     results[#results+1] = {train=train, planned=row}
   end

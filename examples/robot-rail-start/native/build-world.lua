@@ -771,7 +771,7 @@ local function audit_rails(surface,force)
   for index, row in ipairs(plan) do
     local stop=at_train_stop(surface,row)
     assert(stop.connected_rail and stop.backer_name==row.label,"Disconnected or incorrectly named train stop " .. row.label)
-    assert(stop.trains_limit==(row.trainLimit or 2),"Incorrect native train limit at " .. row.label)
+    assert(stop.trains_limit==(row.trainLimit or 1),"Incorrect native train limit at " .. row.label)
     stops[index]=stop
     results[index]={station=stop.backer_name,position=stop.position,rail=stop.connected_rail.position,
       trainLimit=stop.trains_limit,waitingLength=row.waitingLength,wagons=row.wagons}
