@@ -4,7 +4,7 @@
 
 先将玩家意图记录为目标物料和每分钟数量、可用进料、水电、版本、星球和模组、每站的编组、建设范围和锁定的铁路接口。配方数据取自目标版本的游戏或已核对的数据源。站场可以按车站和车厢约定交付，具体全网调度按本次范围处理。
 
-离线工具接受 JSON 结构。Codex 决定需要的设备和位置，并可引用已有蓝图组件。计算器核算结果并编出游戏导入字符串。自动排布的覆盖范围由具体的模板或生成器决定。玩家可以在工作台看格网，也可使用原生截图核实视觉效果。
+设计工具接受 JSON 结构。Codex 决定设备、位置和已有组件，计算器核算结果并编出游戏导入字符串。自动排布的范围由模板或生成器决定。蓝图库展示远程渲染的缩略图，详细格网供检查连接和布局。
 
 ## 调用方式
 
@@ -25,8 +25,15 @@ HTTP 错误包含 `error.code` 和 `error.message`。POST 接收 UTF-8 JSON 对�
 | `POST /api/v1/blueprints/decode` | 接收 `{ "blueprint": ... }`，返回原生 JSON |
 | `POST /api/v1/blueprints/inspect` | 接收 `{ "blueprint": ... }`，返回原生 JSON 和实体、车站、地砖、配方等概览 |
 | `GET /api/v1/library?q=查询词&key=模块键` | 查询蓝图修订，两参数均可省略 |
-| `POST /api/v1/library` | 保存 `{ "key": ..., "blueprint": ..., "label": ..., "tags": ..., "notes": ... }` |
+| `POST /api/v1/library` | 从蓝图字符串及模板资料创建修订 |
 | `GET /api/v1/library/{id}` | 获取一项修订以及可导入字符串 |
+| `PATCH /api/v1/library/{id}` | 从指定修订更新资料或蓝图，保留其历史 |
+| `DELETE /api/v1/library/{id}` | 删除指定修订 |
+| `POST /api/v1/library/{id}/thumbnail` | 通过配置的 FBSR 接口生成并保存该修订的 PNG |
+| `GET /api/v1/library/{id}/thumbnail` | 返回与该蓝图哈希配对的 PNG |
+| `POST /api/v1/prototypes/lookup` | 查询 Factorio 原型的简体中文名称和本地图标 URL |
+| `POST /api/v1/blueprints/validate` | 使用部署者选定的官方 Headless 服务端核验单页 |
+| `GET /api/v1/health` | 检查验证与渲染接口是否配置 |
 
 CLI 支持相同本地计算。用 `-` 读取标准输入，`--output` 保存结果；`design --exchange` 输出可导入字符串。Node 调用者可从 `lib/index.mjs` 导入 `designBlueprint`、`analyzeProduction`、`analyzeLogistics`、蓝图编解码/检查函数和 `createBlueprintLibrary`。
 
@@ -53,10 +60,22 @@ R12 示例以每分钟 12 个物流机器人和石油气直供计算。若希望
 
 ## 蓝图库
 
-同一个 `key` 可保存多个修订。 `key` 为小写英文字母、数字和连字符，标题和标签可用中文。每项记录有 `id`、原字符串的 `blueprintSha256`、写入时间和分类。相同键、蓝图及元信息重复提交得到同一修订。需要同一施工图时，用 ID 取回并导出；变化后的蓝图用同一键另存修订。支持单张蓝图和蓝图书。运行时备份整个 `out/library`，自定义位置则备份 `FACTORIO_LIBRARY_DIR`。
+同一个 `key` 可保存多个修订。`key` 为小写英文字母、数字和连字符，标题和标签可用中文。每项记录有 `id`、交换字符串的 `blueprintSha256`、写入时间和分类。相同键、蓝图及元信息重复提交得到同一修订。编辑产生新修订，删除以单个修订为单位。支持单张蓝图或蓝图书。备份整个 `out/library` 或 `FACTORIO_LIBRARY_DIR`，包含图像缓存。
+
+| 字段 | 填写方式 |
+| --- | --- |
+| `designReasoning` | 说明选择该工艺、排布、带宽和扩建方式的依据 |
+| `notes` | 写接口、依赖、进出料、使用或部署限制及实测摘要 |
+| `sourcePath` | 生成脚本或规格的仓库相对路径，便于追溯设计 |
+| `materials` | 明确记录建筑、地砖和插件。自动统计的来源标为 `blueprint-counts`，有原型映射或实扣清单时可提供复核过的 `materials` |
+| `dimensions` | 长宽格数。精确占地可由设计者提供，自动坐标范围会注明来源 |
+| `thumbnail` | 由渲染接口生成。保存 PNG 并按蓝图哈希关联，改图后生成对应新图片 |
+| `flows` | 单份单元的额定流量。`inputs` 和 `outputs` 各是 `{ name, kind, perMinute, label? }` 列表。`kind` 为 `item`、`fluid` 或产出侧的 `research`、`power`。电量填 MJ/游戏分钟，网页换算为 MW。输入可另填 `supplyPerMinute`（配给），产出可另填 `measuredPerMinute`（实测）；实测条件写在 `notes` |
+
+记录的 `completeness` 显示正式模板还缺哪些材料。旧修订仍可查阅和复制，补填思路与备注时可对应源文件和证据。AI 设计交付时保留脚本、设计说明和修订 ID。
 
 ```powershell
-node cli.mjs library add r12 examples/r12/robot-district-book.txt --label 'R12 蓝图书' --tag 铁路
+node cli.mjs library add r12 examples/r12/robot-district-book.txt --label 'R12 蓝图书' --tag 铁路 --source-path examples/rebuild-r12.mjs --design-reasoning '铁路接驳和生产区模块分别维护' --notes '使用前核对站名、接轨和原料供给'
 node cli.mjs library list --key r12
 $revisionId = (node cli.mjs library list --key r12 | ConvertFrom-Json)[0].id
 node cli.mjs library get $revisionId --exchange --output out/revision.txt
@@ -64,8 +83,17 @@ node cli.mjs library get $revisionId --exchange --output out/revision.txt
 
 内置 R12 例子的调试数据和原生验证按文件哈希关联。历史原生报告计算输入文件的完整字节哈希；蓝图库计算去掉首尾空白后的交换字符串哈希。写入输出文件时，CLI 附加换行符。
 
-## 原生测试与截图
+## 用服务端验证和生成缩略图
 
-工具可读取一张蓝图文件，例如用 `node native/native-factorio.mjs render out/assembly.txt --game space-age --output-dir out/assembly-preview`。工具用一次性场景和独立配置启动同版本 Factorio，并自动结束独立预览进程。 `validate` 只运行无界面验收， `render` 调用本机图形客户端。可以用 `--game base` 切换原版，`--factorio` 或 `FACTORIO_EXE` 指定可执行文件，`--timeout` 指定秒数。用新的输出目录保存每次截图。蓝图书先选定并导出单个页面。第三方模组和特定星球规则需对应环境另测。
+在工作台选一张单页，选择原版或太空时代并点击服务器验证。AI 可以直接提交最终交换字符串。
 
-原生 JSON 中有版本、模组、输入文件哈希、实际实体数、方向、车站等核验结果。网页格网由蓝图布局实时绘制，使用已知原型的占地及轨道连接数据。未知或部分支持的原型可用原生截图复核。 [游戏截图 API](https://lua-api.factorio.com/latest/classes/LuaGameScript.html#take_screenshot)
+```powershell
+$validation = @{ blueprint = (Get-Content out/assembly.txt -Raw); game = 'space-age' } | ConvertTo-Json
+Invoke-RestMethod 'http://127.0.0.1:8787/api/v1/blueprints/validate' -Method Post -ContentType 'application/json' -Body $validation
+```
+
+服务端用官方 Linux Headless 的一次性配置、模组和场景，返回 `pass`、`execution: "server-headless"`、`engineVersion`、`blueprintSha256` 和建造读回。蓝图兼容性失败的验收报告也可返回 `pass: false`。服务未配置、不可达和超时按 HTTP 错误报告。专用原型、地形、吞吐、列车调度和特定星球规则需在匹配的服务端场景实测。 [下载和部署](../README.md#下载-factorio-服务端)
+
+生成缩略图时，工作台发送蓝图库中该修订的字符串到部署者配置的 HTTP 渲染接口，并按蓝图哈希保存 PNG。图片由渲染器绘制，服务器验收结果单独记录。 [缩略图部署和限制](thumbnails.md)
+
+图标和材料译名从 `FACTORIO_GAME_DATA` 指向的正版客户端 `data` 目录读取；可用 `FACTORIO_PROTOTYPE_DUMP` 指定同版本的 `data-raw-dump.json` 查找原型资源的别名与路径。网站只提供图标查询和图片读取，素材留在本机安装中。Windows 启动脚本会识别本机现有的客户端与原型导出。

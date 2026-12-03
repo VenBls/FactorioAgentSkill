@@ -9,7 +9,7 @@ import { parseArgs } from "node:util";
 const scenario = "processing-cells";
 const prefix = "factorio-processing-cells-";
 const reportName = "cell-throughput.json";
-const usage = "Usage: node examples/processing-cells/verify-cells.mjs <blueprint.txt> [--manifest FILE] [--report FILE] [--game base|space-age] [--warmup 5] [--minutes 6] [--inserter-capacity-level 0] [--factorio PATH]";
+const usage = "Usage: node examples/processing-cells/verify-cells.mjs <blueprint.txt> [--manifest FILE] [--report FILE] [--game base|space-age] [--warmup 5] [--minutes 6] [--inserter-capacity-level 0] [--flow-item NAME] [--stock-item NAME] [--exclusive-output] [--factorio PATH]";
 
 function gameMinutes(value, option, minimum) {
   const number = Number(value);
@@ -76,6 +76,9 @@ function main(args) {
       warmup: { type: "string", default: "5" },
       minutes: { type: "string", default: "6" },
       "inserter-capacity-level": { type: "string", default: "0" },
+      "flow-item": { type: "string", multiple: true, default: [] },
+      "stock-item": { type: "string", multiple: true, default: [] },
+      "exclusive-output": { type: "boolean", default: false },
       factorio: { type: "string" },
       help: { type: "boolean", short: "h" },
     },
@@ -105,6 +108,9 @@ function main(args) {
     warmupTicks: gameMinutes(values.warmup, "warmup", 0),
     measureTicks: gameMinutes(values.minutes, "minutes", 1),
     inserterCapacityLevel,
+    flowItems: values["flow-item"],
+    stockItems: values["stock-item"],
+    exclusiveOutput: values["exclusive-output"],
   };
   const parent = realpathSync(tmpdir());
   const scratch = mkdtempSync(join(parent, prefix));

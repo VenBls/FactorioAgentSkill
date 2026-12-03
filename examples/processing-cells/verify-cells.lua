@@ -128,6 +128,43 @@ local function flow_snapshot()
   return snapshot
 end
 
+local function stock_snapshot()
+  local amount, in_craft = {}, {}
+  for _, item in ipairs(config.stockItems) do
+    amount[item], in_craft[item] = 0, 0
+  end
+  local function add(counts)
+    for _, stack in ipairs(counts) do
+      if amount[stack.name] then amount[stack.name] = amount[stack.name]+stack.count end
+    end
+  end
+  local surface = storage.surface
+  local force = game.forces.player
+  for _, belt in ipairs(surface.find_entities_filtered{type={"transport-belt","underground-belt","splitter"},force=force}) do
+    for index=1,belt.get_max_transport_line_index() do
+      add(belt.get_transport_line(index).get_contents())
+    end
+  end
+  for _, inserter in ipairs(surface.find_entities_filtered{type="inserter",force=force}) do
+    local held = inserter.held_stack
+    if held.valid_for_read and amount[held.name] then amount[held.name] = amount[held.name]+held.count end
+  end
+  for _, machine in ipairs(surface.find_entities_filtered{type={"furnace","assembling-machine"},force=force}) do
+    for _, slot in ipairs({defines.inventory.crafter_input,defines.inventory.crafter_output,defines.inventory.fuel}) do
+      local inventory = machine.get_inventory(slot)
+      if inventory then add(inventory.get_contents()) end
+    end
+    if machine.result_quality then
+      for _, ingredient in ipairs(machine.get_recipe().ingredients) do
+        if ingredient.type=="item" and in_craft[ingredient.name] then
+          in_craft[ingredient.name] = in_craft[ingredient.name]+ingredient.amount
+        end
+      end
+    end
+  end
+  return {stored=amount,inCraft=in_craft}
+end
+
 local function setup()
   local report = {
     stage="setup",
@@ -158,10 +195,15 @@ local function setup()
   end
   storage.cells = {}
   storage.flowItems = {}
+  for _, item in ipairs(config.flowItems) do
+    assert(prototypes.item[item],"Unknown flow statistics item " .. item)
+    storage.flowItems[item] = true
+  end
   local powered = {}
   report.poweredNetworks = 0
   for index, spec in ipairs(config.cells) do
     local cell = {id=spec.id,inputs={},perLane={0,0},minuteCounts={},total=0,lastMinuteCount=0}
+    if config.exclusiveOutput then cell.unexpectedOutputItems = {} end
     for _, port in ipairs(spec.ports) do
       if port.role=="power" then
         cell.pole = find_port(surface,port,offset,"electric-pole")
@@ -204,6 +246,7 @@ local function setup()
   report.stage = "measure"
   storage.start = game.tick
   storage.flowBefore = flow_snapshot()
+  if #config.stockItems>0 and config.warmupTicks==0 then storage.stockBefore = stock_snapshot() end
 end
 
 local function feed(endpoint, elapsed, measured)
@@ -228,7 +271,16 @@ local function sample(cell, elapsed)
   local time = elapsed-config.warmupTicks
   for _, input in ipairs(cell.inputs) do feed(input,elapsed,time>0) end
   for lane = 1, 2 do
-    local collected = cell.output.belt.get_transport_line(lane).remove_item{name=cell.output.item,count=32}
+    local line = cell.output.belt.get_transport_line(lane)
+    if cell.unexpectedOutputItems then
+      for _, stack in ipairs(line.get_contents()) do
+        if stack.name~=cell.output.item then
+          local removed = line.remove_item{name=stack.name,quality=stack.quality,count=stack.count}
+          cell.unexpectedOutputItems[stack.name] = (cell.unexpectedOutputItems[stack.name] or 0)+removed
+        end
+      end
+    end
+    local collected = line.remove_item{name=cell.output.item,count=32}
     if time>0 then
       cell.total = cell.total+collected
       cell.perLane[lane] = cell.perLane[lane]+collected
@@ -260,12 +312,13 @@ local function summarize()
     report.cells[index] = {id=cell.id,item=cell.output.item,targetPerGameMinute=cell.output.rating,
       measuredItems=cell.total,perGameMinute=rate,perLane=cell.perLane,
       perLanePerGameMinute={cell.perLane[1]/duration,cell.perLane[2]/duration},minuteCounts=cell.minuteCounts,
-      belt=cell.output.belt.name,inputs=inputs}
+      belt=cell.output.belt.name,inputs=inputs,unexpectedOutputItems=cell.unexpectedOutputItems}
     local aggregate = report.totalsByItem[cell.output.item] or {measuredItems=0,perGameMinute=0}
     aggregate.measuredItems = aggregate.measuredItems+cell.total
     aggregate.perGameMinute = aggregate.perGameMinute+rate
     report.totalsByItem[cell.output.item] = aggregate
     if rate<cell.output.rating then passed=false end
+    if cell.unexpectedOutputItems and next(cell.unexpectedOutputItems) then passed=false end
   end
   report.nativeItemStatistics = {}
   for item, latest in pairs(flow_snapshot()) do
@@ -274,6 +327,7 @@ local function summarize()
     report.nativeItemStatistics[item] = {produced=produced,consumed=consumed,
       producedPerGameMinute=produced/duration,consumedPerGameMinute=consumed/duration}
   end
+  if storage.stockBefore then report.nativeStock = {before=storage.stockBefore,after=stock_snapshot()} end
   finish(passed)
 end
 
@@ -288,5 +342,6 @@ script.on_event(defines.events.on_tick,function(event)
   if elapsed<1 then return end
   if elapsed==config.warmupTicks then storage.flowBefore=flow_snapshot() end
   for _, cell in ipairs(storage.cells) do sample(cell,elapsed) end
+  if #config.stockItems>0 and elapsed==config.warmupTicks then storage.stockBefore = stock_snapshot() end
   if elapsed>=config.warmupTicks+config.measureTicks then summarize() end
 end)

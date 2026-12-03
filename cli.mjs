@@ -40,6 +40,8 @@ async function libraryCommand([action, argument, path, ...rest], values) {
       label: values.label,
       tags: values.tag,
       notes: values.notes,
+      designReasoning: values['design-reasoning'],
+      sourcePath: values['source-path'],
     });
   }
   throw new Error('Use library list, library get <id>, or library add <key> <file|->');
@@ -51,6 +53,7 @@ async function main() {
     options: {
       output: { type: 'string', short: 'o' }, exchange: { type: 'boolean' }, help: { type: 'boolean', short: 'h' },
       label: { type: 'string' }, tag: { type: 'string', multiple: true }, notes: { type: 'string' },
+      'design-reasoning': { type: 'string' }, 'source-path': { type: 'string' },
       query: { type: 'string' }, key: { type: 'string' },
     },
   });
@@ -58,7 +61,7 @@ async function main() {
   if (values.help) {
     console.log([
       'Usage: node cli.mjs <design|production|logistics|inspect|decode|encode> <file|-> [--output file] [--exchange]',
-      '       node cli.mjs library add <key> <file|-> [--label text] [--tag text] [--notes text]',
+      '       node cli.mjs library add <key> <file|-> [--label text] [--tag text] [--notes text] [--design-reasoning text] [--source-path path]',
       '       node cli.mjs library list [--query text] [--key key]',
       '       node cli.mjs library get <id> [--exchange] [--output file]',
     ].join('\n'));

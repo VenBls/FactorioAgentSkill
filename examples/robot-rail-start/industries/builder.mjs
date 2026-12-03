@@ -119,9 +119,9 @@ export class Builder {
 }
 
 const dimensions = {
-  'assembling-machine-2': [3,3], 'chemical-plant': [3,3], 'electric-mining-drill': [3,3],
+  'assembling-machine-2': [3,3], 'assembling-machine-3': [3,3], 'chemical-plant': [3,3], 'electric-mining-drill': [3,3],
   'fast-splitter': [2,1], 'steel-furnace': [2,2], 'oil-refinery': [5,5],
-  boiler: [3,2], 'steam-engine': [3,5],
+  boiler: [3,2], pump: [1,2], 'steam-engine': [3,5],
 };
 
 export function checksCount(value, label, maximum) {

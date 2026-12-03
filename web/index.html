@@ -3,91 +3,276 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#101614">
-  <title>FactorioAgent · 蓝图工作台</title>
+  <meta name="theme-color" content="#0e1622">
+  <title>FactorioAgent · 蓝图库</title>
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/style.css">
   <script type="module" src="/app.js"></script>
 </head>
 <body>
   <header class="masthead shell">
-    <div class="brand"><span class="brand-icon" aria-hidden="true"><i></i><i></i><i></i><i></i></span>FactorioAgent</div>
-    <span class="instance"><span aria-hidden="true"></span>本地工作台</span>
+    <a class="brand" href="/"><img src="/icon.svg" width="28" height="28" alt="">FactorioAgent</a>
+    <nav class="site-nav" aria-label="导航">
+      <a href="#library" aria-current="page">蓝图库</a>
+      <a href="#design-workspace" id="open-workspace">设计工作台</a>
+      <a href="/design-principles.html">设计原则</a>
+      <a href="/openapi.json">AI 接口</a>
+    </nav>
   </header>
   <main class="shell">
-    <h1>蓝图工作台</h1>
-    <section class="workspace" aria-label="蓝图设计与查看">
-      <form id="work-form" class="card input-card">
-        <h2>设计与导入</h2>
-        <fieldset class="mode" aria-label="输入类型">
-          <label><input type="radio" name="mode" value="blueprint" checked>蓝图字符串</label>
-          <label><input type="radio" name="mode" value="spec">设计 JSON</label>
-        </fieldset>
-        <label for="work-input" class="input-label" id="work-label">Factorio 蓝图或蓝图书</label>
-        <textarea id="work-input" spellcheck="false" autocapitalize="off" placeholder="粘贴以 0 开头的字符串"></textarea>
-        <button type="submit" class="primary" id="work-submit">读取蓝图</button>
-        <div class="examples">
-          <button type="button" id="example-r12">打开 R12 工厂</button>
-          <button type="button" id="example-compact">填入设计样例</button>
+    <section id="library" aria-labelledby="library-title">
+      <div class="library-heading">
+        <div>
+          <p class="library-kicker">FACTORIO / BLUEPRINTS</p>
+          <h1 id="library-title">蓝图库</h1>
+          <p class="library-intro">查找工厂蓝图，预览布局，一键复制到游戏。</p>
         </div>
-        <p id="work-status" class="work-status" role="status"></p>
-      </form>
-      <div class="results">
-        <section class="card map-card" aria-labelledby="map-title">
-          <div class="card-heading">
-            <div class="map-title">
-              <h2 id="map-title">布局预览</h2>
-              <p id="bp-source" role="status">等待加载蓝图</p>
-            </div>
-            <div class="actions">
-              <select id="bp-book" aria-label="蓝图书页面" hidden></select>
-              <button type="button" id="work-download" disabled>下载蓝图</button>
-            </div>
-          </div>
-          <div class="map-viewport">
-            <canvas id="bp-canvas" tabindex="0" aria-label="Factorio 蓝图坐标图。按加减键缩放、方向键平移、0 键显示全图。"></canvas>
-            <div class="map-tools" aria-label="地图控制">
-              <button type="button" data-blueprint-view="all">全图</button>
-              <button type="button" id="bp-grid" aria-pressed="false">网格</button>
-              <button type="button" id="bp-minus" aria-label="缩小">−</button>
-              <button type="button" id="bp-plus" aria-label="放大">+</button>
-            </div>
-          </div>
-          <div class="map-footer"><span>拖动平移 · 滚轮或双指缩放 · 点击实体检查</span><output id="bp-position"></output></div>
-        </section>
-        <div class="details-grid">
-          <section class="card info-card" aria-labelledby="stations-title">
-            <h2 id="stations-title">车站</h2>
-            <div id="bp-stations" class="station-list"><p>加载后可在此定位车站。</p></div>
-          </section>
-          <section class="card info-card" aria-labelledby="bp-detail" aria-live="polite">
-            <h2 id="bp-detail">实体检查</h2>
-            <p id="bp-entity-meta">点击地图上的站台、泵、机器或其他实体。</p>
-            <p id="bp-entity-data"></p>
-            <button type="button" id="bp-copy-stop" hidden>复制游戏站名</button>
-          </section>
-        </div>
-        <section class="card info-card" id="production" aria-labelledby="production-title" hidden>
-          <h2 id="production-title">理论产量</h2>
-          <p id="production-status"></p>
-          <dl id="production-values"></dl>
-        </section>
-        <p class="preview-note">从蓝图坐标绘制。占位图标表示暂未绘制的实体类型。游戏引擎验证另行运行。</p>
+        <button id="library-add" type="button" class="primary compact-button">
+          <span aria-hidden="true">＋</span> 导入蓝图
+        </button>
       </div>
-      <section class="card input-card library-card" aria-labelledby="library-title">
-        <h2 id="library-title">本地蓝图库</h2>
-        <form id="library-search" class="library-form">
-          <input type="search" id="library-query" maxlength="200" aria-label="搜索蓝图库" placeholder="按名称、编号或标签搜索">
-          <button type="submit">搜索</button>
+      <div class="library-toolbar">
+        <form id="library-search" class="library-search" role="search">
+          <label for="library-query" class="sr-only">搜索蓝图库</label>
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+            <circle cx="10.5" cy="10.5" r="5.5"/><path d="m15 15 4.5 4.5"/>
+          </svg>
+          <input type="search" id="library-query" maxlength="200" autocomplete="off" placeholder="搜索蓝图、原料、产品或标签">
         </form>
-        <ul id="library-results" class="library-list"></ul>
-        <form id="library-save" class="library-form library-save">
-          <label for="library-key">蓝图编号</label>
-          <input id="library-key" required maxlength="80" pattern="[a-z0-9][a-z0-9\-]{0,79}" autocomplete="off" placeholder="例如 r12" title="输入小写英文字母、数字和连字符">
-          <button type="submit" id="library-save-button" disabled>保存当前蓝图</button>
-        </form>
-        <p id="library-status" class="work-status" role="status"></p>
-      </section>
+        <label class="library-picker">标签
+          <select id="library-tag"><option value="">全部标签</option></select>
+        </label>
+        <label class="library-picker">排序
+          <select id="library-sort">
+            <option value="recent">最近更新</option>
+            <option value="name">按名称</option>
+          </select>
+        </label>
+      </div>
+      <div class="library-results-bar">
+        <fieldset id="library-kind" class="kind-filter">
+          <legend class="sr-only">蓝图类型</legend>
+          <label><input type="radio" name="library-kind" value="" checked>全部蓝图</label>
+          <label><input type="radio" name="library-kind" value="blueprint">单张蓝图</label>
+          <label><input type="radio" name="library-kind" value="blueprint_book">蓝图书</label>
+        </fieldset>
+        <div class="library-results-tools">
+          <span id="library-count" role="status"></span>
+          <label class="history-toggle"><input id="library-history" type="checkbox">包含历史修订</label>
+          <button type="button" id="library-reset" class="text-button" hidden>清除筛选</button>
+        </div>
+      </div>
+      <ul id="library-results" class="library-grid" aria-label="蓝图列表"></ul>
+      <div id="library-empty" class="card library-empty">
+        <h2 id="library-empty-title">正在读取蓝图库…</h2>
+        <p id="library-empty-description"></p>
+      </div>
+      <p id="library-status" class="library-notice work-status" role="status"></p>
     </section>
+    <details id="design-workspace" class="workspace-section">
+      <summary>设计工作台</summary>
+      <section class="workspace" aria-label="蓝图设计与查看">
+        <form id="work-form" class="card input-card">
+          <h2>设计与导入</h2>
+          <fieldset class="mode" aria-label="输入类型">
+            <label><input type="radio" name="mode" value="blueprint" checked>蓝图字符串</label>
+            <label><input type="radio" name="mode" value="spec">设计 JSON</label>
+          </fieldset>
+          <label for="work-input" class="input-label" id="work-label">Factorio 蓝图或蓝图书</label>
+          <textarea id="work-input" spellcheck="false" autocapitalize="off" placeholder="粘贴以 0 开头的字符串"></textarea>
+          <button type="submit" class="primary" id="work-submit">读取蓝图</button>
+          <div class="examples">
+            <button type="button" id="example-r12">打开 R12 工厂</button>
+            <button type="button" id="example-compact">填入设计样例</button>
+          </div>
+          <p id="work-status" class="work-status" role="status"></p>
+        </form>
+        <div class="results">
+          <section class="card map-card" aria-labelledby="map-title">
+            <div class="card-heading">
+              <div class="map-title">
+                <h2 id="map-title">布局预览</h2>
+                <p id="bp-source" role="status">等待加载蓝图</p>
+              </div>
+              <div class="actions">
+                <select id="bp-book" aria-label="蓝图书页面" hidden></select>
+                <button type="button" id="work-save" disabled>保存到蓝图库</button>
+                <button type="button" id="work-download" disabled>下载蓝图</button>
+              </div>
+            </div>
+            <div class="map-viewport">
+              <canvas id="bp-canvas" tabindex="0" aria-label="Factorio 蓝图坐标图。按加减键缩放、方向键平移、0 键显示全图。"></canvas>
+              <div class="map-tools" aria-label="地图控制">
+                <button type="button" data-blueprint-view="all">全图</button>
+                <button type="button" id="bp-grid" aria-pressed="false">网格</button>
+                <button type="button" id="bp-minus" aria-label="缩小">−</button>
+                <button type="button" id="bp-plus" aria-label="放大">+</button>
+              </div>
+            </div>
+            <div class="map-footer"><span>拖动平移 · 滚轮或双指缩放 · 点击实体检查</span><output id="bp-position"></output></div>
+          </section>
+          <div class="details-grid">
+            <section class="card info-card" aria-labelledby="stations-title">
+              <h2 id="stations-title">车站</h2>
+              <div id="bp-stations" class="station-list"><p>加载后可在此定位车站。</p></div>
+            </section>
+            <section class="card info-card" aria-labelledby="bp-detail" aria-live="polite">
+              <h2 id="bp-detail">实体检查</h2>
+              <p id="bp-entity-meta">点击地图上的站台、泵、机器或其他实体。</p>
+              <p id="bp-entity-data"></p>
+              <button type="button" id="bp-copy-stop" hidden>复制游戏站名</button>
+            </section>
+          </div>
+          <section class="card info-card" id="production" aria-labelledby="production-title" hidden>
+            <h2 id="production-title">理论产量</h2>
+            <p id="production-status"></p>
+            <dl id="production-values"></dl>
+          </section>
+          <p class="preview-note">布局图按蓝图坐标绘制。缩略图由远程渲染接口生成，运行验证由 Factorio 服务端执行。</p>
+        </div>
+      </section>
+    </details>
   </main>
+  <template id="blueprint-card-template">
+    <li class="blueprint-card">
+      <a class="blueprint-card-link">
+        <div class="thumbnail-frame card-cover">
+          <span class="thumbnail-placeholder">未生成封面</span>
+          <img alt="" loading="lazy" decoding="async" hidden>
+          <span class="card-kind"></span>
+        </div>
+        <div class="flow-summary card-flows" hidden></div>
+        <div class="blueprint-card-info">
+          <p class="card-key"></p>
+          <div class="card-title-row"><h2 class="card-title"></h2><span class="card-details" aria-hidden="true">详情 ›</span></div>
+          <p class="card-meta"></p>
+          <p class="card-description"></p>
+        </div>
+      </a>
+      <div class="card-tags" role="group" aria-label="标签"></div>
+      <div class="card-footer">
+        <button type="button" class="card-copy">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/>
+          </svg>
+          <span class="copy-label">复制字符串</span>
+        </button>
+      </div>
+    </li>
+  </template>
+  <dialog id="library-detail" class="library-detail" aria-labelledby="entry-label">
+    <div class="entry-header">
+      <div>
+        <p class="entry-id" id="entry-id"></p>
+        <h2 id="entry-label"></h2>
+        <p id="entry-status"></p>
+      </div>
+      <button type="button" id="entry-close" class="close-button" aria-label="关闭蓝图详情" autofocus>×</button>
+    </div>
+    <div class="entry-body">
+      <div class="actions entry-actions">
+        <button type="button" id="entry-copy" class="primary compact-button"><span class="copy-label">复制字符串</span></button>
+        <button type="button" id="entry-inspect">查看布局</button>
+        <button type="button" id="entry-edit">编辑</button>
+        <button type="button" id="entry-delete" class="danger">删除修订</button>
+      </div>
+      <p id="entry-action-status" class="work-status" role="status"></p>
+      <div class="entry-content">
+        <div class="entry-preview">
+          <div class="thumbnail-frame">
+            <span id="entry-thumbnail-placeholder" class="thumbnail-placeholder">未生成封面</span>
+            <img id="entry-thumbnail" alt="" hidden>
+          </div>
+          <div id="entry-flows" class="flow-summary" hidden></div>
+          <div class="actions">
+            <button type="button" id="entry-render" disabled>生成封面</button>
+          </div>
+          <p id="entry-render-status" class="work-status" role="status"></p>
+        </div>
+        <dl class="entry-facts">
+          <div><dt>占地</dt><dd id="entry-dimensions"></dd></div>
+          <div><dt>设计思路</dt><dd id="entry-reasoning"></dd></div>
+          <div><dt>设计说明</dt><dd id="entry-notes"></dd></div>
+          <div id="entry-source-row" hidden><dt>设计源码</dt><dd id="entry-source"></dd></div>
+          <div>
+            <dt>建造耗材</dt>
+            <dd id="entry-material-basis"></dd>
+            <dd><ul id="entry-materials" class="entry-materials"></ul></dd>
+          </div>
+        </dl>
+      </div>
+      <section class="entry-verification" aria-labelledby="validation-title">
+        <div class="entry-validation-row">
+          <h3 id="validation-title">服务器验证</h3>
+          <div class="actions">
+            <select id="entry-validation-page" aria-label="要验证的蓝图页" hidden></select>
+            <select id="entry-game" aria-label="服务器游戏类型">
+              <option value="base">原版</option>
+              <option value="space-age">太空时代</option>
+            </select>
+            <button type="button" id="entry-validate" disabled>验证蓝图</button>
+          </div>
+        </div>
+        <p id="entry-validation-status" class="work-status" role="status"></p>
+        <pre id="entry-validation-report" hidden></pre>
+      </section>
+    </div>
+  </dialog>
+  <dialog id="copy-dialog" aria-labelledby="copy-title">
+    <form method="dialog" class="editor-form">
+      <h2 id="copy-title">手动复制字符串</h2>
+      <p class="field-help" id="copy-help">字符串已选中，请按 Ctrl+C（Mac 为 ⌘C）复制，再到游戏中导入。</p>
+      <textarea id="copy-fallback" rows="5" aria-label="蓝图导入字符串" aria-describedby="copy-help" spellcheck="false" readonly></textarea>
+      <div class="actions editor-actions"><button>关闭</button></div>
+    </form>
+  </dialog>
+  <dialog id="library-editor" aria-labelledby="editor-title">
+    <form id="library-save" class="editor-form">
+      <h2 id="editor-title">导入蓝图</h2>
+      <div class="editor-columns">
+        <label>蓝图编号
+          <input id="library-key" required maxlength="80" pattern="[a-z0-9][a-z0-9\-]{0,79}" autocomplete="off" placeholder="如 iron-smelting">
+        </label>
+        <label>名称 <input id="editor-label" maxlength="200" placeholder="可使用蓝图名称"></label>
+      </div>
+      <label>Factorio 导入字符串
+        <textarea id="editor-blueprint" spellcheck="false" required rows="3" placeholder="粘贴以 0 开头的字符串"></textarea>
+      </label>
+      <label>设计思路 <textarea id="editor-reasoning" maxlength="8000" rows="3"></textarea></label>
+      <label>设计说明 <textarea id="editor-notes" maxlength="8000" rows="3" placeholder="记录版本、供料、放置方式或验证条件"></textarea></label>
+      <label>设计源码 <input id="editor-source" maxlength="500" spellcheck="false" placeholder="例如 examples/my-factory/build.mjs"></label>
+      <label>标签 <input id="editor-tags" maxlength="1100" placeholder="用逗号分隔"></label>
+      <fieldset class="editor-columns">
+        <legend>占地（格，留空自动估算）</legend>
+        <label>宽 <input id="editor-width" type="number" min="1" max="1000000" step="1"></label>
+        <label>高 <input id="editor-height" type="number" min="1" max="1000000" step="1"></label>
+      </fieldset>
+      <fieldset class="editor-columns editor-flows" aria-describedby="flow-help">
+        <legend>额定流量（每游戏分钟）</legend>
+        <label>输入原料 <textarea id="editor-input-flows" rows="3" spellcheck="false" placeholder="crude-oil 20000 fluid @24600"></textarea></label>
+        <label>输出产品 <textarea id="editor-output-flows" rows="3" spellcheck="false" placeholder="lab 900 research @881.51 研究单位"></textarea></label>
+        <p class="field-help" id="flow-help">每行按空格分隔：原型名、额定速率、类型、可选 @速率、可选显示名。类型可填 item、fluid、research 或 power（填 MJ/分钟，显示 MW）。@ 在输入侧表示配给，在产出侧表示实测。</p>
+      </fieldset>
+      <label>建造耗材
+        <textarea id="editor-materials" rows="3" spellcheck="false" aria-describedby="material-help" placeholder="transport-belt 20"></textarea>
+      </label>
+      <p class="field-help" id="material-help">每行填物品名、数量和可选品质，以空格分隔。留空按蓝图统计。</p>
+      <p id="editor-status" class="work-status" role="status"></p>
+      <div class="actions editor-actions">
+        <button type="button" id="editor-cancel">取消</button>
+        <button type="submit" id="library-save-button" class="primary compact-button">保存蓝图</button>
+      </div>
+    </form>
+  </dialog>
+  <dialog id="delete-dialog" aria-labelledby="delete-title">
+    <form method="dialog" class="editor-form">
+      <h2 id="delete-title">删除蓝图修订</h2>
+      <p id="delete-message"></p>
+      <div class="actions editor-actions">
+        <button value="cancel" autofocus>取消</button>
+        <button value="delete" class="danger">删除此修订</button>
+      </div>
+    </form>
+  </dialog>
 </body>
 </html>

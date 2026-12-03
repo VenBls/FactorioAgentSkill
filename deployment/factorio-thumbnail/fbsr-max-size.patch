@@ -1,0 +1,36 @@
+diff --git a/FactorioBlueprintStringRenderer/src/com/demod/fbsr/app/WebAPIService.java b/FactorioBlueprintStringRenderer/src/com/demod/fbsr/app/WebAPIService.java
+index 7da0e7a..e041ba2 100644
+--- a/FactorioBlueprintStringRenderer/src/com/demod/fbsr/app/WebAPIService.java
++++ b/FactorioBlueprintStringRenderer/src/com/demod/fbsr/app/WebAPIService.java
+@@ -10,6 +10,7 @@ import java.util.ArrayList;
+ import java.util.List;
+ import java.util.Map.Entry;
+ import java.util.Optional;
++import java.util.OptionalInt;
+ import java.util.stream.Collectors;
+ 
+ import javax.imageio.ImageIO;
+@@ -40,6 +41,12 @@ import net.dv8tion.jda.api.entities.MessageEmbed.Field;
+ public class WebAPIService extends AbstractIdleService {
+ 
+ 	private static final Logger LOGGER = LoggerFactory.getLogger(WebAPIService.class);
++	private static final int THUMBNAIL_EDGE_LIMIT = 960;
++
++	private static OptionalInt thumbnailEdge(JSONObject body, String axis) {
++		int requested = body.optInt("max_" + axis, body.optInt("max-" + axis, THUMBNAIL_EDGE_LIMIT));
++		return OptionalInt.of(Math.max(1, Math.min(THUMBNAIL_EDGE_LIMIT, requested)));
++	}
+ 
+ 	private String saveToLocalStorage(File folder, BufferedImage image) throws IOException {
+ 		if (!folder.exists()) {
+@@ -129,6 +136,10 @@ public class WebAPIService extends AbstractIdleService {
+ 					for (BSBlueprint blueprint : blueprints) {
+ 						try {
+ 							RenderRequest request = new RenderRequest(blueprint, reporting);
++							request.setMaxWidth(thumbnailEdge(body, "width"));
++							request.setMaxHeight(thumbnailEdge(body, "height"));
++							request.setMinWidth(OptionalInt.of(1));
++							request.setMinHeight(OptionalInt.of(1));
+ 							RenderResult result = FBSR.renderBlueprintAsync(request).get();
+ 							renderTimes.add(result.renderTime);
+ 

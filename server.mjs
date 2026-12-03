@@ -7,6 +7,9 @@ import {
   analyzeLogistics, analyzeProduction, createBlueprintLibrary, decodeBlueprint,
   designBlueprint, encodeBlueprint, inspectBlueprint,
 } from './lib/index.mjs';
+import { createServerValidator } from './lib/server-validation.mjs';
+import { createThumbnailRenderer, ThumbnailRenderError } from './lib/thumbnail.mjs';
+import { createPrototypeCatalog } from './lib/prototype-catalog.mjs';
 
 const MAX_JSON_BYTES = 4 * 1024 * 1024;
 const exampleFiles = [
@@ -74,6 +77,30 @@ function invalidInput(error) {
   throw new HttpError(400, 'invalid_input', error.message);
 }
 
+async function libraryCall(operation) {
+  try {
+    return await operation();
+  } catch (error) {
+    if (error instanceof TypeError || error instanceof RangeError) invalidInput(error);
+    throw error;
+  }
+}
+
+async function remoteCall(operation, code) {
+  try {
+    return await operation();
+  } catch (error) {
+    if (error instanceof TypeError || error instanceof RangeError) invalidInput(error);
+    if (error instanceof HttpError) throw error;
+    if (error instanceof ThumbnailRenderError) {
+      throw new HttpError(error.code === 'renderer_input' ? 422 : 502, error.code, error.message);
+    }
+    const known = [409, 422, 429, 502, 503, 504].includes(error.statusCode);
+    throw new HttpError(known ? error.statusCode : 502, known && error.code ? error.code : code,
+      known ? error.message : 'Remote service did not complete the operation');
+  }
+}
+
 const designOperations = new Map([
   ['/api/v1/designs', designBlueprint],
   ['/api/v1/production/analyze', analyzeProduction],
@@ -86,7 +113,7 @@ const designOperations = new Map([
   }],
 ]);
 
-async function api(request, response, url, library) {
+async function api(request, response, url, { library, validate, renderThumbnail, prototypes }) {
   const { pathname, searchParams } = url;
   const operation = designOperations.get(pathname);
   if (operation) {
@@ -97,38 +124,83 @@ async function api(request, response, url, library) {
     json(response, 200, result);
     return;
   }
+  if (pathname === '/api/v1/blueprints/validate') {
+    method(request, 'POST');
+    if (!validate || validate.configured === false) {
+      throw new HttpError(503, 'validation_not_configured', 'Configure an official Factorio headless worker on the server');
+    }
+    const { blueprint, game } = await loadJson(request);
+    const result = await remoteCall(() => validate({ blueprint, game }), 'headless_validation_failed');
+    json(response, 200, result);
+    return;
+  }
   if (pathname === '/api/v1/health' || pathname === '/api/v1/examples') {
     method(request, 'GET');
-    json(response, 200, pathname.endsWith('/health') ? { version: 'v1' } : { examples: exampleFiles });
+    const capabilities = { serverValidation: Boolean(validate && validate.configured !== false), remoteThumbnail: Boolean(renderThumbnail) };
+    json(response, 200, pathname.endsWith('/health') ? { version: 'v1', capabilities } : { examples: exampleFiles });
+    return;
+  }
+  if (pathname === '/api/v1/prototypes/lookup') {
+    method(request, 'POST');
+    const { prototypes: requested } = await loadJson(request);
+    const entries = prototypes ? await libraryCall(() => prototypes.lookup(requested)) : [];
+    json(response, 200, { entries });
+    return;
+  }
+  const prototypePath = /^\/api\/v1\/prototypes\/icon\/([a-z]+)\/([a-zA-Z0-9_.-]{1,200})$/.exec(pathname);
+  if (prototypePath) {
+    method(request, 'GET', 'HEAD');
+    const image = await prototypes?.image(prototypePath[1], prototypePath[2]);
+    if (!image) throw new HttpError(404, 'not_found', 'Prototype icon not found');
+    response.writeHead(200, { 'Content-Type': image.contentType, 'Content-Length': image.bytes.length, 'Cache-Control': 'private, max-age=3600' });
+    response.end(request.method === 'HEAD' ? undefined : image.bytes);
     return;
   }
   if (pathname === '/api/v1/library') {
     method(request, 'GET', 'POST');
     if (request.method === 'GET') {
       const options = { q: searchParams.get('q') ?? '', key: searchParams.get('key') ?? undefined };
-      const entries = await library.list(options).catch((error) => {
-        if (error instanceof TypeError) invalidInput(error);
-        throw error;
-      });
+      const entries = await libraryCall(() => library.list(options));
       json(response, 200, { entries });
     } else {
       const body = await loadJson(request);
-      const entry = await library.add(body).catch((error) => {
-        if (error instanceof TypeError || error instanceof RangeError) invalidInput(error);
-        throw error;
-      });
+      const entry = await libraryCall(() => library.add(body));
       json(response, 200, { entry });
     }
     return;
   }
-  const entryPath = /^\/api\/v1\/library\/([a-f0-9]{64})$/.exec(pathname);
+  const entryPath = /^\/api\/v1\/library\/([a-f0-9]{64})(\/thumbnail)?$/.exec(pathname);
   if (entryPath) {
-    method(request, 'GET');
-    const entry = await library.get(entryPath[1]);
-    if (entry) {
-      json(response, 200, { entry });
+    const [, id, thumbnail] = entryPath;
+    if (thumbnail) {
+      method(request, 'GET', 'HEAD', 'POST');
+      if (request.method === 'POST') {
+        const entry = await library.get(id);
+        if (!entry) throw new HttpError(404, 'not_found', 'Blueprint revision not found');
+        if (!renderThumbnail) throw new HttpError(503, 'thumbnail_not_configured', 'Configure a remote Factorio blueprint renderer');
+        const image = await remoteCall(() => renderThumbnail(entry.blueprint), 'remote_thumbnail_failed');
+        const updated = await libraryCall(() => library.setThumbnail(id, image));
+        if (!updated) throw new HttpError(404, 'not_found', 'Blueprint revision not found');
+        json(response, 200, { entry: updated });
+        return;
+      }
+      const image = await library.getThumbnail(id);
+      if (!image) throw new HttpError(404, 'not_found', 'Thumbnail not found');
+      response.writeHead(200, { 'Content-Type': image.contentType, 'Content-Length': image.bytes.length, 'Cache-Control': 'no-cache' });
+      response.end(request.method === 'HEAD' ? undefined : image.bytes);
       return;
     }
+    method(request, 'GET', 'PATCH', 'DELETE');
+    if (request.method === 'DELETE') {
+      if (!await library.remove(id)) throw new HttpError(404, 'not_found', 'Blueprint revision not found');
+      response.writeHead(204, { 'Cache-Control': 'no-store' }).end();
+      return;
+    }
+    const patch = request.method === 'PATCH' ? await loadJson(request) : null;
+    const entry = patch ? await libraryCall(() => library.update(id, patch)) : await library.get(id);
+    if (!entry) throw new HttpError(404, 'not_found', 'Blueprint revision not found');
+    json(response, 200, { entry });
+    return;
   }
   throw new HttpError(404, 'not_found', 'API route or library revision not found');
 }
@@ -171,7 +243,13 @@ async function staticFile(request, response, url) {
   response.end(request.method === 'HEAD' ? undefined : data);
 }
 
-export function createFactorioAgentServer({ library = createBlueprintLibrary() } = {}) {
+export function createFactorioAgentServer({
+  library = createBlueprintLibrary(),
+  validate = createServerValidator(),
+  renderThumbnail = createThumbnailRenderer(),
+  prototypes = createPrototypeCatalog(),
+} = {}) {
+  const services = { library, validate, renderThumbnail, prototypes };
   return createServer({ requestTimeout: 15_000, headersTimeout: 10_000 }, async (request, response) => {
     response.setHeader('X-Content-Type-Options', 'nosniff');
     try {
@@ -186,7 +264,7 @@ export function createFactorioAgentServer({ library = createBlueprintLibrary() }
       }
       const url = new URL(request.url, host);
       if (url.origin !== host.origin) throw new HttpError(403, 'local_only', 'Use a localhost URL');
-      if (url.pathname.startsWith('/api/v1/')) await api(request, response, url, library);
+      if (url.pathname.startsWith('/api/v1/')) await api(request, response, url, services);
       else await staticFile(request, response, url);
     } catch (error) {
       if (error instanceof HttpError) {

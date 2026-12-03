@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>设计原则 · FactorioAgent</title>
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css">
+  <style>
+    .principles { max-width: 760px; padding-bottom: 3rem; }
+    .principles section { margin: 1.8rem 0; }
+    .principles p { font-size: 1rem; }
+  </style>
+</head>
+<body>
+  <header class="masthead shell">
+    <a class="brand" href="/"><img src="/icon.svg" width="28" height="28" alt="">FactorioAgent</a>
+    <nav class="site-nav" aria-label="导航">
+      <a href="/">蓝图库</a>
+      <a href="/#design-workspace">设计工作台</a>
+      <a href="/design-principles.html" aria-current="page">设计原则</a>
+      <a href="/openapi.json">AI 接口</a>
+    </nav>
+  </header>
+  <main class="shell principles">
+    <h1>设计原则</h1>
+    <section><h2>一页一个单元</h2><p>每页交付一份可独立运行的重复单元，标出进出料、电源和横向复制步距。已有阵列时，提取其中一份子单元。网格吸附按玩家要求。</p></section>
+    <section><h2>按主料确定产量</h2><p>按指定主料带或流体入口倒推机器数和产量，其余原料按配方配足。单元可支持成品满带时充分利用，液体成品通过管道接出。</p></section>
+    <section><h2>紧凑排布与扩展</h2><p>按完整占地计算面积，优先邻接工序、共用进出料带和管道。留可接近的料口和电源，份数由玩家根据需求决定。</p></section>
+    <section><h2>保存设计依据和历史</h2><p>保留各次蓝图修订、生成脚本、思路、设备与耗材清单和操作备注。通过官方 Headless 验证最终蓝图，通过渲染接口生成对应缩略图。</p></section>
+  </main>
+</body>
+</html>

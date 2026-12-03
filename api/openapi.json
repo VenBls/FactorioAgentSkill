@@ -3,9 +3,13 @@
   "info": {
     "title": "Factorio Agent Local API",
     "version": "0.1.0",
-    "description": "Logic design, analysis and blueprint library. The game world uses the separate LAN SSH/RCON command interface."
+    "description": "Blueprint design, revision catalog, remote rendering, and native validation on a deployed official Factorio headless server."
   },
   "servers": [
+    {
+      "url": "/",
+      "description": "Use the origin serving this OpenAPI document"
+    },
     {
       "url": "http://127.0.0.1:8787"
     }
@@ -14,7 +18,7 @@
     "/api/v1/health": {
       "get": {
         "operationId": "health",
-        "summary": "Read API version",
+        "summary": "Read API version and configured service capabilities",
         "responses": {
           "200": {
             "description": "OK",
@@ -25,9 +29,22 @@
                   "properties": {
                     "version": {
                       "type": "string"
+                    },
+                    "capabilities": {
+                      "type": "object",
+                      "properties": {
+                        "serverValidation": {
+                          "type": "boolean"
+                        },
+                        "remoteThumbnail": {
+                          "type": "boolean"
+                        }
+                      },
+                      "required": ["serverValidation", "remoteThumbnail"],
+                      "description": "Whether each service was configured; attempt an operation to verify reachability."
                     }
                   },
-                  "required": ["version"]
+                  "required": ["version", "capabilities"]
                 }
               }
             }
@@ -42,6 +59,80 @@
               }
             }
           }
+        }
+      }
+    },
+    "/api/v1/prototypes/lookup": {
+      "post": {
+        "operationId": "lookupFactorioPrototypes",
+        "summary": "Look up Chinese game names and locally installed icons",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "prototypes": {
+                    "type": "array",
+                    "maxItems": 4096,
+                    "items": { "$ref": "#/components/schemas/PrototypeId" }
+                  }
+                },
+                "required": ["prototypes"]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Available prototypes. Missing assets and unconfigured installs may return an empty entries array.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "entries": {
+                      "type": "array",
+                      "items": {
+                        "allOf": [
+                          { "$ref": "#/components/schemas/PrototypeId" },
+                          {
+                            "properties": {
+                              "label": { "type": "string" },
+                              "iconUrl": { "type": "string" }
+                            },
+                            "required": ["label"]
+                          }
+                        ]
+                      }
+                    }
+                  },
+                  "required": ["entries"]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/prototypes/icon/{kind}/{name}": {
+      "get": {
+        "operationId": "readFactorioIcon",
+        "summary": "Read a local Factorio icon referenced by the prototype catalog",
+        "parameters": [
+          { "name": "kind", "in": "path", "required": true, "schema": { "enum": ["item", "entity", "tile", "fluid", "quality"] } },
+          { "name": "name", "in": "path", "required": true, "schema": { "type": "string", "pattern": "^[a-zA-Z0-9_.-]{1,200}$" } }
+        ],
+        "responses": {
+          "200": {
+            "description": "Original Factorio icon, including any mipmaps to the right of the full-size square.",
+            "content": {
+              "image/png": { "schema": { "type": "string", "format": "binary" } },
+              "image/webp": { "schema": { "type": "string", "format": "binary" } }
+            }
+          },
+          "404": { "description": "Icon unavailable" }
         }
       }
     },
@@ -507,6 +598,330 @@
             "required": true
           }
         ]
+      },
+      "patch": {
+        "operationId": "updateLibraryRevision",
+        "summary": "Edit a blueprint or its design metadata while retaining prior revisions",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LibraryPatch"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "entry": {
+                      "$ref": "#/components/schemas/LibraryEntry"
+                    }
+                  },
+                  "required": ["entry"]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Error. Check error.code and error.message.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Error. Check error.code and error.message.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error. Check error.code and error.message.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "operationId": "deleteLibraryRevision",
+        "summary": "Delete the specified revision",
+        "responses": {
+          "204": {
+            "description": "Deleted"
+          },
+          "404": {
+            "description": "Error. Check error.code and error.message.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error. Check error.code and error.message.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/blueprints/validate": {
+      "post": {
+        "operationId": "validateBlueprintOnServer",
+        "summary": "Validate one blueprint on the configured official Factorio headless server",
+        "description": "Uses an isolated placement scenario. Validate book pages individually. Throughput and trains use separate fixtures.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ServerValidationInput"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Completed validation, including a negative placement verdict when pass is false",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ServerValidationResult"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Error. Check error.code and error.message.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Error. Check error.code and error.message.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "Error. Check error.code and error.message.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Error. Check error.code and error.message.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "504": {
+            "description": "Error. Check error.code and error.message.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error. Check error.code and error.message.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/library/{id}/thumbnail": {
+      "get": {
+        "operationId": "getLibraryThumbnail",
+        "summary": "Get its cached PNG",
+        "responses": {
+          "200": {
+            "description": "PNG rendered from this blueprint revision",
+            "content": {
+              "image/png": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Error. Check error.code and error.message.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error. Check error.code and error.message.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      },
+      "head": {
+        "operationId": "headLibraryThumbnail",
+        "summary": "Check whether the cached PNG exists",
+        "responses": {
+          "200": {
+            "description": "PNG exists"
+          },
+          "404": {
+            "description": "PNG or revision is missing"
+          },
+          "default": {
+            "description": "Error. Check error.code and error.message.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "operationId": "renderLibraryThumbnail",
+        "summary": "Render the stored blueprint using the configured FBSR HTTP service",
+        "description": "Sends the stored blueprint page to the configured renderer. A blueprint book uses its active blueprint page or the first available page.",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "entry": {
+                      "$ref": "#/components/schemas/LibraryEntry"
+                    }
+                  },
+                  "required": ["entry"]
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Error. Check error.code and error.message.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Error. Check error.code and error.message.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "Error. Check error.code and error.message.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Error. Check error.code and error.message.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "504": {
+            "description": "Error. Check error.code and error.message.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error. Check error.code and error.message.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
       }
     }
   },
@@ -1244,76 +1659,27 @@
             "pattern": "^[a-f0-9]{64}$"
           }
         },
-        "required": [
-          "id",
-          "key",
-          "label",
-          "tags",
-          "notes",
-          "kind",
-          "blueprints",
-          "entityCount",
-          "createdAt",
-          "blueprintSha256"
+        "required": ["id", "key", "label", "tags", "notes", "kind", "blueprints", "entityCount", "createdAt", "blueprintSha256"],
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/TemplateMetadata"
+          }
         ]
       },
       "LibraryEntry": {
-        "type": "object",
-        "properties": {
-          "id": {
-            "type": "string",
-            "pattern": "^[a-f0-9]{64}$"
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/LibrarySummary"
           },
-          "key": {
-            "type": "string",
-            "pattern": "^[a-z0-9][a-z0-9-]{0,79}$"
-          },
-          "label": {
-            "type": "string"
-          },
-          "tags": {
-            "type": "array",
-            "items": {
-              "type": "string"
-            }
-          },
-          "notes": {
-            "type": "string"
-          },
-          "kind": {
-            "type": "string",
-            "enum": ["blueprint", "blueprint_book"]
-          },
-          "blueprints": {
-            "type": "integer"
-          },
-          "entityCount": {
-            "type": "integer"
-          },
-          "createdAt": {
-            "type": "string",
-            "format": "date-time"
-          },
-          "blueprintSha256": {
-            "type": "string",
-            "pattern": "^[a-f0-9]{64}$"
-          },
-          "blueprint": {
-            "type": "string"
+          {
+            "type": "object",
+            "properties": {
+              "blueprint": {
+                "type": "string"
+              }
+            },
+            "required": ["blueprint"]
           }
-        },
-        "required": [
-          "id",
-          "key",
-          "label",
-          "tags",
-          "notes",
-          "kind",
-          "blueprints",
-          "entityCount",
-          "createdAt",
-          "blueprintSha256",
-          "blueprint"
         ]
       },
       "LibraryAdd": {
@@ -1341,9 +1707,423 @@
               "maxLength": 50
             },
             "maxItems": 20
+          },
+          "designReasoning": {
+            "type": "string",
+            "maxLength": 8000
+          },
+          "sourcePath": {
+            "type": "string",
+            "maxLength": 500,
+            "description": "Repository-relative generator or design specification path."
+          },
+          "flows": { "anyOf": [{ "$ref": "#/components/schemas/ProductionFlows" }, { "type": "null" }] },
+          "materials": {
+            "oneOf": [
+              {
+                "type": "array",
+                "minItems": 1,
+                "maxItems": 1024,
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "name": {
+                      "type": "string",
+                      "maxLength": 200
+                    },
+                    "count": {
+                      "type": "integer",
+                      "minimum": 1
+                    },
+                    "quality": {
+                      "type": "string",
+                      "maxLength": 50
+                    }
+                  },
+                  "required": ["name", "count"]
+                }
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "dimensions": {
+            "oneOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "width": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "height": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                },
+                "required": ["width", "height"]
+              },
+              {
+                "type": "null"
+              }
+            ]
           }
         },
         "required": ["key", "blueprint"]
+      },
+      "TemplateMetadata": {
+        "type": "object",
+        "properties": {
+          "designReasoning": {
+            "type": "string",
+            "maxLength": 8000
+          },
+          "sourcePath": {
+            "type": "string",
+            "maxLength": 500,
+            "description": "Repository-relative generator or design specification path."
+          },
+          "previousId": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "flows": { "$ref": "#/components/schemas/ProductionFlows" },
+          "materials": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string",
+                  "maxLength": 200
+                },
+                "count": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "quality": {
+                  "type": "string",
+                  "maxLength": 50
+                },
+                "kind": {
+                  "enum": ["entity", "tile", "item"]
+                }
+              },
+              "required": ["name", "count", "kind"]
+            }
+          },
+          "materialsSource": {
+            "enum": ["provided", "blueprint-counts"]
+          },
+          "dimensions": {
+            "oneOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "width": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "height": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "basis": {
+                    "enum": ["provided", "occupied-positions"]
+                  }
+                },
+                "required": ["width", "height", "basis"]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "pageFootprints": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "path": {
+                  "type": "array",
+                  "items": {
+                    "type": "integer"
+                  }
+                },
+                "label": {
+                  "type": "string"
+                },
+                "dimensions": {
+                  "oneOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "width": {
+                          "type": "integer",
+                          "minimum": 1
+                        },
+                        "height": {
+                          "type": "integer",
+                          "minimum": 1
+                        },
+                        "basis": {
+                          "enum": ["provided", "occupied-positions"]
+                        }
+                      },
+                      "required": ["width", "height", "basis"]
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              },
+              "required": ["path", "label", "dimensions"]
+            }
+          },
+          "thumbnail": {
+            "oneOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "url": {
+                    "type": "string"
+                  },
+                  "width": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "height": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "provider": {
+                    "const": "fbsr"
+                  },
+                  "blueprintSha256": {
+                    "type": "string",
+                    "pattern": "^[a-f0-9]{64}$"
+                  }
+                },
+                "required": ["url", "width", "height", "provider", "blueprintSha256"]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "completeness": {
+            "type": "object",
+            "properties": {
+              "ready": {
+                "type": "boolean"
+              },
+              "missing": {
+                "type": "array",
+                "items": {
+                  "enum": ["thumbnail", "designReasoning", "notes", "materials", "dimensions"]
+                }
+              }
+            },
+            "required": ["ready", "missing"]
+          }
+        },
+        "required": ["designReasoning", "sourcePath", "materials", "materialsSource", "dimensions", "pageFootprints", "thumbnail", "completeness"]
+      },
+      "LibraryPatch": {
+        "type": "object",
+        "properties": {
+          "blueprint": {
+            "$ref": "#/components/schemas/BlueprintInput"
+          },
+          "label": {
+            "type": "string",
+            "maxLength": 200
+          },
+          "notes": {
+            "type": "string",
+            "maxLength": 8000
+          },
+          "tags": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 50
+            },
+            "maxItems": 20
+          },
+          "designReasoning": {
+            "type": "string",
+            "maxLength": 8000
+          },
+          "sourcePath": {
+            "type": "string",
+            "maxLength": 500,
+            "description": "Repository-relative generator or design specification path."
+          },
+          "flows": { "anyOf": [{ "$ref": "#/components/schemas/ProductionFlows" }, { "type": "null" }] },
+          "materials": {
+            "oneOf": [
+              {
+                "type": "array",
+                "minItems": 1,
+                "maxItems": 1024,
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "name": {
+                      "type": "string",
+                      "maxLength": 200
+                    },
+                    "count": {
+                      "type": "integer",
+                      "minimum": 1
+                    },
+                    "quality": {
+                      "type": "string",
+                      "maxLength": 50
+                    }
+                  },
+                  "required": ["name", "count"]
+                }
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "dimensions": {
+            "oneOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "width": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "height": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                },
+                "required": ["width", "height"]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "additionalProperties": false
+      },
+      "PrototypeId": {
+        "type": "object",
+        "properties": {
+          "kind": { "enum": ["item", "entity", "tile", "fluid", "quality"] },
+          "name": { "type": "string", "pattern": "^[a-zA-Z0-9_.-]{1,200}$" }
+        },
+        "required": ["kind", "name"]
+      },
+      "ProductionFlows": {
+        "type": "object",
+        "description": "Nominal external flows of one unit per game minute. At least one side must have entries. Each kind/name pair may appear once per side.",
+        "properties": {
+          "inputs": {
+            "type": "array",
+            "maxItems": 24,
+            "items": {
+              "allOf": [
+                { "$ref": "#/components/schemas/ProductionFlow" },
+                { "properties": { "kind": { "enum": ["item", "fluid"] } } }
+              ]
+            }
+          },
+          "outputs": {
+            "type": "array",
+            "maxItems": 24,
+            "items": { "$ref": "#/components/schemas/ProductionFlow" }
+          }
+        },
+        "required": ["inputs", "outputs"]
+      },
+      "ProductionFlow": {
+        "type": "object",
+        "properties": {
+          "name": { "type": "string", "minLength": 1, "maxLength": 200, "description": "Native prototype name used for the icon." },
+          "kind": { "enum": ["item", "fluid", "research", "power"] },
+          "perMinute": { "type": "number", "exclusiveMinimum": 0, "description": "Quantity per game minute. For power, supply MJ/minute; the display converts that value to MW." },
+          "label": { "type": "string", "maxLength": 100, "description": "Optional short display name." },
+          "supplyPerMinute": { "type": "number", "exclusiveMinimum": 0, "description": "Input side only. Offered supply, at least as large as the nominal demand." },
+          "measuredPerMinute": { "type": "number", "minimum": 0, "description": "Output side only. Measured delivery in a documented scenario." }
+        },
+        "required": ["name", "kind", "perMinute"]
+      },
+      "ServerValidationInput": {
+        "type": "object",
+        "properties": {
+          "blueprint": {
+            "$ref": "#/components/schemas/BlueprintInput"
+          },
+          "game": {
+            "enum": ["base", "space-age"],
+            "default": "base"
+          }
+        },
+        "required": ["blueprint"]
+      },
+      "ServerValidationResult": {
+        "type": "object",
+        "properties": {
+          "pass": {
+            "type": "boolean"
+          },
+          "enginePass": {
+            "type": "boolean",
+            "description": "Raw native placement verdict before direction and geometry are checked."
+          },
+          "blueprintSha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "engineVersion": {
+            "type": "string"
+          },
+          "engineBuild": {
+            "type": "string"
+          },
+          "game": {
+            "enum": ["base", "space-age"]
+          },
+          "execution": {
+            "const": "server-headless"
+          },
+          "stage": {
+            "type": "string"
+          },
+          "expectedEntities": {
+            "type": "integer"
+          },
+          "builtEntities": {
+            "type": "integer"
+          },
+          "expectedTiles": {
+            "type": "integer"
+          },
+          "builtTiles": {
+            "type": "integer"
+          },
+          "geometryAligned": {
+            "type": "boolean"
+          },
+          "directionsAligned": {
+            "type": "boolean"
+          },
+          "scope": {
+            "type": "string"
+          }
+        },
+        "required": ["pass", "blueprintSha256", "engineVersion", "game", "execution"]
       }
     }
   }

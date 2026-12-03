@@ -1,4 +1,5 @@
 import { createBlueprintViewer } from "/blueprint-view.js";
+import { createLibraryView } from "/library.js";
 
 const element = (id) => document.getElementById(id);
 const form = element("work-form");
@@ -8,18 +9,14 @@ const status = element("work-status");
 const r12 = element("example-r12");
 const compact = element("example-compact");
 const download = element("work-download");
-const libraryQuery = element("library-query");
-const libraryKey = element("library-key");
-const libraryStatus = element("library-status");
-const libraryResults = element("library-results");
-const librarySave = element("library-save-button");
+const workSave = element("work-save");
+const workbench = element("design-workspace");
 const drafts = { blueprint: "", spec: "" };
 const rateFormat = new Intl.NumberFormat("zh-CN", { maximumFractionDigits: 4 });
 let mode = "blueprint";
-let viewer;
+let viewerPromise;
 let currentDownload;
 let workPending = false;
-let latestSearch = 0;
 
 function setMode(next) {
   drafts[mode] = input.value;
@@ -37,11 +34,10 @@ function message(text, error = false) {
   status.dataset.error = String(error);
 }
 
-async function request(path, body) {
-  const response = await fetch(path, body === undefined ? undefined : {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(body),
+async function request(path, body, method = body === undefined ? "GET" : "POST") {
+  const response = await fetch(path, {
+    method,
+    ...(body !== undefined && { headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) }),
   });
   if (!response.ok) {
     const payload = await response.json().catch(() => null);
@@ -90,14 +86,21 @@ function showProduction(production) {
   }
 }
 
-function display(result, blueprint) {
-  if (!viewer) throw Error("预览器尚未加载，请刷新页面重试。");
+async function display(result, blueprint) {
+  viewerPromise ??= request("/examples/r12/rail-endpoints.json")
+    .then((response) => response.json())
+    .then(createBlueprintViewer)
+    .catch((error) => {
+      viewerPromise = undefined;
+      throw error;
+    });
+  const viewer = await viewerPromise;
   viewer.displayDocument(result.document);
   showProduction(result.production);
   const label = result.document.blueprint?.label || result.document.blueprint_book?.label || "blueprint";
   const filename = String(label).replace(/[<>:"/\\|?*\x00-\x1f]/g, "-").replace(/[. ]+$/, "").slice(0, 70) || "blueprint";
   currentDownload = { blueprint, label, filename: filename + ".txt" };
-  librarySave.disabled = false;
+  workSave.disabled = false;
   download.disabled = false;
 }
 
@@ -105,7 +108,7 @@ async function readBlueprint(text) {
   const blueprint = text.trim();
   if (!blueprint) throw Error("请先粘贴 Factorio 蓝图字符串。");
   const result = await (await request("/api/v1/blueprints/inspect", { blueprint })).json();
-  display(result, blueprint);
+  await display(result, blueprint);
 }
 
 async function loadR12(fillInput) {
@@ -116,19 +119,7 @@ async function loadR12(fillInput) {
     input.value = blueprint.trim();
     input.scrollTop = 0;
   }
-  libraryKey.value = "r12";
   message("已打开 R12 工厂。");
-}
-
-async function loadRevision(id) {
-  if (!/^[a-f0-9]{64}$/.test(id)) throw Error("蓝图修订编号应为 64 位小写十六进制字符串。");
-  const { entry } = await (await request("/api/v1/library/" + id)).json();
-  await readBlueprint(entry.blueprint);
-  setMode("blueprint");
-  input.value = entry.blueprint;
-  input.scrollTop = 0;
-  libraryKey.value = entry.key;
-  message("已打开蓝图库中的 " + (entry.label || entry.key) + "。");
 }
 
 form.addEventListener("change", (event) => {
@@ -147,12 +138,10 @@ form.addEventListener("submit", (event) => {
         throw Error("设计需求须为完整的 JSON 对象。");
       }
       const result = await (await request("/api/v1/designs", plan)).json();
-      display(result, result.blueprint);
-      libraryKey.value = "";
+      await display(result, result.blueprint);
       message("设计已生成，可以下载蓝图。");
     } else {
       await readBlueprint(text);
-      libraryKey.value = "";
       message("蓝图已读取。");
     }
   });
@@ -176,74 +165,22 @@ download.addEventListener("click", () => {
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 });
 
-function libraryMessage(text, error = false) {
-  libraryStatus.textContent = text;
-  libraryStatus.dataset.error = String(error);
-}
-
-async function refreshLibrary() {
-  const search = ++latestSearch;
-  const query = new URLSearchParams({ q: libraryQuery.value.trim() });
-  const payload = await (await request("/api/v1/library?" + query)).json();
-  if (search !== latestSearch) return;
-  libraryResults.replaceChildren();
-  for (const entry of payload.entries) {
-    const row = document.createElement("li");
-    const button = document.createElement("button");
-    const name = document.createElement("span");
-    const info = document.createElement("small");
-    button.type = "button";
-    name.textContent = entry.label || entry.key;
-    info.textContent = [entry.key, entry.entityCount + " 个实体", entry.blueprintSha256?.slice(0, 8)].filter(Boolean).join(" · ");
-    button.append(name, info);
-    button.addEventListener("click", () => withProgress("正在打开已存蓝图…", () => loadRevision(entry.id)));
-    row.append(button);
-    libraryResults.append(row);
-  }
-  if (!payload.entries.length) {
-    const empty = document.createElement("li");
-    empty.textContent = libraryQuery.value.trim() ? "未找到匹配的蓝图。" : "保存当前蓝图后可再次打开。";
-    libraryResults.append(empty);
-  }
-}
-
-element("library-search").addEventListener("submit", (event) => {
-  event.preventDefault();
-  libraryMessage("");
-  refreshLibrary().catch((error) => libraryMessage(error.message, true));
+const library = createLibraryView({
+  request,
+  openLayout(entry) {
+    workbench.open = true;
+    workbench.scrollIntoView({ block: "start" });
+    withProgress("正在读取蓝图…", async () => {
+      await readBlueprint(entry.blueprint);
+      setMode("blueprint");
+      input.value = entry.blueprint;
+      input.scrollTop = 0;
+      message("已打开 " + entry.label + "。");
+    });
+  },
 });
-element("library-save").addEventListener("submit", async (event) => {
-  event.preventDefault();
-  if (!currentDownload || librarySave.disabled) return;
-  const key = libraryKey.value.trim();
-  librarySave.disabled = true;
-  try {
-    const { blueprint, label } = currentDownload;
-    const payload = await (await request("/api/v1/library", { key, blueprint, label })).json();
-    libraryMessage("已保存 · " + payload.entry.key);
-    libraryQuery.value = "";
-    await refreshLibrary();
-  } catch (error) {
-    libraryMessage(error.message, true);
-  } finally {
-    librarySave.disabled = false;
-  }
+workSave.addEventListener("click", () => {
+  if (currentDownload) library.openEditor(null, currentDownload);
 });
-
-refreshLibrary().catch((error) => libraryMessage(error.message, true));
-
-const revision = new URLSearchParams(window.location.search).get("revision");
-withProgress(revision === null ? "正在读取 R12…" : "正在读取蓝图修订…", async () => {
-  const endpoints = await (await request("/examples/r12/rail-endpoints.json")).json();
-  viewer = createBlueprintViewer(endpoints);
-  if (revision !== null) {
-    try {
-      await loadRevision(revision);
-    } catch (error) {
-      await loadR12(false);
-      message("无法打开指定蓝图修订。已显示 R12 工厂。 " + error.message, true);
-    }
-    return;
-  }
-  await loadR12(false);
-});
+element("open-workspace").addEventListener("click", () => { workbench.open = true; });
+if (window.location.hash === "#design-workspace") workbench.open = true;
